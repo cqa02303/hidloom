@@ -36,7 +36,7 @@ def main() -> None:
             capture_output=True,
             text=True,
         )
-        report = json.loads((export / "PUBLIC_EXPORT_REPORT.json").read_text(encoding="utf-8"))
+        report = json.loads((export / "metadata/PUBLIC_EXPORT_REPORT.json").read_text(encoding="utf-8"))
         subprocess.run(["git", "init", "-q"], cwd=export, check=True)
         subprocess.run(["git", "config", "user.name", "HIDloom Test"], cwd=export, check=True)
         subprocess.run(

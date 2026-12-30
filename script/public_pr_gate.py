@@ -53,7 +53,7 @@ def main() -> None:
     )
     # Public clones carry an active export contract; fresh-export tests alone
     # cannot detect stale committed receipts after source or action updates.
-    if (ROOT / "PUBLIC_EXPORT_MANIFEST.json").exists():
+    if (ROOT / "metadata/PUBLIC_EXPORT_MANIFEST.json").exists():
         subprocess.run(
             [sys.executable, str(ROOT / "tools/public_export_manifest.py"), "verify", str(ROOT)],
             cwd=ROOT,

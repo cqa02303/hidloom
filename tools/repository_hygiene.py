@@ -18,7 +18,7 @@ sys.dont_write_bytecode = True
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG = ROOT / "config" / "repository-hygiene.json"
-PUBLIC_MANIFEST = "PUBLIC_EXPORT_MANIFEST.json"
+PUBLIC_MANIFEST = "metadata/PUBLIC_EXPORT_MANIFEST.json"
 WINDOWS_INVALID_CHARACTERS = frozenset('<>:"\\|?*')
 WINDOWS_RESERVED_BASENAMES = frozenset(
     {

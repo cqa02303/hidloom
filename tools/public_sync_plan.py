@@ -11,7 +11,7 @@ from typing import Any
 
 sys.dont_write_bytecode = True
 
-from public_export_manifest import verify as verify_export_manifest
+from public_export_manifest import MANIFEST_NAME, REPORT_NAME, verify as verify_export_manifest
 from public_release_bundle import SOURCE_PUBLIC_CHANNEL, load_release_channel_policy
 
 
@@ -28,7 +28,7 @@ def main() -> None:
     parser.add_argument("--allow-pending-pid", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
     root = args.export_root.resolve()
-    report = load_json(root / "PUBLIC_EXPORT_REPORT.json")
+    report = load_json(root / REPORT_NAME)
     channel_policy = load_release_channel_policy(root)
     verification = verify_export_manifest(root)
     if not verification["ready"]:
@@ -43,7 +43,7 @@ def main() -> None:
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:[-+][A-Za-z0-9.-]+)?", version):
         raise SystemExit(f"invalid version: {version}")
     commit = verification["source_provenance"]["base_commit"]
-    manifest_path = root / "PUBLIC_EXPORT_MANIFEST.json"
+    manifest_path = root / MANIFEST_NAME
     manifest_sha256 = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
     branch = f"sync/v{version}-{commit[:12]}"
     payload = {

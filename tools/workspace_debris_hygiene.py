@@ -114,7 +114,7 @@ def git_inventory(root: Path) -> set[str]:
 
 
 def manifest_inventory(root: Path) -> set[str]:
-    manifest = root / "PUBLIC_EXPORT_MANIFEST.json"
+    manifest = root / "metadata/PUBLIC_EXPORT_MANIFEST.json"
     if not manifest.is_file():
         return set()
     try:
@@ -127,7 +127,7 @@ def manifest_inventory(root: Path) -> set[str]:
         for item in files
         if isinstance(item, dict) and isinstance(item.get("path"), str)
     }
-    paths.add("PUBLIC_EXPORT_MANIFEST.json")
+    paths.add("metadata/PUBLIC_EXPORT_MANIFEST.json")
     return paths
 
 

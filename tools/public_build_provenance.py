@@ -18,7 +18,7 @@ sys.path.insert(0, str(TOOLS))
 sys.dont_write_bytecode = True
 
 from public_export import validate_public_documentation_audit  # noqa: E402
-from public_export_manifest import verify as verify_export_manifest  # noqa: E402
+from public_export_manifest import REPORT_NAME, verify as verify_export_manifest  # noqa: E402
 
 
 SCHEMA = "hidloom.public-build-provenance.v2"
@@ -105,9 +105,9 @@ def bundle_manifest(path: Path) -> dict[str, Any]:
 
 
 def collect_source(root: Path) -> dict[str, Any]:
-    report_path = root / "PUBLIC_EXPORT_REPORT.json"
-    reference_path = root / "PUBLIC_REFERENCE_AUDIT.json"
-    documentation_path = root / "PUBLIC_DOCUMENTATION_AUDIT.json"
+    report_path = root / REPORT_NAME
+    reference_path = root / "metadata/PUBLIC_REFERENCE_AUDIT.json"
+    documentation_path = root / "metadata/PUBLIC_DOCUMENTATION_AUDIT.json"
     if (
         not report_path.is_file()
         or not reference_path.is_file()

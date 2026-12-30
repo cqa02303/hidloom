@@ -12,8 +12,8 @@ from typing import Any
 sys.dont_write_bytecode = True
 
 from public_community_health import validate as validate_community_health
-from public_export import validate_public_documentation_audit
-from public_export_manifest import verify as verify_export_manifest
+from public_export import CANONICAL_GENERATED_OUTPUT_FILES, validate_public_documentation_audit
+from public_export_manifest import MANIFEST_NAME, REPORT_NAME, verify as verify_export_manifest
 from public_repository_policy import validate_contract as validate_repository_policy
 from public_release_bundle import (
     INTERNAL_RC_CHANNEL,
@@ -38,7 +38,7 @@ def load_json(path: Path) -> dict[str, Any]:
 
 
 def verify_manifest(root: Path) -> tuple[list[str], list[str], dict[str, Any]]:
-    manifest = load_json(root / "PUBLIC_EXPORT_MANIFEST.json")
+    manifest = load_json(root / MANIFEST_NAME)
     verification = verify_export_manifest(root)
     mismatches = list(verification["mismatches"])
     expected = set()
@@ -50,7 +50,7 @@ def verify_manifest(root: Path) -> tuple[list[str], list[str], dict[str, Any]]:
         for path in root.rglob("*")
         if (path.is_file() or path.is_symlink())
         and ".git" not in path.relative_to(root).parts
-        and path.name != "PUBLIC_EXPORT_MANIFEST.json"
+        and path.relative_to(root).as_posix() != MANIFEST_NAME
     }
     return mismatches, sorted(actual - expected), verification
 
@@ -273,13 +273,13 @@ def evaluate(
     require_binary_distribution: bool = False,
 ) -> dict[str, Any]:
     channel_policy = load_release_channel_policy(root)
-    report = load_json(root / "PUBLIC_EXPORT_REPORT.json")
+    report = load_json(root / REPORT_NAME)
     inventory = load_json(root / "docs/ops/third-party-inventory.json")
     buildroot_legal = load_json(root / "docs/ops/buildroot-m6-legal-summary.json")
-    privacy = load_json(root / "PUBLIC_PRIVACY_AUDIT.json")
-    assets = load_json(root / "PUBLIC_ASSET_PROVENANCE.json")
-    references = load_json(root / "PUBLIC_REFERENCE_AUDIT.json")
-    documentation = load_json(root / "PUBLIC_DOCUMENTATION_AUDIT.json")
+    privacy = load_json(root / "metadata/PUBLIC_PRIVACY_AUDIT.json")
+    assets = load_json(root / "metadata/PUBLIC_ASSET_PROVENANCE.json")
+    references = load_json(root / "metadata/PUBLIC_REFERENCE_AUDIT.json")
+    documentation = load_json(root / "metadata/PUBLIC_DOCUMENTATION_AUDIT.json")
     documentation_issues = validate_public_documentation_audit(documentation, root=root)
     documentation_summary = documentation.get("summary")
     if not isinstance(documentation_summary, dict):
@@ -316,16 +316,7 @@ def evaluate(
         "SUPPORT.md",
         "CODE_OF_CONDUCT.md",
         "THIRD_PARTY_NOTICES.md",
-        "SBOM.cdx.json",
-        "PUBLIC_EXPORT_MANIFEST.json",
-        "PUBLIC_PRIVACY_AUDIT.json",
-        "PUBLIC_PRIVACY_AUDIT.md",
-        "PUBLIC_ASSET_PROVENANCE.json",
-        "PUBLIC_ASSET_PROVENANCE.md",
-        "PUBLIC_REFERENCE_AUDIT.json",
-        "PUBLIC_REFERENCE_AUDIT.md",
-        "PUBLIC_DOCUMENTATION_AUDIT.json",
-        "PUBLIC_DOCUMENTATION_AUDIT.md",
+        *sorted(CANONICAL_GENERATED_OUTPUT_FILES),
         ".github/ISSUE_TEMPLATE/bug.yml",
         ".github/ISSUE_TEMPLATE/config.yml",
         ".github/ISSUE_TEMPLATE/feature.yml",

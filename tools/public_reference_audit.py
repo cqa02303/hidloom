@@ -89,7 +89,7 @@ def identity_findings(root: Path, policy: dict[str, Any]) -> list[dict[str, Any]
         )
     identity_path = root / "config/project-identity.json"
     export_path = root / "config/public-export.json"
-    report_path = root / "PUBLIC_EXPORT_REPORT.json"
+    report_path = root / "metadata/PUBLIC_EXPORT_REPORT.json"
     for path, field, actual in (
         (identity_path, "public_repository", load_json(identity_path).get("public_repository")),
         (export_path, "public_repository", load_json(export_path).get("public_repository")),
@@ -248,8 +248,10 @@ def main() -> None:
     policy = args.policy or root / "config/publication-policy.json"
     payload = audit(root, policy)
     if not args.check_only:
-        json_path = args.json or root / "PUBLIC_REFERENCE_AUDIT.json"
-        markdown_path = args.markdown or root / "PUBLIC_REFERENCE_AUDIT.md"
+        json_path = args.json or root / "metadata/PUBLIC_REFERENCE_AUDIT.json"
+        markdown_path = args.markdown or root / "metadata/PUBLIC_REFERENCE_AUDIT.md"
+        json_path.parent.mkdir(parents=True, exist_ok=True)
+        markdown_path.parent.mkdir(parents=True, exist_ok=True)
         json_path.write_text(
             json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",

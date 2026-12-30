@@ -11,7 +11,7 @@ from repository_hygiene import tracked_files
 
 ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED_PREFIXES = (
-    "PUBLIC_",
+    "metadata/PUBLIC_",
     "docs/archive/",
     "kicad/",
     "windows-driver/",

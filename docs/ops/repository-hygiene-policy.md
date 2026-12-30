@@ -12,7 +12,7 @@ text contentと実行modeもGit clone前後で変質しないcanonical形式へ�
 ## 追跡境界
 
 - 判定対象はGit indexのtracked fileとする。
-- git metadataを持たないclean public exportでは`PUBLIC_EXPORT_MANIFEST.json`をinventoryとして使う。
+- git metadataを持たないclean public exportでは`metadata/PUBLIC_EXPORT_MANIFEST.json`をinventoryとして使う。
 - `build/artifacts/`にあるlocal Buildroot outputやrelease candidateは追跡せず、必要な配布物はGitHub Releaseへ置く。
 - 空directory維持用の`.gitkeep`は追跡せず、必要なdirectoryはconsumerが実行時に作成する。
 - `docs/archive/`は整理済みのprivate履歴資料として保持するが、public exportからは除外する。

@@ -131,7 +131,7 @@ def main() -> None:
             ]
         }
         write(
-            exported / "PUBLIC_EXPORT_MANIFEST.json",
+            exported / "metadata/PUBLIC_EXPORT_MANIFEST.json",
             json.dumps(manifest, indent=2) + "\n",
         )
         refused = run(exported, "--clean", check=False)

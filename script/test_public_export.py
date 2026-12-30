@@ -116,10 +116,10 @@ def main() -> None:
         root_tracked_paths,
     )
     generated_included = copy.deepcopy(manifest)
-    generated_included["include_files"].append("PUBLIC_EXPORT_REPORT.json")
-    assert "generated-output-included:PUBLIC_EXPORT_REPORT.json" in validate_export_contract(
+    generated_included["include_files"].append("metadata/PUBLIC_EXPORT_REPORT.json")
+    assert "generated-output-included:metadata/PUBLIC_EXPORT_REPORT.json" in validate_export_contract(
         generated_included,
-        [*root_tracked_paths, "PUBLIC_EXPORT_REPORT.json"],
+        [*root_tracked_paths, "metadata/PUBLIC_EXPORT_REPORT.json"],
     )
     invalid_field = copy.deepcopy(manifest)
     invalid_field["exclude_globs"] = "docs/private/**"
@@ -361,7 +361,7 @@ def main() -> None:
             {"tracked-script.sh": 0o755},
         )
         mode_manifest = json.loads(
-            (destination / "PUBLIC_EXPORT_MANIFEST.json").read_text(encoding="utf-8")
+            (destination / "metadata/PUBLIC_EXPORT_MANIFEST.json").read_text(encoding="utf-8")
         )
         assert mode_manifest["files"] == [
             {
@@ -467,16 +467,23 @@ def main() -> None:
         assert (destination / "INSTALL.md").exists()
         assert (destination / "AUTHORS.md").exists()
         assert (destination / "THIRD_PARTY_NOTICES.md").exists()
-        assert (destination / "PUBLIC_EXPORT_MANIFEST.json").exists()
-        assert (destination / "SBOM.cdx.json").exists()
-        assert (destination / "PUBLIC_PRIVACY_AUDIT.json").exists()
-        assert (destination / "PUBLIC_PRIVACY_AUDIT.md").exists()
-        assert (destination / "PUBLIC_ASSET_PROVENANCE.json").exists()
-        assert (destination / "PUBLIC_ASSET_PROVENANCE.md").exists()
-        assert (destination / "PUBLIC_REFERENCE_AUDIT.json").exists()
-        assert (destination / "PUBLIC_REFERENCE_AUDIT.md").exists()
-        assert (destination / "PUBLIC_DOCUMENTATION_AUDIT.json").exists()
-        assert (destination / "PUBLIC_DOCUMENTATION_AUDIT.md").exists()
+        generated = set(CANONICAL_GENERATED_OUTPUT_FILES)
+        assert len(generated) == 12
+        assert all(Path(path).parent == Path("metadata") for path in generated)
+        assert {
+            path.relative_to(destination).as_posix() for path in (destination / "metadata").iterdir()
+        } == generated
+        assert not any((destination / Path(path).name).exists() for path in generated)
+        assert (destination / "metadata/PUBLIC_EXPORT_MANIFEST.json").exists()
+        assert (destination / "metadata/SBOM.cdx.json").exists()
+        assert (destination / "metadata/PUBLIC_PRIVACY_AUDIT.json").exists()
+        assert (destination / "metadata/PUBLIC_PRIVACY_AUDIT.md").exists()
+        assert (destination / "metadata/PUBLIC_ASSET_PROVENANCE.json").exists()
+        assert (destination / "metadata/PUBLIC_ASSET_PROVENANCE.md").exists()
+        assert (destination / "metadata/PUBLIC_REFERENCE_AUDIT.json").exists()
+        assert (destination / "metadata/PUBLIC_REFERENCE_AUDIT.md").exists()
+        assert (destination / "metadata/PUBLIC_DOCUMENTATION_AUDIT.json").exists()
+        assert (destination / "metadata/PUBLIC_DOCUMENTATION_AUDIT.md").exists()
         assert (destination / "SECURITY.md").exists()
         assert (destination / "CONTRIBUTING.md").exists()
         assert (destination / "SUPPORT.md").exists()
@@ -535,21 +542,21 @@ def main() -> None:
         )
         for public_index in (destination / "README.md", destination / "docs/README.md"):
             assert "private workspace reference" not in public_index.read_text(encoding="utf-8")
-        report = json.loads((destination / "PUBLIC_EXPORT_REPORT.json").read_text(encoding="utf-8"))
+        report = json.loads((destination / "metadata/PUBLIC_EXPORT_REPORT.json").read_text(encoding="utf-8"))
         export_manifest = json.loads(
-            (destination / "PUBLIC_EXPORT_MANIFEST.json").read_text(encoding="utf-8")
+            (destination / "metadata/PUBLIC_EXPORT_MANIFEST.json").read_text(encoding="utf-8")
         )
-        sbom_path = destination / "SBOM.cdx.json"
+        sbom_path = destination / "metadata/SBOM.cdx.json"
         sbom = json.loads(sbom_path.read_text(encoding="utf-8"))
-        privacy = json.loads((destination / "PUBLIC_PRIVACY_AUDIT.json").read_text(encoding="utf-8"))
+        privacy = json.loads((destination / "metadata/PUBLIC_PRIVACY_AUDIT.json").read_text(encoding="utf-8"))
         assets = json.loads(
-            (destination / "PUBLIC_ASSET_PROVENANCE.json").read_text(encoding="utf-8")
+            (destination / "metadata/PUBLIC_ASSET_PROVENANCE.json").read_text(encoding="utf-8")
         )
         references = json.loads(
-            (destination / "PUBLIC_REFERENCE_AUDIT.json").read_text(encoding="utf-8")
+            (destination / "metadata/PUBLIC_REFERENCE_AUDIT.json").read_text(encoding="utf-8")
         )
         documentation = json.loads(
-            (destination / "PUBLIC_DOCUMENTATION_AUDIT.json").read_text(encoding="utf-8")
+            (destination / "metadata/PUBLIC_DOCUMENTATION_AUDIT.json").read_text(encoding="utf-8")
         )
         assert report["schema"] == "hidloom.public-export-report.v2"
         assert export_manifest["schema"] == "hidloom.public-export-manifest.v2"
@@ -781,7 +788,7 @@ def main() -> None:
                 f"stdout:\n{checked.stdout}\nstderr:\n{checked.stderr}"
             )
         expected_paths = {
-            "PUBLIC_EXPORT_MANIFEST.json",
+            "metadata/PUBLIC_EXPORT_MANIFEST.json",
             *(item["path"] for item in export_manifest["files"]),
         }
         actual_paths = {

@@ -84,8 +84,8 @@ fi
 if [ -z "$PROVENANCE" ]; then
     PROVENANCE="$OUT_DIR/PUBLIC_BUILD_PROVENANCE.json"
 fi
-if [ ! -f "$ROOT/PUBLIC_EXPORT_REPORT.json" ]; then
-    echo "PUBLIC_EXPORT_REPORT.json is missing; run this from a clean public export or clone" >&2
+if [ ! -f "$ROOT/metadata/PUBLIC_EXPORT_REPORT.json" ]; then
+    echo "metadata/PUBLIC_EXPORT_REPORT.json is missing; run this from a clean public export or clone" >&2
     exit 1
 fi
 case "$PROFILE" in

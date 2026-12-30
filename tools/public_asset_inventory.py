@@ -18,9 +18,9 @@ ASSET_SUFFIXES = {
     ".wrl", ".zip",
 }
 GENERATED_REPORTS = {
-    "PUBLIC_ASSET_PROVENANCE.json",
-    "PUBLIC_ASSET_PROVENANCE.md",
-    "PUBLIC_EXPORT_MANIFEST.json",
+    "metadata/PUBLIC_ASSET_PROVENANCE.json",
+    "metadata/PUBLIC_ASSET_PROVENANCE.md",
+    "metadata/PUBLIC_EXPORT_MANIFEST.json",
 }
 
 
@@ -72,7 +72,7 @@ def discover_assets(root: Path) -> list[str]:
     assets = []
     for relative in source_paths(root):
         path = root / relative
-        if not path.is_file() or path.name in GENERATED_REPORTS:
+        if not path.is_file() or relative in GENERATED_REPORTS:
             continue
         if path.suffix.lower() in ASSET_SUFFIXES or is_binary(path):
             assets.append(relative)
@@ -202,8 +202,10 @@ def main() -> None:
     manifest = args.manifest or root / "config" / "public-assets.json"
     payload = audit(root, manifest)
     if not args.check_only:
-        json_path = args.json or root / "PUBLIC_ASSET_PROVENANCE.json"
-        markdown_path = args.markdown or root / "PUBLIC_ASSET_PROVENANCE.md"
+        json_path = args.json or root / "metadata/PUBLIC_ASSET_PROVENANCE.json"
+        markdown_path = args.markdown or root / "metadata/PUBLIC_ASSET_PROVENANCE.md"
+        json_path.parent.mkdir(parents=True, exist_ok=True)
+        markdown_path.parent.mkdir(parents=True, exist_ok=True)
         json_path.write_text(
             json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",

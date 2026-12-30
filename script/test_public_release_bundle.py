@@ -58,7 +58,7 @@ def make_package(path: Path, package: str, version: str, depends: str | None = N
 def write_export_json(export: Path, relative: str, payload: dict[str, object]) -> None:
     content = (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode()
     (export / relative).write_bytes(content)
-    manifest_path = export / "PUBLIC_EXPORT_MANIFEST.json"
+    manifest_path = export / "metadata/PUBLIC_EXPORT_MANIFEST.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     entry = next(item for item in manifest["files"] if item["path"] == relative)
     entry["size"] = len(content)
@@ -230,7 +230,7 @@ def main() -> None:
         (export / "build").mkdir(exist_ok=True)
         (export / "build" / "unlisted-build-output.bin").write_bytes(b"must not enter source archive")
         packages.mkdir()
-        report = json.loads((export / "PUBLIC_EXPORT_REPORT.json").read_text(encoding="utf-8"))
+        report = json.loads((export / "metadata/PUBLIC_EXPORT_REPORT.json").read_text(encoding="utf-8"))
         source_commit = report["source_provenance"]["base_commit"]
         package_version = f"0.0.1+git{source_commit[:12]}"
         core = packages / f"hidloom-core_{package_version}_arm64.deb"
@@ -332,6 +332,9 @@ def main() -> None:
             "public-build-provenance-missing",
             "hardware-smoke-not-passed",
         ]
+        assert not (release / "metadata").exists()
+        for name in ("PUBLIC_EXPORT_MANIFEST.json", "PUBLIC_EXPORT_REPORT.json", "SBOM.cdx.json"):
+            assert (release / name).read_bytes() == (export / "metadata" / name).read_bytes()
         assert manifest["buildroot"]["verification"] == "fixture-unverified"
         assert manifest["buildroot"]["compliance"]["schema"] == (
             "hidloom.buildroot-compliance-bundle.v1"
@@ -711,8 +714,8 @@ def main() -> None:
                            ("core.autocrlf", "false")):
             subprocess.run(["git", "-C", str(export), "config", key, value], check=True)
         subprocess.run(["git", "-C", str(export), "remote", "add", "origin", "https://github.com/cqa02303/hidloom.git"], check=True)
-        export_manifest = json.loads((export / "PUBLIC_EXPORT_MANIFEST.json").read_text())
-        export_paths = ["PUBLIC_EXPORT_MANIFEST.json", *[entry["path"] for entry in export_manifest["files"]]]
+        export_manifest = json.loads((export / "metadata/PUBLIC_EXPORT_MANIFEST.json").read_text())
+        export_paths = ["metadata/PUBLIC_EXPORT_MANIFEST.json", *[entry["path"] for entry in export_manifest["files"]]]
         subprocess.run(["git", "-C", str(export), "add", "--", *export_paths], check=True)
         subprocess.run(["git", "-C", str(export), "commit", "--quiet", "-m", "Independent audited public export fixture"], check=True)
         public_commit = subprocess.check_output(["git", "-C", str(export), "rev-parse", "HEAD"], text=True).strip()

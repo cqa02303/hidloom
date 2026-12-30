@@ -93,7 +93,7 @@ def main() -> None:
             destination, manifest, source_root=source
         )
         audit = json.loads(
-            (destination / "PUBLIC_DOCUMENTATION_AUDIT.json").read_text(encoding="utf-8")
+            (destination / "metadata/PUBLIC_DOCUMENTATION_AUDIT.json").read_text(encoding="utf-8")
         )
         assert audit["ready"] is False
         assert audit["schema"] == "hidloom.public-documentation-audit.v2"
@@ -118,7 +118,7 @@ def main() -> None:
         assert "private navigation" not in exported
         assert "[guide](guide.md)" in exported
         assert "[missing](missing.md)" in exported
-        markdown = (destination / "PUBLIC_DOCUMENTATION_AUDIT.md").read_text(
+        markdown = (destination / "metadata/PUBLIC_DOCUMENTATION_AUDIT.md").read_text(
             encoding="utf-8"
         )
         assert "Private-only navigation lines removed: 1" in markdown
@@ -138,7 +138,7 @@ def main() -> None:
             destination_ok, manifest, source_root=source
         )
         audit = json.loads(
-            (destination_ok / "PUBLIC_DOCUMENTATION_AUDIT.json").read_text(encoding="utf-8")
+            (destination_ok / "metadata/PUBLIC_DOCUMENTATION_AUDIT.json").read_text(encoding="utf-8")
         )
         assert findings == []
         assert audit["ready"] is True
@@ -160,7 +160,7 @@ def main() -> None:
             destination_orphan, manifest, source_root=source
         )
         audit = json.loads(
-            (destination_orphan / "PUBLIC_DOCUMENTATION_AUDIT.json").read_text(
+            (destination_orphan / "metadata/PUBLIC_DOCUMENTATION_AUDIT.json").read_text(
                 encoding="utf-8"
             )
         )

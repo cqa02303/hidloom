@@ -19,7 +19,8 @@ def initialize(root: Path) -> None:
 
 
 def write_manifest(root: Path, paths: list[str]) -> None:
-    (root / "PUBLIC_EXPORT_MANIFEST.json").write_text(
+    (root / "metadata").mkdir(exist_ok=True)
+    (root / "metadata/PUBLIC_EXPORT_MANIFEST.json").write_text(
         json.dumps(
             {
                 "schema": "hidloom.public-export-manifest.v2",
@@ -73,9 +74,10 @@ def main() -> None:
         subprocess.run(["git", "add", "-u"], cwd=root, check=True)
         assert audit(root) == []
 
-        report = root / "PUBLIC_EXPORT_REPORT.json"
+        report = root / "metadata/PUBLIC_EXPORT_REPORT.json"
+        report.parent.mkdir()
         report.write_text('{"finding": "c' + 'qa-hidd"}\n', encoding="utf-8")
-        subprocess.run(["git", "add", report.name], cwd=root, check=True)
+        subprocess.run(["git", "add", report.relative_to(root).as_posix()], cwd=root, check=True)
         assert audit(root) == []
 
     with tempfile.TemporaryDirectory() as temporary:

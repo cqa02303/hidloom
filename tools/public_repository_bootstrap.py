@@ -35,7 +35,7 @@ def load_json(path: Path) -> dict[str, Any]:
 
 
 def manifest_sha(root: Path) -> str:
-    return hashlib.sha256((root / "PUBLIC_EXPORT_MANIFEST.json").read_bytes()).hexdigest()
+    return hashlib.sha256((root / "metadata/PUBLIC_EXPORT_MANIFEST.json").read_bytes()).hexdigest()
 
 
 def verify_repository_contract(export_root: Path, repository: str) -> None:
@@ -72,9 +72,9 @@ def copy_export(export_root: Path, worktree: Path) -> None:
 
 
 def verify_index_tree(worktree: Path) -> int:
-    manifest = load_json(worktree / "PUBLIC_EXPORT_MANIFEST.json")
+    manifest = load_json(worktree / "metadata/PUBLIC_EXPORT_MANIFEST.json")
     expected = {str(item["path"]) for item in manifest["files"]}
-    expected.add("PUBLIC_EXPORT_MANIFEST.json")
+    expected.add("metadata/PUBLIC_EXPORT_MANIFEST.json")
     indexed = {
         line
         for line in run(["git", "ls-files"], cwd=worktree).stdout.splitlines()
@@ -94,7 +94,7 @@ def create_plan(
     repository: str,
     readiness: dict[str, Any],
 ) -> dict[str, Any]:
-    report = load_json(export_root / "PUBLIC_EXPORT_REPORT.json")
+    report = load_json(export_root / "metadata/PUBLIC_EXPORT_REPORT.json")
     confirmation = f"INITIALIZE {repository}"
     return {
         "schema": "hidloom.public-repository-bootstrap-plan.v1",

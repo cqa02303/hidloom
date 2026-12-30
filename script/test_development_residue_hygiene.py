@@ -135,11 +135,11 @@ def main() -> None:
             ],
         }
         write(
-            exported / "PUBLIC_EXPORT_MANIFEST.json",
+            exported / "metadata/PUBLIC_EXPORT_MANIFEST.json",
             json.dumps(manifest, indent=2) + "\n",
         )
         raw = run(exported, check=True)
-        assert "3 files from PUBLIC_EXPORT_MANIFEST.json" in raw.stdout
+        assert "3 files from metadata/PUBLIC_EXPORT_MANIFEST.json" in raw.stdout
         write(exported / "clean.js", 'console.trace("leftover");\n')
         raw_invalid = run(exported, check=False)
         assert raw_invalid.returncode == 1

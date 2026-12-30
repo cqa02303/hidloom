@@ -8,7 +8,7 @@
   },
   "published_release_tags": [],
   "summary": {
-    "files_scanned": 1318,
+    "files_scanned": 1319,
     "repository_references": 175,
     "public_repository_references": 53,
     "findings": 0,
@@ -44,198 +44,6 @@
       "line": 32,
       "slug": "nickcoutsos/keypos",
       "url": "https://github.com/nickcoutsos/keypos"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 10,
-      "slug": "cqa02303/hidloom",
-      "url": "https://github.com/cqa02303/hidloom.git"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 18,
-      "slug": "cqa02303/hidloom",
-      "url": "https://github.com/cqa02303/hidloom.git"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 81,
-      "slug": "libexpat/libexpat",
-      "url": "https://github.com/libexpat/libexpat"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 165,
-      "slug": "libffi/libffi",
-      "url": "https://github.com/libffi/libffi"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 193,
-      "slug": "besser82/libxcrypt",
-      "url": "https://github.com/besser82/libxcrypt"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 249,
-      "slug": "raspberrypi/linux",
-      "url": "https://github.com/raspberrypi/linux"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 389,
-      "slug": "pybind/pybind11",
-      "url": "https://github.com/pybind/pybind11"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 501,
-      "slug": "raspberrypi/firmware",
-      "url": "https://github.com/raspberrypi/firmware"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 585,
-      "slug": "tukaani-project/xz",
-      "url": "https://github.com/tukaani-project/xz"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 613,
-      "slug": "dtolnay/itoa",
-      "url": "https://github.com/dtolnay/itoa"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 640,
-      "slug": "burntsushi/memchr",
-      "url": "https://github.com/BurntSushi/memchr"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 667,
-      "slug": "burntsushi/memchr",
-      "url": "https://github.com/BurntSushi/memchr"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 694,
-      "slug": "dtolnay/proc-macro2",
-      "url": "https://github.com/dtolnay/proc-macro2"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 721,
-      "slug": "dtolnay/proc-macro2",
-      "url": "https://github.com/dtolnay/proc-macro2"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 748,
-      "slug": "dtolnay/quote",
-      "url": "https://github.com/dtolnay/quote"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 775,
-      "slug": "dtolnay/quote",
-      "url": "https://github.com/dtolnay/quote"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 802,
-      "slug": "serde-rs/serde",
-      "url": "https://github.com/serde-rs/serde"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 829,
-      "slug": "serde-rs/serde",
-      "url": "https://github.com/serde-rs/serde"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 856,
-      "slug": "serde-rs/serde",
-      "url": "https://github.com/serde-rs/serde"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 883,
-      "slug": "serde-rs/serde",
-      "url": "https://github.com/serde-rs/serde"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 910,
-      "slug": "serde-rs/serde",
-      "url": "https://github.com/serde-rs/serde"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 937,
-      "slug": "serde-rs/serde",
-      "url": "https://github.com/serde-rs/serde"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 964,
-      "slug": "serde-rs/json",
-      "url": "https://github.com/serde-rs/json"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 991,
-      "slug": "serde-rs/json",
-      "url": "https://github.com/serde-rs/json"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 1018,
-      "slug": "dtolnay/syn",
-      "url": "https://github.com/dtolnay/syn"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 1045,
-      "slug": "dtolnay/syn",
-      "url": "https://github.com/dtolnay/syn"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 1072,
-      "slug": "dtolnay/unicode-ident",
-      "url": "https://github.com/dtolnay/unicode-ident"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 1099,
-      "slug": "dtolnay/zmij",
-      "url": "https://github.com/dtolnay/zmij"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 1126,
-      "slug": "dtolnay/zmij",
-      "url": "https://github.com/dtolnay/zmij"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 1594,
-      "slug": "actions/cache",
-      "url": "https://github.com/actions/cache"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 1623,
-      "slug": "actions/checkout",
-      "url": "https://github.com/actions/checkout"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "line": 1684,
-      "slug": "cqa02303/hidloom",
-      "url": "https://github.com/cqa02303/hidloom.git"
     },
     {
       "path": "USB_GADGET_SETUP.md",
@@ -754,6 +562,198 @@
       "url": "https://github.com/actions/checkout"
     },
     {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 10,
+      "slug": "cqa02303/hidloom",
+      "url": "https://github.com/cqa02303/hidloom.git"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 18,
+      "slug": "cqa02303/hidloom",
+      "url": "https://github.com/cqa02303/hidloom.git"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 81,
+      "slug": "libexpat/libexpat",
+      "url": "https://github.com/libexpat/libexpat"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 165,
+      "slug": "libffi/libffi",
+      "url": "https://github.com/libffi/libffi"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 193,
+      "slug": "besser82/libxcrypt",
+      "url": "https://github.com/besser82/libxcrypt"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 249,
+      "slug": "raspberrypi/linux",
+      "url": "https://github.com/raspberrypi/linux"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 389,
+      "slug": "pybind/pybind11",
+      "url": "https://github.com/pybind/pybind11"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 501,
+      "slug": "raspberrypi/firmware",
+      "url": "https://github.com/raspberrypi/firmware"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 585,
+      "slug": "tukaani-project/xz",
+      "url": "https://github.com/tukaani-project/xz"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 613,
+      "slug": "dtolnay/itoa",
+      "url": "https://github.com/dtolnay/itoa"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 640,
+      "slug": "burntsushi/memchr",
+      "url": "https://github.com/BurntSushi/memchr"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 667,
+      "slug": "burntsushi/memchr",
+      "url": "https://github.com/BurntSushi/memchr"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 694,
+      "slug": "dtolnay/proc-macro2",
+      "url": "https://github.com/dtolnay/proc-macro2"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 721,
+      "slug": "dtolnay/proc-macro2",
+      "url": "https://github.com/dtolnay/proc-macro2"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 748,
+      "slug": "dtolnay/quote",
+      "url": "https://github.com/dtolnay/quote"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 775,
+      "slug": "dtolnay/quote",
+      "url": "https://github.com/dtolnay/quote"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 802,
+      "slug": "serde-rs/serde",
+      "url": "https://github.com/serde-rs/serde"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 829,
+      "slug": "serde-rs/serde",
+      "url": "https://github.com/serde-rs/serde"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 856,
+      "slug": "serde-rs/serde",
+      "url": "https://github.com/serde-rs/serde"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 883,
+      "slug": "serde-rs/serde",
+      "url": "https://github.com/serde-rs/serde"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 910,
+      "slug": "serde-rs/serde",
+      "url": "https://github.com/serde-rs/serde"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 937,
+      "slug": "serde-rs/serde",
+      "url": "https://github.com/serde-rs/serde"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 964,
+      "slug": "serde-rs/json",
+      "url": "https://github.com/serde-rs/json"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 991,
+      "slug": "serde-rs/json",
+      "url": "https://github.com/serde-rs/json"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 1018,
+      "slug": "dtolnay/syn",
+      "url": "https://github.com/dtolnay/syn"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 1045,
+      "slug": "dtolnay/syn",
+      "url": "https://github.com/dtolnay/syn"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 1072,
+      "slug": "dtolnay/unicode-ident",
+      "url": "https://github.com/dtolnay/unicode-ident"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 1099,
+      "slug": "dtolnay/zmij",
+      "url": "https://github.com/dtolnay/zmij"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 1126,
+      "slug": "dtolnay/zmij",
+      "url": "https://github.com/dtolnay/zmij"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 1594,
+      "slug": "actions/cache",
+      "url": "https://github.com/actions/cache"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 1623,
+      "slug": "actions/checkout",
+      "url": "https://github.com/actions/checkout"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "line": 1684,
+      "slug": "cqa02303/hidloom",
+      "url": "https://github.com/cqa02303/hidloom.git"
+    },
+    {
       "path": "script/test_fresh_install_docs.py",
       "line": 172,
       "slug": "cqa02303/hidloom",
@@ -821,7 +821,7 @@
     },
     {
       "path": "script/test_public_export.py",
-      "line": 646,
+      "line": 653,
       "slug": "cqa02303/hidloom",
       "url": "github.com/cqa02303/hidloom"
     },
@@ -833,31 +833,31 @@
     },
     {
       "path": "script/test_public_release_bundle.py",
-      "line": 713,
+      "line": 716,
       "slug": "cqa02303/hidloom",
       "url": "https://github.com/cqa02303/hidloom.git"
     },
     {
       "path": "script/test_public_release_bundle.py",
-      "line": 775,
+      "line": 778,
       "slug": "cqa02303/hidloom",
       "url": "https://github.com/cqa02303/hidloom.git"
     },
     {
       "path": "script/test_public_release_mapping.py",
-      "line": 72,
+      "line": 73,
       "slug": "cqa02303/hidloom",
       "url": "https://github.com/cqa02303/hidloom.git"
     },
     {
       "path": "script/test_public_release_mapping.py",
-      "line": 204,
+      "line": 205,
       "slug": "private/wrong",
       "url": "https://github.com/private/wrong.git"
     },
     {
       "path": "script/test_public_release_mapping.py",
-      "line": 295,
+      "line": 296,
       "slug": "cqa02303/hidloom",
       "url": "https://github.com/cqa02303/hidloom.git"
     },

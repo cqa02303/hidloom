@@ -27,7 +27,7 @@ Options:
   --allow-dirty         allow building while the local worktree has changes
   -h, --help            show this help
 
-When PUBLIC_EXPORT_REPORT.json and PUBLIC_EXPORT_MANIFEST.json are present,
+When metadata/PUBLIC_EXPORT_REPORT.json and metadata/PUBLIC_EXPORT_MANIFEST.json are present,
 the bundle uses their exact audited file set even inside a public git clone.
 Otherwise it is created from git HEAD plus freshly built ARM64 binaries.
 EOF
@@ -81,14 +81,14 @@ require_cmd "$MATRIX_CC"
 require_cmd "$HIDLOOM_SEND_CC"
 
 SOURCE_MODE=git
-REPORT="$REPO_ROOT/PUBLIC_EXPORT_REPORT.json"
-EXPORT_MANIFEST="$REPO_ROOT/PUBLIC_EXPORT_MANIFEST.json"
+REPORT="$REPO_ROOT/metadata/PUBLIC_EXPORT_REPORT.json"
+EXPORT_MANIFEST="$REPO_ROOT/metadata/PUBLIC_EXPORT_MANIFEST.json"
 EXPORT_MANIFEST_SHA=
 if [ -f "$REPORT" ] || [ -f "$EXPORT_MANIFEST" ]; then
     SOURCE_MODE=public-export
     require_cmd python3
     if [ ! -f "$REPORT" ] || [ ! -f "$EXPORT_MANIFEST" ]; then
-        echo "PUBLIC_EXPORT_REPORT.json and PUBLIC_EXPORT_MANIFEST.json must be present together" >&2
+        echo "metadata/PUBLIC_EXPORT_REPORT.json and metadata/PUBLIC_EXPORT_MANIFEST.json must be present together" >&2
         exit 1
     fi
     python3 "$REPO_ROOT/tools/public_export_manifest.py" verify "$REPO_ROOT"

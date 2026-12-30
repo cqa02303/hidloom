@@ -20,6 +20,7 @@ from public_release_bundle import (  # noqa: E402
     INTERNAL_RC_CHANNEL,
     REQUIRED_COMPLIANCE,
     asset,
+    copy_compliance_assets,
     deterministic_tar,
     export_manifest_modes,
     load_json,
@@ -105,7 +106,7 @@ def validate_packages(
         "git_sha": source_commit[:12],
         "git_describe": source_commit,
         "git_rev_count": revision_count,
-        "public_export_manifest_sha256": sha256(source / "PUBLIC_EXPORT_MANIFEST.json"),
+        "public_export_manifest_sha256": sha256(source / "metadata/PUBLIC_EXPORT_MANIFEST.json"),
         "dirty_worktree_ignored": False,
     }
     for name, expected in expected_manifest.items():
@@ -238,7 +239,7 @@ def build(args: argparse.Namespace) -> None:
         raise SystemExit("quickstart guide must be inside the public source tree") from error
     if guide_relative not in export_paths:
         raise SystemExit("quickstart guide is not listed by the public export manifest")
-    report = load_json(source / "PUBLIC_EXPORT_REPORT.json")
+    report = load_json(source / "metadata/PUBLIC_EXPORT_REPORT.json")
     provenance = report["source_provenance"]
     source_commit = str(provenance["base_commit"])
     revision_count = int(provenance["base_revision_count"])
@@ -297,10 +298,7 @@ def build(args: argparse.Namespace) -> None:
         copied_provenance = output / "PUBLIC_BUILD_PROVENANCE.json"
         shutil.copy2(build_provenance, copied_provenance)
         assets.append(asset(copied_provenance, "public-build-provenance"))
-    for name in REQUIRED_COMPLIANCE:
-        destination = output / name
-        shutil.copy2(source / name, destination)
-        assets.append(asset(destination, "compliance"))
+    assets.extend(copy_compliance_assets(source, output))
 
     hardware_smoke = {
         "status": args.hardware_smoke_status,
