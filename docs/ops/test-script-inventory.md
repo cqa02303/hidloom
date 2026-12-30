@@ -1,6 +1,6 @@
 # Test Script Inventory
 
-更新日: 2026-09-07
+更新日: 2026-12-30
 
 `script/test_*.py` と周辺手動ツールの棚卸し方針です。現時点ではテストが多いこと自体を
 安全側とみなし、削除より分類を優先します。
@@ -16,7 +16,7 @@
 
 ## 現在の主要回帰テスト
 
-現在 `script/test_*.py` は 367 本程度あり、標準 canonical suite は 256 entrypoints を実行する。
+現在 `script/test_*.py` は 371 本程度あり、標準 canonical suite は 260 entrypoints を実行する。
 すべてを常に同じ重さで扱わず、目的別 suite で使い分ける。
 
 ### Suite entrypoints
@@ -380,7 +380,7 @@ MSYS Python に `aiohttp` が無い場合でも、純粋な payload / resolver h
   - `tools/hid_release_roll_analyzer.py` が `HIDD_FRAME_LOG_PATH` の NDJSON から zero report flush 直後の next press 候補を抽出し、release merge window 調整時の再発解析を固定する。
 - `script/test_logicd_core_rs_tool.py`
   - native `hidloom-logicd-core` が matrix event replay から Python `HidState` と同じ basic keyboard report / broker frame を生成することを確認する。
-  - shadow `--serve` が alternate matrix socket で status を更新し、output disabled では broker へ送らないことも固定する。
+  - shadow `--serve` のalternate matrix socketでsnapshotによるpress/release、`owner_state`、実datagram report、旧connectionのEOF順を確認する。
   - `tools/logicd_core_shadow_replay.py` から shadow socket へ recorded stream を流し、
     `LOGICD_CORE_PREVIEW_LOG_PATH` の `shadow_report` NDJSON と status counter が更新されることも固定する。
   - `tools/usbd_hid_report_capture.py` の broker datagram capture と
@@ -623,10 +623,18 @@ skip し、Python-owner rollback 中にだけ `--include-python-owner-smoke` で
 - `script/test_logicd_resolved_action_heavy_boundary.py`
   - BT / Wi-Fi / macro / output preparation など重い可能性がある処理が raw matrix processing ではなく resolved action 境界に留まることを確認する。
 - `script/test_matrixd_scan_optimization.py`
+- `script/test_matrixd_idle_probe.py`
+  - GPIO と時計を模擬し、待機中の5パターン走査、90座標の押下と解放、同時押し、短い揺れ、再押下、対象外設定での通常走査を確認する。
 - `script/test_matrixd_debounce.py`
   - `matrixd/debounce.[ch]` の count / time debounce、可変scan周期、高頻度raw確認、送信成功後commit semantics を確認する。
+- `script/test_matrixd_reconnect.py`
+  - synthetic scanと仮Unix socketでpeer EOF後の自動再接続、押下中keyのsnapshot、切断中release、新規key操作後の重複送信なしを確認する。
 - `script/test_matrixd_trace.py`
   - RAM traceの2×固定上限、root service/`0600`、JSONL schema、privacy、ordering、送信失敗、専用fileだけのrotationを確認する。
+- `script/test_matrixd_trace_archive_reader.py`
+  - temporary local fixtureで構造fieldのallowlist、identity/cursor、rotation、欠落・不正record拒否を確認する。実機書込みは行わない。
+- `script/test_matrixd_trace_archive.py`
+  - temporary private archiveで差分保存、世代・連続性、容量・保持上限、symlink拒否、失敗時のprivacyを確認する。
 - `script/test_matrixd_build.py`
   - `matrixd.c`、`debounce.c`、`trace.c` が実機なしの C build で壊れていないことを確認する。
 - `script/test_i2cd_connectivity.py`
@@ -671,6 +679,7 @@ python3 script/test_matrixd_debounce.py
 python3 script/test_matrixd_trace.py
 python3 script/test_matrixd_build.py
 python3 script/test_matrixd_scan_optimization.py
+python3 script/test_matrixd_idle_probe.py
 python3 script/test_logicd_matrix_input_priority.py
 python3 script/test_logicd_matrix_event_processing_boundary.py
 python3 script/test_logicd_output_router_boundary.py

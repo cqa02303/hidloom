@@ -731,8 +731,38 @@ def test_e4_handoff_accepts_production_usb_release() -> None:
             proc.wait(timeout=3.0)
 
 
+def test_idle_status_heartbeat_and_buffered_commands() -> None:
+    with tempfile.TemporaryDirectory(prefix="router-idle-") as directory:
+        proc, paths = run_outputd(Path(directory))
+        try:
+            wait_for_path(paths["status"])
+            # The status is replaced atomically. Keep its old inode open to
+            # distinguish a heartbeat from a stale file or a busy idle loop.
+            def writes() -> int:
+                fields = Path(f"/proc/{proc.pid}/io").read_text().splitlines()
+                return int(dict(line.split(": ") for line in fields)["syscw"])
+
+            with paths["status"].open("rb") as previous:
+                count = writes()
+                time.sleep(0.8)
+                assert not os.path.samestat(os.fstat(previous.fileno()), paths["status"].stat())
+                assert 1 <= writes() - count <= 4
+            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
+                client.settimeout(2)
+                client.connect(str(paths["ctrl"]))
+                # More than one tick's budget, with no further writes or EOF.
+                client.sendall(b'{"t":"status"}\n' * 24)
+                with client.makefile("rb") as responses:
+                    for _ in range(24):
+                        assert json.loads(responses.readline())["target"] == "usb"
+        finally:
+            proc.terminate()
+            proc.wait(timeout=3)
+
+
 def main() -> None:
     build_tool()
+    test_idle_status_heartbeat_and_buffered_commands()
     test_idle_and_partial_control_clients_do_not_stall_reports()
     test_bt_endpoint_union_preserves_key_edges()
     test_bt_failed_release_does_not_resurrect_old_endpoint_state()

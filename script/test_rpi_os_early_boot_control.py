@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -125,6 +126,9 @@ def main() -> None:
             one_shot = control.command_try_once(paths, SOURCE, False)
             assert one_shot["one_shot_requested"] is True
             assert one_shot["mode"] == "disabled"
+            with patch.object(control.os, "sync"), patch.object(control.subprocess, "run") as reboot:
+                control.command_try_once(paths, SOURCE, True)
+                reboot.assert_called_once_with(["/usr/sbin/reboot", "0 tryboot"], check=True)
 
             control.command_enable(paths, SOURCE)
             assert control.command_status(paths)["one_shot_requested"] is False

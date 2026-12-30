@@ -220,6 +220,12 @@ row と col を別 GPIO 群として指定する通常マトリクスは、次�
 入力が始まると fast scan に戻るため、tap / hold や combo などの体感に近い経路では
 通常の `interval_us` が使われます。
 
+共有10線のチャーリープレックス基板では、`scan.idle_probe_five` を `true` にすると、
+全キーを離した後の待機中だけ5パターンの簡易走査を使います。既定は無効です。
+上の例では待ち時間が 1.5 ms / 2.5 ms になります。接点を検出したら、その場で10行を走査します。
+押下中は通常の 1 ms 待機に戻ります。各値は走査処理を除いた待ち時間です。
+対象外の設定と再接続時の動作は[走査の仕様](../../docs/daemon/specs/matrixd/behavior-contract.md)を参照してください。
+
 `settle_us` は row を drive してから col を読むまでの待ち時間です。
 `post_row_settle_us` は row を INPUT に戻してから次rowへ進むまでの待ち時間です。
 チャーリープレックスで row 間干渉、残留電荷、Space など特定座標の短時間 ghost を疑う場合は、

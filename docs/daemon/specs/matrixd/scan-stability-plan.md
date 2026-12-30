@@ -133,6 +133,8 @@ row drive 後の `settle_us` は設定化されているが、row を input に�
 - 次の安定scanで再送または安全側に解消できる。
 - 既存 packet format は変更しない。
 
+2026-12-01時点で、peer EOF検知、再接続時の4-byte block snapshot、source 0の一括照合を追加した。通常P/R packetは維持し、snapshotを理解しない旧receiverにも後続eventを送る。mock検証は[ADR-0026](../../../policy/adr/0026-matrix-reconnect-state-snapshot.md)に記録する。nonblocking sendやbackpressure制御はこの作業で実装していない。
+
 ### Phase 5: 将来の観測ログ
 
 実機が使えるようになったら、必要に応じて debug log を追加する。

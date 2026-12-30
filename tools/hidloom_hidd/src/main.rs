@@ -175,13 +175,14 @@ fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|byte| format!("{byte:02x}")).collect()
 }
 
-fn log_frame_event(cfg: &Config, event: &str, fields: &str) {
+fn log_frame_event(cfg: &Config, event: &str, render: impl FnOnce() -> String) {
     if cfg.frame_log_path.is_empty() {
         return;
     }
     if let Some(parent) = Path::new(&cfg.frame_log_path).parent() {
         let _ = fs::create_dir_all(parent);
     }
+    let fields = render();
     let line = if fields.is_empty() {
         format!(
             "{{\"t\":\"{}\",\"unix_us\":{}}}\n",
@@ -440,25 +441,22 @@ impl KeyboardRoute {
         counters: &mut Counters,
         force: bool,
     ) {
-        let Some((report, deadline, _, _)) = self.pending.clone() else {
+        let Some((report, _, _, _)) = self
+            .pending
+            .take_if(|(_, deadline, _, _)| force || Instant::now() >= *deadline)
+        else {
             return;
         };
-        if !force && Instant::now() < deadline {
-            return;
-        }
-        self.pending = None;
         self.last_keys = [0; 6];
         self.last_modifiers = 0;
-        log_frame_event(
-            cfg,
-            "hidd_keyboard_release_flush",
-            &format!(
+        log_frame_event(cfg, "hidd_keyboard_release_flush", || {
+            format!(
                 "\"endpoint\":\"{}\",\"force\":{},\"report\":\"{}\"",
                 endpoint_name(report.endpoint),
                 force,
                 hex(&report.report)
-            ),
-        );
+            )
+        });
         self.write_paced(&report, cfg, endpoints, counters);
     }
 
@@ -471,16 +469,14 @@ impl KeyboardRoute {
     ) {
         if keyboard_is_release(&report) {
             self.flush_if_due(cfg, endpoints, counters, false);
-            log_frame_event(
-                cfg,
-                "hidd_keyboard_release_pending",
-                &format!(
+            log_frame_event(cfg, "hidd_keyboard_release_pending", || {
+                format!(
                     "\"endpoint\":\"{}\",\"report\":\"{}\",\"window_us\":{}",
                     endpoint_name(report.endpoint),
                     hex(&report.report),
                     cfg.keyboard_release_merge_window.as_micros()
-                ),
-            );
+                )
+            });
             self.pending = Some((
                 report,
                 Instant::now() + cfg.keyboard_release_merge_window,
@@ -499,10 +495,8 @@ impl KeyboardRoute {
                 .iter()
                 .any(|key| *key != 0 && new_keys.contains(key));
             if key_overlap || modifier_only_overlap {
-                log_frame_event(
-                    cfg,
-                    "hidd_keyboard_release_preserved",
-                    &format!(
+                log_frame_event(cfg, "hidd_keyboard_release_preserved", || {
+                    format!(
                         "\"endpoint\":\"{}\",\"release\":\"{}\",\"next_report\":\"{}\",\"previous_modifiers\":{},\"next_modifiers\":{},\"previous_keys\":\"{}\",\"next_keys\":\"{}\"",
                         endpoint_name(report.endpoint),
                         hex(&pending_report.report),
@@ -511,14 +505,12 @@ impl KeyboardRoute {
                         new_modifiers,
                         hex(&previous_keys),
                         hex(&new_keys)
-                    ),
-                );
+                    )
+                });
                 self.write_paced(&pending_report, cfg, endpoints, counters);
             } else {
-                log_frame_event(
-                    cfg,
-                    "hidd_keyboard_release_merged",
-                    &format!(
+                log_frame_event(cfg, "hidd_keyboard_release_merged", || {
+                    format!(
                         "\"endpoint\":\"{}\",\"dropped_release\":\"{}\",\"next_report\":\"{}\",\"previous_modifiers\":{},\"next_modifiers\":{},\"previous_keys\":\"{}\",\"next_keys\":\"{}\"",
                         endpoint_name(report.endpoint),
                         hex(&pending_report.report),
@@ -527,8 +519,8 @@ impl KeyboardRoute {
                         new_modifiers,
                         hex(&previous_keys),
                         hex(&new_keys)
-                    ),
-                );
+                    )
+                });
             }
         }
 
@@ -545,32 +537,28 @@ impl KeyboardRoute {
         counters: &mut Counters,
     ) {
         if cfg.keyboard_dedup && self.last_report == report.report {
-            log_frame_event(
-                cfg,
-                "hidd_keyboard_dedup_drop",
-                &format!(
+            log_frame_event(cfg, "hidd_keyboard_dedup_drop", || {
+                format!(
                     "\"endpoint\":\"{}\",\"report\":\"{}\"",
                     endpoint_name(report.endpoint),
                     hex(&report.report)
-                ),
-            );
+                )
+            });
             return;
         }
         let now = Instant::now();
         if self.next_write > now {
             thread::sleep(self.next_write - now);
         }
-        log_frame_event(
-            cfg,
-            "hidd_keyboard_write",
-            &format!(
+        log_frame_event(cfg, "hidd_keyboard_write", || {
+            format!(
                 "\"endpoint\":\"{}\",\"report\":\"{}\"",
                 endpoint_name(report.endpoint),
                 hex(&report.report)
-            ),
-        );
+            )
+        });
         write_usb_report(report, cfg, endpoints, counters);
-        self.last_report = report.report.clone();
+        self.last_report.clone_from(&report.report);
         self.next_write = Instant::now() + Duration::from_secs_f64(1.0 / cfg.keyboard_report_hz);
     }
 
@@ -710,16 +698,14 @@ fn write_usb_report(
     counters: &mut Counters,
 ) -> bool {
     if report.kind != KIND_KEYBOARD && report.kind != KIND_US_SUB_KEYBOARD {
-        log_frame_event(
-            cfg,
-            "hidd_usb_write",
-            &format!(
+        log_frame_event(cfg, "hidd_usb_write", || {
+            format!(
                 "\"kind\":{},\"endpoint\":\"{}\",\"report\":\"{}\"",
                 report.kind,
                 endpoint_name(report.endpoint),
                 hex(&report.report)
-            ),
-        );
+            )
+        });
     }
     let endpoint = match report.endpoint {
         EndpointId::Hidg0 => &mut endpoints.hidg0,
@@ -761,15 +747,13 @@ fn send_startup_keyboard_releases(
             kind,
             payload: vec![0; 8],
         });
-        log_frame_event(
-            cfg,
-            "hidd_startup_keyboard_release",
-            &format!(
+        log_frame_event(cfg, "hidd_startup_keyboard_release", || {
+            format!(
                 "\"endpoint\":\"{}\",\"report\":\"{}\"",
                 endpoint_name(report.endpoint),
                 hex(&report.report)
-            ),
-        );
+            )
+        });
         let endpoint = match report.endpoint {
             EndpointId::Hidg0 => &mut endpoints.hidg0,
             EndpointId::Hidg2 => &mut endpoints.hidg2,
@@ -957,6 +941,31 @@ fn min_timeout(hidg0: &KeyboardRoute, hidg2: &KeyboardRoute, mouse: &MouseSchedu
     .expect("timeouts are non-empty")
 }
 
+fn arm_receive(socket: &UnixDatagram, timeout: Duration) -> io::Result<bool> {
+    // A deadline may expire while another endpoint is flushing. Service
+    // it now: a zero read timeout is invalid for UnixDatagram.
+    if timeout.is_zero() {
+        return Ok(false);
+    }
+    socket.set_read_timeout(Some(timeout))?;
+    Ok(true)
+}
+
+#[test]
+fn expired_deadline_rechecks_pending_reports_without_blocking() {
+    let socket = UnixDatagram::unbound().unwrap();
+    let mut keyboard = KeyboardRoute::new();
+    let release = adapt_report(&HidRequest {
+        kind: KIND_KEYBOARD,
+        payload: vec![0; 8],
+    });
+    keyboard.pending = Some((release, Instant::now(), [0; 6], 0));
+    let timeout = min_timeout(&keyboard, &KeyboardRoute::new(), &MouseScheduler::new());
+    assert!(!arm_receive(&socket, timeout).unwrap());
+    assert!(keyboard.pending.is_some());
+    assert!(arm_receive(&socket, Duration::from_millis(5)).unwrap());
+}
+
 fn flush_keyboard_routes(
     hidg0: &mut KeyboardRoute,
     hidg2: &mut KeyboardRoute,
@@ -1109,9 +1118,10 @@ fn run() -> Result<(), String> {
         );
         mouse.flush(&cfg, &mut endpoints, &mut counters, false);
 
-        socket
-            .set_read_timeout(Some(min_timeout(&hidg0_route, &hidg2_route, &mouse)))
-            .map_err(|err| format!("set timeout: {err}"))?;
+        let timeout = min_timeout(&hidg0_route, &hidg2_route, &mouse);
+        if !arm_receive(&socket, timeout).map_err(|err| format!("set timeout: {err}"))? {
+            continue;
+        }
         let mut buffer = [0u8; 128];
         let status_dirty = match socket.recv(&mut buffer) {
             Ok(size) => {
@@ -1120,18 +1130,16 @@ fn run() -> Result<(), String> {
                     Ok(request) => {
                         counters.frames_received += 1;
                         let report = adapt_report(&request);
-                        log_frame_event(
-                            &cfg,
-                            "hidd_frame_received",
-                            &format!(
+                        log_frame_event(&cfg, "hidd_frame_received", || {
+                            format!(
                                 "\"kind\":{},\"endpoint\":\"{}\",\"payload\":\"{}\",\"report\":\"{}\",\"keyboard_release\":{}",
                                 request.kind,
                                 endpoint_name(report.endpoint),
                                 hex(&request.payload),
                                 hex(&report.report),
                                 keyboard_is_release(&report)
-                            ),
-                        );
+                            )
+                        });
                         if report.kind == KIND_KEYBOARD {
                             hidg0_route.enqueue(report, &cfg, &mut endpoints, &mut counters);
                         } else if report.kind == KIND_US_SUB_KEYBOARD {
@@ -1154,11 +1162,9 @@ fn run() -> Result<(), String> {
                     }
                     Err(_) => {
                         counters.invalid_frames += 1;
-                        log_frame_event(
-                            &cfg,
-                            "hidd_invalid_frame",
-                            &format!("\"size\":{},\"raw\":\"{}\"", size, hex(&buffer[..size])),
-                        );
+                        log_frame_event(&cfg, "hidd_invalid_frame", || {
+                            format!("\"size\":{},\"raw\":\"{}\"", size, hex(&buffer[..size]))
+                        });
                     }
                 }
                 true

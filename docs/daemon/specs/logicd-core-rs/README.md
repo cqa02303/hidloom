@@ -49,6 +49,10 @@ source識別子はownerが発行するopaque値（nativeでは正整数、Python
 既定leaseは30秒。EOF・lease切れでは該当sourceの寄与だけを解除し、同座標の他sourceやphysical入力を保持する。
 legacyな1イベントごとの4-byte matrix接続は従来の寿命を維持する。
 
+legacy matrix streamのEOFはsource 0を終了しない。新しいmatrix streamはdebounce後の押下座標snapshotを同じstreamで送り、native coreがsource 0を一括照合する。
+4-byte block framingのため旧receiverも後続P/R eventの境界を保つ。snapshotは既存native keyとmomentary layerを復元し、delegated・toggle・default-layer・one-shot actionは再実行しない。
+この判断と未対応receiverの境界は[ADR-0026](../../../policy/adr/0026-matrix-reconnect-state-snapshot.md)に記録する。
+
 guarded tapは実行ownerが現在のaction・revision・modifier/layer・idle・auto出力状態を同じ処理内で確認し、
 専用sourceのpressと解放予約を行う。operation IDの再試行は重複実行しない。結果の `started` / `released` はownerの状態であり、
 host applicationの受信証明ではない。通信停滞や切断の試験は実socketを隔離した回帰で確認する。

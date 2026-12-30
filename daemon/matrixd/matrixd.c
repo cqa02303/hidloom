@@ -7,10 +7,11 @@
  *   キーマトリクスをスキャンして、logicd の Unix ドメインソケットへ
  *   キーイベントを送信する。
  *
- * パケット形式 (4 バイト固定)
- * ---------------------------
+ * 通常イベントpacket形式 (4 byte固定)
+ * ----------------------------------
  *   [ type(P/R) | row_hex_char | col_hex_char | '\n' ]
  *   例: 'P', '1', '4', '\n'  → row=1, col=4 押下
+ * 再接続時の状態snapshotも4 byte blockを使い、旧receiverの境界を維持する。
  *
  * チャーリープレックス・スキャン手順
  * ------------------------------------
@@ -39,6 +40,7 @@
 #include <sys/socket.h>
 #include <sys/un.h>
 #include <sys/stat.h>
+#include <poll.h>
 
 #include "debounce.h"
 #include "trace.h"
@@ -56,8 +58,21 @@
 #define CONFIG_BUF_SIZE 8192
 #define LOGICD_CONNECT_RETRY_US 50000
 #define TAP_CONNECT_RETRY_MS 1000
+#define MATRIXD_DEFERRED_EVENT_CAPACITY 4096
 #define GPIO_MAP_SIZE   4096        /* /dev/gpiomem のマップサイズ (1ページ) */
 #define MIN_INTERVAL_US 50          /* RT設定時でもbusy loop化させない下限 */
+
+typedef struct {
+    uint64_t order;
+    uint8_t row;
+    uint8_t col;
+} MatrixdSnapshotKey;
+
+typedef struct {
+    char type;
+    uint8_t row;
+    uint8_t col;
+} MatrixdDeferredEvent;
 
 /* GPIO レジスタ (uint32_t 配列インデックス) */
 #define REG_GPFSEL(n)  ((n))        /* n=0-5、GPFSEL0-5 */
@@ -118,6 +133,7 @@ typedef struct {
     int  gpio_enabled;      /* 0=GPIO を操作しない (ハードウェア未接続テスト用) */
     int  settle_us;         /* ROW ドライブ後のセトリング待ち時間 (µs)    */
     int  post_row_settle_us;/* ROW を INPUT に戻した後の待ち時間 (µs)     */
+    int  idle_probe_five;   /* Five-group activity check before scanning idle keys. */
     int  reapply_pull_each_scan; /* 1=各 row scan 後に pull を再設定する旧挙動 */
     char socket_path[MAX_PATH_LEN];
     char tap_socket_path[MAX_PATH_LEN];
@@ -535,6 +551,8 @@ static int config_load(const char *path, Config *cfg)
     cfg->gpio_enabled   = json_bool(buf, "gpio_enabled",       1);
     cfg->settle_us      = json_int (buf, "settle_us",         20);
     cfg->post_row_settle_us = json_int(buf, "post_row_settle_us", 2);
+    cfg->idle_probe_five = strcmp(matrix_type, "charlieplex") == 0 &&
+        json_bool(buf, "idle_probe_five", 0);
     cfg->reapply_pull_each_scan = json_bool(buf, "reapply_pull_each_scan", 0);
 
     clamp_min_int(&cfg->interval_us, MIN_INTERVAL_US, "interval_us");
@@ -710,6 +728,62 @@ static void gpio_cleanup(const Config *cfg)
 /* マトリクス・スキャン                                                  */
 /* ================================================================== */
 
+/* Each line is present in a different pair of the five groups. For any
+ * ordered (row, col) there is a group containing row but not col.
+ * A low input only requests a full scan. It never identifies a key. */
+static int idle_probe_supported(const Config *cfg)
+{
+    if (!cfg->gpio_enabled || !cfg->matrix_enabled || cfg->rows != 10 ||
+        cfg->cols != 10 || !cfg->skip_same_index || !cfg->row_drive_low ||
+        !cfg->col_pullup || !cfg->key_active_low || cfg->reapply_pull_each_scan ||
+        cfg->direct_switch_count || cfg->rotary_encoder_count ||
+        strcmp(cfg->debounce_mode, "time") != 0)
+        return 0;
+
+    uint32_t seen = 0;
+    for (int i = 0; i < 10; ++i) {
+        int gpio = cfg->row_gpios[i];
+        if (gpio != cfg->col_gpios[i] || gpio < 0 || gpio >= 32 ||
+            (seen & (1u << gpio)))
+            return 0;
+        seen |= 1u << gpio;
+    }
+    return 1;
+}
+
+static int idle_probe_activity(const Config *cfg)
+{
+    static const uint8_t groups[5][4] = {
+        {0, 1, 2, 3}, {0, 4, 5, 6}, {1, 4, 7, 8},
+        {2, 5, 7, 9}, {3, 6, 8, 9}
+    };
+    for (int phase = 0; phase < 5; ++phase) {
+        unsigned driven = 0;
+        for (int i = 0; i < 4; ++i) {
+            int row = groups[phase][i];
+            int pin = cfg->row_gpios[row];
+            driven |= 1u << row;
+            gpio_low(pin);
+            gpio_output(pin);
+        }
+        usleep((useconds_t)cfg->settle_us);
+        int active = 0;
+        for (int col = 0; col < 10; ++col) {
+            if (!(driven & (1u << col)) && !gpio_read(cfg->col_gpios[col])) {
+                active = 1;
+                break;
+            }
+        }
+        /* Release all four lines even on early exit. Never drive high. */
+        for (int i = 0; i < 4; ++i)
+            gpio_input(cfg->row_gpios[groups[phase][i]]);
+        usleep((useconds_t)cfg->post_row_settle_us);
+        if (active)
+            return 1;
+    }
+    return 0;
+}
+
 /*
  * 1 回の全行スキャンを実行し raw[row][col] にスキャン結果 (1=押下) を書く。
  * 戻り値: 常に 0
@@ -800,6 +874,121 @@ static int sock_connect(const char *path)
         return -1;
     }
     return fd;
+}
+
+static int sock_peer_closed(int fd)
+{
+    struct pollfd pfd = {.fd = fd, .events = POLLIN, .revents = 0};
+    int ready = poll(&pfd, 1, 0);
+    if (ready < 0)
+        return errno != EINTR;
+    if (ready == 0)
+        return 0;
+    if (pfd.revents & (POLLERR | POLLHUP | POLLNVAL))
+        return 1;
+    if (pfd.revents & POLLIN) {
+        uint8_t byte;
+        ssize_t received = recv(fd, &byte, sizeof(byte), MSG_PEEK | MSG_DONTWAIT);
+        if (received == 0)
+            return 1;
+        if (received < 0 && errno != EAGAIN && errno != EWOULDBLOCK && errno != EINTR)
+            return 1;
+    }
+    return 0;
+}
+
+static int matrixd_state_is_stable(
+    const Config *cfg,
+    const uint8_t raw[MAX_ROWS][MAX_COLS],
+    const MatrixdDebounceKey key_state[MAX_ROWS][MAX_COLS])
+{
+    for (int r = 0; r < cfg->rows; r++) {
+        for (int c = 0; c < cfg->cols; c++) {
+            if (cfg->skip_same_index && r == c)
+                continue;
+            if (raw[r][c] != key_state[r][c].state)
+                return 0;
+        }
+    }
+    return 1;
+}
+
+static int compare_snapshot_keys(const void *left, const void *right)
+{
+    const MatrixdSnapshotKey *a = left;
+    const MatrixdSnapshotKey *b = right;
+    if (a->order < b->order) return -1;
+    if (a->order > b->order) return 1;
+    if (a->row != b->row) return (int)a->row - (int)b->row;
+    return (int)a->col - (int)b->col;
+}
+
+static int sock_send_packet(int fd, const uint8_t packet[4])
+{
+    size_t offset = 0;
+    while (offset < 4) {
+        ssize_t sent = send(fd, packet + offset, 4 - offset, MSG_NOSIGNAL);
+        if (sent > 0) {
+            offset += (size_t)sent;
+        } else if (sent < 0 && errno == EINTR) {
+            continue;
+        } else {
+            return -1;
+        }
+    }
+    return 0;
+}
+
+static int sock_send_matrix_snapshot(
+    int fd,
+    const MatrixdDebounceKey key_state[MAX_ROWS][MAX_COLS],
+    const uint64_t press_order[MAX_ROWS][MAX_COLS],
+    int rows,
+    int cols)
+{
+    MatrixdSnapshotKey keys[MAX_ROWS * MAX_COLS];
+    size_t count = 0;
+    for (int r = 0; r < rows; r++) {
+        for (int c = 0; c < cols; c++) {
+            if (!key_state[r][c].state || press_order[r][c] == 0)
+                continue;
+            keys[count++] = (MatrixdSnapshotKey){
+                .order = press_order[r][c],
+                .row = (uint8_t)r,
+                .col = (uint8_t)c,
+            };
+        }
+    }
+    qsort(keys, count, sizeof(keys[0]), compare_snapshot_keys);
+
+    static const uint8_t start[4] = {0xff, 'S', 'Y', 'N'};
+    static const uint8_t end[4] = {0xff, 'E', 'N', 'D'};
+    if (sock_send_packet(fd, start) < 0)
+        return -1;
+    for (size_t i = 0; i < count; i++) {
+        const uint8_t key[4] = {0xff, keys[i].row, keys[i].col, 0};
+        if (sock_send_packet(fd, key) < 0)
+            return -1;
+    }
+    return sock_send_packet(fd, end);
+}
+
+static int sock_send_event(int fd, char type, int row, int col);
+
+static int sock_flush_deferred_events(
+    int fd,
+    MatrixdDeferredEvent events[MATRIXD_DEFERRED_EVENT_CAPACITY],
+    size_t *count)
+{
+    while (*count > 0) {
+        MatrixdDeferredEvent event = events[0];
+        if (sock_send_event(fd, event.type, event.row, event.col) < 0)
+            return -1;
+        (*count)--;
+        if (*count > 0)
+            memmove(events, events + 1, *count * sizeof(events[0]));
+    }
+    return 0;
 }
 
 static int socket_path_enabled(const char *path)
@@ -961,14 +1150,13 @@ static int scan_sleep_us(const Config *cfg, int64_t idle_ms)
 static int sock_send_event(int fd, char type, int row, int col)
 {
     static const char hex[] = "0123456789ABCDEF";
-    char pkt[4] = {
-        type,
-        hex[row & 0xF],
-        hex[col & 0xF],
-        '\n'
+    const uint8_t pkt[4] = {
+        (uint8_t)type,
+        (uint8_t)hex[row & 0xF],
+        (uint8_t)hex[col & 0xF],
+        (uint8_t)'\n'
     };
-    ssize_t ret = send(fd, pkt, 4, MSG_NOSIGNAL);
-    return (ret == 4) ? 0 : -1;
+    return sock_send_packet(fd, pkt);
 }
 
 /* ================================================================== */
@@ -1071,6 +1259,10 @@ int main(int argc, char *argv[])
     /* デバウンス用配列 */
     uint8_t raw[MAX_ROWS][MAX_COLS];  /* スキャン生データ */
     MatrixdDebounceKey key_state[MAX_ROWS][MAX_COLS];
+    uint64_t press_order[MAX_ROWS][MAX_COLS] = {{0}};
+    MatrixdDeferredEvent deferred_events[MATRIXD_DEFERRED_EVENT_CAPACITY];
+    size_t deferred_event_count = 0;
+    uint64_t next_press_order = 1;
     memset(raw, 0, sizeof(raw));
     for (int r = 0; r < MAX_ROWS; r++) {
         for (int c = 0; c < MAX_COLS; c++)
@@ -1104,6 +1296,7 @@ int main(int argc, char *argv[])
 
     int sock_fd = -1;
     int tap_sock_fd = -1;
+    int state_sync_pending = 1;
     int tap_enabled = socket_path_enabled(cfg.tap_socket_path);
     int64_t last_tap_connect_attempt_ms = 0;
     int64_t last_activity_ms = monotonic_ms();
@@ -1111,10 +1304,20 @@ int main(int argc, char *argv[])
         (int64_t)cfg.startup_quiet_ms * 1000;
     if (cfg.startup_quiet_ms > 0)
         syslog(LOG_INFO, "起動時イベント抑止: %d ms", cfg.startup_quiet_ms);
+    const int use_idle_probe = cfg.idle_probe_five && idle_probe_supported(&cfg);
+    int probe_armed = 0;
     uint64_t scan_seq = 0;
     int64_t last_status_ms = monotonic_ms();
 
     while (g_running) {
+        if (sock_fd >= 0 && sock_peer_closed(sock_fd)) {
+            syslog(LOG_WARNING, "logicd 接続終了を検知。再接続します");
+            close(sock_fd);
+            sock_fd = -1;
+            state_sync_pending = 1;
+            write_runtime_status(status_path, &cfg, 1, cfg.gpio_enabled, 0, &trace,
+                                 send_failures, tap_send_failures);
+        }
         /* logicd へ未接続なら接続を試みる */
         if (sock_fd < 0) {
             sock_fd = sock_connect(cfg.socket_path);
@@ -1129,6 +1332,7 @@ int main(int argc, char *argv[])
                 usleep(LOGICD_CONNECT_RETRY_US);
                 continue;
             }
+            state_sync_pending = 1;
             syslog(LOG_INFO, "logicd に接続しました: %s", cfg.socket_path);
             write_runtime_status(status_path, &cfg, 1, cfg.gpio_enabled, 1, &trace,
                                  send_failures, tap_send_failures);
@@ -1144,6 +1348,17 @@ int main(int argc, char *argv[])
                     syslog(LOG_INFO, "matrix tap に接続しました: %s", cfg.tap_socket_path);
             }
         }
+
+        /* Only an all-up, fully synchronized scan can arm the probe.
+         * A hit falls through without sleeping, even during deep idle. */
+        if (probe_armed && !state_sync_pending) {
+            if (!idle_probe_activity(&cfg)) {
+                scan_seq++;
+                goto next_scan;
+            }
+            last_activity_ms = monotonic_ms();
+        }
+        probe_armed = 0;
 
         /* 入力を 1 回スキャン (gpio_enabled=false 時は raw=0 のまま debounce だけ進む) */
         if (cfg.gpio_enabled)
@@ -1192,9 +1407,50 @@ int main(int argc, char *argv[])
                         matrixd_trace_dispatch(&trace, scan_seq, type, r, c,
                                                "startup_quiet", "not_attempted", 1, now_us);
                         matrixd_debounce_commit_event_at(&key_state[r][c], event, now_us);
+                        press_order[r][c] = 0;
                         continue;
                     }
                     char type = (event == MATRIXD_DEBOUNCE_EVENT_PRESS) ? 'P' : 'R';
+                    if (state_sync_pending) {
+                        if (deferred_event_count == MATRIXD_DEFERRED_EVENT_CAPACITY) {
+                            syslog(LOG_WARNING, "再接続同期event queueが上限。確定eventを先に送信します");
+                            if (sock_flush_deferred_events(sock_fd, deferred_events,
+                                                           &deferred_event_count) < 0) {
+                                send_failures++;
+                                close(sock_fd);
+                                sock_fd = -1;
+                                state_sync_pending = 1;
+                                deferred_event_count = 0;
+                                write_runtime_status(status_path, &cfg, 1, cfg.gpio_enabled, 0,
+                                                     &trace, send_failures, tap_send_failures);
+                                goto next_scan;
+                            }
+                        }
+                        deferred_events[deferred_event_count++] = (MatrixdDeferredEvent){
+                            .type = type,
+                            .row = (uint8_t)r,
+                            .col = (uint8_t)c,
+                        };
+                        const char *tap_result = tap_enabled ? "disconnected" : "disabled";
+                        if (tap_sock_fd >= 0 && sock_send_event(tap_sock_fd, type, r, c) < 0) {
+                            tap_send_failures++;
+                            tap_result = "failed";
+                            syslog(LOG_DEBUG, "matrix tap 送信失敗。tap 側だけ再接続します");
+                            close(tap_sock_fd);
+                            tap_sock_fd = -1;
+                        } else if (tap_sock_fd >= 0) {
+                            tap_result = "sent";
+                        }
+                        matrixd_trace_dispatch(&trace, scan_seq, type, r, c,
+                                               "deferred", tap_result, 1, now_us);
+                        matrixd_debounce_commit_event_at(&key_state[r][c], event, now_us);
+                        if (event == MATRIXD_DEBOUNCE_EVENT_PRESS)
+                            press_order[r][c] = next_press_order++;
+                        else
+                            press_order[r][c] = 0;
+                        event_sent = 1;
+                        continue;
+                    }
                     if (sock_send_event(sock_fd, type, r, c) < 0) {
                         send_failures++;
                         matrixd_trace_dispatch(&trace, scan_seq, type, r, c,
@@ -1202,6 +1458,8 @@ int main(int argc, char *argv[])
                         syslog(LOG_WARNING, "送信失敗。再接続します");
                         close(sock_fd);
                         sock_fd = -1;
+                        state_sync_pending = 1;
+                        deferred_event_count = 0;
                         write_runtime_status(status_path, &cfg, 1, cfg.gpio_enabled, 0, &trace,
                                              send_failures, tap_send_failures);
                         goto next_scan;
@@ -1219,6 +1477,10 @@ int main(int argc, char *argv[])
                     matrixd_trace_dispatch(&trace, scan_seq, type, r, c,
                                            "sent", tap_result, 1, now_us);
                     matrixd_debounce_commit_event_at(&key_state[r][c], event, now_us);
+                    if (event == MATRIXD_DEBOUNCE_EVENT_PRESS)
+                        press_order[r][c] = next_press_order++;
+                    else
+                        press_order[r][c] = 0;
                     event_sent = 1;
                 }
             }
@@ -1226,8 +1488,38 @@ int main(int argc, char *argv[])
 
         if (raw_changed || event_sent || key_active_seen)
             last_activity_ms = monotonic_ms();
+        else if (use_idle_probe && !state_sync_pending && now_us >= startup_quiet_until_us)
+            probe_armed = 1;
+
+        if (sock_fd >= 0 && state_sync_pending
+                && matrixd_state_is_stable(&cfg, raw, key_state)) {
+            if (sock_flush_deferred_events(sock_fd, deferred_events,
+                                           &deferred_event_count) < 0) {
+                send_failures++;
+                syslog(LOG_WARNING, "再接続後event送信失敗。再接続して状態を再同期します");
+                close(sock_fd);
+                sock_fd = -1;
+                state_sync_pending = 1;
+                deferred_event_count = 0;
+                write_runtime_status(status_path, &cfg, 1, cfg.gpio_enabled, 0, &trace,
+                                     send_failures, tap_send_failures);
+            } else if (sock_send_matrix_snapshot(sock_fd, key_state, press_order,
+                                                 cfg.rows, cfg.cols) < 0) {
+                send_failures++;
+                syslog(LOG_WARNING, "matrix state snapshot 送信失敗。再接続します");
+                close(sock_fd);
+                sock_fd = -1;
+                state_sync_pending = 1;
+                write_runtime_status(status_path, &cfg, 1, cfg.gpio_enabled, 0, &trace,
+                                     send_failures, tap_send_failures);
+            } else {
+                state_sync_pending = 0;
+                syslog(LOG_INFO, "logicd へ押下状態を同期しました");
+            }
+        }
 
 next_scan:
+        ;
         int64_t now_ms = monotonic_ms();
         if (now_ms - last_status_ms >= 5000) {
             write_runtime_status(status_path, &cfg, 1, cfg.gpio_enabled,
@@ -1238,7 +1530,14 @@ next_scan:
         int64_t idle_ms = now_ms - last_activity_ms;
         if (idle_ms < 0)
             idle_ms = 0;
-        usleep((useconds_t)scan_sleep_us(&cfg, idle_ms));
+        int sleep_us = scan_sleep_us(&cfg, idle_ms);
+        probe_armed = probe_armed && sleep_us > cfg.interval_us;
+        if (probe_armed) {
+            /* Split the extra idle delay between CPU savings and time for
+             * the confirming scan (1 ms active, 2/4 ms idle -> 1.5/2.5 ms). */
+            sleep_us = cfg.interval_us + (sleep_us - cfg.interval_us) / 2;
+        }
+        usleep((useconds_t)sleep_us);
     }
 
     /* クリーンアップ */

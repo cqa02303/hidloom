@@ -247,6 +247,10 @@ E2合格条件:
 
 4. E1 manifestをdevice上のroot所有temporary directoryへ置き、稼働中のnormal gadgetからaccepted contractを
    read-only captureする。次の引数をproduction値として固定する。
+   `hidloom-usb-gadget.service` が `/etc/hidloom/usb-identity.env` を読む場合は、
+   `systemctl show hidloom-usb-gadget -p EnvironmentFiles` で照合し、下の `sudo` に続けて
+   `systemd-run --wait --pipe --collect --quiet -p EnvironmentFile=/etc/hidloom/usb-identity.env` を挿入する。
+   出力名には stage 専用の `early-image.accepted.json` を避け、`adopt-input.json` を使う。
 
    ```bash
    sudo /usr/bin/python3 -S /usr/lib/hidloom/tools/rpi_os_early_gadget_adopt.py capture \

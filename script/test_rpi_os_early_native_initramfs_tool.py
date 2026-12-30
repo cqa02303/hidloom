@@ -221,6 +221,13 @@ def launcher_failure_cleanup_fixture(root: Path, *, endpoint_failure: bool) -> N
         path.mkdir(parents=True, mode=0o700)
     launcher = runtime / "hidloom-early-input-launch"
     launcher.write_bytes(early.NATIVE_LAUNCHER_TEMPLATE)
+    # All three owners must be launched before waiting, and all must
+    # acknowledge readiness before GPIO scanning can start.
+    script = early.NATIVE_LAUNCHER_TEMPLATE
+    first_wait = script.index(b"wait_status hidd ")
+    for name in (b"hidd", b"outputd", b"logicd_core"):
+        assert script.index(name + b"_pid=$!") < first_wait
+        assert script.index(b"wait_status " + name + b" ") < script.index(b"$runtime/matrixd ")
     launcher.chmod(0o700)
     for name in ("hidloom-hidd", "hidloom-outputd", "hidloom-logicd-core", "matrixd"):
         daemon = runtime / name
@@ -393,6 +400,8 @@ count=0
 if [ "$group_ready" -eq 1 ]; then
     while [ "$count" -lt 300 ]; do
         if [ -e "$live/chain-staged" ]; then
+            read -r stage_end _ </proc/uptime || stage_end=unknown
+            printf '%s %s\n' "$stage_start" "$stage_end" >"$live/stage-uptime"
             printf '%s
 ' chain-staged-before-run-move >"$state"
             exit 0

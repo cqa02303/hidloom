@@ -23,6 +23,9 @@ def main() -> None:
     assert "matrixd.trace.v1" in source
     assert "queue_dropped" in source
     assert "send_failures" in source
+    assert "sock_peer_closed" in source
+    assert "sock_send_matrix_snapshot" in source
+    assert "state_sync_pending" in source
     assert "key_active_seen" in source
     assert "tap_socket_path" in source
     assert "TAP_CONNECT_RETRY_MS" in source

@@ -4,21 +4,21 @@
     "schema": "hidloom.source-provenance.v1",
     "mode": "clean-head",
     "publishable": true,
-    "base_commit": "57458fcdec14ad8ddf94c7441230b98105e2a90d",
-    "base_tree": "38f55cae31e57770d0b08b50cc94bb1c7d90cd98",
-    "base_revision_count": 22,
-    "selected_path_count": 1334,
-    "selected_snapshot_sha256": "f017a40502faf5101a636a285101e07aa13abb1091edce45f4cc1f46279261ea"
+    "base_commit": "98840bbe5fa2db76efc882889ab4b44c7a36fc37",
+    "base_tree": "e39ee678db16a1ca80777558f5176ff525d7fb39",
+    "base_revision_count": 2146,
+    "selected_path_count": 1345,
+    "selected_snapshot_sha256": "80990e96cccce22a3889eac8bb925e999c4c1fbdd152114879de85138aa18b1d"
   },
   "public_repository": "hidloom",
   "initial_version": "0.1.0",
   "expected_license": "GPL-3.0-or-later",
-  "file_count": 1334,
+  "file_count": 1345,
   "source_selection": {
-    "tracked_paths": 1346,
-    "public_source_paths": 1334,
-    "private_only_paths": 0,
-    "generated_output_paths": 12,
+    "tracked_paths": 1422,
+    "public_source_paths": 1345,
+    "private_only_paths": 77,
+    "generated_output_paths": 0,
     "unclassified_paths": 0
   },
   "finding_summary": {
@@ -26,7 +26,7 @@
       "implementation_security_keyword": 64,
       "documentation_security_keyword": 82,
       "security_implementation_keyword": 82,
-      "test_fixture": 58
+      "test_fixture": 63
     },
     "warn:legacy_project_name": {
       "allowed_device_profile": 853,
@@ -1839,7 +1839,7 @@
       "severity": "warn",
       "pattern_id": "credential_word",
       "path": "docs/ops/failure-patterns.md",
-      "line": 198,
+      "line": 208,
       "excerpt": "- fixed candidate: source `0ebc76ddb`、core/profile `0.0.2043+git0ebc76ddb`、accepted manifest `f0eeb2eef76f0ba10439cd7690012c0d6de1948bb1f95c1e52b6e665a2a0a322`でsnapshot v2を再試験した。one-shot boot ID `7def",
       "disposition": "documentation_security_keyword",
       "reason": "security documentation names credential concepts; concrete secret patterns remain blockers"
@@ -1848,7 +1848,7 @@
       "severity": "warn",
       "pattern_id": "credential_word",
       "path": "docs/ops/failure-patterns.md",
-      "line": 295,
+      "line": 305,
       "excerpt": "- recovery: add only the reviewed implementation path to the existing narrow security-keyword classification, add the new test to a canonical suite or inventory, and update the mechanically checked ca",
       "disposition": "documentation_security_keyword",
       "reason": "security documentation names credential concepts; concrete secret patterns remain blockers"
@@ -1857,7 +1857,7 @@
       "severity": "warn",
       "pattern_id": "credential_word",
       "path": "docs/ops/failure-patterns.md",
-      "line": 297,
+      "line": 307,
       "excerpt": "- evidence: 2026-07-20 HTTP i18n added reviewed password-setting UI strings, one new test, and two feature documents. The gates detected all three missing classifications/inventories; after bounded up",
       "disposition": "documentation_security_keyword",
       "reason": "security documentation names credential concepts; concrete secret patterns remain blockers"
@@ -1866,7 +1866,7 @@
       "severity": "warn",
       "pattern_id": "credential_word",
       "path": "docs/ops/failure-patterns.md",
-      "line": 357,
+      "line": 367,
       "excerpt": "- detect: OLEDへ到達する`notify alert` / `notify warning`と直接`hidloom-notify` messageを抽出し、固定文字列を`str.isascii()`で検査する。SSID、hostname、設定名などの動的文字列も確認し、実機ではi2cd journalの受信messageとOLED表示を照合する。",
       "disposition": "documentation_security_keyword",
       "reason": "security documentation names credential concepts; concrete secret patterns remain blockers"
@@ -1875,7 +1875,7 @@
       "severity": "warn",
       "pattern_id": "linux_foundation_vid",
       "path": "docs/ops/failure-patterns.md",
-      "line": 559,
+      "line": 569,
       "excerpt": "- symptom: public rootのUSB guideが「セットアップ完了」と断言し、削除済み`send_key.sh`やlayout fileを案内し、未割当`0x1d6b:0x0105`を通常のdevice identityとして表示する。",
       "disposition": "pid_codes_migration_required",
       "reason": "public USB profile must use an assigned pid.codes VID/PID"
@@ -1884,7 +1884,7 @@
       "severity": "warn",
       "pattern_id": "credential_word",
       "path": "docs/ops/failure-patterns.md",
-      "line": 820,
+      "line": 830,
       "excerpt": "- symptom: clean exportのuntriaged warningは0のままだが、review済みscope外のfileへpassword、token、SSID等を追加しても既存の`implementation_security_keyword`へ自動分類され、個別reviewなしでreadinessを通過する。",
       "disposition": "documentation_security_keyword",
       "reason": "security documentation names credential concepts; concrete secret patterns remain blockers"
@@ -1893,7 +1893,7 @@
       "severity": "warn",
       "pattern_id": "credential_word",
       "path": "docs/ops/failure-patterns.md",
-      "line": 895,
+      "line": 905,
       "excerpt": "- recovery: `--rewrite-retired-keys`のdry-runでkey mappingだけを確認し、operator承認後に明示token付き`--apply`を使う。atomic replaceでmode `0600`とvalue byteを維持し、secret-bearing backupやcompatibility aliasを作らない。",
       "disposition": "documentation_security_keyword",
       "reason": "security documentation names credential concepts; concrete secret patterns remain blockers"
@@ -1902,7 +1902,7 @@
       "severity": "warn",
       "pattern_id": "credential_word",
       "path": "docs/ops/failure-patterns.md",
-      "line": 1340,
+      "line": 1350,
       "excerpt": "- symptom: source checkoutのshell scriptはLFで`bash -n`をpassするが、public export先の同scriptだけが`syntax error near unexpected token $'{\\r''`で停止する。またはexport後のmanifest hygieneがSBOM、privacy、asset、referenceの生成JSON/",
       "disposition": "documentation_security_keyword",
       "reason": "security documentation names credential concepts; concrete secret patterns remain blockers"
@@ -2010,7 +2010,7 @@
       "severity": "warn",
       "pattern_id": "credential_word",
       "path": "docs/ops/performance-tuning-plan.md",
-      "line": 62,
+      "line": 69,
       "excerpt": "Linux HID gadget の `/dev/hidgX` は、USB host の IN polling token を userspace callback として直接通知する interface ではない。",
       "disposition": "documentation_security_keyword",
       "reason": "security documentation names credential concepts; concrete secret patterns remain blockers"
@@ -2019,7 +2019,7 @@
       "severity": "warn",
       "pattern_id": "credential_word",
       "path": "docs/ops/rpi-os-early-initramfs-experiment.md",
-      "line": 612,
+      "line": 616,
       "excerpt": "early token/treeはなく通常boot 4 hashは正しく、`keyboard_ready` 14.666秒、`usb->input` 0.686秒、",
       "disposition": "documentation_security_keyword",
       "reason": "security documentation names credential concepts; concrete secret patterns remain blockers"
@@ -2028,7 +2028,7 @@
       "severity": "warn",
       "pattern_id": "credential_word",
       "path": "docs/ops/rpi-os-early-initramfs-experiment.md",
-      "line": 666,
+      "line": 670,
       "excerpt": "通常rebootを1回実行し、fallback boot ID `c0e63dd9-5ce0-4c9d-b613-d2e72f6f00e4`、early token/treeなし、",
       "disposition": "documentation_security_keyword",
       "reason": "security documentation names credential concepts; concrete secret patterns remain blockers"
@@ -2037,7 +2037,7 @@
       "severity": "warn",
       "pattern_id": "credential_word",
       "path": "docs/ops/rpi-os-early-initramfs-experiment.md",
-      "line": 709,
+      "line": 713,
       "excerpt": "`749a1fad-577a-4bd5-8c7e-d1be8ecfbd04`へ戻した。early token/treeなし、keyboard ready 14.092秒、",
       "disposition": "documentation_security_keyword",
       "reason": "security documentation names credential concepts; concrete secret patterns remain blockers"
@@ -9815,6 +9815,51 @@
       "path": "script/test_logicd_wifi_manager.py",
       "line": 56,
       "excerpt": "assert status.ssid == \"HomeAP\"",
+      "disposition": "test_fixture",
+      "reason": "credential words are validation fixtures; concrete token patterns remain blockers"
+    },
+    {
+      "severity": "warn",
+      "pattern_id": "credential_word",
+      "path": "script/test_matrixd_trace_archive.py",
+      "line": 44,
+      "excerpt": "self.profile.write_text('{\"id\":\"keyboard-ver1\",\"password\":\"MUST_NOT_BE_SAVED\"}')",
+      "disposition": "test_fixture",
+      "reason": "credential words are validation fixtures; concrete token patterns remain blockers"
+    },
+    {
+      "severity": "warn",
+      "pattern_id": "credential_word",
+      "path": "script/test_matrixd_trace_archive.py",
+      "line": 55,
+      "excerpt": "send_failures=0, tap_send_failures=0, password=\"MUST_NOT_BE_SAVED\")))",
+      "disposition": "test_fixture",
+      "reason": "credential words are validation fixtures; concrete token patterns remain blockers"
+    },
+    {
+      "severity": "warn",
+      "pattern_id": "credential_word",
+      "path": "script/test_matrixd_trace_archive.py",
+      "line": 92,
+      "excerpt": "self.assertNotIn(b\"password\", content)",
+      "disposition": "test_fixture",
+      "reason": "credential words are validation fixtures; concrete token patterns remain blockers"
+    },
+    {
+      "severity": "warn",
+      "pattern_id": "credential_word",
+      "path": "script/test_matrixd_trace_archive_reader.py",
+      "line": 55,
+      "excerpt": "send_failures=0, tap_send_failures=0, secret=\"never export\")",
+      "disposition": "test_fixture",
+      "reason": "credential words are validation fixtures; concrete token patterns remain blockers"
+    },
+    {
+      "severity": "warn",
+      "pattern_id": "credential_word",
+      "path": "script/test_matrixd_trace_archive_reader.py",
+      "line": 78,
+      "excerpt": "self.assertNotIn(\"secret\", json.dumps(output))",
       "disposition": "test_fixture",
       "reason": "credential words are validation fixtures; concrete token patterns remain blockers"
     },

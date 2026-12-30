@@ -1143,13 +1143,6 @@ python3 tools/buildroot_m1_compare.py \
   --output /tmp/hidloom-buildroot-m1-compare.md
 ```
 
-## buildroot_m6_identity.py
-
-生成済みBuildroot M6 target treeへ選択したUSB identity profileを反映し、gadget・device設定・Vial定義・receiptの一致を検証します。
-`--target`は生成物専用directory、`--profile`は`development_compatibility`（既定）または`public_formal`です。
-formal profileは割当evidenceのguardを満たした場合だけ生成できます。実機へのinstallや実行中identityの変更は行いません。
-[Buildrootの手順](../build/buildroot/README.md)で現行milestoneと公開gateを確認してください。
-
 ## btd_bluez_pairing_window.py
 
 Bluetooth pairing / reconnect の実機確認窓を開く helper です。btd service を起動し直さず、
@@ -1173,3 +1166,13 @@ python3 tools/btd_bluez_pairing_window.py --duration 120 --send-on-notify
 ```bash
 python3 tools/bt_reconnect_watch.py --duration 120 --interval 2
 ```
+
+## buildroot_m6_identity.py
+
+M6の生成済みtarget treeへ選択したUSB identity profileを反映し、gadget、config、Vial定義とreceiptの一致を検証します。`--target`は生成物専用directory、`--profile`は`development_compatibility`（既定）または`public_formal`です。formal profileは割当evidenceのguardを満たした場合だけ生成できます。実機へのinstallやidentity activationは行いません。[Buildroot入口](../build/buildroot/README.md)から現行milestoneと公開gateを確認してください。
+
+## matrixd_trace_archive.py / matrixd_trace_archive_reader.py
+
+`matrixd_trace_archive.py`は明示許可された外部host向けの構造trace差分collectorです。`collect --config <private-config>`は既存RAM traceをSSHで読み、allowlist検証後に専用private directoryへ圧縮保存します。保持期間と容量上限の範囲で管理対象chunkだけを削除します。`status --config <private-config>`は保存済みstatusを読みます。設定・対象・保存先・停止方法はhost-localに置き、個別の配置/定期実行許可を前提とします。
+
+`matrixd_trace_archive_reader.py`はcollectorがstdin経由で送るread-only readerです。hostname/profile/boot/process identityを確認し、mapped keycode、文字列、HID payload、script内容、credentialを転送しません。fixture injectionによるhost testと実機readbackを区別します。deviceへの常駐追加、service restart、入力送信や設定変更は行いません。[採取runbook](../docs/ops/matrixd-incident-snapshot.md)と[ADR-0025](../docs/policy/adr/0025-host-bounded-structural-trace-archive.md)を参照してください。

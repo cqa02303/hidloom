@@ -5,7 +5,9 @@ use std::os::fd::FromRawFd;
 use std::os::unix::fs::PermissionsExt;
 use std::os::unix::net::{UnixDatagram, UnixListener, UnixStream};
 use std::path::Path;
-use std::thread;
+#[path = "../../hidloom_poll.rs"]
+mod hidloom_poll;
+use hidloom_poll::WaitSet;
 use std::time::{Duration, Instant, SystemTime};
 
 mod readiness;
@@ -887,13 +889,15 @@ fn run() -> Result<(), String> {
     let mut counters = Counters::default();
     let mut processed = 0u64;
     let mut clients = Vec::new();
+    let mut wait = WaitSet::default();
     let mut last_readiness = Instant::now() - readiness::POLL_INTERVAL;
-    write_status(&cfg, &state, &counters);
     loop {
-        if last_readiness.elapsed() >= readiness::POLL_INTERVAL {
+        let refresh_due = last_readiness.elapsed() >= readiness::POLL_INTERVAL;
+        if refresh_due {
             refresh_auto(&cfg, &mut state, &mut counters, &forwarder);
             last_readiness = Instant::now();
         }
+        let previous_requests = counters.ctrl_requests;
         handle_ctrl_clients(
             &ctrl,
             &mut clients,
@@ -932,8 +936,27 @@ fn run() -> Result<(), String> {
                 }
             }
             Err(err) if err.kind() == io::ErrorKind::WouldBlock => {
-                write_status(&cfg, &state, &counters);
-                thread::sleep(Duration::from_millis(1));
+                // Keep the heartbeat even when idle. Handoff and guarded taps
+                // also need fresh status immediately after control operations.
+                if refresh_due || counters.ctrl_requests != previous_requests {
+                    write_status(&cfg, &state, &counters);
+                }
+                let mut timeout = readiness::POLL_INTERVAL.saturating_sub(last_readiness.elapsed());
+                wait.watch(&reports, true, false);
+                wait.watch(&ctrl, true, false);
+                for client in &clients {
+                    let pending = client.output.len() - client.written;
+                    // Complete commands may remain in userspace after the per-tick budget.
+                    if pending <= MAX_CTRL_OUTPUT - CTRL_IO_BUDGET
+                        && (client.input.contains(&b'\n')
+                            || (client.eof && !client.input.is_empty()))
+                    {
+                        timeout = Duration::ZERO;
+                    }
+                    wait.watch(&client.stream, !client.eof, pending > 0);
+                }
+                wait.wait(timeout)
+                    .map_err(|err| format!("output poll: {err}"))?;
             }
             Err(err) => return Err(format!("failed to receive report frame: {err}")),
         }

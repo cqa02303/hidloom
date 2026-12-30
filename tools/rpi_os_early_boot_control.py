@@ -552,7 +552,7 @@ def command_try_once(paths: Paths, confirm_source: str, reboot: bool) -> dict[st
     result = command_status(paths)
     if reboot:
         os.sync()
-        subprocess.run(["/usr/sbin/reboot", "0", "tryboot"], check=True)
+        subprocess.run(["/usr/sbin/reboot", "0 tryboot"], check=True)
     return result
 
 
