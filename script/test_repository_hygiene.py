@@ -267,7 +267,7 @@ def main() -> None:
 
     with tempfile.TemporaryDirectory() as tmp:
         exported = Path(tmp) / "public"
-        exported.mkdir()
+        (exported / "metadata").mkdir(parents=True)
         write(exported / "README.md")
         manifest = {
             "schema": "hidloom.public-export-manifest.v2",
@@ -281,13 +281,13 @@ def main() -> None:
                 }
             ],
         }
-        (exported / "PUBLIC_EXPORT_MANIFEST.json").write_text(
+        (exported / "metadata/PUBLIC_EXPORT_MANIFEST.json").write_text(
             json.dumps(manifest, indent=2) + "\n",
             encoding="utf-8",
             newline="\n",
         )
         fallback = run(exported, check=True)
-        assert "from PUBLIC_EXPORT_MANIFEST.json" in fallback.stdout
+        assert "from metadata/PUBLIC_EXPORT_MANIFEST.json" in fallback.stdout
 
         write(exported / "script" / "entrypoint.sh", b"#!/bin/sh\ntrue\n")
         manifest["files"].append(
@@ -299,7 +299,7 @@ def main() -> None:
                 "sha256": "fixture",
             }
         )
-        (exported / "PUBLIC_EXPORT_MANIFEST.json").write_text(
+        (exported / "metadata/PUBLIC_EXPORT_MANIFEST.json").write_text(
             json.dumps(manifest, indent=2) + "\n",
             encoding="utf-8",
             newline="\n",
@@ -310,13 +310,13 @@ def main() -> None:
             non_executable_export.stdout + non_executable_export.stderr
         )
         manifest["files"][-1]["mode"] = 0o755
-        (exported / "PUBLIC_EXPORT_MANIFEST.json").write_text(
+        (exported / "metadata/PUBLIC_EXPORT_MANIFEST.json").write_text(
             json.dumps(manifest, indent=2) + "\n",
             encoding="utf-8",
             newline="\n",
         )
         executable_export = run(exported, check=True)
-        assert "from PUBLIC_EXPORT_MANIFEST.json" in executable_export.stdout
+        assert "from metadata/PUBLIC_EXPORT_MANIFEST.json" in executable_export.stdout
 
         write(exported / "Portable" / "README.md")
         write(exported / "portable" / "other.md")
@@ -326,7 +326,7 @@ def main() -> None:
                 {"path": "portable/other.md", "kind": "file", "mode": 0o644, "size": 8},
             ]
         )
-        (exported / "PUBLIC_EXPORT_MANIFEST.json").write_text(
+        (exported / "metadata/PUBLIC_EXPORT_MANIFEST.json").write_text(
             json.dumps(manifest, indent=2) + "\n",
             encoding="utf-8",
             newline="\n",
@@ -337,7 +337,7 @@ def main() -> None:
             nonportable_export.stdout + nonportable_export.stderr
         )
 
-    if (ROOT / "PUBLIC_EXPORT_MANIFEST.json").is_file() and not (ROOT / ".git").exists():
+    if (ROOT / "metadata/PUBLIC_EXPORT_MANIFEST.json").is_file() and not (ROOT / ".git").exists():
         assert not any(ROOT.rglob("__pycache__"))
 
     print("ok: repository hygiene rejects tracked development artifacts")

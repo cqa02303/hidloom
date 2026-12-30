@@ -15,7 +15,7 @@ from typing import Any
 
 sys.dont_write_bytecode = True
 
-from public_export_manifest import verify as verify_export_manifest
+from public_export_manifest import MANIFEST_NAME, REPORT_NAME, verify as verify_export_manifest
 from public_usb_identity import ContractError, validate_contract as validate_usb_contract
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,14 +28,14 @@ BINARY_RELEASE_CHANNELS = (INTERNAL_RC_CHANNEL, STABLE_PUBLIC_CHANNEL)
 PUBLIC_USB_BLOCKER = "public-usb-identity-not-assigned"
 REQUIRED_COMPLIANCE = (
     "LICENSE",
-    "SBOM.cdx.json",
+    "metadata/SBOM.cdx.json",
     "THIRD_PARTY_NOTICES.md",
-    "PUBLIC_ASSET_PROVENANCE.json",
-    "PUBLIC_ASSET_PROVENANCE.md",
-    "PUBLIC_DOCUMENTATION_AUDIT.json",
-    "PUBLIC_DOCUMENTATION_AUDIT.md",
-    "PUBLIC_EXPORT_REPORT.json",
-    "PUBLIC_EXPORT_MANIFEST.json",
+    "metadata/PUBLIC_ASSET_PROVENANCE.json",
+    "metadata/PUBLIC_ASSET_PROVENANCE.md",
+    "metadata/PUBLIC_DOCUMENTATION_AUDIT.json",
+    "metadata/PUBLIC_DOCUMENTATION_AUDIT.md",
+    REPORT_NAME,
+    MANIFEST_NAME,
 )
 
 
@@ -176,8 +176,8 @@ def validate_export_manifest(source: Path) -> list[str]:
     if not verification["ready"]:
         details = verification["mismatches"] + verification["source_provenance_issues"]
         raise SystemExit("public export verification failed: " + ", ".join(details))
-    manifest = load_json(source / "PUBLIC_EXPORT_MANIFEST.json")
-    paths = ["PUBLIC_EXPORT_MANIFEST.json"]
+    manifest = load_json(source / MANIFEST_NAME)
+    paths = [MANIFEST_NAME]
     for item in manifest["files"]:
         relative = str(item["path"])
         path = source / relative
@@ -196,9 +196,9 @@ def validate_export_manifest(source: Path) -> list[str]:
 
 
 def export_manifest_modes(source: Path) -> dict[str, int]:
-    manifest = load_json(source / "PUBLIC_EXPORT_MANIFEST.json")
+    manifest = load_json(source / MANIFEST_NAME)
     return {
-        "PUBLIC_EXPORT_MANIFEST.json": 0o644,
+        MANIFEST_NAME: 0o644,
         **{str(item["path"]): int(item["mode"]) for item in manifest["files"]},
     }
 
@@ -257,6 +257,18 @@ def asset(path: Path, role: str) -> dict[str, Any]:
         "size": path.stat().st_size,
         "sha256": sha256(path),
     }
+
+
+def copy_compliance_assets(source: Path, output: Path) -> list[dict[str, Any]]:
+    """Release assets keep their flat names even when the source is nested."""
+    assets = []
+    for relative in REQUIRED_COMPLIANCE:
+        destination = output / Path(relative).name
+        if destination.exists():
+            raise SystemExit(f"duplicate release asset: {destination.name}")
+        shutil.copy2(source / relative, destination)
+        assets.append(asset(destination, "compliance"))
+    return assets
 
 
 def package_field(path: Path, field: str) -> str:
@@ -561,7 +573,7 @@ def build(args: argparse.Namespace) -> None:
     compliance = verify_buildroot_compliance(source, compliance_bundle)
     validate_compliance_source(source, compliance)
 
-    report = load_json(source / "PUBLIC_EXPORT_REPORT.json")
+    report = load_json(source / REPORT_NAME)
     export_paths = validate_export_manifest(source)
     try:
         guide_relative = guide.relative_to(source).as_posix()
@@ -725,10 +737,7 @@ def build(args: argparse.Namespace) -> None:
         assets.append(asset(copied_touch_provenance, "touch-public-build-provenance"))
     if copied_touch is not None:
         assets.append(asset(copied_touch, "raspberry-pi-os-touch-profile-package"))
-    for name in REQUIRED_COMPLIANCE:
-        destination = output / name
-        shutil.copy2(source / name, destination)
-        assets.append(asset(destination, "compliance"))
+    assets.extend(copy_compliance_assets(source, output))
 
     manifest = {
         "schema": SCHEMA,
@@ -738,7 +747,7 @@ def build(args: argparse.Namespace) -> None:
             "revision_count": source_provenance["base_revision_count"],
             "tree": source_provenance["base_tree"],
             "snapshot_sha256": source_provenance["selected_snapshot_sha256"],
-            "export_manifest_sha256": sha256(source / "PUBLIC_EXPORT_MANIFEST.json"),
+            "export_manifest_sha256": sha256(source / MANIFEST_NAME),
         },
         "buildroot": {
             "commit": buildroot_source["commit"],

@@ -35,7 +35,7 @@ def make_package(
         lines.insert(4, f"Depends: {depends}")
     control.write_text("\n".join(lines) + "\n", encoding="utf-8")
     if package == "hidloom-core":
-        report = json.loads((source / "PUBLIC_EXPORT_REPORT.json").read_text(encoding="utf-8"))
+        report = json.loads((source / "metadata/PUBLIC_EXPORT_REPORT.json").read_text(encoding="utf-8"))
         provenance = report["source_provenance"]
         manifest = {
             "source_mode": "public-export",
@@ -43,7 +43,7 @@ def make_package(
             "git_describe": provenance["base_commit"],
             "git_rev_count": provenance["base_revision_count"],
             "public_export_manifest_sha256": hashlib.sha256(
-                (source / "PUBLIC_EXPORT_MANIFEST.json").read_bytes()
+                (source / "metadata/PUBLIC_EXPORT_MANIFEST.json").read_bytes()
             ).hexdigest(),
             "dirty_worktree_ignored": False,
         }
@@ -81,7 +81,7 @@ def main() -> None:
             text=True,
         )
         packages.mkdir()
-        report = json.loads((export / "PUBLIC_EXPORT_REPORT.json").read_text(encoding="utf-8"))
+        report = json.loads((export / "metadata/PUBLIC_EXPORT_REPORT.json").read_text(encoding="utf-8"))
         provenance = report["source_provenance"]
         version = f"0.0.{provenance['base_revision_count']}+git{provenance['base_commit'][:12]}"
         core = packages / f"hidloom-core_{version}_arm64.deb"
@@ -116,6 +116,9 @@ def main() -> None:
         assert created.returncode == 0, created.stdout + created.stderr
         manifest = json.loads((release / "PACKAGE_RELEASE_MANIFEST.json").read_text(encoding="utf-8"))
         assert manifest["schema"] == "hidloom.profile-package-release.v2"
+        assert not (release / "metadata").exists()
+        for name in ("PUBLIC_EXPORT_MANIFEST.json", "PUBLIC_EXPORT_REPORT.json", "SBOM.cdx.json"):
+            assert (release / name).read_bytes() == (export / "metadata" / name).read_bytes()
         assert manifest["profile"]["id"] == PROFILE
         assert manifest["packages"]["version"] == version
         assert manifest["hardware_smoke"]["status"] == "pending"

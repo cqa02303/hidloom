@@ -31,7 +31,7 @@ def purl(item: dict[str, Any]) -> str | None:
 
 
 def generate(root: Path) -> dict[str, Any]:
-    report = load_json(root / "PUBLIC_EXPORT_REPORT.json")
+    report = load_json(root / "metadata/PUBLIC_EXPORT_REPORT.json")
     inventory = load_json(root / "docs/ops/third-party-inventory.json")
     identity = load_json(root / "config/project-identity.json")
     source_provenance = report["source_provenance"]
@@ -109,7 +109,8 @@ def main() -> None:
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     root = args.root.resolve()
-    output = args.output or root / "SBOM.cdx.json"
+    output = args.output or root / "metadata/SBOM.cdx.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(
         json.dumps(generate(root), ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",

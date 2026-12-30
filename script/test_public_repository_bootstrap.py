@@ -193,10 +193,10 @@ def main() -> None:
 
         run(["git", "clone", "-q", "--branch", "main", str(remote), str(inspection)], workspace)
         manifest = json.loads(
-            (inspection / "PUBLIC_EXPORT_MANIFEST.json").read_text(encoding="utf-8")
+            (inspection / "metadata/PUBLIC_EXPORT_MANIFEST.json").read_text(encoding="utf-8")
         )
         expected = {str(item["path"]) for item in manifest["files"]}
-        expected.add("PUBLIC_EXPORT_MANIFEST.json")
+        expected.add("metadata/PUBLIC_EXPORT_MANIFEST.json")
         tracked = set(
             run(["git", "ls-files"], inspection).stdout.splitlines()
         )

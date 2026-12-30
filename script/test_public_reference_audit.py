@@ -29,7 +29,7 @@ def main() -> None:
             capture_output=True,
             text=True,
         )
-        report = json.loads((export / "PUBLIC_REFERENCE_AUDIT.json").read_text(encoding="utf-8"))
+        report = json.loads((export / "metadata/PUBLIC_REFERENCE_AUDIT.json").read_text(encoding="utf-8"))
         assert report["ready"] is True
         assert report["summary"]["blockers"] == 0
         assert report["summary"]["public_repository_references"] > 0
@@ -48,7 +48,7 @@ def main() -> None:
         undeclared_release = run_audit(export)
         assert undeclared_release.returncode == 2
         release_report = json.loads(
-            (export / "PUBLIC_REFERENCE_AUDIT.json").read_text(encoding="utf-8")
+            (export / "metadata/PUBLIC_REFERENCE_AUDIT.json").read_text(encoding="utf-8")
         )
         assert any(
             item["kind"] == "undeclared_public_release_reference"
@@ -83,7 +83,7 @@ def main() -> None:
             declared_release.stdout + declared_release.stderr
         )
         declared_report = json.loads(
-            (export / "PUBLIC_REFERENCE_AUDIT.json").read_text(encoding="utf-8")
+            (export / "metadata/PUBLIC_REFERENCE_AUDIT.json").read_text(encoding="utf-8")
         )
         assert declared_report["published_release_tags"] == [release_tag]
 
@@ -95,7 +95,7 @@ def main() -> None:
             stream.write(local_remote + "\n")
         blocked = run_audit(export)
         assert blocked.returncode == 2
-        blocked_report = json.loads((export / "PUBLIC_REFERENCE_AUDIT.json").read_text(encoding="utf-8"))
+        blocked_report = json.loads((export / "metadata/PUBLIC_REFERENCE_AUDIT.json").read_text(encoding="utf-8"))
         kinds = {item["kind"] for item in blocked_report["findings"]}
         assert "blocked_private_repository_reference" in kinds
         assert "absolute_local_repository_remote" in kinds

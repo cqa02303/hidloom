@@ -1,9 +1,9 @@
 # HIDloom Public Documentation Audit
 
 - Ready: `true`
-- Markdown files scanned: 281
-- Public docs: 228
-- Reachable public docs: 228
+- Markdown files scanned: 282
+- Public docs: 229
+- Reachable public docs: 229
 - Private links converted to text: 124
 - Private-only navigation lines removed: 85
 - Broken links: 0

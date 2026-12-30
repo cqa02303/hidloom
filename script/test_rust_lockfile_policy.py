@@ -9,7 +9,7 @@ import subprocess
 import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = "PUBLIC_EXPORT_MANIFEST.json"
+MANIFEST = "metadata/PUBLIC_EXPORT_MANIFEST.json"
 BUILD_PREFIXES = (".github/", "build/", "script/", "system/", "tools/")
 BUILD_SUFFIXES = {".py", ".sh", ".yml", ".yaml"}
 CARGO_COMMAND_RE = re.compile(

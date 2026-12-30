@@ -265,4 +265,5 @@ contribution条件は[`AUTHORS.md`](AUTHORS.md)と[`CONTRIBUTING.md`](CONTRIBUTI
 Buildroot、Linux kernel、BusyBox、Python/Rust dependencies、KiCad library、画像などの
 第三者componentにはそれぞれのライセンスが適用されます。第三者componentの一覧と
 再配布条件の確認状況は[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)に生成します。
-公開exportはCycloneDX 1.7 `SBOM.cdx.json`と全export fileのSHA-256 manifestも生成します。
+公開版では自動生成する12ファイルを `metadata/` にまとめています。部品表（CycloneDX 1.7）は
+`metadata/SBOM.cdx.json`、公開ファイルのSHA-256一覧は `metadata/PUBLIC_EXPORT_MANIFEST.json` です。

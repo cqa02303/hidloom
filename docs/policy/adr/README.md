@@ -42,6 +42,7 @@
 | [ADR-0026](0026-matrix-reconnect-state-snapshot.md) | matrixd再接続時に押下状態snapshotを同期し、M6にも搭載する | 採用済み（共有source実装・mock検証済み。M6 image・実機未確認） |
 | [ADR-0027](0027-native-input-wait-and-early-start.md) | 入力のイベント待機と early 起動の並列化 | 採用済み |
 | [ADR-0028](0028-matrix-idle-probe.md) | 共有10線の待機時に5パターンで接点を検出する | オプションとして採用。既定は無効 |
+| [ADR-0029](0029-public-metadata-directory.md) | 公開ソースの生成物12件を `metadata/` にまとめる | 採用済み |
 
 採用済みは設計判断の状態であり、全profileへの実装・配布・実機検証完了を意味しない。
 0022/0023は既に理由・代替案・再検討条件を持つため、既存pathを正本として登録した。
@@ -89,4 +90,5 @@
 - [0026-matrix-reconnect-state-snapshot.md](0026-matrix-reconnect-state-snapshot.md)
 - [0027-native-input-wait-and-early-start.md](0027-native-input-wait-and-early-start.md)
 - [0028-matrix-idle-probe.md](0028-matrix-idle-probe.md)
+- [0029-public-metadata-directory.md](0029-public-metadata-directory.md)
 - [template.md](template.md)

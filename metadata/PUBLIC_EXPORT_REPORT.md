@@ -1,11 +1,11 @@
 # HIDloom Public Export Report
 
-- Source base commit: `98840bbe5fa2db76efc882889ab4b44c7a36fc37`
+- Source base commit: `f3c03cc13b78cd76bfe601269f08ab5615dae7a5`
 - Source mode: `clean-head`
 - Publishable source: `true`
-- Selected source snapshot: `80990e96cccce22a3889eac8bb925e999c4c1fbdd152114879de85138aa18b1d`
-- Files: 1345
-- Tracked source paths: 1422
+- Selected source snapshot: `51dda26dc21f93da525af136b02ca61f132ac36b53d9373fa3f170a2677bc840`
+- Files: 1346
+- Tracked source paths: 1423
 - Private-only paths: 77
 - Tracked generated outputs: 0
 - Unclassified paths: 0

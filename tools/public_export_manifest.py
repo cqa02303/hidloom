@@ -14,8 +14,8 @@ import tempfile
 from typing import Any
 
 
-MANIFEST_NAME = "PUBLIC_EXPORT_MANIFEST.json"
-REPORT_NAME = "PUBLIC_EXPORT_REPORT.json"
+MANIFEST_NAME = "metadata/PUBLIC_EXPORT_MANIFEST.json"
+REPORT_NAME = "metadata/PUBLIC_EXPORT_REPORT.json"
 MANIFEST_SCHEMA = "hidloom.public-export-manifest.v2"
 REPORT_SCHEMA = "hidloom.public-export-report.v2"
 PROVENANCE_SCHEMA = "hidloom.source-provenance.v1"
@@ -146,6 +146,8 @@ def entry_content(path: Path, kind: str) -> bytes:
 
 def verify(root: Path, *, allow_draft_source: bool = False) -> dict[str, Any]:
     manifest_path = root / MANIFEST_NAME
+    if manifest_path.parent.is_symlink() or manifest_path.is_symlink() or (root / REPORT_NAME).is_symlink():
+        raise SystemExit("public metadata must be stored directly in the export")
     manifest = load_manifest(root)
     report = load_report(root)
     mismatches: list[str] = []
@@ -288,6 +290,7 @@ def verify_git_commit(repository: Path, commit: str) -> dict[str, str]:
         raise SystemExit("public Git manifest does not cover export report")
     with tempfile.TemporaryDirectory(prefix="hidloom-public-commit-") as temporary:
         stage = Path(temporary)
+        (stage / MANIFEST_NAME).parent.mkdir(parents=True, exist_ok=True)
         (stage / MANIFEST_NAME).write_bytes(manifest_bytes)
         for item in files:
             relative = safe_relative(str(item["path"]))

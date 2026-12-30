@@ -50,6 +50,11 @@ def main() -> None:
         run(["git", "config", "user.email", "fixture@localhost"], seed)
         (seed / "README.md").write_text("old public tree\n", encoding="utf-8")
         (seed / "obsolete-private-note.txt").write_text("remove me\n", encoding="utf-8")
+        # The previous public tree kept all generated files in the root.
+        old_names = [path.name for path in (export / "metadata").iterdir()]
+        assert len(old_names) == 12
+        for name in old_names:
+            (seed / name).write_text("old receipt\n", encoding="utf-8")
         run(["git", "add", "-A"], seed)
         run(["git", "commit", "-qm", "Initial public tree"], seed)
         run(["git", "init", "-q", "--bare", str(remote)], workspace)
@@ -97,7 +102,9 @@ def main() -> None:
         assert result["committed_file_count"] > 1000
 
         run(["git", "clone", "-q", "--branch", result["branch"], str(remote), str(inspection)], workspace)
-        assert (inspection / "PUBLIC_EXPORT_MANIFEST.json").is_file()
+        for name in old_names:
+            assert not (inspection / name).exists()
+            assert (inspection / "metadata" / name).read_bytes() == (export / "metadata" / name).read_bytes()
         assert not (inspection / "obsolete-private-note.txt").exists()
         readiness = run(
             ["python3", "tools/public_release_readiness.py", ".", "--channel", "source-public"],

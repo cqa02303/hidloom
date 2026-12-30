@@ -4,11 +4,11 @@
     "schema": "hidloom.source-provenance.v1",
     "mode": "clean-head",
     "publishable": true,
-    "base_commit": "98840bbe5fa2db76efc882889ab4b44c7a36fc37",
-    "base_tree": "e39ee678db16a1ca80777558f5176ff525d7fb39",
-    "base_revision_count": 2146,
-    "selected_path_count": 1345,
-    "selected_snapshot_sha256": "80990e96cccce22a3889eac8bb925e999c4c1fbdd152114879de85138aa18b1d"
+    "base_commit": "f3c03cc13b78cd76bfe601269f08ab5615dae7a5",
+    "base_tree": "34227e7270581e167f591b2e2b6c08a7b6afda26",
+    "base_revision_count": 2148,
+    "selected_path_count": 1346,
+    "selected_snapshot_sha256": "51dda26dc21f93da525af136b02ca61f132ac36b53d9373fa3f170a2677bc840"
   },
   "files": [
     {
@@ -159,81 +159,11 @@
       "sha256": "dd4997138c8dd7efa1f5e246802818c2e61bd0756b408c2264b9442cfcd56071"
     },
     {
-      "path": "PUBLIC_ASSET_PROVENANCE.json",
-      "kind": "file",
-      "mode": 420,
-      "size": 7696,
-      "sha256": "e6578d1bbcc7ece4e15350fe8d56ed4e0220292c89ca5b7accb1e035be3af93c"
-    },
-    {
-      "path": "PUBLIC_ASSET_PROVENANCE.md",
-      "kind": "file",
-      "mode": 420,
-      "size": 1202,
-      "sha256": "5ec6b3a081e2890e3a3871c2261483a91fd92f2060e8845334cff8046a517740"
-    },
-    {
-      "path": "PUBLIC_DOCUMENTATION_AUDIT.json",
-      "kind": "file",
-      "mode": 420,
-      "size": 20185,
-      "sha256": "0127b4ed5551e3cceb7ca87a4b38eaa18de1dd9cc61ff3a37f877a4421b5f2ba"
-    },
-    {
-      "path": "PUBLIC_DOCUMENTATION_AUDIT.md",
-      "kind": "file",
-      "mode": 420,
-      "size": 13786,
-      "sha256": "d144e7518030e4e7bc306a6a876dc9e487f609df2316931036954d357762854f"
-    },
-    {
-      "path": "PUBLIC_EXPORT_REPORT.json",
-      "kind": "file",
-      "mode": 420,
-      "size": 422748,
-      "sha256": "1537a9fee1364b93190196ba2484aa7393c51c3aa7082e57fcefbf302941673d"
-    },
-    {
-      "path": "PUBLIC_EXPORT_REPORT.md",
-      "kind": "file",
-      "mode": 420,
-      "size": 174198,
-      "sha256": "00164b5d9f22d89de3b4027c86c11f674431155bab6e2d0d3eff1ae41a3a3cd8"
-    },
-    {
-      "path": "PUBLIC_PRIVACY_AUDIT.json",
-      "kind": "file",
-      "mode": 420,
-      "size": 4456,
-      "sha256": "ea7a33f611e23d12ce9d28a7feabf0bbdb5ca1a08956f3e2944876202eefcd58"
-    },
-    {
-      "path": "PUBLIC_PRIVACY_AUDIT.md",
-      "kind": "file",
-      "mode": 420,
-      "size": 2011,
-      "sha256": "a9f90d6602de9cc1ee0053963503a70c9e70e6a9e630a09319e0229ae5a8c7a2"
-    },
-    {
-      "path": "PUBLIC_REFERENCE_AUDIT.json",
-      "kind": "file",
-      "mode": 420,
-      "size": 29923,
-      "sha256": "5b468bd3e3be060071c2b256124660c2aee0c96daa4f77b25beef2020f1fadf1"
-    },
-    {
-      "path": "PUBLIC_REFERENCE_AUDIT.md",
-      "kind": "file",
-      "mode": 420,
-      "size": 266,
-      "sha256": "504e7ba8dad37d2c2e70bf1f6838f0b70dc835b39e4e71875ba45dd1760d5bc2"
-    },
-    {
       "path": "README.md",
       "kind": "file",
       "mode": 420,
-      "size": 14381,
-      "sha256": "99dc49672bafcb0ef978ef04d2c2b38d857c9af62f03a93477462a87d78b8e0d"
+      "size": 14515,
+      "sha256": "01bf398de896d84f36d64b21837823c136f3e586588b5f43360385e39ed58464"
     },
     {
       "path": "RELEASE_CHECKLIST.md",
@@ -241,13 +171,6 @@
       "mode": 420,
       "size": 10080,
       "sha256": "62725941b2440b8f33cd0e0e16379d417714e8641582fb90d51655f8dddc05ef"
-    },
-    {
-      "path": "SBOM.cdx.json",
-      "kind": "file",
-      "mode": 420,
-      "size": 53626,
-      "sha256": "ff45e8c6ed0e0167dbdb1143ba0a8fa4dc07b7a76dc55a6aec0be6c7daff8b8d"
     },
     {
       "path": "SECURITY.md",
@@ -1289,8 +1212,8 @@
       "path": "config/public-export.json",
       "kind": "file",
       "mode": 420,
-      "size": 11948,
-      "sha256": "b0819bab60173e95f98b87db6ed3b778d83d17c43b20d12f1a601be7295f375e"
+      "size": 12056,
+      "sha256": "2a9d934564ea8b3cf0f76281ba55b005df8f4fbb318b7719d16c654830bb53a7"
     },
     {
       "path": "config/public-repository-policy.json",
@@ -1310,8 +1233,8 @@
       "path": "config/publication-policy.json",
       "kind": "file",
       "mode": 420,
-      "size": 562,
-      "sha256": "9150b3f20ae2f924e8e7dbd9a26bfd1838a603237a379d5732040b45778aadf7"
+      "size": 580,
+      "sha256": "6a4a5795861d110429be70ab59f38846269aa92ddcac99ce4f6535d6b1c739d9"
     },
     {
       "path": "config/release-channels.json",
@@ -4670,15 +4593,15 @@
       "path": "docs/ops/public-documentation-boundary.md",
       "kind": "file",
       "mode": 420,
-      "size": 3732,
-      "sha256": "a572b50c85b9af74e49417c52f7d0095a46daf9d106cc32133453ef3c4963e76"
+      "size": 3768,
+      "sha256": "899ce3c0a09779a91bcdd3939597bd85c3bc63de3d975ba64ee9888341f573f0"
     },
     {
       "path": "docs/ops/public-source-rebuild-runbook.md",
       "kind": "file",
       "mode": 420,
-      "size": 13390,
-      "sha256": "eb955653ae94d72ea8d71f26f1dcf364fc5c9f859be058d9b05b4dce83a700d2"
+      "size": 13700,
+      "sha256": "a748756ad1e0e13b0e6aa6c8861a3b765c070f511709e830bf46d04de7dedb29"
     },
     {
       "path": "docs/ops/real-device-experiment-workflow.md",
@@ -4705,8 +4628,8 @@
       "path": "docs/ops/repository-hygiene-policy.md",
       "kind": "file",
       "mode": 420,
-      "size": 8707,
-      "sha256": "747cb4e65b16abd50182db8cc70de03aaa413011227d99830655574cc4f9e846"
+      "size": 8716,
+      "sha256": "30a08d6611d9519afd6f3a3d7ac02712d0530fe795e661387cd16af1262d3f09"
     },
     {
       "path": "docs/ops/rpi-os-early-initramfs-experiment.md",
@@ -4940,11 +4863,18 @@
       "sha256": "c830d9645951fb30d0c01bdfa2c721f33b7209d2c9b3ac595de19dd650675f5a"
     },
     {
+      "path": "docs/policy/adr/0029-public-metadata-directory.md",
+      "kind": "file",
+      "mode": 420,
+      "size": 1239,
+      "sha256": "cedd7288bb7a1ee55a47b463c0de89e80fd937e506cff8700d2ffed2cda10f4a"
+    },
+    {
       "path": "docs/policy/adr/README.md",
       "kind": "file",
       "mode": 420,
-      "size": 7548,
-      "sha256": "111bd21706d20e7b90a3c455d16fc60f2a9f9955434bc916e4eead9827ac85c8"
+      "size": 7752,
+      "sha256": "2a5969d956c6df5239b17ce0a6d6c925b9f9418d095702251e10e800eb13ba7a"
     },
     {
       "path": "docs/policy/adr/template.md",
@@ -5269,6 +5199,83 @@
       "sha256": "73206cdd8d8152dfb5a93e55ad60fb2580aa619fd96ff87e85aa4675e6ed9be2"
     },
     {
+      "path": "metadata/PUBLIC_ASSET_PROVENANCE.json",
+      "kind": "file",
+      "mode": 420,
+      "size": 7696,
+      "sha256": "e6578d1bbcc7ece4e15350fe8d56ed4e0220292c89ca5b7accb1e035be3af93c"
+    },
+    {
+      "path": "metadata/PUBLIC_ASSET_PROVENANCE.md",
+      "kind": "file",
+      "mode": 420,
+      "size": 1202,
+      "sha256": "5ec6b3a081e2890e3a3871c2261483a91fd92f2060e8845334cff8046a517740"
+    },
+    {
+      "path": "metadata/PUBLIC_DOCUMENTATION_AUDIT.json",
+      "kind": "file",
+      "mode": 420,
+      "size": 20185,
+      "sha256": "27db43f1ed5bebe0137c910ef12e903305af1e46ed3df86d5076414c612b99a7"
+    },
+    {
+      "path": "metadata/PUBLIC_DOCUMENTATION_AUDIT.md",
+      "kind": "file",
+      "mode": 420,
+      "size": 13786,
+      "sha256": "2b11995c21915893be18fe4fc730845a69f60fb03d9ba4b6a1e640575cce8873"
+    },
+    {
+      "path": "metadata/PUBLIC_EXPORT_REPORT.json",
+      "kind": "file",
+      "mode": 420,
+      "size": 422748,
+      "sha256": "72f43a1dd615c565b6ae3a38e66e65c0b2d883eef5801b46205425ba93222488"
+    },
+    {
+      "path": "metadata/PUBLIC_EXPORT_REPORT.md",
+      "kind": "file",
+      "mode": 420,
+      "size": 174198,
+      "sha256": "4699e88c122f3e35e276c86076ddbab8f899c95d90c9c17a598cde365da58f4f"
+    },
+    {
+      "path": "metadata/PUBLIC_PRIVACY_AUDIT.json",
+      "kind": "file",
+      "mode": 420,
+      "size": 4456,
+      "sha256": "c25d91daca4acba5f3c45a258b63cc634c8f8990f8ee6be9b49ccbdba9b27e68"
+    },
+    {
+      "path": "metadata/PUBLIC_PRIVACY_AUDIT.md",
+      "kind": "file",
+      "mode": 420,
+      "size": 2011,
+      "sha256": "126f030ab64a1dc8a5fc9bdeaba3204da578be5ed3a25eac989ea27423045685"
+    },
+    {
+      "path": "metadata/PUBLIC_REFERENCE_AUDIT.json",
+      "kind": "file",
+      "mode": 420,
+      "size": 30211,
+      "sha256": "17b500d56f353acee5bbd8937dd0b564ba302039db2c230e9d4558d59e371625"
+    },
+    {
+      "path": "metadata/PUBLIC_REFERENCE_AUDIT.md",
+      "kind": "file",
+      "mode": 420,
+      "size": 266,
+      "sha256": "67b34fa18cbb40d28683866a90eac0a3206ca2262caf0947fb54c9a065ab0672"
+    },
+    {
+      "path": "metadata/SBOM.cdx.json",
+      "kind": "file",
+      "mode": 420,
+      "size": 53626,
+      "sha256": "bb5d755237b0b966ddc8be474f5b748fc32471ab5b30902bcc06148836823c9f"
+    },
+    {
       "path": "script/README.md",
       "kind": "file",
       "mode": 420,
@@ -5363,8 +5370,8 @@
       "path": "script/public_pr_gate.py",
       "kind": "file",
       "mode": 420,
-      "size": 2398,
-      "sha256": "c8b9a3ded1c6e49c01e05316e0132dfe7df450efebe29950071f8612141d2d66"
+      "size": 2407,
+      "sha256": "00a17328da428f683006f54b8cd0c7e10e3188a62854461f593fd52f85fd88e1"
     },
     {
       "path": "script/select_touch_panel_profile.py",
@@ -5755,8 +5762,8 @@
       "path": "script/test_development_residue_hygiene.py",
       "kind": "file",
       "mode": 493,
-      "size": 7113,
-      "sha256": "c5d8ea4af1e35c7f992ff05ec11577e129160f942ae28a4a32393e974fed2728"
+      "size": 7131,
+      "sha256": "5c0eb9ee28fc880413cbedeac615b4b1eb766a7ddfd670faa5c8b1432d0473c0"
     },
     {
       "path": "script/test_development_suite.py",
@@ -5797,8 +5804,8 @@
       "path": "script/test_docs_links.py",
       "kind": "file",
       "mode": 420,
-      "size": 3344,
-      "sha256": "0d4ed7ad3794bbe0f8199ffe18d38f315b90d3c0b5d621cbef9b39fa1475e6a1"
+      "size": 3348,
+      "sha256": "a805018cf8f6af3a547b60cc82c01ae66dcf830a6f6d8f84698da5c51bf6bf74"
     },
     {
       "path": "script/test_docs_reorg.py",
@@ -5888,8 +5895,8 @@
       "path": "script/test_hidloom_name_audit.py",
       "kind": "file",
       "mode": 420,
-      "size": 3636,
-      "sha256": "9bd1acf01f853664bd4c96ddc178533e23ae2e9d753f12b03e066ef3665665a4"
+      "size": 3753,
+      "sha256": "e3060097cafd19e2adbed317ac86b341713086d65520f26f9727de665f261a61"
     },
     {
       "path": "script/test_hidloom_outputd_tool.py",
@@ -7274,8 +7281,8 @@
       "path": "script/test_profile_release_bundle.py",
       "kind": "file",
       "mode": 493,
-      "size": 6835,
-      "sha256": "b17867f7ce1f9af2288f0be7e039085d66b51d4741591745d70c6dfbd63bdcd4"
+      "size": 7106,
+      "sha256": "4eec0b3d51d71c6e0a7244246e6b2ece4525da144261b4eeb9e6c9c282e4217f"
     },
     {
       "path": "script/test_pty_mirror_remote_suite.py",
@@ -7316,64 +7323,64 @@
       "path": "script/test_public_documentation_audit.py",
       "kind": "file",
       "mode": 420,
-      "size": 7234,
-      "sha256": "463657a7e7d6f6d6449ea1752dd470f1bafff2644b38476994ed0988fc96a13e"
+      "size": 7270,
+      "sha256": "6c75eb31f4a5603693615c769f66dc96a718c6a9cc846c2a72a9ef26e1565937"
     },
     {
       "path": "script/test_public_export.py",
       "kind": "file",
       "mode": 493,
-      "size": 38365,
-      "sha256": "69a731cc3955efd4d4f51e8248d147547e70343cc96fe2c2523f711ea68d109b"
+      "size": 38966,
+      "sha256": "0cba879900ff6fa19672ae3b730b8ab3be186109ed3aa48d7880c396f336eeb3"
     },
     {
       "path": "script/test_public_export_bundle.py",
       "kind": "file",
       "mode": 420,
-      "size": 9866,
-      "sha256": "c621cb4af6b441f539a9d2641bf0b5a9dad59c8d34d69dd1de9863946a35bc94"
+      "size": 9875,
+      "sha256": "e4387b0ffab039251d2970cd9f82243c51ab1622c08afd818a13ba70b321887e"
     },
     {
       "path": "script/test_public_privacy_audit.py",
       "kind": "file",
       "mode": 420,
-      "size": 2113,
-      "sha256": "d6caa5e748af396428ea1622401671923d296a32cfb7c44053ff084e0718efc6"
+      "size": 2122,
+      "sha256": "cd4cbc18911efee5b9eadab35aebffc755b2c92d0028e260a1fd9dc108aa565e"
     },
     {
       "path": "script/test_public_reference_audit.py",
       "kind": "file",
       "mode": 420,
-      "size": 4190,
-      "sha256": "d8fe01ed39248502af9a5cb3eccc0870aba5d50d52d8cc333ad4a26692d15f52"
+      "size": 4226,
+      "sha256": "88cc62e3be891de2d1aa8c78645bfd3ab6acf68d0e059801b328b3bb4d943c45"
     },
     {
       "path": "script/test_public_release_bundle.py",
       "kind": "file",
       "mode": 493,
-      "size": 38513,
-      "sha256": "53161f3a3e276199d8b4c355bce646acfcb0b356466b9fef2aabe54f51b89005"
+      "size": 38793,
+      "sha256": "202466185bb2a87e664ad68ba33c3ae727dfc828b98679e5114d2724148cb4d9"
     },
     {
       "path": "script/test_public_release_mapping.py",
       "kind": "file",
       "mode": 420,
-      "size": 20716,
-      "sha256": "f3ab6418ebc42d482bda6298209631cbc8751ceb538fe98119182a6cdf097318"
+      "size": 20767,
+      "sha256": "f87a47712312f07f5f4b852cd4cec9b14611ee752df236a677e081ba57763904"
     },
     {
       "path": "script/test_public_release_readiness.py",
       "kind": "file",
       "mode": 420,
-      "size": 28514,
-      "sha256": "dae67de123ee1952f07f87f779b12ce329d8e0d392a2bb973bf29ac56ca8bd63"
+      "size": 28604,
+      "sha256": "d70942767436f5e088df7721b99d1271055bac2235af95e4746bdc51d287b62f"
     },
     {
       "path": "script/test_public_repository_bootstrap.py",
       "kind": "file",
       "mode": 420,
-      "size": 10294,
-      "sha256": "6694d3285f7ae89180a8b6f9a24bef6953cfe7a3218fed880c8f5207aa9acd02"
+      "size": 10312,
+      "sha256": "04a104662dfffa4cc3307dd9fcfaeda3e015ab53815e1a3c9604669f14890a18"
     },
     {
       "path": "script/test_public_repository_create.py",
@@ -7393,15 +7400,15 @@
       "path": "script/test_public_source_archive.py",
       "kind": "file",
       "mode": 420,
-      "size": 8128,
-      "sha256": "be7edab13e5cbf7317e12942edbac82965ffb057d1b798644ac3141265f915f6"
+      "size": 8706,
+      "sha256": "f99d5fa5c550db043110c93554402884ab53b65a4f211916162e156fa2ff9a88"
     },
     {
       "path": "script/test_public_sync_branch.py",
       "kind": "file",
       "mode": 493,
-      "size": 5242,
-      "sha256": "861cb4abd174234f12dd57cbe72b2a43fd4a48520f4debc3e527416018502454"
+      "size": 5653,
+      "sha256": "de539e7b9a75f37d91cb70f67ea14263cbb7a8fd7576c39c20ccfb2395a4acda"
     },
     {
       "path": "script/test_public_usb_identity.py",
@@ -7484,8 +7491,8 @@
       "path": "script/test_repository_hygiene.py",
       "kind": "file",
       "mode": 493,
-      "size": 14027,
-      "sha256": "fbda3590b9242032366f65b17d6ae75399d7f43d4b5d7edc74c6673e8fb26858"
+      "size": 14117,
+      "sha256": "7a5dc681ef87c6333a7673c8b3ac517cca0a61602ba86cf42229e52bb46beceb"
     },
     {
       "path": "script/test_rpi_os_early_boot_control.py",
@@ -7561,8 +7568,8 @@
       "path": "script/test_rust_lockfile_policy.py",
       "kind": "file",
       "mode": 420,
-      "size": 3164,
-      "sha256": "4c65ca32c51be208ed7d024438d556ec412c3f054df761c34eae5fe3ed932624"
+      "size": 3173,
+      "sha256": "c42872aa8e9522d8577be54e6f62f6a137b141d97dff8975cb59546a8da743f6"
     },
     {
       "path": "script/test_script_directory_resolution.py",
@@ -7680,8 +7687,8 @@
       "path": "script/test_source_syntax_hygiene.py",
       "kind": "file",
       "mode": 493,
-      "size": 5131,
-      "sha256": "3216772cdaaefc029be4ab44fb8a6b505956c789e8b1da18822ea55a3dda891c"
+      "size": 5176,
+      "sha256": "e38052bfd1aada6bf3fbcf961baa5be3ec3942108235be5ef4d80e0b13e2efcd"
     },
     {
       "path": "script/test_spid_backend.py",
@@ -8030,8 +8037,8 @@
       "path": "script/test_workspace_debris_hygiene.py",
       "kind": "file",
       "mode": 420,
-      "size": 5236,
-      "sha256": "3864185dd6e756d055c712b5724647f529bb141b38281997fca7d6c99c9b764e"
+      "size": 5245,
+      "sha256": "5ff14898ceef38192545fe6b3c269a354687ee939dd4e0702cca3e8aaeb07462"
     },
     {
       "path": "script/text_send_smoke_sequence.py",
@@ -8506,8 +8513,8 @@
       "path": "tools/generate_cyclonedx_sbom.py",
       "kind": "file",
       "mode": 420,
-      "size": 4791,
-      "sha256": "0008166004a7591383836e89a0ab01563224d7be8f9c08608292f13e771c37ed"
+      "size": 4862,
+      "sha256": "c58aeb1737454b5718ef5b17a7d2520ef45685694de2b7b01e4c77e8b0b949df"
     },
     {
       "path": "tools/generate_hidloom_icons.py",
@@ -8625,8 +8632,8 @@
       "path": "tools/hidloom_name_audit.py",
       "kind": "file",
       "mode": 420,
-      "size": 3405,
-      "sha256": "b08a4047718c195b3dbb584ed67bc462230842a6a0abc87c6da62398e80eb417"
+      "size": 3414,
+      "sha256": "82faf2012c62b2ea8ba1613b66a9679e189d22b11490fa096b7a1393729e6dbd"
     },
     {
       "path": "tools/hidloom_outputd/Cargo.lock",
@@ -9024,15 +9031,15 @@
       "path": "tools/package/build_profile_release_bundle.py",
       "kind": "file",
       "mode": 493,
-      "size": 21535,
-      "sha256": "fecd3f9b91bcedd62941d8dd097118873bdb3cb20dac5baf54cec879cbf9dc6e"
+      "size": 21461,
+      "sha256": "758f47a9a11132b3f80ca565e841c9598fb04c1410891d8eb2cab4b5367ec997"
     },
     {
       "path": "tools/package/build_release_bundle.sh",
       "kind": "file",
       "mode": 493,
-      "size": 9384,
-      "sha256": "124c38651d9bd8f1816103fd45569e233d341da3405c800cafa5611ea73c35f3"
+      "size": 9438,
+      "sha256": "d75a7c807963fd28f3e2587e50ccc2155de8875a2d1f7b5406e179c1ab2acdf8"
     },
     {
       "path": "tools/package/build_touch_panel_release.sh",
@@ -9192,22 +9199,22 @@
       "path": "tools/public_asset_inventory.py",
       "kind": "file",
       "mode": 493,
-      "size": 8489,
-      "sha256": "5a6ea8e0c13c79d9552ba10c7da37104b5bead3dacd9a630021ff08059460af3"
+      "size": 8657,
+      "sha256": "a920599cd255da9eda77239d13beee181c873451e071715d225739d17966c115"
     },
     {
       "path": "tools/public_build_provenance.py",
       "kind": "file",
       "mode": 420,
-      "size": 16634,
-      "sha256": "0de08b29d3290c44b02a912bab2221e0d7143b87000842100bed11cd74f58886"
+      "size": 16649,
+      "sha256": "f0662523bded9059b5a84fa2807c5d089551d1fab1543edd27dddb01f99841ed"
     },
     {
       "path": "tools/public_build_rehearsal.sh",
       "kind": "file",
       "mode": 493,
-      "size": 5309,
-      "sha256": "000b52843ba44ee33080a328024e60864955a3214c122902ddfd0c3d68cea45d"
+      "size": 5327,
+      "sha256": "9b9867c52fd8702f4e365b03236a351526643ab4a209b7a93fb3d36055f8ef26"
     },
     {
       "path": "tools/public_community_health.py",
@@ -9220,50 +9227,50 @@
       "path": "tools/public_export.py",
       "kind": "file",
       "mode": 493,
-      "size": 41955,
-      "sha256": "e956d9116f874d1d1b8ac51d387cb56d05d91b62c651b2bd2aad1da136c76fff"
+      "size": 42285,
+      "sha256": "c0bcc1b1a1927bb1f5d38c90b5bead1c3d145009629ce7a077fdeaf11a663030"
     },
     {
       "path": "tools/public_export_manifest.py",
       "kind": "file",
       "mode": 420,
-      "size": 15336,
-      "sha256": "e1aeeb3abf28514a5197701e433806ee5e7ba8633a7f1a397d6f0045bcdd18be"
+      "size": 15619,
+      "sha256": "bf045118300d4d629ebf755cbf30178ad8c907e0469c554f45f25133f2ff64e3"
     },
     {
       "path": "tools/public_privacy_audit.py",
       "kind": "file",
       "mode": 420,
-      "size": 6825,
-      "sha256": "9cc2bd5a98f644edaa04d1791e53459e127ee964c25123569672da20a98fad77"
+      "size": 7041,
+      "sha256": "92c436d50e5b0a3286ab346f91b9f7c77cdddcce5a6bf7f42e8a10a181480d64"
     },
     {
       "path": "tools/public_reference_audit.py",
       "kind": "file",
       "mode": 420,
-      "size": 11035,
-      "sha256": "4005a7598b365a3574a277225652df314e7aefcad3265e42252969863d135d7d"
+      "size": 11186,
+      "sha256": "56f141de18bbefd8409b9386c679da209745caff92540a3fb405b4ad6656e500"
     },
     {
       "path": "tools/public_release_bundle.py",
       "kind": "file",
       "mode": 493,
-      "size": 45163,
-      "sha256": "82d53a79c53c83c355bd32772198d49bf23134cc7374a8b7a95bb6d10d20ed53"
+      "size": 45494,
+      "sha256": "5d876eb26ff0729cb1387b8d87bbd43544812483fdc4369763d524b85486bcda"
     },
     {
       "path": "tools/public_release_readiness.py",
       "kind": "file",
       "mode": 420,
-      "size": 21028,
-      "sha256": "dc7a476bceddbe70eb73cb7eecb1e00135bbfd6079406db05c1cbe633bfb0fd6"
+      "size": 20779,
+      "sha256": "2d5379408ac446c6f8e4594b773414214d7b9530be88de44bf839d9656b5e4c6"
     },
     {
       "path": "tools/public_repository_bootstrap.py",
       "kind": "file",
       "mode": 493,
-      "size": 9104,
-      "sha256": "3fea4cb4fe4bc142245395585577a8341cd2a6858b093a560292e24a4853d33b"
+      "size": 9140,
+      "sha256": "2c16999b41c0ba006b473b519694116bd7ffad60a1a8e06c98957b309282b015"
     },
     {
       "path": "tools/public_repository_create.py",
@@ -9283,22 +9290,22 @@
       "path": "tools/public_source_archive.py",
       "kind": "file",
       "mode": 420,
-      "size": 2458,
-      "sha256": "f0e3c2eb12c4dd8ec30f4ed63093fc2948ba2d9569e17f9fe0a54e27b93ee159"
+      "size": 2467,
+      "sha256": "d6809007fc362e99c225f92519fce28983ca320ecda8f525fe2792d49365ada6"
     },
     {
       "path": "tools/public_sync_branch.py",
       "kind": "file",
       "mode": 493,
-      "size": 8242,
-      "sha256": "8ba225b88fcd06ccc4d2329639e3b3c6fbdc67b62eec47808f0174d1c206d81a"
+      "size": 8269,
+      "sha256": "1f05dfab7254409341d02211b647f56a7444cd4c8c19b718b52edc2061fba679"
     },
     {
       "path": "tools/public_sync_plan.py",
       "kind": "file",
       "mode": 420,
-      "size": 3176,
-      "sha256": "63229ca4357e72b024fa3683b11e5a04af6be36af9c9e522dd3b917f200fed7b"
+      "size": 3172,
+      "sha256": "30990a7b7abdf1d1437dfd578c29ef5a938f7d3e3603f79707e8b848ee305e24"
     },
     {
       "path": "tools/public_usb_identity.py",
@@ -9325,8 +9332,8 @@
       "path": "tools/repository_hygiene.py",
       "kind": "file",
       "mode": 493,
-      "size": 24245,
-      "sha256": "f204e458db930893ccae9036d0420346426206bcee3e570eee2f3dd6b69d9b29"
+      "size": 24254,
+      "sha256": "7c4b472f63a22731a6cabf18e9fbce587950510665ce43a22d0ca80a6a237acb"
     },
     {
       "path": "tools/rpi_os_early_boot_control.py",
@@ -9451,8 +9458,8 @@
       "path": "tools/workspace_debris_hygiene.py",
       "kind": "file",
       "mode": 420,
-      "size": 8489,
-      "sha256": "056561543f9f5835ab718185e4076d53beec2ad42cff7be1bc485041d32c7cd8"
+      "size": 8507,
+      "sha256": "8cec8d03a3efd5fe829c46c1203bb373568e3a146e2c31085ab102854791a300"
     },
     {
       "path": "vialrgb_effects.py",

@@ -2,9 +2,9 @@
   "schema": "hidloom.public-documentation-audit.v2",
   "ready": true,
   "summary": {
-    "files_scanned": 281,
-    "public_docs": 228,
-    "reachable_public_docs": 228,
+    "files_scanned": 282,
+    "public_docs": 229,
+    "reachable_public_docs": 229,
     "omitted_private_links": 124,
     "removed_private_navigation_lines": 85,
     "broken_links": 0,

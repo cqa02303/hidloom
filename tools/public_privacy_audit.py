@@ -32,8 +32,8 @@ PRIVATE_DEVICE_HOST_RE = re.compile(r"\b" + "cqa02303v5" + r"-(?:00|01|02|40)\b"
 ALLOWED_EMAIL_DOMAINS = {"github.com", "example.invalid", "example.local"}
 SENSITIVE_PNG_CHUNKS = {b"eXIf", b"tEXt", b"zTXt", b"iTXt"}
 PRIVATE_KEY_FIXTURE_PATHS = {
-    "PUBLIC_EXPORT_REPORT.json",
-    "PUBLIC_EXPORT_REPORT.md",
+    "metadata/PUBLIC_EXPORT_REPORT.json",
+    "metadata/PUBLIC_EXPORT_REPORT.md",
     "config/public-export-deny-patterns.json",
     "script/test_public_privacy_audit.py",
 }
@@ -63,7 +63,9 @@ def audit(root: Path) -> dict[str, Any]:
     media = []
     for path in sorted(item for item in root.rglob("*") if item.is_file()):
         relative = path.relative_to(root).as_posix()
-        if ".git" in path.relative_to(root).parts or relative.startswith("PUBLIC_PRIVACY_AUDIT."):
+        if ".git" in path.relative_to(root).parts or relative in {
+            "metadata/PUBLIC_PRIVACY_AUDIT.json", "metadata/PUBLIC_PRIVACY_AUDIT.md"
+        }:
             continue
         data = path.read_bytes()
         lower_name = path.name.lower()
@@ -168,8 +170,10 @@ def main() -> None:
     args = parser.parse_args()
     root = args.root.resolve()
     payload = audit(root)
-    json_path = args.json or root / "PUBLIC_PRIVACY_AUDIT.json"
-    markdown_path = args.markdown or root / "PUBLIC_PRIVACY_AUDIT.md"
+    json_path = args.json or root / "metadata/PUBLIC_PRIVACY_AUDIT.json"
+    markdown_path = args.markdown or root / "metadata/PUBLIC_PRIVACY_AUDIT.md"
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    markdown_path.parent.mkdir(parents=True, exist_ok=True)
     json_path.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",

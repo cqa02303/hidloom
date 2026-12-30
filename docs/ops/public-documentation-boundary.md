@@ -27,9 +27,9 @@ timelessな名前へ整理し、一時的な引継ぎや証跡はprivate workspa
 除外対象は`config/public-export.json.exclude_globs`を正とします。schema v2ではGit indexの全pathが
 public source、同fieldで明示したprivate-only、既定generated outputのいずれかに分類され、どれにも
 一致しないpathはexport前に停止します。公開文書から除外対象への相対linkは、
-labelを保持しない汎用の`private workspace reference`表記へ変換し、`PUBLIC_DOCUMENTATION_AUDIT.json`へ記録します。
+labelを保持しない汎用の`private workspace reference`表記へ変換し、`metadata/PUBLIC_DOCUMENTATION_AUDIT.json`へ記録します。
 private linkだけで構成されるlist/table行はpublic indexから削除します。
-JSONと`PUBLIC_DOCUMENTATION_AUDIT.md`の両方に変換・削除の明細を残します。
+JSONと`metadata/PUBLIC_DOCUMENTATION_AUDIT.md`の両方に変換・削除の明細を残します。
 明細は公開source側のpathとlineだけを記録し、除外先のprivate path名や原文は再公開しません。
 除外対象ではない未知のtargetや、公開対象なのに欠落したtargetはblockerです。
 `private_documentation_path` scannerと`script/test_public_documentation_audit.py`は、同型文書が
@@ -37,7 +37,7 @@ JSONと`PUBLIC_DOCUMENTATION_AUDIT.md`の両方に変換・削除の明細を残
 
 公開root `README.md`からMarkdown linkを辿り、全`docs/**/*.md`へ到達できることも同じ監査で確認します。
 directory linkは配下`README.md`へ解決し、code fence内の例示linkはnavigationとして扱いません。
-`PUBLIC_DOCUMENTATION_AUDIT.json`は実treeから再計算した文書数、到達数、孤立pathを記録し、
+`metadata/PUBLIC_DOCUMENTATION_AUDIT.json`は実treeから再計算した文書数、到達数、孤立pathを記録し、
 release readinessはmanifest hashだけでなくこのsemantic inventoryも再検証します。
 
 ## 確認
@@ -53,4 +53,4 @@ python3 /tmp/hidloom-public-export/tools/public_release_readiness.py \
 この公開可能確認はclean HEADから実行します。編集中に`--draft --allow-dirty-source`で生成できるtreeは
 文書変換の局所確認専用で、release readinessには合格しません。
 
-`PUBLIC_DOCUMENTATION_AUDIT.json.summary.broken_links`と`orphaned_documents`がともに`0`でなければ公開しません。
+`metadata/PUBLIC_DOCUMENTATION_AUDIT.json.summary.broken_links`と`orphaned_documents`がともに`0`でなければ公開しません。

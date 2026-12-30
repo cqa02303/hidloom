@@ -16,7 +16,7 @@
   ],
   "excluded_scan_paths": [
     "config/publication-policy.json",
-    "PUBLIC_REFERENCE_AUDIT.json",
-    "PUBLIC_REFERENCE_AUDIT.md"
+    "metadata/PUBLIC_REFERENCE_AUDIT.json",
+    "metadata/PUBLIC_REFERENCE_AUDIT.md"
   ]
 }

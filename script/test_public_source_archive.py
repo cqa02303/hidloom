@@ -85,7 +85,8 @@ def main() -> None:
                 "unclassified_paths": 0,
             },
         }
-        report_path = source / "PUBLIC_EXPORT_REPORT.json"
+        report_path = source / "metadata/PUBLIC_EXPORT_REPORT.json"
+        report_path.parent.mkdir()
         report_path.write_text(
             json.dumps(report, indent=2) + "\n", encoding="utf-8"
         )
@@ -93,7 +94,7 @@ def main() -> None:
         listed = [
             ".github/dependabot.yml",
             "bin/hidloom-check",
-            "PUBLIC_EXPORT_REPORT.json",
+            "metadata/PUBLIC_EXPORT_REPORT.json",
             "README.link",
             "README.md",
         ]
@@ -109,7 +110,7 @@ def main() -> None:
                 for relative in listed
             ],
         }
-        (source / "PUBLIC_EXPORT_MANIFEST.json").write_text(
+        (source / "metadata/PUBLIC_EXPORT_MANIFEST.json").write_text(
             json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
         )
         (source / "unlisted.tmp").write_text("exclude\n", encoding="utf-8")
@@ -142,7 +143,7 @@ def main() -> None:
 
         members = run(["tar", "--zstd", "-tf", str(archives[0])]).stdout.splitlines()
         assert "hidloom-public/.github/dependabot.yml" in members
-        assert "hidloom-public/PUBLIC_EXPORT_MANIFEST.json" in members
+        assert "hidloom-public/metadata/PUBLIC_EXPORT_MANIFEST.json" in members
         assert not any("unlisted.tmp" in member for member in members)
         uncompressed_tar = workspace / "one.tar"
         run(["zstd", "-d", "-f", str(archives[0]), "-o", str(uncompressed_tar)])
@@ -172,11 +173,21 @@ def main() -> None:
         assert (root / "README.link").is_symlink()
         assert os.readlink(root / "README.link") == "README.md"
 
+        # A relocated manifest must not redirect the verifier outside the checkout.
+        redirected = workspace / "redirected"
+        redirected.mkdir()
+        (redirected / "metadata").symlink_to(source / "metadata", target_is_directory=True)
+        rejected = run(
+            ["python3", str(ROOT / "tools/public_export_manifest.py"), "verify", str(redirected)],
+            check=False,
+        )
+        assert rejected.returncode != 0 and "stored directly" in rejected.stderr
+
         readme_record = next(
             item for item in manifest["files"] if item["path"] == "README.md"
         )
         readme_record["mode"] = 0o666
-        (source / "PUBLIC_EXPORT_MANIFEST.json").write_text(
+        (source / "metadata/PUBLIC_EXPORT_MANIFEST.json").write_text(
             json.dumps(manifest, indent=2) + "\n",
             encoding="utf-8",
             newline="\n",
@@ -193,7 +204,7 @@ def main() -> None:
         assert bad_mode.returncode != 0
         assert "mode:README.md" in bad_mode.stderr
         readme_record["mode"] = 0o644
-        (source / "PUBLIC_EXPORT_MANIFEST.json").write_text(
+        (source / "metadata/PUBLIC_EXPORT_MANIFEST.json").write_text(
             json.dumps(manifest, indent=2) + "\n",
             encoding="utf-8",
             newline="\n",

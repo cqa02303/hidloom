@@ -103,13 +103,13 @@ def replace_worktree(worktree: Path, export_root: Path) -> None:
 
 
 def manifest_sha(root: Path) -> str:
-    return hashlib.sha256((root / "PUBLIC_EXPORT_MANIFEST.json").read_bytes()).hexdigest()
+    return hashlib.sha256((root / "metadata/PUBLIC_EXPORT_MANIFEST.json").read_bytes()).hexdigest()
 
 
 def verify_committed_tree(worktree: Path) -> int:
-    manifest = json.loads((worktree / "PUBLIC_EXPORT_MANIFEST.json").read_text(encoding="utf-8"))
+    manifest = json.loads((worktree / "metadata/PUBLIC_EXPORT_MANIFEST.json").read_text(encoding="utf-8"))
     expected = {str(item["path"]) for item in manifest["files"]}
-    expected.add("PUBLIC_EXPORT_MANIFEST.json")
+    expected.add("metadata/PUBLIC_EXPORT_MANIFEST.json")
     committed = {
         line
         for line in run(["git", "ls-tree", "-r", "--name-only", "HEAD"], cwd=worktree).stdout.splitlines()

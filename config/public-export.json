@@ -58,18 +58,18 @@
     "vil_layout.py"
   ],
   "generated_output_files": [
-    "PUBLIC_ASSET_PROVENANCE.json",
-    "PUBLIC_ASSET_PROVENANCE.md",
-    "PUBLIC_DOCUMENTATION_AUDIT.json",
-    "PUBLIC_DOCUMENTATION_AUDIT.md",
-    "PUBLIC_EXPORT_MANIFEST.json",
-    "PUBLIC_EXPORT_REPORT.json",
-    "PUBLIC_EXPORT_REPORT.md",
-    "PUBLIC_PRIVACY_AUDIT.json",
-    "PUBLIC_PRIVACY_AUDIT.md",
-    "PUBLIC_REFERENCE_AUDIT.json",
-    "PUBLIC_REFERENCE_AUDIT.md",
-    "SBOM.cdx.json"
+    "metadata/PUBLIC_ASSET_PROVENANCE.json",
+    "metadata/PUBLIC_ASSET_PROVENANCE.md",
+    "metadata/PUBLIC_DOCUMENTATION_AUDIT.json",
+    "metadata/PUBLIC_DOCUMENTATION_AUDIT.md",
+    "metadata/PUBLIC_EXPORT_MANIFEST.json",
+    "metadata/PUBLIC_EXPORT_REPORT.json",
+    "metadata/PUBLIC_EXPORT_REPORT.md",
+    "metadata/PUBLIC_PRIVACY_AUDIT.json",
+    "metadata/PUBLIC_PRIVACY_AUDIT.md",
+    "metadata/PUBLIC_REFERENCE_AUDIT.json",
+    "metadata/PUBLIC_REFERENCE_AUDIT.md",
+    "metadata/SBOM.cdx.json"
   ],
   "exclude_globs": [
     ".codex/config.toml",

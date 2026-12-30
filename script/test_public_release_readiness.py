@@ -24,7 +24,7 @@ def write_export_json(export: Path, relative: str, payload: dict[str, object]) -
 
 def write_export_content(export: Path, relative: str, content: bytes) -> None:
     (export / relative).write_bytes(content)
-    manifest_path = export / "PUBLIC_EXPORT_MANIFEST.json"
+    manifest_path = export / "metadata/PUBLIC_EXPORT_MANIFEST.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     entry = next(item for item in manifest["files"] if item["path"] == relative)
     entry["size"] = len(content)
@@ -109,13 +109,13 @@ def main() -> None:
             "bootlin-toolchain-compliance-not-bundled",
             "buildroot-source-not-bundled",
         ]
-        documentation_path = export / "PUBLIC_DOCUMENTATION_AUDIT.json"
+        documentation_path = export / "metadata/PUBLIC_DOCUMENTATION_AUDIT.json"
         original_documentation = documentation_path.read_bytes()
         documentation = json.loads(original_documentation)
         documentation["summary"]["reachable_public_docs"] -= 1
         documentation["summary"]["orphaned_documents"] = 1
         documentation["orphaned_documents"] = [{"path": "docs/not-present.md"}]
-        write_export_json(export, "PUBLIC_DOCUMENTATION_AUDIT.json", documentation)
+        write_export_json(export, "metadata/PUBLIC_DOCUMENTATION_AUDIT.json", documentation)
         documentation_tamper = subprocess.run(
             [
                 "python3",
@@ -139,7 +139,7 @@ def main() -> None:
         ]
         assert documentation_tamper_payload["checks"]["manifest_integrity"] is True
         write_export_content(
-            export, "PUBLIC_DOCUMENTATION_AUDIT.json", original_documentation
+            export, "metadata/PUBLIC_DOCUMENTATION_AUDIT.json", original_documentation
         )
         javascript_path = export / "daemon/http/static/matrix_tester.js"
         original_javascript = javascript_path.read_bytes()
@@ -356,8 +356,8 @@ def main() -> None:
             "compliance-bundle-verification-failed"
         ]
 
-        report_path = export / "PUBLIC_EXPORT_REPORT.json"
-        manifest_path = export / "PUBLIC_EXPORT_MANIFEST.json"
+        report_path = export / "metadata/PUBLIC_EXPORT_REPORT.json"
+        manifest_path = export / "metadata/PUBLIC_EXPORT_MANIFEST.json"
         original_report_text = report_path.read_text(encoding="utf-8")
         original_manifest_text = manifest_path.read_text(encoding="utf-8")
         invalid_selection_report = json.loads(original_report_text)
@@ -365,7 +365,7 @@ def main() -> None:
         invalid_selection_report["source_selection"]["unclassified_paths"] = 1
         write_export_json(
             export,
-            "PUBLIC_EXPORT_REPORT.json",
+            "metadata/PUBLIC_EXPORT_REPORT.json",
             invalid_selection_report,
         )
         invalid_selection = subprocess.run(
@@ -398,7 +398,7 @@ def main() -> None:
         assert "source-selection:unclassified-paths" in invalid_materialize.stderr
         write_export_content(
             export,
-            "PUBLIC_EXPORT_REPORT.json",
+            "metadata/PUBLIC_EXPORT_REPORT.json",
             original_report_text.encode(),
         )
         dirty_report = json.loads(original_report_text)
@@ -412,7 +412,7 @@ def main() -> None:
         report_entry = next(
             item
             for item in dirty_manifest["files"]
-            if item["path"] == "PUBLIC_EXPORT_REPORT.json"
+            if item["path"] == "metadata/PUBLIC_EXPORT_REPORT.json"
         )
         report_entry["size"] = len(report_content)
         report_entry["sha256"] = hashlib.sha256(report_content).hexdigest()
@@ -474,7 +474,7 @@ def main() -> None:
         invalid_entry = next(
             item
             for item in invalid_manifest["files"]
-            if item["path"] == "PUBLIC_EXPORT_REPORT.json"
+            if item["path"] == "metadata/PUBLIC_EXPORT_REPORT.json"
         )
         invalid_entry["size"] = len(invalid_content)
         invalid_entry["sha256"] = hashlib.sha256(invalid_content).hexdigest()

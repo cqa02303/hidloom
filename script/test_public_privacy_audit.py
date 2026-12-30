@@ -48,7 +48,7 @@ def main() -> None:
             text=True,
         )
         assert blocked.returncode == 2
-        report = json.loads((root / "PUBLIC_PRIVACY_AUDIT.json").read_text(encoding="utf-8"))
+        report = json.loads((root / "metadata/PUBLIC_PRIVACY_AUDIT.json").read_text(encoding="utf-8"))
         kinds = {item["kind"] for item in report["findings"]}
         assert {
             "suspicious_file",

@@ -46,7 +46,7 @@ def main() -> None:
         outside_source(source, args.report.resolve())
 
     paths = validate_export_manifest(source)
-    report = load_json(source / "PUBLIC_EXPORT_REPORT.json")
+    report = load_json(source / "metadata/PUBLIC_EXPORT_REPORT.json")
     source_provenance = report["source_provenance"]
     archive.parent.mkdir(parents=True, exist_ok=True)
     deterministic_tar(source, archive, args.root_name, paths, export_manifest_modes(source))

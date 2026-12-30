@@ -79,7 +79,7 @@ def main() -> None:
     missing: list[str] = []
 
     for path in sorted(_repo_markdown_files()):
-        if path.name.startswith("PUBLIC_EXPORT_REPORT."):
+        if path == ROOT / "metadata/PUBLIC_EXPORT_REPORT.md":
             continue
         text = path.read_text(encoding="utf-8")
         for match in LINK_RE.finditer(text):

@@ -1,8 +1,11 @@
 # Public Source Rebuild Runbook
 
-監査済みclean exportまたは将来のpublic cloneだけから、Raspberry Pi OS向けsplit Debian packageと
+監査済みのソース一式または公開リポジトリのクローンから、Raspberry Pi OS向けsplit Debian packageと
 offline Buildroot M6 imageを再生成する手順です。時間のかかる処理はx86_64 Linux build hostで行い、
 Raspberry Pi実機ではbuildしません。
+
+公開版の監査報告、部品表、ハッシュ一覧は `metadata/` にあります。旧版を再ビルドする場合は
+同じリビジョンに含まれるツールを使ってください。生成物の配置と検証手順が一組になっています。
 
 ## Host requirements
 
@@ -22,7 +25,7 @@ origin、HEAD、tracked差分を検証します。異なるrevisionを暗黙にc
 
 ## Public source integrity
 
-clean exportには`PUBLIC_EXPORT_REPORT.json`と`PUBLIC_EXPORT_MANIFEST.json`が含まれます。
+clean exportには`metadata/PUBLIC_EXPORT_REPORT.json`と`metadata/PUBLIC_EXPORT_MANIFEST.json`が含まれます。
 両方の`source_provenance`が一致し、`mode=clean-head`、`publishable=true`であることを含めて、
 artifact build前にreadiness、file hash、modeを確認します。dirty sourceから明示生成したdraftはbuildへ使えません。
 
@@ -34,7 +37,7 @@ python3 tools/public_release_readiness.py . --channel source-public
 channelだけのgateです。三段階の昇格条件は[release channel policy](release-channel-policy.md)を参照します。
 
 public repositoryへcommitした後も、package versionはpublic側commitではなく
-`PUBLIC_EXPORT_REPORT.json.source_provenance.base_commit`へ結び付けます。この値はreadinessがclean HEADと
+`metadata/PUBLIC_EXPORT_REPORT.json.source_provenance.base_commit`へ結び付けます。この値はreadinessがclean HEADと
 検証した場合だけ採用します。`tools/public_export_manifest.py`はmanifest掲載fileのsize/SHA-256/modeと
 report/manifest provenanceを検証し、package source treeへそのfileだけを展開します。
 public clone内に残った過去のbuild outputや未掲載fileはpackageへ入りません。

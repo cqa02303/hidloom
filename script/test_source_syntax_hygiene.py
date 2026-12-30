@@ -79,7 +79,7 @@ def main() -> None:
 
     with tempfile.TemporaryDirectory() as temporary:
         exported = Path(temporary) / "public"
-        exported.mkdir()
+        (exported / "metadata").mkdir(parents=True)
         write(exported / "valid.py", b"value = 1\n")
         write(exported / "valid.js", b"const value = 1;\n")
         manifest = {
@@ -101,11 +101,11 @@ def main() -> None:
                 },
             ],
         }
-        (exported / "PUBLIC_EXPORT_MANIFEST.json").write_text(
+        (exported / "metadata/PUBLIC_EXPORT_MANIFEST.json").write_text(
             json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
         )
         raw = run(exported, check=True)
-        assert "3 files from PUBLIC_EXPORT_MANIFEST.json" in raw.stdout
+        assert "3 files from metadata/PUBLIC_EXPORT_MANIFEST.json" in raw.stdout
         no_parser_environment = os.environ.copy()
         no_parser_environment["PATH"] = ""
         no_parser = run(exported, check=False, environment=no_parser_environment)

@@ -22,18 +22,18 @@ EXPORT_CONTRACT_SCHEMA = "hidloom.public-export.v2"
 DOCUMENTATION_AUDIT_SCHEMA = "hidloom.public-documentation-audit.v2"
 CANONICAL_GENERATED_OUTPUT_FILES = frozenset(
     {
-        "PUBLIC_ASSET_PROVENANCE.json",
-        "PUBLIC_ASSET_PROVENANCE.md",
-        "PUBLIC_DOCUMENTATION_AUDIT.json",
-        "PUBLIC_DOCUMENTATION_AUDIT.md",
-        "PUBLIC_EXPORT_MANIFEST.json",
-        "PUBLIC_EXPORT_REPORT.json",
-        "PUBLIC_EXPORT_REPORT.md",
-        "PUBLIC_PRIVACY_AUDIT.json",
-        "PUBLIC_PRIVACY_AUDIT.md",
-        "PUBLIC_REFERENCE_AUDIT.json",
-        "PUBLIC_REFERENCE_AUDIT.md",
-        "SBOM.cdx.json",
+        "metadata/PUBLIC_ASSET_PROVENANCE.json",
+        "metadata/PUBLIC_ASSET_PROVENANCE.md",
+        "metadata/PUBLIC_DOCUMENTATION_AUDIT.json",
+        "metadata/PUBLIC_DOCUMENTATION_AUDIT.md",
+        "metadata/PUBLIC_EXPORT_MANIFEST.json",
+        "metadata/PUBLIC_EXPORT_REPORT.json",
+        "metadata/PUBLIC_EXPORT_REPORT.md",
+        "metadata/PUBLIC_PRIVACY_AUDIT.json",
+        "metadata/PUBLIC_PRIVACY_AUDIT.md",
+        "metadata/PUBLIC_REFERENCE_AUDIT.json",
+        "metadata/PUBLIC_REFERENCE_AUDIT.md",
+        "metadata/SBOM.cdx.json",
     }
 )
 MARKDOWN_LINK_RE = re.compile(
@@ -368,7 +368,7 @@ def validate_export_tree(
 ) -> list[str]:
     generated = set(manifest["generated_output_files"])
     if not include_manifest:
-        generated.discard("PUBLIC_EXPORT_MANIFEST.json")
+        generated.discard("metadata/PUBLIC_EXPORT_MANIFEST.json")
     expected = set(selected_paths) | generated
     actual = {
         path.relative_to(destination).as_posix()
@@ -593,7 +593,7 @@ def validate_public_documentation_audit(
             issues.append("ready-mismatch")
     if root is not None:
         resolved_root = root.resolve()
-        manifest_path = resolved_root / "PUBLIC_EXPORT_MANIFEST.json"
+        manifest_path = resolved_root / "metadata/PUBLIC_EXPORT_MANIFEST.json"
         try:
             manifest = load_json(manifest_path)
         except (OSError, json.JSONDecodeError):
@@ -745,7 +745,8 @@ def sanitize_public_documentation(
         "broken_links": broken,
         "orphaned_documents": orphaned,
     }
-    (destination / "PUBLIC_DOCUMENTATION_AUDIT.json").write_text(
+    (destination / "metadata").mkdir(exist_ok=True)
+    (destination / "metadata/PUBLIC_DOCUMENTATION_AUDIT.json").write_text(
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
         newline="\n",
@@ -793,7 +794,7 @@ def sanitize_public_documentation(
         )
     else:
         lines.append("- None")
-    (destination / "PUBLIC_DOCUMENTATION_AUDIT.md").write_text(
+    (destination / "metadata/PUBLIC_DOCUMENTATION_AUDIT.md").write_text(
         "\n".join(lines) + "\n", encoding="utf-8", newline="\n"
     )
     findings = [
@@ -913,7 +914,8 @@ def write_report(
         "finding_summary": summary,
         "findings": [finding.__dict__ for finding in findings],
     }
-    (destination / "PUBLIC_EXPORT_REPORT.json").write_text(
+    (destination / "metadata").mkdir(exist_ok=True)
+    (destination / "metadata/PUBLIC_EXPORT_REPORT.json").write_text(
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
         newline="\n",
@@ -946,7 +948,7 @@ def write_report(
             )
     else:
         lines.append("- None")
-    (destination / "PUBLIC_EXPORT_REPORT.md").write_text(
+    (destination / "metadata/PUBLIC_EXPORT_REPORT.md").write_text(
         "\n".join(lines) + "\n", encoding="utf-8", newline="\n"
     )
 
@@ -959,7 +961,7 @@ def write_file_manifest(
     entries = []
     for path in sorted(item for item in destination.rglob("*") if item.is_file() or item.is_symlink()):
         relative = path.relative_to(destination).as_posix()
-        if relative == "PUBLIC_EXPORT_MANIFEST.json":
+        if relative == "metadata/PUBLIC_EXPORT_MANIFEST.json":
             continue
         if path.is_symlink():
             content = os.readlink(path).encode()
@@ -987,7 +989,8 @@ def write_file_manifest(
         "source_provenance": provenance,
         "files": entries,
     }
-    manifest_path = destination / "PUBLIC_EXPORT_MANIFEST.json"
+    manifest_path = destination / "metadata/PUBLIC_EXPORT_MANIFEST.json"
+    manifest_path.parent.mkdir(exist_ok=True)
     manifest_path.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
