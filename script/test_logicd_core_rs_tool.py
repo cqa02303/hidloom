@@ -106,6 +106,21 @@ def wait_for_json(path: Path) -> dict:
     raise AssertionError(f"json did not become readable: {path} last_error={last_error}")
 
 
+def wait_for_status(path: Path, predicate, label: str) -> dict:
+    deadline = time.monotonic() + ASYNC_IO_TIMEOUT_SECONDS
+    last_payload: dict = {}
+    while time.monotonic() < deadline:
+        try:
+            last_payload = json.loads(path.read_text(encoding="utf-8"))
+        except (FileNotFoundError, json.JSONDecodeError):
+            time.sleep(0.01)
+            continue
+        if predicate(last_payload):
+            return last_payload
+        time.sleep(0.01)
+    raise AssertionError(f"status did not reach {label}: {last_payload}")
+
+
 def wait_for_socket(path: Path) -> None:
     deadline = time.monotonic() + ASYNC_IO_TIMEOUT_SECONDS
     last_error: Exception | None = None
@@ -164,6 +179,10 @@ def flat_keymap(layers: list[dict[str, str]]) -> dict:
 
 def report_hex(report: bytes) -> str:
     return report.hex()
+
+
+def matrix_snapshot_packet(keys: list[tuple[int, int]]) -> bytes:
+    return b"\xffSYN" + b"".join(bytes((0xFF, row, col, 0)) for row, col in keys) + b"\xffEND"
 
 
 def test_basic_press_release_matches_python_hid_state() -> None:
@@ -470,6 +489,269 @@ def test_shadow_serve_updates_status_without_broker_output() -> None:
         assert payload["state"]["pressed_matrix"] == 0
 
 
+def test_matrix_snapshot_reconciles_reconnected_client_state() -> None:
+    with tempfile.TemporaryDirectory() as tmpdir:
+        tmp = Path(tmpdir)
+        matrix_socket = tmp / "matrix_events_shadow.sock"
+        ctrl_socket = tmp / "logicd_core_ctrl.sock"
+        status_path = tmp / "logicd-core-status.json"
+        env = core_env(tmp, flat_keymap([{"0,0": "KC_A", "0,1": "KC_B", "0,2": "KC_C"}]))
+        env.update(
+            {
+                "LOGICD_CORE_MATRIX_SOCKET": str(matrix_socket),
+                "LOGICD_CORE_CTRL_SOCKET": str(ctrl_socket),
+                "LOGICD_CORE_STATUS_PATH": str(status_path),
+                "LOGICD_CORE_HID_REPORT_SOCKET": str(tmp / "missing-broker.sock"),
+                "LOGICD_CORE_OUTPUT_ENABLED": "0",
+            }
+        )
+        proc = subprocess.Popen(
+            [str(BIN), "--serve", "--packets", "4"],
+            env=env,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+        try:
+            wait_for_socket(matrix_socket)
+            old = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+            old.connect(str(matrix_socket))
+            old.sendall(b"P00\n")
+            old.close()
+
+            replacement = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+            replacement.connect(str(matrix_socket))
+            replacement.sendall(
+                matrix_snapshot_packet([(0, 1)])
+                + matrix_snapshot_packet([(0, 1)])
+                + b"P02\n"
+            )
+            replacement.close()
+            stdout, stderr = proc.communicate(timeout=3.0)
+        finally:
+            if proc.poll() is None:
+                proc.terminate()
+                stdout, stderr = proc.communicate(timeout=1.0)
+
+        assert proc.returncode == 0
+        assert stdout == ""
+        assert stderr == ""
+        payload = json.loads(status_path.read_text(encoding="utf-8"))
+        assert payload["state"]["pressed_matrix"] == 2
+        assert payload["state"]["pressed_keys"] == 2
+        assert payload["counters"]["matrix_snapshots"] == 2
+        assert payload["counters"]["matrix_events"] == 2
+        # P(A), one atomic replacement report for B, then P(C); duplicate
+        # snapshots add no report and the replacement emits no all-up report.
+        assert payload["counters"]["report_previews"] == 3
+
+
+def test_empty_snapshot_after_no_press_disconnect_is_idempotent() -> None:
+    with tempfile.TemporaryDirectory() as tmpdir:
+        tmp = Path(tmpdir)
+        matrix_socket = tmp / "matrix_events_shadow.sock"
+        ctrl_socket = tmp / "logicd_core_ctrl.sock"
+        status_path = tmp / "logicd-core-status.json"
+        broker_path = tmp / "usbd_hid_reports.sock"
+        env = core_env(tmp, flat_keymap([{"0,0": "KC_A"}]))
+        env.update(
+            {
+                "LOGICD_CORE_MATRIX_SOCKET": str(matrix_socket),
+                "LOGICD_CORE_CTRL_SOCKET": str(ctrl_socket),
+                "LOGICD_CORE_STATUS_PATH": str(status_path),
+                "LOGICD_CORE_HID_REPORT_SOCKET": str(broker_path),
+                "LOGICD_CORE_OUTPUT_ENABLED": "1",
+            }
+        )
+        broker = socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM)
+        broker.settimeout(0.1)
+        broker.bind(str(broker_path))
+        proc = subprocess.Popen(
+            [str(BIN), "--serve"],
+            env=env,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+        try:
+            wait_for_socket(matrix_socket)
+            old = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+            old.connect(str(matrix_socket))
+            old.close()
+            replacement = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+            replacement.connect(str(matrix_socket))
+            replacement.sendall(matrix_snapshot_packet([]))
+            replacement.close()
+
+            payload = wait_for_status(
+                status_path,
+                lambda value: value.get("counters", {}).get("matrix_snapshots") == 1,
+                "one empty reconnect snapshot",
+            )
+            assert payload["state"]["pressed_matrix"] == 0
+            owner = ctrl_request(ctrl_socket, {"t": "owner_state"})
+            assert owner["pressed"] == 0
+            assert owner["idle"] is True
+            try:
+                unexpected = broker.recv(256)
+            except socket.timeout:
+                pass
+            else:
+                raise AssertionError(f"empty snapshot emitted an output report: {unexpected.hex()}")
+        finally:
+            if proc.poll() is None:
+                proc.terminate()
+            stdout, stderr = proc.communicate(timeout=3.0)
+            broker.close()
+        assert stdout == ""
+        assert proc.returncode in (0, -15)
+        assert stderr == ""
+
+
+def test_empty_reconnect_snapshot_releases_old_press_and_emits_all_up() -> None:
+    with tempfile.TemporaryDirectory() as tmpdir:
+        tmp = Path(tmpdir)
+        matrix_socket = tmp / "matrix_events_shadow.sock"
+        ctrl_socket = tmp / "logicd_core_ctrl.sock"
+        status_path = tmp / "logicd-core-status.json"
+        broker_path = tmp / "usbd_hid_reports.sock"
+        env = core_env(tmp, flat_keymap([{"0,0": "KC_A"}]))
+        env.update(
+            {
+                "LOGICD_CORE_MATRIX_SOCKET": str(matrix_socket),
+                "LOGICD_CORE_CTRL_SOCKET": str(ctrl_socket),
+                "LOGICD_CORE_STATUS_PATH": str(status_path),
+                "LOGICD_CORE_HID_REPORT_SOCKET": str(broker_path),
+                "LOGICD_CORE_OUTPUT_ENABLED": "1",
+            }
+        )
+        broker = socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM)
+        broker.settimeout(ASYNC_IO_TIMEOUT_SECONDS)
+        broker.bind(str(broker_path))
+        proc = subprocess.Popen(
+            [str(BIN), "--serve"],
+            env=env,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+        try:
+            wait_for_socket(matrix_socket)
+            old = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+            old.connect(str(matrix_socket))
+            old.sendall(b"P00\n")
+            old.close()
+            wait_for_status(
+                status_path,
+                lambda value: value.get("counters", {}).get("matrix_events") == 1,
+                "old connection press",
+            )
+            pressed_frame = broker.recv(256)
+            assert pressed_frame == encode_hid_report_request(
+                KIND_KEYBOARD,
+                bytes.fromhex("0000040000000000"),
+            )
+
+            replacement = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+            replacement.connect(str(matrix_socket))
+            replacement.sendall(matrix_snapshot_packet([]))
+            payload = wait_for_status(
+                status_path,
+                lambda value: value.get("counters", {}).get("matrix_snapshots") == 1
+                and value.get("state", {}).get("pressed_matrix") == 0,
+                "empty snapshot release",
+            )
+            assert payload["state"]["pressed_keys"] == 0
+            owner = ctrl_request(ctrl_socket, {"t": "owner_state"})
+            assert owner["pressed"] == 0
+            assert owner["idle"] is True
+            released_frame = broker.recv(256)
+            assert released_frame == encode_hid_report_request(KIND_KEYBOARD, bytes(8))
+
+            replacement.sendall(b"P00\n")
+            payload = wait_for_status(
+                status_path,
+                lambda value: value.get("counters", {}).get("matrix_events") == 2
+                and value.get("state", {}).get("pressed_matrix") == 1,
+                "press on the reconnected source",
+            )
+            assert payload["state"]["pressed_keys"] == 1
+            owner = ctrl_request(ctrl_socket, {"t": "owner_state"})
+            assert owner["pressed"] == 1
+            assert owner["idle"] is False
+            repressed_frame = broker.recv(256)
+            assert repressed_frame == encode_hid_report_request(
+                KIND_KEYBOARD,
+                bytes.fromhex("0000040000000000"),
+            )
+            replacement.close()
+        finally:
+            if proc.poll() is None:
+                proc.terminate()
+            stdout, stderr = proc.communicate(timeout=3.0)
+            broker.close()
+        assert stdout == ""
+        assert proc.returncode in (0, -15)
+        assert stderr == ""
+
+
+def test_older_matrix_eof_does_not_clear_new_connection_state() -> None:
+    with tempfile.TemporaryDirectory() as tmpdir:
+        tmp = Path(tmpdir)
+        matrix_socket = tmp / "matrix_events_shadow.sock"
+        ctrl_socket = tmp / "logicd_core_ctrl.sock"
+        status_path = tmp / "logicd-core-status.json"
+        env = core_env(tmp, flat_keymap([{"0,0": "KC_A", "0,1": "KC_B"}]))
+        env.update(
+            {
+                "LOGICD_CORE_MATRIX_SOCKET": str(matrix_socket),
+                "LOGICD_CORE_CTRL_SOCKET": str(ctrl_socket),
+                "LOGICD_CORE_STATUS_PATH": str(status_path),
+                "LOGICD_CORE_HID_REPORT_SOCKET": str(tmp / "missing-broker.sock"),
+                "LOGICD_CORE_OUTPUT_ENABLED": "0",
+            }
+        )
+        proc = subprocess.Popen(
+            [str(BIN), "--serve"],
+            env=env,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+        old = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        new = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        try:
+            wait_for_socket(matrix_socket)
+            old.connect(str(matrix_socket))
+            new.connect(str(matrix_socket))
+            old.sendall(b"P00\n")
+            new.sendall(b"P01\n")
+
+            deadline = time.monotonic() + ASYNC_IO_TIMEOUT_SECONDS
+            while time.monotonic() < deadline:
+                try:
+                    payload = json.loads(status_path.read_text(encoding="utf-8"))
+                except (FileNotFoundError, json.JSONDecodeError):
+                    payload = {}
+                if payload.get("counters", {}).get("matrix_events") == 2:
+                    break
+                time.sleep(0.01)
+            else:
+                raise AssertionError("both matrix events were not processed")
+
+            old.close()
+            time.sleep(0.03)
+            owner = ctrl_request(ctrl_socket, {"t": "owner_state"})
+            assert owner["pressed"] == 2
+            assert owner["idle"] is False
+        finally:
+            old.close()
+            new.close()
+            if proc.poll() is None:
+                proc.terminate()
+            proc.communicate(timeout=3.0)
+
+
 def test_core_emits_matrix_tap_for_core_handled_keys() -> None:
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp = Path(tmpdir)
@@ -585,6 +867,84 @@ def test_ctrl_status_release_all_and_set_output() -> None:
             stdout, stderr = proc.communicate(timeout=3.0)
         assert stdout == ""
         assert proc.returncode in (0, -15)
+
+
+def test_owner_transition_discards_cached_matrix_snapshot() -> None:
+    transitions = (
+        ({"t": "release_all"},),
+        (
+            {"t": "set_matrix_delegate_all", "enabled": True},
+            {"t": "set_matrix_delegate_all", "enabled": False},
+        ),
+    )
+    for commands in transitions:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            matrix_socket = tmp / "matrix.sock"
+            ctrl_socket = tmp / "ctrl.sock"
+            status_path = tmp / "status.json"
+            broker_path = tmp / "broker.sock"
+            env = core_env(tmp, flat_keymap([{"0,0": "KC_A"}]))
+            env.update(
+                {
+                    "LOGICD_CORE_MATRIX_SOCKET": str(matrix_socket),
+                    "LOGICD_CORE_CTRL_SOCKET": str(ctrl_socket),
+                    "LOGICD_CORE_STATUS_PATH": str(status_path),
+                    "LOGICD_CORE_HID_REPORT_SOCKET": str(broker_path),
+                    "LOGICD_CORE_OUTPUT_ENABLED": "1",
+                }
+            )
+            broker = socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM)
+            broker.settimeout(ASYNC_IO_TIMEOUT_SECONDS)
+            broker.bind(str(broker_path))
+            proc = subprocess.Popen(
+                [str(BIN), "--serve"],
+                env=env,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+            )
+            try:
+                wait_for_socket(matrix_socket)
+                with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as matrix:
+                    matrix.connect(str(matrix_socket))
+                    matrix.sendall(b"P00\n" + matrix_snapshot_packet([(0, 0)]))
+                    wait_for_status(
+                        status_path,
+                        lambda value: value.get("counters", {}).get("matrix_snapshots") == 1
+                        and value.get("state", {}).get("pressed_matrix") == 1,
+                        "held key and initial snapshot",
+                    )
+                    pressed_frame = encode_hid_report_request(
+                        KIND_KEYBOARD, bytes.fromhex("0000040000000000")
+                    )
+                    assert broker.recv(256) == pressed_frame
+                    for command in commands:
+                        response = ctrl_request(ctrl_socket, command)
+                        assert response["result"] == "ok"
+                        # A later control connection reaches another loop iteration,
+                        # after the delegate has drained any pending snapshot.
+                        status = ctrl_request(ctrl_socket, {"t": "status"})
+                        assert status["state"]["pressed_matrix"] == 0, (command, status)
+                        assert status["state"]["pressed_keys"] == 0, (command, status)
+                    assert broker.recv(256) == encode_hid_report_request(KIND_KEYBOARD, bytes(8))
+                    # Suppress the old held state, but retain ordinary later edges.
+                    matrix.sendall(b"R00\nP00\n")
+                    wait_for_status(
+                        status_path,
+                        lambda value: value.get("counters", {}).get("matrix_events") == 3
+                        and value.get("state", {}).get("pressed_matrix") == 1,
+                        "new physical press after owner transition",
+                    )
+                    assert broker.recv(256) == pressed_frame
+            finally:
+                if proc.poll() is None:
+                    proc.terminate()
+                stdout, stderr = proc.communicate(timeout=3.0)
+                broker.close()
+            assert stdout == ""
+            assert proc.returncode in (0, -15)
+            assert stderr == ""
 
 
 def test_ctrl_status_burst_survives_backpressure() -> None:
@@ -1429,7 +1789,12 @@ def main() -> None:
     test_delegate_context_routes_following_key_to_companion()
     test_split_keyboard_routes_zkhk_to_main_and_grave_to_sub_keyboard()
     test_shadow_serve_updates_status_without_broker_output()
+    test_matrix_snapshot_reconciles_reconnected_client_state()
+    test_empty_snapshot_after_no_press_disconnect_is_idempotent()
+    test_empty_reconnect_snapshot_releases_old_press_and_emits_all_up()
+    test_older_matrix_eof_does_not_clear_new_connection_state()
     test_ctrl_status_release_all_and_set_output()
+    test_owner_transition_discards_cached_matrix_snapshot()
     test_ctrl_status_burst_survives_backpressure()
     test_ctrl_matrix_delegate_all_routes_keys_to_companion()
     test_ctrl_key_event_merges_with_matrix_held_key()

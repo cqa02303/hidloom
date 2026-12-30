@@ -6,7 +6,7 @@ BIN := $(BUILD_DIR)/hidloom-outputd
 
 all: $(BIN)
 
-$(BIN): src/main.rs src/readiness.rs Cargo.toml Cargo.lock
+$(BIN): ../hidloom_poll.rs src/main.rs src/readiness.rs Cargo.toml Cargo.lock
 	cargo build --release --locked
 
 install: $(BIN)

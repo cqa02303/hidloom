@@ -10,7 +10,9 @@ use std::os::unix::fs::PermissionsExt;
 use std::os::unix::net::{UnixDatagram, UnixListener, UnixStream};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
-use std::thread;
+#[path = "../../hidloom_poll.rs"]
+mod hidloom_poll;
+use hidloom_poll::WaitSet;
 use std::time::Instant;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 mod delegate;
@@ -24,6 +26,9 @@ const PAYLOAD_OFFSET: usize = 8;
 const PAYLOAD_CAPACITY: usize = 24;
 const JIS_ZENKAKU_HANKAKU_INTERNAL_MARKER: u8 = 0x5a;
 const JIS_ZENKAKU_HANKAKU_HID_USAGE: u8 = 0x35;
+const MATRIX_SNAPSHOT_START: [u8; 4] = [0xff, b'S', b'Y', b'N'];
+const MATRIX_SNAPSHOT_END: [u8; 4] = [0xff, b'E', b'N', b'D'];
+const MAX_MATRIX_SNAPSHOT_KEYS: usize = 16 * 16;
 type PressIdentity = (u64, u8, u8);
 fn is_owned_injection_id(id: &str) -> bool {
     id.starts_with("owner:")
@@ -55,6 +60,7 @@ struct StreamClient {
     read_closed: bool,
     source: Option<u64>,
     last_seen: Instant,
+    matrix_snapshot: MatrixSnapshotFrame,
 }
 
 impl StreamClient {
@@ -66,8 +72,23 @@ impl StreamClient {
             read_closed: false,
             source: None,
             last_seen: Instant::now(),
+            matrix_snapshot: MatrixSnapshotFrame::default(),
         }
     }
+}
+
+#[derive(Default)]
+struct MatrixSnapshotFrame {
+    active: bool,
+    invalid: bool,
+    pressed: Vec<(u8, u8)>,
+}
+
+enum MatrixInput {
+    Event(MatrixEvent),
+    Snapshot(Vec<(u8, u8)>),
+    Ignored,
+    Invalid(String),
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -174,6 +195,8 @@ struct EventOutcome {
 #[derive(Default)]
 struct Counters {
     matrix_events: u64,
+    matrix_snapshots: u64,
+    matrix_snapshot_skipped_actions: u64,
     ignored_duplicates: u64,
     unsupported_actions: u64,
     delegated_actions: u64,
@@ -510,6 +533,44 @@ fn parse_matrix_packet(packet: &[u8]) -> Result<MatrixEvent, String> {
     Ok(MatrixEvent { press, row, col })
 }
 
+fn parse_matrix_input(frame: &mut MatrixSnapshotFrame, packet: &[u8]) -> MatrixInput {
+    if packet == MATRIX_SNAPSHOT_START {
+        frame.active = true;
+        frame.invalid = false;
+        frame.pressed.clear();
+        return MatrixInput::Ignored;
+    }
+    if frame.active {
+        if packet == MATRIX_SNAPSHOT_END {
+            frame.active = false;
+            if frame.invalid {
+                frame.pressed.clear();
+                return MatrixInput::Invalid("invalid matrix snapshot frame".to_string());
+            }
+            return MatrixInput::Snapshot(std::mem::take(&mut frame.pressed));
+        }
+        if packet.len() == 4 && packet[0] == 0xff && packet[3] == 0 {
+            let key = (packet[1], packet[2]);
+            if packet[1] > 15
+                || packet[2] > 15
+                || frame.pressed.len() == MAX_MATRIX_SNAPSHOT_KEYS
+                || frame.pressed.contains(&key)
+            {
+                frame.invalid = true;
+            } else if !frame.invalid {
+                frame.pressed.push(key);
+            }
+        } else {
+            frame.invalid = true;
+        }
+        return MatrixInput::Ignored;
+    }
+    match parse_matrix_packet(packet) {
+        Ok(event) => MatrixInput::Event(event),
+        Err(err) => MatrixInput::Invalid(err),
+    }
+}
+
 fn hex_nibble(byte: u8) -> Option<u8> {
     match byte {
         b'0'..=b'9' => Some(byte - b'0'),
@@ -762,6 +823,21 @@ impl Core {
 
     fn resolve_action_string(&self, row: u8, col: u8) -> &str {
         let key = format!("{row},{col}");
+        if self.default_layer == 0
+            && self.momentary_layers.is_empty()
+            && self.toggled_layers.is_empty()
+            && self.oneshot_layers.is_empty()
+            && self.locked_layers.is_empty()
+            && self.conditional_rules.is_empty()
+        {
+            return self
+                .layers
+                .first()
+                .and_then(|layer| layer.get(&key))
+                .map(String::as_str)
+                .filter(|action| *action != "KC_TRNS")
+                .unwrap_or("KC_NONE");
+        }
         for layer in self.active_layers() {
             let Some(actions) = self.layers.get(layer) else {
                 continue;
@@ -1086,6 +1162,91 @@ impl Core {
                 tap_packet,
             }
         }
+    }
+
+    fn reconcile_matrix_snapshot(
+        &mut self,
+        pressed: &[(u8, u8)],
+    ) -> (Vec<RoutedReport>, Vec<(u8, u8)>) {
+        let desired: HashSet<(u8, u8)> = pressed.iter().copied().collect();
+        let before = self.hid.build();
+        let mut held: Vec<_> = self
+            .pressed_matrix
+            .iter()
+            .filter(|((source, _, _), _)| *source == 0)
+            .map(|(identity, action)| (*identity, action.clone()))
+            .collect();
+        held.sort_by_key(|(identity, _)| *identity);
+        let mut delegated_releases = Vec::new();
+
+        for (identity, action) in held {
+            let (_, row, col) = identity;
+            if desired.contains(&(row, col)) {
+                continue;
+            }
+            if matches!(action, Action::Delegated(_)) {
+                delegated_releases.push((row, col));
+                continue;
+            }
+            self.pressed_matrix.remove(&identity);
+            self.pressed_routes.remove(&identity);
+            match action {
+                Action::NoOp => {}
+                Action::Key(key) => self.hid.release(key),
+                Action::Layer(layer) => self.apply_layer_action(layer, false, identity),
+                Action::Delegated(_) => unreachable!(),
+            }
+        }
+
+        let mut skipped_actions = 0u64;
+        for &(row, col) in pressed {
+            let identity = (0, row, col);
+            if self.pressed_matrix.contains_key(&identity) {
+                continue;
+            }
+            let mut action = if self.force_delegate_all || self.delegate_active() {
+                Action::Delegated("delegate-context".to_string())
+            } else {
+                self.resolve(row, col)
+            };
+            match &action {
+                Action::NoOp => {}
+                Action::Key(key) => {
+                    if !self.oneshot_layers.is_empty() && (1..=0xdf).contains(&key.code) {
+                        self.clear_oneshot_layers();
+                    }
+                    if self.hid.press(*key) {
+                        self.pressed_routes
+                            .insert(identity, self.capture_route(*key, InjectedRoute::Normal));
+                    } else {
+                        action = Action::NoOp;
+                    }
+                }
+                Action::Layer(layer) if layer.op == LayerOp::Momentary => {
+                    self.apply_layer_action(*layer, true, identity);
+                }
+                Action::Layer(_) | Action::Delegated(_) => {
+                    skipped_actions += 1;
+                    continue;
+                }
+            }
+            self.pressed_matrix.insert(identity, action);
+        }
+
+        self.counters.matrix_snapshots += 1;
+        self.counters.matrix_snapshot_skipped_actions = self
+            .counters
+            .matrix_snapshot_skipped_actions
+            .saturating_add(skipped_actions);
+        let after = self.hid.build();
+        self.counters.rollover_drops = self.hid.rollover_drops;
+        let reports = if before != after || self.contribution_routing_enabled() {
+            self.route_report(after)
+        } else {
+            Vec::new()
+        };
+        self.counters.reports_emitted += reports.len() as u64;
+        (reports, delegated_releases)
     }
 
     fn release_all(&mut self) -> Vec<RoutedReport> {
@@ -1418,7 +1579,7 @@ fn routed(kind: u8, report: [u8; 8]) -> RoutedReport {
 }
 
 fn report_has_usage(report: &[u8; 8], usage: u8) -> bool {
-    report[2..8].iter().any(|key| *key == usage)
+    report[2..8].contains(&usage)
 }
 
 fn report_is_internal_zenkaku_hankaku(report: &[u8; 8]) -> bool {
@@ -1662,6 +1823,8 @@ fn status_payload(core: &Core, config: &Config, broker_available: bool, last_err
         },
         "counters": {
             "matrix_events": core.counters.matrix_events,
+            "matrix_snapshots": core.counters.matrix_snapshots,
+            "matrix_snapshot_skipped_actions": core.counters.matrix_snapshot_skipped_actions,
             "ignored_duplicates": core.counters.ignored_duplicates,
             "unsupported_actions": core.counters.unsupported_actions,
             "delegated_actions": core.counters.delegated_actions,
@@ -2111,12 +2274,25 @@ fn serve(mut config: Config) -> Result<(), String> {
         100,
         300000,
     )));
+    let mut wait = WaitSet::default();
+    let idle_timeout = if env::var_os("LOGICD_CORE_IDLE_POLL_MS").is_some() {
+        config.idle_poll_interval
+    } else {
+        Duration::from_millis(500)
+    };
     while !should_exit {
+        let mut status_dirty = false;
+        let before_delegate = (
+            core.counters.broker_frames_sent,
+            core.counters.delegate_errors,
+            core.delegate_pending,
+        );
         flush_broker_pending(&broker, &config, &mut core, &mut last_broker_error);
         delegate.poll(&mut core, &config, &broker, &mut last_broker_error);
         if core.guarded_deadline_due(Instant::now())
             || (core.guarded_tap.is_some() && !owner_protocol::output_ready(&config))
         {
+            status_dirty = true;
             for report in core.end_guarded_tap("deadline_or_readiness") {
                 emit_report(&broker, &config, &mut core, &report, &mut last_broker_error);
             }
@@ -2135,31 +2311,39 @@ fn serve(mut config: Config) -> Result<(), String> {
                         break;
                     }
                     Ok(n) => {
-                        matrix_clients[index].input.extend_from_slice(&buf[..n]);
-                        while matrix_clients[index].input.len() >= 4 {
-                            let packet: Vec<u8> = matrix_clients[index].input.drain(..4).collect();
-                            let event = match parse_matrix_packet(&packet) {
-                                Ok(event) => event,
-                                Err(err) => {
+                        let client = &mut matrix_clients[index];
+                        client.input.extend_from_slice(&buf[..n]);
+                        let complete = client.input.len() / 4 * 4;
+                        for packet in client.input[..complete].chunks_exact(4) {
+                            let input = parse_matrix_input(&mut client.matrix_snapshot, packet);
+                            match input {
+                                MatrixInput::Event(event) => {
+                                    delegate.event(
+                                        &mut core,
+                                        &config,
+                                        0,
+                                        event,
+                                        &broker,
+                                        &mut last_broker_error,
+                                    );
+                                }
+                                MatrixInput::Snapshot(pressed) => {
+                                    delegate.matrix_snapshot(
+                                        &mut core,
+                                        &config,
+                                        pressed,
+                                        &broker,
+                                        &mut last_broker_error,
+                                    );
+                                }
+                                MatrixInput::Invalid(err) => {
                                     eprintln!("warning: dropping invalid matrix packet: {err}");
                                     continue;
                                 }
-                            };
-                            delegate.event(
-                                &mut core,
-                                &config,
-                                0,
-                                event,
-                                &broker,
-                                &mut last_broker_error,
-                            );
+                                MatrixInput::Ignored => continue,
+                            }
                             processed += 1;
-                            write_status(
-                                &core,
-                                &config,
-                                config.output_enabled && last_broker_error.is_empty(),
-                                &last_broker_error,
-                            );
+                            status_dirty = true;
                             if config
                                 .exit_after_packets
                                 .is_some_and(|limit| processed >= limit)
@@ -2168,6 +2352,7 @@ fn serve(mut config: Config) -> Result<(), String> {
                                 break;
                             }
                         }
+                        client.input.drain(..complete);
                     }
                     Err(err) if err.kind() == ErrorKind::WouldBlock => break,
                     Err(err) => {
@@ -2320,12 +2505,7 @@ fn serve(mut config: Config) -> Result<(), String> {
                                 remove = true;
                                 break;
                             }
-                            write_status(
-                                &core,
-                                &config,
-                                config.output_enabled && last_broker_error.is_empty(),
-                                &last_broker_error,
-                            );
+                            status_dirty = true;
                         }
                     }
                     Err(err) if err.kind() == ErrorKind::WouldBlock => break,
@@ -2359,6 +2539,7 @@ fn serve(mut config: Config) -> Result<(), String> {
             }
             if ctrl_clients[ctrl_index].read_closed {
                 if let Some(source) = ctrl_clients[ctrl_index].source.take() {
+                    status_dirty = true;
                     delegate.end_source(
                         &mut core,
                         &config,
@@ -2371,6 +2552,7 @@ fn serve(mut config: Config) -> Result<(), String> {
             if remove {
                 let client = ctrl_clients.remove(ctrl_index);
                 if let Some(source) = client.source {
+                    status_dirty = true;
                     delegate.end_source(
                         &mut core,
                         &config,
@@ -2384,9 +2566,46 @@ fn serve(mut config: Config) -> Result<(), String> {
             }
         }
 
-        if !should_exit && !config.idle_poll_interval.is_zero() {
-            thread::sleep(config.idle_poll_interval);
+        if should_exit {
+            break;
         }
+        if status_dirty
+            || before_delegate
+                != (
+                    core.counters.broker_frames_sent,
+                    core.counters.delegate_errors,
+                    core.delegate_pending,
+                )
+        {
+            write_status(
+                &core,
+                &config,
+                config.output_enabled && last_broker_error.is_empty(),
+                &last_broker_error,
+            );
+        }
+        // Datagram retry and guarded-tap readiness depend on filesystem state,
+        // which has no event on the listeners. Retain the short retry interval.
+        let mut timeout = if !core.broker_pending.is_empty() || core.guarded_tap.is_some() {
+            config.idle_poll_interval
+        } else {
+            idle_timeout
+        };
+        wait.watch(&matrix_listener, true, false);
+        wait.watch(&ctrl_listener, true, false);
+        for client in matrix_clients.iter().chain(&ctrl_clients) {
+            wait.watch(
+                &client.stream,
+                !client.read_closed,
+                !client.output.is_empty(),
+            );
+            if client.source.is_some() {
+                timeout = timeout.min(source_lease.saturating_sub(client.last_seen.elapsed()));
+            }
+        }
+        delegate.prepare_wait(&mut wait, core.delegate_context, &mut timeout);
+        wait.wait(timeout)
+            .map_err(|err| format!("input poll: {err}"))?;
     }
     let _ = fs::remove_file(&config.matrix_socket);
     let _ = fs::remove_file(&config.ctrl_socket);
@@ -2719,6 +2938,58 @@ mod tests {
     }
 
     #[test]
+    fn parses_matrix_snapshot_and_keeps_following_packets_aligned() {
+        let mut frame = MatrixSnapshotFrame::default();
+        assert!(matches!(
+            parse_matrix_input(&mut frame, &MATRIX_SNAPSHOT_START),
+            MatrixInput::Ignored
+        ));
+        assert!(matches!(
+            parse_matrix_input(&mut frame, &[0xff, 0, 3, 0]),
+            MatrixInput::Ignored
+        ));
+        assert!(matches!(
+            parse_matrix_input(&mut frame, &[0xff, 1, 2, 0]),
+            MatrixInput::Ignored
+        ));
+        assert!(matches!(
+            parse_matrix_input(&mut frame, &MATRIX_SNAPSHOT_END),
+            MatrixInput::Snapshot(keys) if keys == vec![(0, 3), (1, 2)]
+        ));
+        assert!(matches!(
+            parse_matrix_input(&mut frame, b"P1A\n"),
+            MatrixInput::Event(MatrixEvent {
+                press: true,
+                row: 1,
+                col: 10
+            })
+        ));
+    }
+
+    #[test]
+    fn rejects_duplicate_or_oversized_matrix_snapshot_keys() {
+        let mut duplicate = MatrixSnapshotFrame::default();
+        parse_matrix_input(&mut duplicate, &MATRIX_SNAPSHOT_START);
+        parse_matrix_input(&mut duplicate, &[0xff, 0, 1, 0]);
+        parse_matrix_input(&mut duplicate, &[0xff, 0, 1, 0]);
+        assert!(matches!(
+            parse_matrix_input(&mut duplicate, &MATRIX_SNAPSHOT_END),
+            MatrixInput::Invalid(_)
+        ));
+
+        let mut oversized = MatrixSnapshotFrame::default();
+        parse_matrix_input(&mut oversized, &MATRIX_SNAPSHOT_START);
+        for index in 0..=MAX_MATRIX_SNAPSHOT_KEYS {
+            let key = [0xff, (index / 16) as u8, (index % 16) as u8, 0];
+            parse_matrix_input(&mut oversized, &key);
+        }
+        assert!(matches!(
+            parse_matrix_input(&mut oversized, &MATRIX_SNAPSHOT_END),
+            MatrixInput::Invalid(_)
+        ));
+    }
+
+    #[test]
     fn emits_basic_press_release_reports() {
         let mut core = test_core(vec![layer(&[("0,0", "KC_A")])]);
         assert_eq!(
@@ -2726,6 +2997,96 @@ mod tests {
             [0, 0, 4, 0, 0, 0, 0, 0]
         );
         assert_eq!(one_report(core.apply_event(event(false, 0, 0))), [0; 8]);
+    }
+
+    #[test]
+    fn matrix_snapshot_replaces_pressed_keys_with_one_final_report() {
+        let mut core = test_core(vec![layer(&[("0,0", "KC_A"), ("0,1", "KC_B")])]);
+        assert_eq!(
+            one_report(core.apply_event(event(true, 0, 0))),
+            [0, 0, 4, 0, 0, 0, 0, 0]
+        );
+
+        let (reports, delegated_releases) = core.reconcile_matrix_snapshot(&[(0, 1)]);
+        assert!(delegated_releases.is_empty());
+        assert_eq!(reports.len(), 1);
+        assert_eq!(reports[0].kind, KIND_KEYBOARD);
+        assert_eq!(reports[0].report, [0, 0, 5, 0, 0, 0, 0, 0]);
+        assert_eq!(
+            core.pressed_matrix.keys().copied().collect::<Vec<_>>(),
+            vec![(0, 0, 1)]
+        );
+
+        let (reports, _) = core.reconcile_matrix_snapshot(&[(0, 1)]);
+        assert!(reports.is_empty());
+        let (reports, _) = core.reconcile_matrix_snapshot(&[]);
+        assert_eq!(reports.len(), 1);
+        assert_eq!(reports[0].report, [0; 8]);
+    }
+
+    #[test]
+    fn matrix_snapshot_restores_momentary_layers_but_skips_side_effect_actions() {
+        let mut core = test_core(vec![
+            layer(&[("0,0", "MO(1)"), ("0,2", "KC_SH1")]),
+            layer(&[("0,1", "KC_B")]),
+        ]);
+        let (reports, _) = core.reconcile_matrix_snapshot(&[(0, 0), (0, 1)]);
+        assert_eq!(reports.len(), 1);
+        assert_eq!(reports[0].report, [0, 0, 5, 0, 0, 0, 0, 0]);
+        assert!(core.momentary_layers.contains(&1));
+
+        let (reports, _) = core.reconcile_matrix_snapshot(&[(0, 2)]);
+        assert_eq!(reports.len(), 1);
+        assert_eq!(reports[0].report, [0; 8]);
+        assert!(core.pressed_matrix.is_empty());
+        assert_eq!(core.counters.matrix_snapshot_skipped_actions, 1);
+        assert!(!core.momentary_layers.contains(&1));
+    }
+
+    #[test]
+    fn matrix_snapshot_preserves_existing_native_keys_during_delegate_context() {
+        let mut core = test_core(vec![layer(&[
+            ("0,0", "KC_A"),
+            ("0,1", "KC_SH1"),
+            ("0,2", "KC_B"),
+        ])]);
+        assert_eq!(
+            one_report(core.apply_event(event(true, 0, 0))),
+            [0, 0, 4, 0, 0, 0, 0, 0]
+        );
+        assert_eq!(
+            one_delegate(core.apply_event(event(true, 0, 1))),
+            *b"P\x30\x31\n"
+        );
+
+        let (reports, delegated_releases) = core.reconcile_matrix_snapshot(&[(0, 0), (0, 1)]);
+        assert!(reports.is_empty());
+        assert!(delegated_releases.is_empty());
+        assert_eq!(core.hid.build(), [0, 0, 4, 0, 0, 0, 0, 0]);
+        assert_eq!(core.pressed_matrix.len(), 2);
+    }
+
+    #[test]
+    fn matrix_snapshot_retries_native_keys_after_stale_delegate_release() {
+        let mut core = test_core(vec![layer(&[("0,0", "KC_A"), ("0,1", "KC_SH1")])]);
+        assert_eq!(
+            one_delegate(core.apply_event(event(true, 0, 1))),
+            *b"P\x30\x31\n"
+        );
+
+        let (reports, delegated_releases) = core.reconcile_matrix_snapshot(&[(0, 0)]);
+        assert!(reports.is_empty());
+        assert_eq!(delegated_releases, vec![(0, 1)]);
+
+        assert_eq!(
+            one_delegate(core.apply_event(event(false, 0, 1))),
+            *b"R\x30\x31\n"
+        );
+        let (reports, delegated_releases) = core.reconcile_matrix_snapshot(&[(0, 0)]);
+        assert!(delegated_releases.is_empty());
+        assert_eq!(reports.len(), 1);
+        assert_eq!(reports[0].report, [0, 0, 4, 0, 0, 0, 0, 0]);
+        assert_eq!(core.hid.build(), [0, 0, 4, 0, 0, 0, 0, 0]);
     }
 
     #[test]

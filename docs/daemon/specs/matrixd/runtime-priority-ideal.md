@@ -53,19 +53,28 @@ blocking `send()` が長時間止まると、scanそのものが止まる可能�
 - 通常時は4 byte packetを確実に送る。
 - 送信先が詰まった場合、`matrixd` が長時間停止しない。
 - 送信失敗時に、未送信eventだけが `matrixd` internal state に反映されない。
+- 接続中もpeer EOFを検知し、キー変化が無くても再接続する。
+- 再接続後はdebounce状態が安定してから、押下順のsnapshotを送る。
 
-検討候補:
+実装方針:
 
 - state更新を `send()` 成功後に移す。
 - socketをnon-blocking化するか、短いtimeout相当の安全処理を入れる。
-- 送信失敗時は reconnect し、次の安定scanで再判定できるようにする。
-- 必要ならlogicd側で再接続時に全releaseを行う。
+- EOFまたは送信失敗時はreconnectし、4-byte blockのsnapshotを新しいmatrix streamで送る。
+- 同期中に確定したP/R eventを時系列で先に送り、snapshotを最後の状態照合として送る。
+- `logicd-core-rs` はsource 0を一括照合し、最終状態だけをreportにする。per-keyの全release・press列は送らない。
+- snapshotからdelegated action、toggle、default-layer、one-shot actionを再実行しない。
 
 受け入れ条件:
 
 - `logicd` 側が一時的に遅れても `matrixd` が無期限に詰まらない。
 - press / release の片側だけが内部状態に残らない。
-- packet formatは現行4 byteを維持する。
+- 通常P/R packetは現行4 byteを維持し、snapshotも4-byte block境界を保つ。
+- 押下中の切断では再接続後に同じ状態を復元し、切断中に解放したキーを押し直さない。
+- 複数keyの入れ替え時に一時的なall-up reportを出さない。
+- 旧receiverがsnapshot blockを無視しても、後続P/R eventを解析できる。
+
+snapshot blockは`FF 53 59 4E`開始、`FF row col 00`座標、`FF 45 4E 44`終了とする。matrixdはdebounce安定までeventを保留し、保留eventを時系列に送ってからsnapshotを送る。native coreは不完全または不正なframeを破棄する。
 
 ### 3. 可変scan周期とdebounce
 

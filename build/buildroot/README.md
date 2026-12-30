@@ -89,6 +89,10 @@ wrapperは4個のnative Rust binaryを`armv7-unknown-linux-musleabihf`へcross-b
 必要な`logicd` companion、`viald`、`i2cd`、`ledd`、設定だけをrootfsへstageする。Wi-Fi、HTTP、
 Bluetooth daemonはstageしない。設定だけを確認する場合は次を使う。
 
+matrixd再接続時のsnapshot同期は現行M6にも搭載する。[ADR-0026](../../docs/policy/adr/0026-matrix-reconnect-state-snapshot.md#buildroot-m6への搭載)に搭載経路、依存、RAM、起動、容量、保守性、networkの判断を記録する。M6は共有matrixd C sourceとnative core crateをbuildするため、defconfig、overlay、stagingの追加は不要である。旧M3 routerがsnapshotを無視する互換動作とは分けて扱う。
+
+このsource変更のM6 image生成、ARMv7再接続試験、実機boot/input測定は未確認である。Debian packageのbuild成功やhost mockをM6合格と扱わず、次のimage生成時に下記のartifact/import/runtime検証と、snapshot再接続試験を実施する。既存`buildroot_m6_runtime_smoke.py`は再接続snapshotを直接試験しない。
+
 2026-07-18のRaspberry Pi OS package向けKC_SH修正は次のように判定する。
 
 | change | M6判断 | 理由 |

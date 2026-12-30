@@ -1,6 +1,6 @@
 # Performance Tuning Plan
 
-更新日: 2026-05-24
+更新日: 2026-12-30
 
 この文書は、ドキュメント棚卸し後に進める速度・メモリ使用量削減の入口です。
 方針は「測定してから最適化する」です。体感や推測だけで daemon の構造を変えず、
@@ -12,6 +12,13 @@ baseline を残してから小さく変更し、差分と回帰テストで確�
 - 高頻度 path の余分な allocation、JSON 組み立て、log 出力、socket retry を減らす。
 - LED / key event / status polling のような体感に近い経路を、挙動を変えずに軽くする。
 - 速度改善と省メモリ化の効果を、次回以降も比較できる形で残す。
+
+## 2026-12-30 の native 入力経路
+
+private workspace reference *(omitted from public export)* に
+logicd-core と outputd の単体・結合時間、待機中の書き込み回数を記録しました。
+起動は早期入力、通常サービスの入力準備、Windows の USB 再認識を区別します。
+[ADR-0027](../policy/adr/0027-native-input-wait-and-early-start.md) で待機と初期化の条件を定めています。
 
 ## 対象範囲
 

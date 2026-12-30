@@ -4,6 +4,16 @@
 単発の実行結果は private workspace reference *(omitted from public export)* に残し、
 ここには再発時にすぐ検出、復旧、回帰確認できる形でまとめます。
 
+## Raspberry Pi OS の one-shot が Too many arguments で止まる場合
+
+`hidloom-early-boot try-once --reboot` が状態を書いた後、`reboot` に `0` と `tryboot` を別々に渡すと
+`Too many arguments.` で終了します。SSH の終了だけでは再起動の成否を判定できません。
+
+同じ試験で再送せず、boot ID、再起動ジョブ、通常設定、制御状態を照合します。起動要求が成立せず
+通常起動のままなら、その試験の状態ディレクトリで `disable` を確認します。別の試験では
+[one-shot 手順](rpi-os-early-initramfs-experiment.md) に従い、監視を新規に開始してから
+`/usr/sbin/reboot '0 tryboot'` と引数を1個にします。`script/test_rpi_os_early_boot_control.py` で引数と実行回数を検査します。
+
 ## 記録テンプレート
 
 ```text

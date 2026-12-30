@@ -1,6 +1,6 @@
 # ADR: 現在の決定と判断の理由
 
-最終確認日: 2026-09-07
+最終確認日: 2026-12-30
 
 この索引から、現在有効な決定を読む。記録基準・更新方法の正本は
 [ドキュメント方針](../documentation-policy.md#adrの記録と更新)。
@@ -35,9 +35,13 @@
 | [ADR-0017](0017-release-channels.md) | source公開・内部RC・正式binary公開を別channelにする | 採用済み |
 | [ADR-0018](0018-separate-write-mcp.md) | 診断MCPと限定write MCPを別serverにする | 採用済み |
 | [ADR-0019](0019-asymmetric-time-debounce.md) | 可変scanのtime debounceを非対称にする | 採用済み |
-| [ADR-0020](0020-bounded-ram-input-trace.md) | matrix診断を上限付きRAM traceへ分離する | 採用済み |
+| [ADR-0020](0020-bounded-ram-input-trace.md) | matrix診断を上限付きRAM traceへ分離する | 採用済み（外部host定期保存のみ[0025](0025-host-bounded-structural-trace-archive.md)で一部置換） |
 | [ADR-0021](0021-package-memory-admission.md) | package更新をstrictまたはsteady-state headroomで判定する | 採用済み |
 | [ADR-0024](0024-native-owner-transactions.md) | 入力の順序・状態確認・解除を実行ownerのtransactionへ集約する | 採用済み |
+| [ADR-0025](0025-host-bounded-structural-trace-archive.md) | 明示許可された外部hostで構造traceを上限付き保存する | 採用済み（0020の外部host定期保存条項を一部置換） |
+| [ADR-0026](0026-matrix-reconnect-state-snapshot.md) | matrixd再接続時に押下状態snapshotを同期し、M6にも搭載する | 採用済み（共有source実装・mock検証済み。M6 image・実機未確認） |
+| [ADR-0027](0027-native-input-wait-and-early-start.md) | 入力のイベント待機と early 起動の並列化 | 採用済み |
+| [ADR-0028](0028-matrix-idle-probe.md) | 共有10線の待機時に5パターンで接点を検出する | オプションとして採用。既定は無効 |
 
 採用済みは設計判断の状態であり、全profileへの実装・配布・実機検証完了を意味しない。
 0022/0023は既に理由・代替案・再検討条件を持つため、既存pathを正本として登録した。
@@ -81,4 +85,8 @@
 - [0020-bounded-ram-input-trace.md](0020-bounded-ram-input-trace.md)
 - [0021-package-memory-admission.md](0021-package-memory-admission.md)
 - [0024-native-owner-transactions.md](0024-native-owner-transactions.md)
+- [0025-host-bounded-structural-trace-archive.md](0025-host-bounded-structural-trace-archive.md)
+- [0026-matrix-reconnect-state-snapshot.md](0026-matrix-reconnect-state-snapshot.md)
+- [0027-native-input-wait-and-early-start.md](0027-native-input-wait-and-early-start.md)
+- [0028-matrix-idle-probe.md](0028-matrix-idle-probe.md)
 - [template.md](template.md)

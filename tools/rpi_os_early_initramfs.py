@@ -723,13 +723,16 @@ outer_safe_cleanup() {
     [ "$cleanup_result" != unsafe-release-and-unbind-failed ]
 }
 /usr/bin/mkdir -p "$runtime" || { printf '%s\n' live-dir-failed >"$state"; exit 0; }
+read -r stage_start _ </proc/uptime || stage_start=unknown
+set --
 for name in hidloom-hidd hidloom-outputd hidloom-logicd-core matrixd \
         hidloom-early-input-launch keymap.json keycodes.json config.json matrixd.json; do
-    /usr/bin/cp "/usr/lib/hidloom/early/$name" "$runtime/$name" >/dev/null 2>&1 || {
-        printf 'copy-failed:%s\n' "$name" >"$state"
-        exit 0
-    }
+    set -- "$@" "/usr/lib/hidloom/early/$name"
 done
+/usr/bin/cp "$@" "$runtime/" >/dev/null 2>&1 || {
+    printf '%s\n' copy-failed >"$state"
+    exit 0
+}
 /usr/bin/chmod 0700 "$runtime"/hidloom-hidd "$runtime"/hidloom-outputd \
     "$runtime"/hidloom-logicd-core "$runtime"/matrixd \
     "$runtime"/hidloom-early-input-launch >/dev/null 2>&1 || {
@@ -754,6 +757,8 @@ count=0
 if [ "$group_ready" -eq 1 ]; then
     while [ "$count" -lt 300 ]; do
         if [ -e "$live/chain-staged" ]; then
+            read -r stage_end _ </proc/uptime || stage_end=unknown
+            printf '%s %s\n' "$stage_start" "$stage_end" >"$live/stage-uptime"
             printf '%s\n' chain-staged-before-run-move >"$state"
             exit 0
         fi
@@ -935,7 +940,6 @@ export USBD_KEYBOARD_REPORT_DEDUP=0
 $runtime/hidloom-hidd >>"$live/hidd.log" 2>&1 &
 hidd_pid=$!
 printf '%s\n' "$hidd_pid" >"$live/hidd.pid"
-wait_status hidd "$HIDD_STATUS_PATH" '"startup_release_reports":2' || fail hidd-ready
 
 export OUTPUTD_REPORT_SOCKET=$live/output-reports.sock
 export OUTPUTD_CTRL_SOCKET=$live/output-ctrl.sock
@@ -947,7 +951,6 @@ export OUTPUTD_TARGET=usb
 $runtime/hidloom-outputd >>"$live/outputd.log" 2>&1 &
 outputd_pid=$!
 printf '%s\n' "$outputd_pid" >"$live/outputd.pid"
-wait_status outputd "$OUTPUTD_STATUS_PATH" '"target":"usb"' || fail outputd-ready
 
 export HIDLOOM_REPO_ROOT=$runtime
 export LOGICD_CORE_KEYMAP_PATH=$runtime/keymap.json
@@ -967,7 +970,12 @@ export LOGICD_CORE_OUTPUT_ENABLED=1
 $runtime/hidloom-logicd-core --serve >>"$live/logicd-core.log" 2>&1 &
 logicd_core_pid=$!
 printf '%s\n' "$logicd_core_pid" >"$live/logicd-core.pid"
+# The three listeners can initialize concurrently. Do not start scanning
+# until both startup releases, routing and the input owner are ready.
+wait_status hidd "$HIDD_STATUS_PATH" '"startup_release_reports":2' || fail hidd-ready
+wait_status outputd "$OUTPUTD_STATUS_PATH" '"target":"usb"' || fail outputd-ready
 wait_status logicd_core "$LOGICD_CORE_STATUS_PATH" '"output_enabled":true' || fail logicd-core-ready
+alive hidd && alive outputd && alive logicd_core || fail listeners-exited
 [ -S "$LOGICD_CORE_MATRIX_SOCKET" ] || fail logicd-core-matrix-socket
 
 export MATRIXD_EVENT_LOG_PATH=$live/matrixd-events.ndjson

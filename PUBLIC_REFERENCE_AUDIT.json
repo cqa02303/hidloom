@@ -8,7 +8,7 @@
   },
   "published_release_tags": [],
   "summary": {
-    "files_scanned": 1307,
+    "files_scanned": 1318,
     "repository_references": 175,
     "public_repository_references": 53,
     "findings": 0,
@@ -575,7 +575,7 @@
     },
     {
       "path": "docs/ops/failure-patterns.md",
-      "line": 633,
+      "line": 643,
       "slug": "cqa02303/hidloom",
       "url": "https://github.com/cqa02303/hidloom"
     },

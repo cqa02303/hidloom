@@ -4,11 +4,11 @@
     "schema": "hidloom.source-provenance.v1",
     "mode": "clean-head",
     "publishable": true,
-    "base_commit": "57458fcdec14ad8ddf94c7441230b98105e2a90d",
-    "base_tree": "38f55cae31e57770d0b08b50cc94bb1c7d90cd98",
-    "base_revision_count": 22,
-    "selected_path_count": 1334,
-    "selected_snapshot_sha256": "f017a40502faf5101a636a285101e07aa13abb1091edce45f4cc1f46279261ea"
+    "base_commit": "98840bbe5fa2db76efc882889ab4b44c7a36fc37",
+    "base_tree": "e39ee678db16a1ca80777558f5176ff525d7fb39",
+    "base_revision_count": 2146,
+    "selected_path_count": 1345,
+    "selected_snapshot_sha256": "80990e96cccce22a3889eac8bb925e999c4c1fbdd152114879de85138aa18b1d"
   },
   "files": [
     {
@@ -176,57 +176,57 @@
       "path": "PUBLIC_DOCUMENTATION_AUDIT.json",
       "kind": "file",
       "mode": 420,
-      "size": 426,
-      "sha256": "dfe4914e2d3d3340e2df9faa4fe99575bd07b790d49cb56b2ed19456d6677b61"
+      "size": 20185,
+      "sha256": "0127b4ed5551e3cceb7ca87a4b38eaa18de1dd9cc61ff3a37f877a4421b5f2ba"
     },
     {
       "path": "PUBLIC_DOCUMENTATION_AUDIT.md",
       "kind": "file",
       "mode": 420,
-      "size": 383,
-      "sha256": "c6bf13741557b33dbb821289b8d4542a12b3892d43493b92f2201d834cb1fd64"
+      "size": 13786,
+      "sha256": "d144e7518030e4e7bc306a6a876dc9e487f609df2316931036954d357762854f"
     },
     {
       "path": "PUBLIC_EXPORT_REPORT.json",
       "kind": "file",
       "mode": 420,
-      "size": 420883,
-      "sha256": "48a41e0516043f6bd51ec5c5869b4e340993edc01edf5bbe8b0a76d5cf77b413"
+      "size": 422748,
+      "sha256": "1537a9fee1364b93190196ba2484aa7393c51c3aa7082e57fcefbf302941673d"
     },
     {
       "path": "PUBLIC_EXPORT_REPORT.md",
       "kind": "file",
       "mode": 420,
-      "size": 173436,
-      "sha256": "d620edd75acbb0ef15c8d3d1861cb88dcd34184bf98b88392bd97280e0f466af"
+      "size": 174198,
+      "sha256": "00164b5d9f22d89de3b4027c86c11f674431155bab6e2d0d3eff1ae41a3a3cd8"
     },
     {
       "path": "PUBLIC_PRIVACY_AUDIT.json",
       "kind": "file",
       "mode": 420,
       "size": 4456,
-      "sha256": "491ed87964eefde6e77c7237d9619688f555a55f8ef7386b3fea7b74d474533e"
+      "sha256": "ea7a33f611e23d12ce9d28a7feabf0bbdb5ca1a08956f3e2944876202eefcd58"
     },
     {
       "path": "PUBLIC_PRIVACY_AUDIT.md",
       "kind": "file",
       "mode": 420,
       "size": 2011,
-      "sha256": "eea5ff1b0cd83de5aab87a4dcb7524b9f7160e2d2c60e39ac7dded7d1815306f"
+      "sha256": "a9f90d6602de9cc1ee0053963503a70c9e70e6a9e630a09319e0229ae5a8c7a2"
     },
     {
       "path": "PUBLIC_REFERENCE_AUDIT.json",
       "kind": "file",
       "mode": 420,
       "size": 29923,
-      "sha256": "2656785bbfc7fa28b0230bd6da20758a1963d22253456abc2d7c502e434d28a7"
+      "sha256": "5b468bd3e3be060071c2b256124660c2aee0c96daa4f77b25beef2020f1fadf1"
     },
     {
       "path": "PUBLIC_REFERENCE_AUDIT.md",
       "kind": "file",
       "mode": 420,
       "size": 266,
-      "sha256": "bb75d23bef0f3ccca1f70f6ef4085dffdb5002ef21b500d36e00171090fecd94"
+      "sha256": "504e7ba8dad37d2c2e70bf1f6838f0b70dc835b39e4e71875ba45dd1760d5bc2"
     },
     {
       "path": "README.md",
@@ -247,7 +247,7 @@
       "kind": "file",
       "mode": 420,
       "size": 53626,
-      "sha256": "683eb8176391c7d761f7f8b7fdbe92586ef14eb3da62f6e40b469fb7ef000370"
+      "sha256": "ff45e8c6ed0e0167dbdb1143ba0a8fa4dc07b7a76dc55a6aec0be6c7daff8b8d"
     },
     {
       "path": "SECURITY.md",
@@ -316,8 +316,8 @@
       "path": "build/buildroot/README.md",
       "kind": "file",
       "mode": 420,
-      "size": 9575,
-      "sha256": "7a9cc7a098189f77b835e2b46a714caa09fe7de2304a47808d0543e31ff06cec"
+      "size": 10410,
+      "sha256": "2674fff5f05e5af0546995bb25db3f0a76de5183966f3e3ea86c8070c470e216"
     },
     {
       "path": "build/buildroot/hidloom-external/Config.in",
@@ -2829,8 +2829,8 @@
       "path": "daemon/matrixd/README.md",
       "kind": "file",
       "mode": 420,
-      "size": 15095,
-      "sha256": "6690fb783e9ee05907867d4fbd0f396868b24f465bd0faf354c7eb19b68114f4"
+      "size": 15702,
+      "sha256": "61c43ac9a7193978913c38b69a70837daf9de75a9ab43fd2a279daa0c7a54237"
     },
     {
       "path": "daemon/matrixd/debounce.c",
@@ -2850,8 +2850,8 @@
       "path": "daemon/matrixd/matrixd.c",
       "kind": "file",
       "mode": 420,
-      "size": 47227,
-      "sha256": "b932f753cb1f2a4b9b29c4a33cf9e0d6a6526f02dd4eb5976200e487f37bfd0a"
+      "size": 58958,
+      "sha256": "ff72ecec5035065c6ddd691d8606d1ea2f620dc13ad3c58ec4739caf5885c9c7"
     },
     {
       "path": "daemon/matrixd/trace.c",
@@ -3431,8 +3431,8 @@
       "path": "docs/daemon/specs/logicd-core-rs/README.md",
       "kind": "file",
       "mode": 420,
-      "size": 5207,
-      "sha256": "51b7f0abe5fb4ad6ec5882d3920e959c1acc49943b53d7ff00e703f8df18692f"
+      "size": 5749,
+      "sha256": "2a5abcdb53517792f108a163282380f38a96486dcf6d6fa91ffab11781747a19"
     },
     {
       "path": "docs/daemon/specs/logicd-core-rs/m0-implementation-spec.md",
@@ -3452,8 +3452,8 @@
       "path": "docs/daemon/specs/matrixd/behavior-contract.md",
       "kind": "file",
       "mode": 420,
-      "size": 1667,
-      "sha256": "e0cd47d340ba60407eb73e278bfb65eae6132311515a429e801be6c6db591018"
+      "size": 3957,
+      "sha256": "4cccaeb592109971ba2dee9d1b54a17ca0b3d69ad70ed31e30a1269c693b1fd9"
     },
     {
       "path": "docs/daemon/specs/matrixd/compatibility-checklist.md",
@@ -3480,15 +3480,15 @@
       "path": "docs/daemon/specs/matrixd/runtime-priority-ideal.md",
       "kind": "file",
       "mode": 420,
-      "size": 6200,
-      "sha256": "29a26ac98b1b588971842d4d71351ecf686f91593d5209133a25b78624252db5"
+      "size": 7277,
+      "sha256": "c1233e670149225a97534f11deac8c2d19728f474063f77553864cb9b30e1e65"
     },
     {
       "path": "docs/daemon/specs/matrixd/scan-stability-plan.md",
       "kind": "file",
       "mode": 420,
-      "size": 8001,
-      "sha256": "1ef4526dfe83a563d83a4a7a856850459888158db75a7875c3272fe86c264c9b"
+      "size": 8400,
+      "sha256": "d5b74e35baa52d7d3beccfca8daf7fcb752c2f45c52155f9387dcc80812129cb"
     },
     {
       "path": "docs/daemon/specs/matrixd/scanner-abstraction-design.md",
@@ -4572,8 +4572,8 @@
       "path": "docs/ops/failure-patterns.md",
       "kind": "file",
       "mode": 420,
-      "size": 269113,
-      "sha256": "abf384f5c773bd25a641c8780f9502950bacab1440fc1d0d33261b723a141d38"
+      "size": 269939,
+      "sha256": "cdf77b60622c9e3ce54213036b9ebd5e4f949fb2e8f5362e226b0bd9927a0c6e"
     },
     {
       "path": "docs/ops/hidloom-hidd-deep-test-plan.md",
@@ -4642,8 +4642,8 @@
       "path": "docs/ops/matrixd-incident-snapshot.md",
       "kind": "file",
       "mode": 420,
-      "size": 3202,
-      "sha256": "4c670f2b296b3d329c41e8c3a4caf5b6e1ca362cf8540fdfa319b2010940fc87"
+      "size": 6770,
+      "sha256": "cd4bca11299c06418ed12ca6b6dff06ca5835df3a6e7f250479d466f627f8e05"
     },
     {
       "path": "docs/ops/package-profile-split-plan.md",
@@ -4656,8 +4656,8 @@
       "path": "docs/ops/performance-tuning-plan.md",
       "kind": "file",
       "mode": 420,
-      "size": 34203,
-      "sha256": "5f0a10322bd557fd5c053b15108d81dbe6ad107ad10f3e5edcd897bbba7c6d2d"
+      "size": 34642,
+      "sha256": "e65198f8bd5a15577388bb5e118438fb890328054cf07d50155e3fe0cb6cb563"
     },
     {
       "path": "docs/ops/pty-terminal-mirror-smoke.md",
@@ -4712,8 +4712,8 @@
       "path": "docs/ops/rpi-os-early-initramfs-experiment.md",
       "kind": "file",
       "mode": 420,
-      "size": 50546,
-      "sha256": "7c8de0d2c9139e43b80471d99966ede75c00759b5244763ef57dfa9568645339"
+      "size": 50961,
+      "sha256": "9971c09db98a4e3ad11901adc44c7ba7848d86c60e705adcfe4f595507cc2188"
     },
     {
       "path": "docs/ops/script-safety-metadata.md",
@@ -4726,8 +4726,8 @@
       "path": "docs/ops/test-script-inventory.md",
       "kind": "file",
       "mode": 420,
-      "size": 52225,
-      "sha256": "3a2884df0872707e702d837a9827f9f6b806b697ec98c10abdb4dd1cae6606cb"
+      "size": 53120,
+      "sha256": "1f15b224ccb515e7b7e6baff2305e63d40d0471917457e0b36ca1116f4681b90"
     },
     {
       "path": "docs/ops/third-party-inventory.json",
@@ -4894,8 +4894,8 @@
       "path": "docs/policy/adr/0020-bounded-ram-input-trace.md",
       "kind": "file",
       "mode": 420,
-      "size": 1388,
-      "sha256": "c09b789aba1b05b4323ec7d0afbce9cef5a70b2513b058a02d31a6bd109e0d94"
+      "size": 1975,
+      "sha256": "1b27c688b76324501faee9e434a0ca03450e700f56fdabd83149a97b1977d41e"
     },
     {
       "path": "docs/policy/adr/0021-package-memory-admission.md",
@@ -4912,11 +4912,39 @@
       "sha256": "65ec15f30d40972ac721b002d1bd99d82c8186692c8c9e3e691f0931b8a87f54"
     },
     {
+      "path": "docs/policy/adr/0025-host-bounded-structural-trace-archive.md",
+      "kind": "file",
+      "mode": 420,
+      "size": 3321,
+      "sha256": "2e3e46025a1e6a5461d394377328c46a5ce9d0525c28f0cfa1cca1f8d1bdd525"
+    },
+    {
+      "path": "docs/policy/adr/0026-matrix-reconnect-state-snapshot.md",
+      "kind": "file",
+      "mode": 420,
+      "size": 7681,
+      "sha256": "8eb6be3ad7ee7abf31ed37f892f8d21e394f77904b18815b51e03bf1c0e107e6"
+    },
+    {
+      "path": "docs/policy/adr/0027-native-input-wait-and-early-start.md",
+      "kind": "file",
+      "mode": 420,
+      "size": 2129,
+      "sha256": "35453926ab7c58f5cbb323b04f0f3619ee7771d0a4ecf37b441d3f0a7e6c7191"
+    },
+    {
+      "path": "docs/policy/adr/0028-matrix-idle-probe.md",
+      "kind": "file",
+      "mode": 420,
+      "size": 2526,
+      "sha256": "c830d9645951fb30d0c01bdfa2c721f33b7209d2c9b3ac595de19dd650675f5a"
+    },
+    {
       "path": "docs/policy/adr/README.md",
       "kind": "file",
       "mode": 420,
-      "size": 6397,
-      "sha256": "557cd4fa7e8b324ab1f413e896f53430babd7480be3f89ce4b6678ff30e47f65"
+      "size": 7548,
+      "sha256": "111bd21706d20e7b90a3c455d16fc60f2a9f9955434bc916e4eead9827ac85c8"
     },
     {
       "path": "docs/policy/adr/template.md",
@@ -5867,8 +5895,8 @@
       "path": "script/test_hidloom_outputd_tool.py",
       "kind": "file",
       "mode": 420,
-      "size": 31741,
-      "sha256": "1f521f736cdb859dd8a2441be79a4a0bc87fbcd93027fb6b06eb1c57782685e0"
+      "size": 33217,
+      "sha256": "19b72a81de8a34ff7e1ee44217883858ad0cdcfe948c21dfd45a0ede4f4e3d69"
     },
     {
       "path": "script/test_hidloom_paths.py",
@@ -6581,8 +6609,8 @@
       "path": "script/test_logicd_core_rs_tool.py",
       "kind": "file",
       "mode": 420,
-      "size": 56802,
-      "sha256": "ab29c2e8f2f86a7408485d759297cdd172538ba9832cec799db3b746db4192e2"
+      "size": 72315,
+      "sha256": "3ab6d538b31554614b629a9b0a5cc0ec7c52539a82c00ea9d3cec123089b862b"
     },
     {
       "path": "script/test_logicd_ctrl_spid.py",
@@ -6896,8 +6924,8 @@
       "path": "script/test_matrixd_build.py",
       "kind": "file",
       "mode": 420,
-      "size": 2059,
-      "sha256": "523204c5dca86d72c13f249123ac006be38b9b4ef439c939645f6978cb1ed680"
+      "size": 2190,
+      "sha256": "1fcb9c578501341085ece4a5c0e8b1d361a30e0d370d7cf009ffd8a63edcd90e"
     },
     {
       "path": "script/test_matrixd_debounce.py",
@@ -6914,11 +6942,25 @@
       "sha256": "2e9bc077b4f532dcc3add713a40ff744e55a9d25fb57520b4b9558ee04fc49d1"
     },
     {
+      "path": "script/test_matrixd_idle_probe.py",
+      "kind": "file",
+      "mode": 420,
+      "size": 7933,
+      "sha256": "0018f9c41657e43fdfbf43783cb03b2964515f34d384efbd3795cc129a6b723d"
+    },
+    {
       "path": "script/test_matrixd_led_stress_sweep_tool.py",
       "kind": "file",
       "mode": 420,
       "size": 3150,
       "sha256": "9abb0d23246873c0629dc87d7b46e3985e5f257ed112fe3711f04d63cf236e5d"
+    },
+    {
+      "path": "script/test_matrixd_reconnect.py",
+      "kind": "file",
+      "mode": 420,
+      "size": 11467,
+      "sha256": "db5e431017159a9e24f0afd4e5d03da429b522bb45292ef9c9bc1ec3828f6bba"
     },
     {
       "path": "script/test_matrixd_scan_optimization.py",
@@ -6940,6 +6982,20 @@
       "mode": 420,
       "size": 5733,
       "sha256": "776866c3acaf1f80539a05893c4a11a33ad16b28dcc39bf2ff157b6df6598ac3"
+    },
+    {
+      "path": "script/test_matrixd_trace_archive.py",
+      "kind": "file",
+      "mode": 420,
+      "size": 13927,
+      "sha256": "533c50c452a0cb53bc41abdc30c9061727455911d2f9a9e67d088934d442093f"
+    },
+    {
+      "path": "script/test_matrixd_trace_archive_reader.py",
+      "kind": "file",
+      "mode": 420,
+      "size": 12236,
+      "sha256": "69b28082720e4284ef037ec8a914a783baea3bd04c201422f499b455252c4b8c"
     },
     {
       "path": "script/test_mcp_keyboard_server.py",
@@ -7435,8 +7491,8 @@
       "path": "script/test_rpi_os_early_boot_control.py",
       "kind": "file",
       "mode": 420,
-      "size": 9201,
-      "sha256": "810b52d5b5f44c547cf7327a6de75974e52d9c0cccd7f8f9488746113ea67067"
+      "size": 9491,
+      "sha256": "e813aff05d4465165cb23c86d22fd86f2b4b61a07e4b27b0999ffd5ea0250929"
     },
     {
       "path": "script/test_rpi_os_early_gadget_adopt_tool.py",
@@ -7470,8 +7526,8 @@
       "path": "script/test_rpi_os_early_native_initramfs_tool.py",
       "kind": "file",
       "mode": 493,
-      "size": 46925,
-      "sha256": "f40924b7b213477ddedfacaf44ac2943ff2cbba13a336014fb2c6461311e72f5"
+      "size": 47507,
+      "sha256": "398cfeec3f8dcea97232e211c1a05da1fba64c39e13cc6772bd1ddf0afd9c5fa"
     },
     {
       "path": "script/test_rpi_os_early_tryboot_place_tool.py",
@@ -7792,8 +7848,8 @@
       "path": "script/test_validation_suite.py",
       "kind": "file",
       "mode": 420,
-      "size": 13017,
-      "sha256": "88f89865b31b3150664121e797dc66933b915a607a0d59dc08cf8da61264a509"
+      "size": 13193,
+      "sha256": "76acadc72567056067625c1e2cb441b5fc2fa62a3195b6bf36a18507dd8007c7"
     },
     {
       "path": "script/test_validation_suite_isolation.py",
@@ -8261,8 +8317,8 @@
       "path": "tools/README.md",
       "kind": "file",
       "mode": 420,
-      "size": 67172,
-      "sha256": "d71cbebedf7763dfe12d7e315b0a7a832a0c50ab6600e6e752d33e877341ffdb"
+      "size": 68312,
+      "sha256": "90e90cd246dc4540cf48a88f1a962e7d1de469163375b6089c9376cebcc6e304"
     },
     {
       "path": "tools/boot_marker_baseline.py",
@@ -8513,8 +8569,8 @@
       "path": "tools/hidloom_hidd/src/main.rs",
       "kind": "file",
       "mode": 420,
-      "size": 38876,
-      "sha256": "fa07016a6687f79b4d9e40c87e774487ad7d7069c258a7a7571e14672e6d0231"
+      "size": 39556,
+      "sha256": "9928d078db317dc317c6cb42ee01c25114119f4e9f9c0eaeb0a06a3e66d5b8a4"
     },
     {
       "path": "tools/hidloom_logicd_core/Cargo.lock",
@@ -8534,8 +8590,8 @@
       "path": "tools/hidloom_logicd_core/Makefile",
       "kind": "file",
       "mode": 420,
-      "size": 505,
-      "sha256": "ff63e055473c4404571a9f9aa16ea4f879329ae955807fae238d8cedfc1d6e55"
+      "size": 524,
+      "sha256": "7b4e18b0e3ee8a753580e54f18f2b26e768686149b67aefc872c3879f0a5f581"
     },
     {
       "path": "tools/hidloom_logicd_core/build.sh",
@@ -8548,15 +8604,15 @@
       "path": "tools/hidloom_logicd_core/src/delegate.rs",
       "kind": "file",
       "mode": 420,
-      "size": 30976,
-      "sha256": "7949c2ffa89055066bebf081f5e628fd80233c17247c257b667b788d2985c5c7"
+      "size": 36809,
+      "sha256": "a6b96171fa36744f6e7677d4a85857f91e2e06771eb7ac47374985b5c7e618d3"
     },
     {
       "path": "tools/hidloom_logicd_core/src/main.rs",
       "kind": "file",
       "mode": 420,
-      "size": 122403,
-      "sha256": "4b3820a201707469eb74ab9d247e4391b3840e2387ab048f252e7069651fab09"
+      "size": 135943,
+      "sha256": "e660312bc7bbee4afe6cb8f28ce3815ed5c67c707c3230287b5573b5d6bf64cc"
     },
     {
       "path": "tools/hidloom_logicd_core/src/owner_protocol.rs",
@@ -8590,8 +8646,8 @@
       "path": "tools/hidloom_outputd/Makefile",
       "kind": "file",
       "mode": 420,
-      "size": 405,
-      "sha256": "9353178b323e5eeda355954895bd8816a535dcd36211039a83c903ab0315ba0f"
+      "size": 424,
+      "sha256": "3a5d099fdea2eefa6c4cf7f6dd06d3af894ccc19a903d8d71fc0d859b05f1485"
     },
     {
       "path": "tools/hidloom_outputd/build.sh",
@@ -8604,8 +8660,8 @@
       "path": "tools/hidloom_outputd/src/main.rs",
       "kind": "file",
       "mode": 420,
-      "size": 34599,
-      "sha256": "08dbd248ec8a273b986d9bbb4b48d08c3929a4b820e0283b13e0bc784aaf9f0e"
+      "size": 35848,
+      "sha256": "b30aadf9f6a702e4d7614010e91250134a350bc22092f483999ed6e7de95187a"
     },
     {
       "path": "tools/hidloom_outputd/src/readiness.rs",
@@ -8613,6 +8669,13 @@
       "mode": 420,
       "size": 6801,
       "sha256": "49d528d0ef4f9d291d54f053ae5fe01769a117cb44407d113267efe051bb005e"
+    },
+    {
+      "path": "tools/hidloom_poll.rs",
+      "kind": "file",
+      "mode": 420,
+      "size": 1477,
+      "sha256": "0091bc1798b5d4f08bf77eeb9f14d71947edc3e2fbd46b6a6efdc5d080e4bb7c"
     },
     {
       "path": "tools/hidloom_send/Makefile",
@@ -8900,6 +8963,20 @@
       "mode": 493,
       "size": 15558,
       "sha256": "7e0c011e630e5e56b71df118d95be1ffb130ecd0139a7491af9b7800dd212e38"
+    },
+    {
+      "path": "tools/matrixd_trace_archive.py",
+      "kind": "file",
+      "mode": 420,
+      "size": 25362,
+      "sha256": "379b80e36da9f9b20d7ea56180902de72132c064f069eaaa03035f3323a1a13b"
+    },
+    {
+      "path": "tools/matrixd_trace_archive_reader.py",
+      "kind": "file",
+      "mode": 420,
+      "size": 15339,
+      "sha256": "021ff534b4bcfac64825ee461ae5f143ca2abfd1e77db350605865ea102752a7"
     },
     {
       "path": "tools/morse_browser_smoke.py",
@@ -9255,8 +9332,8 @@
       "path": "tools/rpi_os_early_boot_control.py",
       "kind": "file",
       "mode": 420,
-      "size": 29104,
-      "sha256": "5fbf9278f68073e5513dba104384bf77ecd487b949c60ffe8265cfeef64512c0"
+      "size": 29101,
+      "sha256": "4528cbf1e0a3c5770834dc5c1af400898dadd4f77a287b78ea7f172005044d70"
     },
     {
       "path": "tools/rpi_os_early_gadget_adopt.py",
@@ -9269,8 +9346,8 @@
       "path": "tools/rpi_os_early_initramfs.py",
       "kind": "file",
       "mode": 493,
-      "size": 68209,
-      "sha256": "62c65b345f9e0bac068818dfcb2adde93144679180540c9b2d63d534f5f6c86b"
+      "size": 68630,
+      "sha256": "47225ffa6a7eee7f99bb2dda9c6ba6e52bf0b8ce6d02d15f2e970108c693f201"
     },
     {
       "path": "tools/rpi_os_early_input_handoff.py",

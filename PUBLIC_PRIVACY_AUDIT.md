@@ -1,7 +1,7 @@
 # HIDloom Public Privacy Audit
 
 - Ready: `true`
-- Files scanned: 1339
+- Files scanned: 1350
 - Media files: 32
 - Blockers: 0
 

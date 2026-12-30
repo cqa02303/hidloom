@@ -1,16 +1,16 @@
 # HIDloom Public Export Report
 
-- Source base commit: `57458fcdec14ad8ddf94c7441230b98105e2a90d`
+- Source base commit: `98840bbe5fa2db76efc882889ab4b44c7a36fc37`
 - Source mode: `clean-head`
 - Publishable source: `true`
-- Selected source snapshot: `f017a40502faf5101a636a285101e07aa13abb1091edce45f4cc1f46279261ea`
-- Files: 1334
-- Tracked source paths: 1346
-- Private-only paths: 0
-- Tracked generated outputs: 12
+- Selected source snapshot: `80990e96cccce22a3889eac8bb925e999c4c1fbdd152114879de85138aa18b1d`
+- Files: 1345
+- Tracked source paths: 1422
+- Private-only paths: 77
+- Tracked generated outputs: 0
 - Unclassified paths: 0
 - Blocking findings: 0
-- Warnings: 1169
+- Warnings: 1174
 - Untriaged warnings: 0
 - Action-required warnings: 19
 
@@ -215,14 +215,14 @@
 - `warn` `credential_word` `docs/ops/buildroot-fast-boot-experiment.md:555` `documentation_security_keyword` — `M6 runtime artifact、image内`pi`/`wheel`/SHA-256 password hash、kernel disable設定をpassした。`
 - `warn` `credential_word` `docs/ops/codex-ssh-stdio-mcp-profile.md:20` `documentation_security_keyword` — `- SSH key、IP address、token、password、`.env` の値は docs に書かない。`
 - `warn` `credential_word` `docs/ops/codex-ssh-stdio-mcp-profile.md:79` `documentation_security_keyword` — `- `env` / `env_vars` で bearer token や password を渡さない。`
-- `warn` `credential_word` `docs/ops/failure-patterns.md:198` `documentation_security_keyword` — `- fixed candidate: source `0ebc76ddb`、core/profile `0.0.2043+git0ebc76ddb`、accepted manifest `f0eeb2eef76f0ba10439cd7690012c0d6de1948bb1f95c1e52b6e665a2a0a322`でsnapshot v2を再試験した。one-shot boot ID `7def`
-- `warn` `credential_word` `docs/ops/failure-patterns.md:295` `documentation_security_keyword` — `- recovery: add only the reviewed implementation path to the existing narrow security-keyword classification, add the new test to a canonical suite or inventory, and update the mechanically checked ca`
-- `warn` `credential_word` `docs/ops/failure-patterns.md:297` `documentation_security_keyword` — `- evidence: 2026-07-20 HTTP i18n added reviewed password-setting UI strings, one new test, and two feature documents. The gates detected all three missing classifications/inventories; after bounded up`
-- `warn` `credential_word` `docs/ops/failure-patterns.md:357` `documentation_security_keyword` — `- detect: OLEDへ到達する`notify alert` / `notify warning`と直接`hidloom-notify` messageを抽出し、固定文字列を`str.isascii()`で検査する。SSID、hostname、設定名などの動的文字列も確認し、実機ではi2cd journalの受信messageとOLED表示を照合する。`
-- `warn` `linux_foundation_vid` `docs/ops/failure-patterns.md:559` `pid_codes_migration_required` — `- symptom: public rootのUSB guideが「セットアップ完了」と断言し、削除済み`send_key.sh`やlayout fileを案内し、未割当`0x1d6b:0x0105`を通常のdevice identityとして表示する。`
-- `warn` `credential_word` `docs/ops/failure-patterns.md:820` `documentation_security_keyword` — `- symptom: clean exportのuntriaged warningは0のままだが、review済みscope外のfileへpassword、token、SSID等を追加しても既存の`implementation_security_keyword`へ自動分類され、個別reviewなしでreadinessを通過する。`
-- `warn` `credential_word` `docs/ops/failure-patterns.md:895` `documentation_security_keyword` — `- recovery: `--rewrite-retired-keys`のdry-runでkey mappingだけを確認し、operator承認後に明示token付き`--apply`を使う。atomic replaceでmode `0600`とvalue byteを維持し、secret-bearing backupやcompatibility aliasを作らない。`
-- `warn` `credential_word` `docs/ops/failure-patterns.md:1340` `documentation_security_keyword` — `- symptom: source checkoutのshell scriptはLFで`bash -n`をpassするが、public export先の同scriptだけが`syntax error near unexpected token $'{\r''`で停止する。またはexport後のmanifest hygieneがSBOM、privacy、asset、referenceの生成JSON/`
+- `warn` `credential_word` `docs/ops/failure-patterns.md:208` `documentation_security_keyword` — `- fixed candidate: source `0ebc76ddb`、core/profile `0.0.2043+git0ebc76ddb`、accepted manifest `f0eeb2eef76f0ba10439cd7690012c0d6de1948bb1f95c1e52b6e665a2a0a322`でsnapshot v2を再試験した。one-shot boot ID `7def`
+- `warn` `credential_word` `docs/ops/failure-patterns.md:305` `documentation_security_keyword` — `- recovery: add only the reviewed implementation path to the existing narrow security-keyword classification, add the new test to a canonical suite or inventory, and update the mechanically checked ca`
+- `warn` `credential_word` `docs/ops/failure-patterns.md:307` `documentation_security_keyword` — `- evidence: 2026-07-20 HTTP i18n added reviewed password-setting UI strings, one new test, and two feature documents. The gates detected all three missing classifications/inventories; after bounded up`
+- `warn` `credential_word` `docs/ops/failure-patterns.md:367` `documentation_security_keyword` — `- detect: OLEDへ到達する`notify alert` / `notify warning`と直接`hidloom-notify` messageを抽出し、固定文字列を`str.isascii()`で検査する。SSID、hostname、設定名などの動的文字列も確認し、実機ではi2cd journalの受信messageとOLED表示を照合する。`
+- `warn` `linux_foundation_vid` `docs/ops/failure-patterns.md:569` `pid_codes_migration_required` — `- symptom: public rootのUSB guideが「セットアップ完了」と断言し、削除済み`send_key.sh`やlayout fileを案内し、未割当`0x1d6b:0x0105`を通常のdevice identityとして表示する。`
+- `warn` `credential_word` `docs/ops/failure-patterns.md:830` `documentation_security_keyword` — `- symptom: clean exportのuntriaged warningは0のままだが、review済みscope外のfileへpassword、token、SSID等を追加しても既存の`implementation_security_keyword`へ自動分類され、個別reviewなしでreadinessを通過する。`
+- `warn` `credential_word` `docs/ops/failure-patterns.md:905` `documentation_security_keyword` — `- recovery: `--rewrite-retired-keys`のdry-runでkey mappingだけを確認し、operator承認後に明示token付き`--apply`を使う。atomic replaceでmode `0600`とvalue byteを維持し、secret-bearing backupやcompatibility aliasを作らない。`
+- `warn` `credential_word` `docs/ops/failure-patterns.md:1350` `documentation_security_keyword` — `- symptom: source checkoutのshell scriptはLFで`bash -n`をpassするが、public export先の同scriptだけが`syntax error near unexpected token $'{\r''`で停止する。またはexport後のmanifest hygieneがSBOM、privacy、asset、referenceの生成JSON/`
 - `warn` `credential_word` `docs/ops/keyboard-mcp-server.md:54` `documentation_security_keyword` — `MCP レベルの bearer token / OAuth は使わず、起動できる OS user、Codex の trusted project 設定、`
 - `warn` `credential_word` `docs/ops/keyboard-mcp-server.md:82` `documentation_security_keyword` — `| loopback HTTP | local bearer token など | 後続候補 | browser / 複数 client 共有が必要になった時だけ |`
 - `warn` `credential_word` `docs/ops/keyboard-mcp-server.md:83` `documentation_security_keyword` — `| LAN / Internet HTTP | OAuth 2.1 / protected resource metadata / scoped token | 非推奨から開始 | read-only でも runtime 情報が出るため、必要性が出るまで作らない |`
@@ -234,10 +234,10 @@
 - `warn` `credential_word` `docs/ops/keyboard-mcp-server.md:901` `documentation_security_keyword` — `- allowlist 済みの非 secret operational flag の値`
 - `warn` `credential_word` `docs/ops/keyboard-mcp-server.md:1170` `documentation_security_keyword` — `- HTTP transport を採用する場合の bearer token / OAuth 設計:`
 - `warn` `credential_word` `docs/ops/keyboard-write-mcp-server.md:52` `documentation_security_keyword` — `fileで配置し、必要なCodex profileからだけ起動します。IP、SSH key、password、tokenは設定例やdocsへ`
-- `warn` `credential_word` `docs/ops/performance-tuning-plan.md:62` `documentation_security_keyword` — `Linux HID gadget の `/dev/hidgX` は、USB host の IN polling token を userspace callback として直接通知する interface ではない。`
-- `warn` `credential_word` `docs/ops/rpi-os-early-initramfs-experiment.md:612` `documentation_security_keyword` — `early token/treeはなく通常boot 4 hashは正しく、`keyboard_ready` 14.666秒、`usb->input` 0.686秒、`
-- `warn` `credential_word` `docs/ops/rpi-os-early-initramfs-experiment.md:666` `documentation_security_keyword` — `通常rebootを1回実行し、fallback boot ID `c0e63dd9-5ce0-4c9d-b613-d2e72f6f00e4`、early token/treeなし、`
-- `warn` `credential_word` `docs/ops/rpi-os-early-initramfs-experiment.md:709` `documentation_security_keyword` — ``749a1fad-577a-4bd5-8c7e-d1be8ecfbd04`へ戻した。early token/treeなし、keyboard ready 14.092秒、`
+- `warn` `credential_word` `docs/ops/performance-tuning-plan.md:69` `documentation_security_keyword` — `Linux HID gadget の `/dev/hidgX` は、USB host の IN polling token を userspace callback として直接通知する interface ではない。`
+- `warn` `credential_word` `docs/ops/rpi-os-early-initramfs-experiment.md:616` `documentation_security_keyword` — `early token/treeはなく通常boot 4 hashは正しく、`keyboard_ready` 14.666秒、`usb->input` 0.686秒、`
+- `warn` `credential_word` `docs/ops/rpi-os-early-initramfs-experiment.md:670` `documentation_security_keyword` — `通常rebootを1回実行し、fallback boot ID `c0e63dd9-5ce0-4c9d-b613-d2e72f6f00e4`、early token/treeなし、`
+- `warn` `credential_word` `docs/ops/rpi-os-early-initramfs-experiment.md:713` `documentation_security_keyword` — ``749a1fad-577a-4bd5-8c7e-d1be8ecfbd04`へ戻した。early token/treeなし、keyboard ready 14.092秒、`
 - `warn` `credential_word` `docs/ops/script-safety-metadata.md:52` `documentation_security_keyword` — `- 危険 script の通常 run が backend 経由になった場合、API 側でも確認 token なし実行を拒否する。`
 - `warn` `credential_word` `docs/ops/test-script-inventory.md:91` `documentation_security_keyword` — `- public repositoryのvisibility/main、feature/merge設定、secret scanning、private vulnerability reporting、Actions allowlist、`
 - `warn` `credential_word` `docs/policy/decisions-spec.md:136` `documentation_security_keyword` — `- HTTP UI に Settings タブを追加し、Basic 認証 password を変更できるようにする。`
@@ -1102,6 +1102,11 @@
 - `warn` `credential_word` `script/test_local_environment_hygiene.py:194` `test_fixture` — `assert secret not in insecure_plan.stdout + insecure_plan.stderr`
 - `warn` `credential_word` `script/test_logicd_wifi_actions.py:84` `test_fixture` — `wifi.status = WifiStatus(blocked=False, connected=True, ssid="HomeAP")`
 - `warn` `credential_word` `script/test_logicd_wifi_manager.py:56` `test_fixture` — `assert status.ssid == "HomeAP"`
+- `warn` `credential_word` `script/test_matrixd_trace_archive.py:44` `test_fixture` — `self.profile.write_text('{"id":"keyboard-ver1","password":"MUST_NOT_BE_SAVED"}')`
+- `warn` `credential_word` `script/test_matrixd_trace_archive.py:55` `test_fixture` — `send_failures=0, tap_send_failures=0, password="MUST_NOT_BE_SAVED")))`
+- `warn` `credential_word` `script/test_matrixd_trace_archive.py:92` `test_fixture` — `self.assertNotIn(b"password", content)`
+- `warn` `credential_word` `script/test_matrixd_trace_archive_reader.py:55` `test_fixture` — `send_failures=0, tap_send_failures=0, secret="never export")`
+- `warn` `credential_word` `script/test_matrixd_trace_archive_reader.py:78` `test_fixture` — `self.assertNotIn("secret", json.dumps(output))`
 - `warn` `credential_word` `script/test_mcp_keyboard_server.py:1371` `test_fixture` — `(root / "done" / "task-a.result.md").write_text("secret body should not return", encoding="utf-8")`
 - `warn` `credential_word` `script/test_mcp_keyboard_server.py:1383` `test_fixture` — `assert "secret body" not in encoded`
 - `warn` `credential_word` `script/test_mcp_keyboard_write_server.py:265` `test_fixture` — `assert "password" not in serialized`

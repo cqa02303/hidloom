@@ -7,10 +7,12 @@ const MAX_LINE: usize = 1024 * 1024;
 // failure-containment deadline, not the normal input-latency acceptance budget.
 const ACK_DEADLINE: Duration = Duration::from_millis(500);
 
-#[derive(Clone, Copy)]
+#[derive(Clone)]
 enum Work {
     Event(u64, MatrixEvent),
     End(u64),
+    Snapshot,
+    MatrixReleases(VecDeque<(u8, u8)>),
 }
 enum LayerChange {
     Apply(LayerAction, bool, PressIdentity),
@@ -33,6 +35,8 @@ pub(super) struct Delegate {
     allowed_sources: HashSet<u64>,
     last_ack: Option<Value>,
     owned_layers: HashSet<(usize, PressIdentity)>,
+    matrix_pressed: Vec<(u8, u8)>,
+    matrix_state_known: bool,
     pub(super) max_queue: usize,
     pub(super) last_error: String,
 }
@@ -46,6 +50,10 @@ impl Delegate {
         error: &mut String,
     ) {
         self.fail(core, config, broker, error, "owner_transition");
+        // An explicit owner reset must not replay the held matrix state that
+        // preceded it. Later edges and wire snapshots establish fresh state.
+        self.queue.clear();
+        self.matrix_pressed.clear();
         core.counters.delegate_errors = core.counters.delegate_errors.saturating_sub(1);
         self.last_error.clear();
     }
@@ -122,6 +130,8 @@ impl Delegate {
             ended_sources: HashSet::new(),
             allowed_sources: HashSet::new(),
             last_ack: None,
+            matrix_pressed: Vec::new(),
+            matrix_state_known: false,
             max_queue: 0,
             last_error: String::new(),
         }
@@ -135,6 +145,26 @@ impl Delegate {
                 .is_some_and(|a| !matches!(a, Action::Delegated(_)))
     }
 
+    fn track_matrix_event(&mut self, source: u64, event: MatrixEvent) {
+        if source != 0 || !self.matrix_state_known {
+            return;
+        }
+        let key = (event.row, event.col);
+        if event.press {
+            if !self.matrix_pressed.contains(&key) {
+                self.matrix_pressed.push(key);
+            }
+        } else {
+            self.matrix_pressed.retain(|pressed| *pressed != key);
+        }
+    }
+
+    fn queue_latest_matrix_snapshot(&mut self) {
+        self.queue.retain(|work| !matches!(work, Work::Snapshot));
+        self.queue.push_back(Work::Snapshot);
+        self.max_queue = self.max_queue.max(self.queue.len());
+    }
+
     pub(super) fn event(
         &mut self,
         core: &mut Core,
@@ -144,10 +174,11 @@ impl Delegate {
         broker: &UnixDatagram,
         error: &mut String,
     ) {
+        self.track_matrix_event(source, event);
         for report in core.end_guarded_tap("input_transition") {
             emit_report(broker, config, core, &report, error);
         }
-        if (self.pending.is_some() || !self.scheduled.is_empty())
+        if (self.pending.is_some() || !self.scheduled.is_empty() || !self.queue.is_empty())
             && !Self::known_native_release(core, source, event)
         {
             if self.queue.len() == MAX_PENDING {
@@ -156,9 +187,52 @@ impl Delegate {
             }
             self.queue.push_back(Work::Event(source, event));
             self.max_queue = self.max_queue.max(self.queue.len());
+            if source == 0 && self.matrix_state_known {
+                self.queue_latest_matrix_snapshot();
+            }
             return;
         }
         self.execute_event(core, config, source, event, broker, error);
+    }
+
+    pub(super) fn matrix_snapshot(
+        &mut self,
+        core: &mut Core,
+        config: &Config,
+        pressed: Vec<(u8, u8)>,
+        broker: &UnixDatagram,
+        error: &mut String,
+    ) {
+        self.matrix_pressed = pressed;
+        self.matrix_state_known = true;
+        if self.pending.is_some() || !self.scheduled.is_empty() || !self.queue.is_empty() {
+            if self.queue.len() == MAX_PENDING {
+                self.fail(core, config, broker, error, "delegate_queue_full");
+                return;
+            }
+            self.queue_latest_matrix_snapshot();
+            return;
+        }
+        self.execute_matrix_snapshot(core, config, broker, error);
+    }
+
+    fn execute_matrix_snapshot(
+        &mut self,
+        core: &mut Core,
+        config: &Config,
+        broker: &UnixDatagram,
+        error: &mut String,
+    ) {
+        let pressed = self.matrix_pressed.clone();
+        let (reports, delegated_releases) = core.reconcile_matrix_snapshot(&pressed);
+        for report in reports {
+            emit_report(broker, config, core, &report, error);
+        }
+        if !delegated_releases.is_empty() {
+            self.queue_latest_matrix_snapshot();
+            self.queue
+                .push_front(Work::MatrixReleases(delegated_releases.into()));
+        }
     }
 
     fn execute_event(
@@ -310,6 +384,7 @@ impl Delegate {
         }
         self.queue.retain(|work| match work {
             Work::Event(id, _) | Work::End(id) => *id != source,
+            Work::Snapshot | Work::MatrixReleases(_) => true,
         });
         let mut held: Vec<_> = core
             .pressed_matrix
@@ -376,6 +451,10 @@ impl Delegate {
         self.connection = None;
         self.pending = None;
         self.queue.clear();
+        if self.matrix_state_known {
+            self.queue.push_back(Work::Snapshot);
+            self.max_queue = self.max_queue.max(self.queue.len());
+        }
         self.last_error = reason.into();
         self.scheduled.clear();
         self.schedule_context = None;
@@ -662,6 +741,24 @@ impl Delegate {
         Ok(Vec::new())
     }
 
+    pub(super) fn prepare_wait(&self, wait: &mut WaitSet, context: bool, timeout: &mut Duration) {
+        if let Some(client) = &self.connection {
+            wait.watch(&client.stream, true, !client.output.is_empty());
+        }
+        let remaining = if let Some((_, started)) = self.pending.as_ref() {
+            ACK_DEADLINE.saturating_sub(started.elapsed())
+        } else if let Some((due, ..)) = self.scheduled.front() {
+            due.saturating_duration_since(Instant::now())
+        } else if !self.queue.is_empty() {
+            Duration::ZERO
+        } else if let Some(due) = self.next_tick.filter(|_| context) {
+            due.saturating_sub(self.started.elapsed())
+        } else {
+            return;
+        };
+        *timeout = (*timeout).min(remaining);
+    }
+
     pub(super) fn poll(
         &mut self,
         core: &mut Core,
@@ -779,6 +876,26 @@ impl Delegate {
                     request["source"] = json!(source);
                     self.send(core, config, request, broker, error);
                 }
+                Work::Snapshot => self.execute_matrix_snapshot(core, config, broker, error),
+                Work::MatrixReleases(mut pressed) => {
+                    if let Some((row, col)) = pressed.pop_front() {
+                        if !pressed.is_empty() {
+                            self.queue.push_front(Work::MatrixReleases(pressed));
+                        }
+                        self.execute_event(
+                            core,
+                            config,
+                            0,
+                            MatrixEvent {
+                                press: false,
+                                row,
+                                col,
+                            },
+                            broker,
+                            error,
+                        );
+                    }
+                }
             }
         }
         if self.pending.is_none()
@@ -809,6 +926,46 @@ fn shift_following_deadlines(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reconnect_snapshot_barrier_tracks_later_matrix_edges_in_order() {
+        let mut delegate = Delegate::new();
+        delegate.matrix_state_known = true;
+        delegate.matrix_pressed = vec![(0, 0), (0, 1)];
+        delegate
+            .queue
+            .push_back(Work::MatrixReleases(VecDeque::from([(0, 2)])));
+        delegate.queue_latest_matrix_snapshot();
+
+        let release = MatrixEvent {
+            press: false,
+            row: 0,
+            col: 0,
+        };
+        delegate.track_matrix_event(0, release);
+        delegate.queue.push_back(Work::Event(0, release));
+        delegate.queue_latest_matrix_snapshot();
+
+        let press = MatrixEvent {
+            press: true,
+            row: 0,
+            col: 3,
+        };
+        delegate.track_matrix_event(0, press);
+        delegate.queue.push_back(Work::Event(0, press));
+        delegate.queue_latest_matrix_snapshot();
+
+        assert_eq!(delegate.matrix_pressed, vec![(0, 1), (0, 3)]);
+        assert!(matches!(delegate.queue[0], Work::MatrixReleases(_)));
+        assert!(
+            matches!(delegate.queue[1], Work::Event(0, event) if !event.press && event.col == 0)
+        );
+        assert!(
+            matches!(delegate.queue[2], Work::Event(0, event) if event.press && event.col == 3)
+        );
+        assert!(matches!(delegate.queue[3], Work::Snapshot));
+    }
+
     #[test]
     fn late_press_retains_the_full_sixty_ms_hold_and_twenty_ms_step_gap() {
         let due = Instant::now();
