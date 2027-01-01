@@ -9,6 +9,9 @@
 実機で `git pull` や native build を行わず、host 側で作った payload を実機へ配布します。
 現在の本線は Debian package layout です。
 
+早期起動パッケージを導入済みの端末では、旧版を無効化する前に[早期起動パッケージの更新](rpi-os-early-initramfs-experiment.md#早期起動パッケージの更新)の
+`prepare` を実行します。通常版と早期起動版の両方を更新後、同じ手順の `complete` で検証し、元の起動設定を引き継ぎます。
+
 - application / default root: `/usr/lib/hidloom`
 - package-owned systemd units: `/lib/systemd/system`
 - installed manifest: `/var/lib/hidloom/package-manifest.json`
@@ -221,10 +224,10 @@ profile package が同じ version の core package に依存することも確�
 
 ```bash
 git status --short
-python3 script/test_validation_suite.py
+python3 tests/test_validation_suite.py
 make deb-package
-python3 script/test_release_bundle_tools.py
-python3 script/test_docs_links.py
+python3 tests/test_release_bundle_tools.py
+python3 tests/test_docs_links.py
 git diff --check
 ```
 
@@ -683,9 +686,9 @@ tools/package/deploy_release_rollback.sh --device 02 --release hidloom-dadefd2-a
 package 変更後は、少なくとも次を確認します。
 
 - `bash -n tools/package/*.sh`
-- `python3 script/test_release_bundle_tools.py`
-- `python3 script/test_docs_reorg.py`
-- `python3 script/test_docs_links.py`
+- `python3 tests/test_release_bundle_tools.py`
+- `python3 tests/test_docs_reorg.py`
+- `python3 tests/test_docs_links.py`
 - `git diff --check`
 
 実機では次を見ます。

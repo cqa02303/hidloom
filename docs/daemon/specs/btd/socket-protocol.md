@@ -250,13 +250,13 @@ HTTP / Vial / key action の media key は既存の Consumer Control usage を�
 主な test:
 
 ```bash
-python3 script/test_btd_suite.py
-python3 script/test_btd_protocol.py
-python3 script/test_btd_bluez_backend.py
-python3 script/test_btd_backend_selection.py
-python3 script/test_btd_gatt_adapter.py
-python3 script/test_btd_gatt_app.py
-python3 script/test_btd_gatt_hid.py
+python3 tests/test_btd_suite.py
+python3 tests/test_btd_protocol.py
+python3 tests/test_btd_bluez_backend.py
+python3 tests/test_btd_backend_selection.py
+python3 tests/test_btd_gatt_adapter.py
+python3 tests/test_btd_gatt_app.py
+python3 tests/test_btd_gatt_hid.py
 python3 -m unittest tests.test_btd_sender
 python3 -m unittest tests.test_output_router
 ```

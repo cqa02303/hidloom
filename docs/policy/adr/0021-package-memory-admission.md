@@ -26,5 +26,5 @@ APT依存、RAM/swap構成、package負荷が変わった時に実測する。�
 ## 根拠・関連仕様
 
 - [tools/package/low_memory_install_preflight.py](../../../tools/package/low_memory_install_preflight.py)
-- [script/test_low_memory_install_preflight_tool.py](../../../script/test_low_memory_install_preflight_tool.py)
+- [tests/test_low_memory_install_preflight_tool.py](../../../tests/test_low_memory_install_preflight_tool.py)
 - [docs/ops/failure-patterns.md](../../ops/failure-patterns.md)

@@ -632,7 +632,7 @@ unit ordering の意図:
 | phase | 内容 | 合格条件 |
 | --- | --- | --- |
 | M0-hidd | `hidloom-hidd` が既存 `usbd` broker frame を受けて `/dev/hidg0` / `/dev/hidg2` へ書く | 実装済み。temp endpoint parity と `<keyboard-host>` null-report smoke は通過。default owner promotion 前に boot marker / host-visible non-null smoke / USB replug / stuck-key recovery を確認する |
-| M1-core-fixture | `logicd-core-rs` が keymap fixture から basic key report を生成 | 実装済み。`tools/hidloom_logicd_core/` の replay path と `script/test_logicd_core_rs_tool.py` で Python `HidState` / broker frame parity を確認する |
+| M1-core-fixture | `logicd-core-rs` が keymap fixture から basic key report を生成 | 実装済み。`tools/hidloom_logicd_core/` の replay path と `tests/test_logicd_core_rs_tool.py` で Python `HidState` / broker frame parity を確認する |
 | M2-core-device-shadow | 実機で Python `logicd` と並走し、core は report preview だけ出す | 完了扱い。shadow service unit、recorded replay helper、broker capture helper、kind-aware preview/capture compare helper、isolated Python replay helper、default keymap parity suite、ctrl socket、`ExecStop` release guard、`jis_special_us_default` split route first slice を追加済み。`<keyboard-host>` で ARM64 build、shadow service synthetic replay、isolated Python replay comparison、latest 65 sequence parity suite (`matched=65`)、control smoke、service stop/restart stuck-key recovery が通過。unsupported action は 29 件として active owner 条件から除外する |
 | M3-core-active-basic | basic key path だけ `logicd-core-rs -> hidloom-hidd` を active にし、Python `logicd` を delayed companion 化する | 実キー押下が host へ届き、emergency release が効く。`input-to-HID ready` が Python owner より早い |
 | M4-control-bridge | Python companion が keymap reload / advanced action / status merge を core ctrl socket 経由で反映する | HTTP / Vial から basic remap が反映され、companion restart が入力 path を壊さない |
@@ -912,8 +912,8 @@ systemd restart だけに頼ると、押下中の key が残る可能性があ�
   `hidd-status.json` / `logicd-core-status.json` snapshot を追加する。
 - [x] Python `logicd` owner へ戻す rollback helper を追加し、`<keyboard-host>` で
   `--apply --sudo` smoke を取る。
-- [x] host LED output report read/decode parity test を追加する。`script/test_logicd_host_led_reader.py`
-  は Report ID 付き / なし payload の decode を固定し、`script/test_logicd_host_led_output.py`
+- [x] host LED output report read/decode parity test を追加する。`tests/test_logicd_host_led_reader.py`
+  は Report ID 付き / なし payload の decode を固定し、`tests/test_logicd_host_led_output.py`
   は `HOST_LED` ctrl message と overlay state mapping を固定する。2026-06-21 に
   `<keyboard-host>` でも両方通過。
 - [x] `USBD_HID_REPORT_SOCKET_ENABLED=1` 相当を hidd owner に切り替える drop-in または service profile を用意する。

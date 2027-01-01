@@ -157,25 +157,25 @@ journalctl -u usbd -f
 viald protocol の local test:
 
 ```bash
-python3 script/test_vial_protocol.py
+python3 tests/test_vial_protocol.py
 ```
 
 Host 側 Raw HID 往復確認:
 
 ```bash
-python script/test_vial_raw_hid_host.py
+python tests/test_vial_raw_hid_host.py
 ```
 
 `viald` restart 後の復旧も確認します。
 
 ```bash
 sudo systemctl restart viald
-python script/test_vial_raw_hid_host.py
+python tests/test_vial_raw_hid_host.py
 ```
 
 ## 注意
 
-- `script/test_viald_echo.py` は Stage 1 の echo 実装時に使った履歴用 smoke test です。
+- `tests/test_viald_echo.py` は Stage 1 の echo 実装時に使った履歴用 smoke test です。
 - 通常確認では Vial protocol tests を使います。
 - `/dev/hidg0` は keyboard / mouse / consumer control multi-report HID、`/dev/hidg1` は Raw HID / Vial です。
 

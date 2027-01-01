@@ -25,19 +25,19 @@ cross-build-host-check:
 
 repository-hygiene:
 	python3 tools/repository_hygiene.py
-	python3 script/test_repository_hygiene.py
+	python3 tests/test_repository_hygiene.py
 
 source-syntax-hygiene:
 	python3 tools/source_syntax_hygiene.py
-	python3 script/test_source_syntax_hygiene.py
+	python3 tests/test_source_syntax_hygiene.py
 
 development-residue-hygiene:
 	python3 tools/development_residue_hygiene.py
-	python3 script/test_development_residue_hygiene.py
+	python3 tests/test_development_residue_hygiene.py
 
 generated-binary-hygiene:
 	python3 tools/generated_binary_hygiene.py
-	python3 script/test_generated_binary_hygiene.py
+	python3 tests/test_generated_binary_hygiene.py
 
 workspace-debris-hygiene:
 	python3 tools/workspace_debris_hygiene.py
@@ -46,13 +46,13 @@ workspace-debris-clean:
 	python3 tools/workspace_debris_hygiene.py --clean
 
 workspace-debris-contract:
-	python3 script/test_workspace_debris_hygiene.py
+	python3 tests/test_workspace_debris_hygiene.py
 
 local-environment-hygiene:
 	python3 tools/local_environment_hygiene.py
 
 local-environment-contract:
-	python3 script/test_local_environment_hygiene.py
+	python3 tests/test_local_environment_hygiene.py
 
 local-environment-migration-plan:
 	python3 tools/local_environment_hygiene.py --rewrite-retired-keys
@@ -63,31 +63,31 @@ local-environment-migration-apply:
 
 public-community-health:
 	python3 tools/public_community_health.py
-	python3 script/test_public_community_health.py
+	python3 tests/test_public_community_health.py
 
 generated-artifact-check:
-	python3 script/test_kicad_generation.py
+	python3 tests/test_kicad_generation.py
 
 public-export-check: repository-hygiene source-syntax-hygiene development-residue-hygiene generated-binary-hygiene workspace-debris-hygiene workspace-debris-contract local-environment-contract public-community-health generated-artifact-check
 	python3 tools/public_export.py $(PUBLIC_EXPORT_DIR) --draft --force
-	python3 script/test_public_export.py
-	python3 script/test_public_export_bundle.py
-	python3 script/test_public_buildroot_rebuild.py
-	python3 script/test_public_reference_audit.py
-	python3 script/test_buildroot_compliance_bundle.py
-	python3 script/test_public_release_bundle.py
-	python3 script/test_public_repository_create.py
-	python3 script/test_public_repository_bootstrap.py
-	python3 script/test_public_sync_branch.py
-	python3 script/test_public_release_readiness.py
-	python3 script/test_public_repository_policy.py
+	python3 tests/test_public_export.py
+	python3 tests/test_public_export_bundle.py
+	python3 tests/test_public_buildroot_rebuild.py
+	python3 tests/test_public_reference_audit.py
+	python3 tests/test_buildroot_compliance_bundle.py
+	python3 tests/test_public_release_bundle.py
+	python3 tests/test_public_repository_create.py
+	python3 tests/test_public_repository_bootstrap.py
+	python3 tests/test_public_sync_branch.py
+	python3 tests/test_public_release_readiness.py
+	python3 tests/test_public_repository_policy.py
 	python3 $(PUBLIC_EXPORT_DIR)/tools/public_release_readiness.py $(PUBLIC_EXPORT_DIR) --channel source-public
 
 public-sync-plan: public-export-check
 	python3 $(PUBLIC_EXPORT_DIR)/tools/public_sync_plan.py $(PUBLIC_EXPORT_DIR) --channel source-public
 
 public-repository-create-check:
-	python3 script/test_public_repository_create.py
+	python3 tests/test_public_repository_create.py
 
 public-repository-create-plan:
 	python3 tools/public_repository_create.py plan
@@ -96,10 +96,10 @@ public-repository-create-audit:
 	python3 tools/public_repository_create.py audit
 
 public-repository-bootstrap-check:
-	python3 script/test_public_repository_bootstrap.py
+	python3 tests/test_public_repository_bootstrap.py
 
 public-sync-branch-check:
-	python3 script/test_public_sync_branch.py
+	python3 tests/test_public_sync_branch.py
 
 public-repository-policy-plan:
 	python3 tools/public_repository_policy.py plan
@@ -117,8 +117,8 @@ public-buildroot-image:
 	tools/public_build_rehearsal.sh --buildroot-image
 
 public-release-bundle-check:
-	python3 script/test_buildroot_compliance_bundle.py
-	python3 script/test_public_release_bundle.py
+	python3 tests/test_buildroot_compliance_bundle.py
+	python3 tests/test_public_release_bundle.py
 
 license-evidence:
 	python3 tools/collect_license_evidence.py $(LICENSE_EVIDENCE_DIR)
@@ -300,7 +300,7 @@ boot-report-reboot-02:
 	$(MAKE) DEVICE=02 boot-report-reboot
 
 docs-check:
-	python3 script/test_docs_links.py
-	python3 script/test_tools_readme.py
+	python3 tests/test_docs_links.py
+	python3 tests/test_tools_readme.py
 buildroot-source-prepare:
 	python3 tools/buildroot_source_prepare.py

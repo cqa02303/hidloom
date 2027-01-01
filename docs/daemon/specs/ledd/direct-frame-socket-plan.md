@@ -47,14 +47,14 @@ LED strip
 済み:
 
 - `daemon/ledd/direct_frame.py` に packet header / encode / decode / validation helper を追加
-- `script/test_ledd_direct_frame.py` に normal / invalid packet validation test を追加
+- `tests/test_ledd_direct_frame.py` に normal / invalid packet validation test を追加
 - `daemon/ledd/direct_frame_socket.py` に `/tmp/ledd_direct_frame.sock` scaffold を追加
 - `ledd.py` から direct-frame receiver thread を起動するようにした
-- `script/test_ledd_direct_frame_socket.py` に socket scaffold helper test を追加
+- `tests/test_ledd_direct_frame_socket.py` に socket scaffold helper test を追加
 - `AnimationManager.apply_direct_frame()` を追加し、validated frame を LED buffer へ反映するようにした
-- `script/test_ledd_direct_frame_apply.py` に RGB / GRB / stale frame / LED count mismatch の apply test を追加
+- `tests/test_ledd_direct_frame_apply.py` に RGB / GRB / stale frame / LED count mismatch の apply test を追加
 - `tools/demo/play_led_video.py --backend ledd-direct` を追加し、1 frame = 1 `LDF1` packet で送信できるようにした
-- `script/test_led_video_ledd_direct.py` に producer 側 packet 生成 test を追加
+- `tests/test_led_video_ledd_direct.py` に producer 側 packet 生成 test を追加
 
 未実装:
 

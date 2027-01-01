@@ -162,7 +162,7 @@ LED:
 
 ## Static tests with implementation
 
-`script/test_autocorrect_runtime.py` で runtime first slice を固定する。
+`tests/test_autocorrect_runtime.py` で runtime first slice を固定する。
 
 - [x] dictionary validation: ASCII、length、empty replacement 相当の lower-case word 制約。
 - [x] default disabled。

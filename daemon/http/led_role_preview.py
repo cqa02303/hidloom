@@ -18,7 +18,7 @@ if str(_REPO_ROOT) not in sys.path:
 if str(_DAEMON_ROOT) not in sys.path:
     sys.path.insert(0, str(_DAEMON_ROOT))
 
-from hidloom_paths import default_config_dir, default_config_file
+from daemon.shared.hidloom_paths import default_config_dir, default_config_file
 from ledd.semantic_roles import infer_role_from_keycode, normalize_led_semantic_role_config
 
 CONF_DIR = default_config_dir(_REPO_ROOT)

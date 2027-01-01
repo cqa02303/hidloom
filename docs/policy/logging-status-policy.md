@@ -149,7 +149,7 @@ HTTP access log は `_HttpAccessLogger` で高頻度 polling endpoint の成功�
 - OLED も同じく `AUTO` + `USB` / `BT` / `Pi` の組み合わせで表示される。
 - Pair on/off、Forget、output切替時に OLED alert が短時間表示され、通常 effect が戻る。
 - `journalctl -u hidloom-logicd-core -u logicd-companion -u btd -u httpd --since -5min` で、通常操作時に過剰な info ログが出ない。
-- `python3 script/test_i2cd_output_mode_label.py` で OLED の `AUTO USB` / `AUTO BT` / `AUTO Pi`
+- `python3 tests/test_i2cd_output_mode_label.py` で OLED の `AUTO USB` / `AUTO BT` / `AUTO Pi`
   表示が崩れていないことを確認する。
 
 ## 関連ファイル

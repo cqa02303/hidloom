@@ -12,7 +12,7 @@ from aiohttp import web
 from layout_api import current_keymap_layers
 from daemon.logicd.runtime_json import effective_source
 from vil_apply import apply_vil_interaction_settings, apply_vil_macro_settings, apply_vil_remaps
-from vil_layout import (
+from daemon.shared.vil_layout import (
     HIDLOOM_EXPORT_WARNINGS_KEY,
     build_vil_from_files,
     encode_vil,

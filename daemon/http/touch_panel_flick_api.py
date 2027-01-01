@@ -27,7 +27,7 @@ from logicd.touch_flick_composition import (
     romaji_taps_for_text_action,
 )
 from text_send_safety_api import TEXT_SEND_PLAN_ROUTE, TEXT_SEND_SAFETY_ROUTE
-from hidloom_paths import default_config_dir
+from daemon.shared.hidloom_paths import default_config_dir
 
 TOUCH_PANEL_FLICK_ROUTE = "/api/touch-panel/flick"
 TOUCH_PANEL_FLICK_RESOLVE_ROUTE = "/api/touch-panel/flick/resolve"

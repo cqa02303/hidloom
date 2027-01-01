@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 from typing import Any
 
-from hidloom_paths import default_config_dir
+from daemon.shared.hidloom_paths import default_config_dir
 
 MACRO_LOOKUP_SCHEMA = "macro_integration.lookup.v1"
 MACRO_RUNNER_PLAN_SCHEMA = "macro_integration.runner_plan.v1"

@@ -30,4 +30,4 @@ List the exact commands, target environment, and pass/fail results.
 - [ ] No generated release images, packages, caches, backups, or local build artifacts are committed.
 - [ ] Documentation, public export rules, and Buildroot preparation are updated where applicable.
 - [ ] New or redistributed third-party material has compatible license and attribution evidence.
-- [ ] Security-sensitive details follow `SECURITY.md` instead of a public issue or pull request.
+- [ ] Security-sensitive details follow `.github/SECURITY.md` instead of a public issue or pull request.

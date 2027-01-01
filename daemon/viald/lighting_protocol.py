@@ -7,7 +7,7 @@ import logging
 import struct
 from pathlib import Path
 
-from vialrgb_effects import VIALRGB_SUPPORTED_EFFECTS
+from daemon.shared.vialrgb_effects import VIALRGB_SUPPORTED_EFFECTS
 from .protocol_defs import (
     CMD_VIA_LIGHTING_GET_VALUE,
     REPORT_SIZE,

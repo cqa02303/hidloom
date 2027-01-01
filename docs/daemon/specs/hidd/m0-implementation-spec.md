@@ -366,11 +366,11 @@ Unit tests:
 
 Python parity fixtures:
 
-- `script/test_usbd_hid_report_broker.py`
-- `script/test_usbd_validation.py`
-- `script/test_logicd_usbd_report_broker_backend.py`
+- `tests/test_usbd_hid_report_broker.py`
+- `tests/test_usbd_validation.py`
+- `tests/test_logicd_usbd_report_broker_backend.py`
 
-Native implementation uses the existing Python frame encoder in `script/test_hidloom_hidd_tool.py`.
+Native implementation uses the existing Python frame encoder in `tests/test_hidloom_hidd_tool.py`.
 The acceptance condition is byte-for-byte report output parity for the M0 supported cases.
 
 Integration tests without hardware:
@@ -393,7 +393,7 @@ Real-device smoke:
 
 - Rust toolchain installed on the device with apt: `rustc 1.85.0`, `cargo 1.85.0`, `rustfmt 1.8.0`.
 - `tools/hidloom_hidd/build.sh` built ARM64 `bin/hidloom-hidd`.
-- `script/test_hidloom_hidd_tool.py` passed on the device.
+- `tests/test_hidloom_hidd_tool.py` passed on the device.
 - `hidloom-hidd.service` started with Python `usbd.service` stopped, bound `/tmp/usbd_hid_reports.sock`,
   opened `/dev/hidg0` and `/dev/hidg2`, and processed safe null keyboard / US-sub reports with
   `frames_received>=2`, `write_errors=0`.
@@ -441,7 +441,7 @@ Raw HID split:
 - Risk: `/dev/hidg1` Raw HID bridge が止まると Vial が device reload で通信失敗する。
 - Mitigation: `hidloom-hidd` owns `/dev/hidg1` as well as `/dev/hidg0` / `/dev/hidg2`;
   status explicitly shows `hidg1.open` / `hidg1.connected` and host-side
-  `script/test_vial_raw_hid_host.py` sends valid Vial protocol packets through the bridge.
+  `tests/test_vial_raw_hid_host.py` sends valid Vial protocol packets through the bridge.
 
 Host descriptor drift:
 

@@ -52,7 +52,7 @@ MOD_RWIN   = 0x80
 # ---------------------------------------------------------------------------
 import json as _json
 import pathlib as _pathlib
-from hidloom_paths import default_config_file as _default_config_file, runtime_file as _runtime_file
+from daemon.shared.hidloom_paths import default_config_file as _default_config_file, runtime_file as _runtime_file
 
 _KEYCODES_SEARCH_PATHS = [
     str(_runtime_file("keycodes.json")),

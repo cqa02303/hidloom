@@ -19,8 +19,8 @@ if str(_DAEMON_ROOT) not in sys.path:
 
 from layout_controls import control_metadata_from_keymap
 from script_store import load_script_label_overrides
-from vil_layout import load_keymap_layers
-from hidloom_paths import default_config_dir, default_config_file, runtime_file
+from daemon.shared.vil_layout import load_keymap_layers
+from daemon.shared.hidloom_paths import default_config_dir, default_config_file, runtime_file
 
 _CONF_DIR = default_config_dir(_REPO_ROOT)
 

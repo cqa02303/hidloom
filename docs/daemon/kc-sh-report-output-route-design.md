@@ -112,10 +112,10 @@ hidloom-report --sink hid_text --title KC_SH1 "$ip"
 - [x] `daemon/logicd/script_report.py` に `# @report` / `# @report-max-bytes` / `# @report-ansi` parser を追加。
 - [x] report は default off として扱う。
 - [x] ANSI policy `strip` / `visible` / `passthrough` を metadata と sanitizing helper で扱う。
-- [x] `script/test_script_report_metadata.py` で opt-in / max bytes / ANSI sanitizing を固定。
+- [x] `tests/test_script_report_metadata.py` で opt-in / max bytes / ANSI sanitizing を固定。
 - [x] `MacroExecutor._run_shell_script()` で metadata を読み、opt-in された script だけ `script_report_notify(name, sink, text, exit_code)` へ渡す。
 - [x] `hid_text` sink は `MacroExecutor._type_string()` を使い、sanitize 済み text を keyboard HID report として送る。
-- [x] `script/test_script_directory_resolution.py` で `# @report` なしは callback / HID report なし、`# @report hid_text` ありは stdout / stderr が sanitize され、callback と keyboard report が発生することを固定。
+- [x] `tests/test_script_directory_resolution.py` で `# @report` なしは callback / HID report なし、`# @report hid_text` ありは stdout / stderr が sanitize され、callback と keyboard report が発生することを固定。
 - [x] 初期実装では tty 双方向化を入れないことを明記する。
 
 ## 残り first slice

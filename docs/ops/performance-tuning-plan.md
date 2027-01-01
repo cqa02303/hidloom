@@ -41,7 +41,7 @@ logicd-core と outputd の単体・結合時間、待機中の書き込み回�
 最初の作業は、変更前の状態を保存することにする。
 
 ```bash
-python3 script/test_validation_suite.py
+python3 tests/test_validation_suite.py
 python3 tools/perf_baseline.py --output /tmp/hidloom-perf-before.md --run-validation
 systemctl --failed
 systemctl status hidloom-hidd hidloom-uidd hidloom-outputd hidloom-logicd-core logicd-companion ledd httpd viald i2cd btd matrixd --no-pager
@@ -89,7 +89,7 @@ Linux HID gadget の `/dev/hidgX` は、USB host の IN polling token を usersp
 - 高頻度 SPID motion で stale cursor movement が増えない。
 - 現行 timer flush と比較して report 数、cursor latency、drop counter を記録できる。
 - keyboard / consumer report と Vial Raw HID bridge に副作用がない。
-- `script/test_logicd_spid_motion.py` に accumulator / flush policy の回帰テストを追加する。
+- `tests/test_logicd_spid_motion.py` に accumulator / flush policy の回帰テストを追加する。
 
 ## Guardrails
 
@@ -102,7 +102,7 @@ Linux HID gadget の `/dev/hidgX` は、USB host の IN polling token を usersp
 ## 受け入れ条件
 
 - 変更前後の CPU / RSS / log / test 結果が残っている。
-- `python3 script/test_validation_suite.py` が通る。
+- `python3 tests/test_validation_suite.py` が通る。
 - 対象 daemon の局所 test、またはそれに相当する smoke test が通る。
 - `docs/CURRENT_STATUS.md` と `docs/TODO_PRIORITY.md` に、次に見る対象と結果を反映する。
 
@@ -142,7 +142,7 @@ before では `logicd.output_switch` の `USB接続チェック` DEBUG log が 1
 同じ DEBUG log を繰り返さないようにした。
 
 after では再起動後 PID の `USB接続チェック` は起動直後の 1 件だけになり、
-`2026-05-24 11:43:00` 以降の追加出力は 0 件だった。`python3 script/test_validation_suite.py` は
+`2026-05-24 11:43:00` 以降の追加出力は 0 件だった。`python3 tests/test_validation_suite.py` は
 実機でも通過した。
 
 次に見る候補:
@@ -170,7 +170,7 @@ active 中の `interval_us=1000` は維持し、raw matrix 変化または press
 6.1% / 6.1% / 6.0% だった。以前の `/tmp/hidloom-perf-after-matrixd-scan.md` での約 11.6% から、
 idle CPU はおおむね半分近くまで下がった。
 
-local と実機の両方で `python3 script/test_validation_suite.py` は通過した。
+local と実機の両方で `python3 tests/test_validation_suite.py` は通過した。
 
 ## 2026-06-02 matrixd time debounce auto smoke
 
@@ -281,7 +281,7 @@ report:
 - `httpd` CPU は `/tmp/hidloom-perf-after-matrixd-scan.md` の約 11.0% から、
   `/tmp/hidloom-perf-after-httpd-process-scan.md` では約 8.8% 前後へ下がった。
 - RSS は再起動直後や UI 状態で揺れるため、この時点では CPU 側の改善として扱う。
-- `python3 script/test_validation_suite.py` は実機でも通過した。
+- `python3 tests/test_validation_suite.py` は実機でも通過した。
 
 次に見る候補:
 
@@ -306,7 +306,7 @@ report:
 - `ledd` CPU は `/tmp/hidloom-perf-after-httpd-process-scan.md` の 8.0% から、
   `/tmp/hidloom-perf-after-ledd-idle-splash.md` では 3.4-3.5% へ下がった。
 - RSS は約 15 MiB のままで大きな変化なし。
-- `python3 script/test_validation_suite.py` は local と実機の report 内 validation で通過した。
+- `python3 tests/test_validation_suite.py` は local と実機の report 内 validation で通過した。
 
 次に見る候補:
 
@@ -331,7 +331,7 @@ report:
   thread grouping 後は 17.1-17.4% へ下がった。
 - `poll_interval=0.02` 後は 11.8-12.0% へ下がった。
 - RSS は再起動後の状態差が大きいため、この時点では CPU 側の改善として扱う。
-- `python3 script/test_validation_suite.py` は local と実機の report 内 validation で通過した。
+- `python3 tests/test_validation_suite.py` は local と実機の report 内 validation で通過した。
 
 次に見る候補:
 
@@ -360,7 +360,7 @@ report:
 - `client connected` / `client disconnected` の INFO 連発は、再起動後の新 PID では出なくなった。
 - CPU は再起動直後の条件差が大きく、`/tmp/hidloom-perf-after-i2cd-adc-interval.md` の 1.9% より
   after report の方が高く出たため、CPU 改善としては数えない。
-- `python3 script/test_btd_suite.py` と `python3 script/test_validation_suite.py` は local と実機で通過した。
+- `python3 tests/test_btd_suite.py` と `python3 tests/test_validation_suite.py` は local と実機で通過した。
 
 次に見る候補:
 
@@ -402,7 +402,7 @@ report:
 結果:
 
 - `bluetoothctl` 群と `btd` socket query の短時間重複を local test で抑制確認した。
-- 実機では `/api/status` smoke と `python3 script/test_http_system_status.py` が通過した。
+- 実機では `/api/status` smoke と `python3 tests/test_http_system_status.py` が通過した。
 - `httpd` CPU は再起動直後の累積平均で大きく揺れた。warm report では 7.5-7.8% 程度で、
   env cache only の 8.9-9.2% より低いが、古い別条件 report の 5.7% とは直接比較しない。
   この変更は CPU 改善値ではなく、status polling の外部 query 削減として採用する。
@@ -480,7 +480,7 @@ report:
 - Ctrl socket の通常接続/切断ログは `_TRACE_LEVEL=5` へ落とし、DEBUG 運用でも出ないようにした。
 - 実機で `httpd` / `logicd` を再起動後、`/api/keymap/active` と `/api/matrix` を連続取得しても
   `api/keymap/active` / `api/matrix` / `Ctrl client` の journal 行が出ないことを確認した。
-- ローカルと実機の `python3 script/test_validation_suite.py` は通過した。
+- ローカルと実機の `python3 tests/test_validation_suite.py` は通過した。
 
 この変更は CPU の大幅改善を狙うものではなく、通常表示中の journal 書き込みと調査時ノイズを減らす
 低リスク tuning として採用する。4xx/5xx の access log と ctrl command の warning は引き続き残す。
@@ -581,7 +581,7 @@ report:
 
 - `matrixd` CPU は `/tmp/hidloom-perf-after-output-switch-log.md` の約 13.1% から、
   `/tmp/hidloom-perf-after-matrixd-scan.md` では約 11.6% へ下がった。
-- `python3 script/test_validation_suite.py` は実機でも通過した。
+- `python3 tests/test_validation_suite.py` は実機でも通過した。
 
 次に見る候補:
 
@@ -608,5 +608,5 @@ report:
 
 検証:
 
-- `python3 script/test_interaction_engine_tap_hold.py`
-- `python3 script/test_vialrgb_ledd.py`
+- `python3 tests/test_interaction_engine_tap_hold.py`
+- `python3 tests/test_vialrgb_ledd.py`

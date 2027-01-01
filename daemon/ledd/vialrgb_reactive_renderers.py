@@ -8,7 +8,7 @@ import threading
 import time
 
 from .strip import Color
-from vialrgb_effects import (
+from daemon.shared.vialrgb_effects import (
     VIALRGB_CROSS_REACTIVE_MODES,
     VIALRGB_MULTI_HUE_REACTIVE_MODES,
     VIALRGB_SHORT_REACTIVE_MODES,

@@ -178,22 +178,22 @@ sudo systemctl restart logicd-companion
 local /実機で使う主な確認:
 
 ```bash
-python3 script/test_logicd_pty_terminal_text.py
-python3 script/test_logicd_pty_mirror_runtime.py
-python3 script/test_logicd_core_rs_tool.py
-python3 script/test_sessiond_socket.py
-python3 script/test_sessiond_ctl.py
-python3 script/test_usbd_validation.py
-python3 script/test_pty_mirror_remote_suite.py
+python3 tests/test_logicd_pty_terminal_text.py
+python3 tests/test_logicd_pty_mirror_runtime.py
+python3 tests/test_logicd_core_rs_tool.py
+python3 tests/test_sessiond_socket.py
+python3 tests/test_sessiond_ctl.py
+python3 tests/test_usbd_validation.py
+python3 tests/test_pty_mirror_remote_suite.py
 ```
 
 `Ctrl-C` 周辺の要点:
 
-- `script/test_logicd_pty_mirror_runtime.py` は route 前 cancel を確認します。
-- `script/test_logicd_core_rs_tool.py` は `set_matrix_delegate_all` 中に通常 matrix P/R が
+- `tests/test_logicd_pty_mirror_runtime.py` は route 前 cancel を確認します。
+- `tests/test_logicd_core_rs_tool.py` は `set_matrix_delegate_all` 中に通常 matrix P/R が
   companion delegate socket へ流れ、broker へ直接出ないことを確認します。
-- `script/test_sessiond_ctl.py` は `sleep 2` + `Ctrl-C` の status を確認します。
-- `script/test_sessiond_socket.py` は prompt tail 抽出 helper を確認します。
+- `tests/test_sessiond_ctl.py` は `sleep 2` + `Ctrl-C` の status を確認します。
+- `tests/test_sessiond_socket.py` は prompt tail 抽出 helper を確認します。
 
 ## 関連文書
 

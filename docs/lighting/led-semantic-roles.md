@@ -228,10 +228,10 @@ LED Effect では `modifier` role を reactive / splash trigger に含めるか�
   色は state 見出し横に現在色を出し、color picker popup に既定色 sample を並べる。
 - Lighting tab の LED Effect 内に modifier key を effect trigger に含める checkbox を追加済み。
   Host lock LEDs の保存 / 再読込 button は section 上部に置く。
-- `script/test_led_semantic_roles.py` で role 推定と config validation を検証済み。
-- `script/test_logicd_host_led_output.py` で host LED Output Report の bit mapping と ctrl message を検証済み。
-- `script/test_logicd_host_led_reader.py` で USB Output Report payload parsing を検証済み。
-- `script/test_http_lighting_lock_indicators.py` で Web UI 用の永続設定 helper を検証済み。
+- `tests/test_led_semantic_roles.py` で role 推定と config validation を検証済み。
+- `tests/test_logicd_host_led_output.py` で host LED Output Report の bit mapping と ctrl message を検証済み。
+- `tests/test_logicd_host_led_reader.py` で USB Output Report payload parsing を検証済み。
+- `tests/test_http_lighting_lock_indicators.py` で Web UI 用の永続設定 helper を検証済み。
 
 ## 残課題
 

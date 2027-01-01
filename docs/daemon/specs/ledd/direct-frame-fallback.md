@@ -56,7 +56,7 @@ LEDD_DIRECT_FRAME_FALLBACK=off PYTHONPATH=daemon python3 -m ledd.ledd
 ## テスト
 
 ```bash
-python3 script/test_ledd_direct_frame_fallback.py
+python3 tests/test_ledd_direct_frame_fallback.py
 ```
 
 確認内容:
@@ -84,4 +84,4 @@ Python/OpenCV 起動と動画初期化込みの wall clock は約 26.18 秒、�
 
 - [direct-frame-socket-plan.md](direct-frame-socket-plan.md)
 - [daemon/ledd/README.md](../../../../daemon/ledd/README.md)
-- [demo/README.md](../../../../demo/README.md)
+- [tools/demo/README.md](../../../../tools/demo/README.md)

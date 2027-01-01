@@ -46,10 +46,10 @@
     "demo/assets/**",
     "dist/**",
     "htmlcov/**",
-    "kicad/OLD/**",
+    "hardware/kicad/OLD/**",
     "site/**",
     "tmp/**",
-    "windows-driver/package/**"
+    "system/windows/package/**"
   ],
   "forbidden_name_globs": [
     ".gitkeep",
@@ -128,9 +128,9 @@
   ],
   "large_file_threshold_bytes": 1048576,
   "large_file_allow_globs": [
-    "case/*.f3d",
-    "kicad/**/*.kicad_pcb",
-    "kicad/cqa02303v5rpi/cqa02303v5rpi-pcb-fabrication-layers.pdf"
+    "hardware/case/*.f3d",
+    "hardware/kicad/**/*.kicad_pcb",
+    "hardware/kicad/cqa02303v5rpi/cqa02303v5rpi-pcb-fabrication-layers.pdf"
   ],
   "duplicate_file_threshold_bytes": 1,
   "duplicate_file_allow_groups": [
@@ -193,15 +193,15 @@
     },
     {
       "paths": [
-        "kicad/cqa02303v5rpi-01/fabrication-toolkit-options.json",
-        "kicad/cqa02303v5rpi/fabrication-toolkit-options.json"
+        "hardware/kicad/cqa02303v5rpi-01/fabrication-toolkit-options.json",
+        "hardware/kicad/cqa02303v5rpi/fabrication-toolkit-options.json"
       ],
       "reason": "Each self-contained KiCad project stores its local fabrication plugin settings."
     },
     {
       "paths": [
-        "kicad/cqa02303v5rpi-01/other.kicad_sch",
-        "kicad/cqa02303v5rpi/other.kicad_sch"
+        "hardware/kicad/cqa02303v5rpi-01/other.kicad_sch",
+        "hardware/kicad/cqa02303v5rpi/other.kicad_sch"
       ],
       "reason": "Each self-contained KiCad hardware revision includes every hierarchical sheet."
     }

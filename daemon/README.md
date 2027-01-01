@@ -2,6 +2,8 @@
 
 Runtime daemon implementations live here. Each daemon owns one process boundary and keeps its detailed usage notes in its own README.
 
+Modules in `shared/` provide repository paths, Vial layout and effect metadata, and script checks for more than one daemon.
+
 ## Daemons
 
 | daemon | role |

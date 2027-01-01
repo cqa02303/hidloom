@@ -116,7 +116,7 @@ def main() -> None:
         target / "etc/init.d/S31i2cd",
         target / "etc/init.d/S32ledd",
         target / "mnt/p3/vial.json",
-        target / "usr/share/hidloom/hidloom_paths.py",
+        target / "usr/share/hidloom/daemon/shared/hidloom_paths.py",
         target / "usr/share/hidloom/config/default/oled-layout.json",
         target / "usr/share/hidloom/daemon/oled_text.py",
         target / "usr/share/hidloom/daemon/i2cd/connectivity_icon_bitmaps.txt",
@@ -214,7 +214,7 @@ def main() -> None:
     image_sha = sha256(image)
     if args.expect_release_sha and image_sha != EXPECTED_RELEASE_SHA256:
         raise SystemExit(f"release SHA mismatch: {image_sha}")
-    print(json.dumps({"schema": "hidloom.buildroot-m6.verify.v1", "usb_profile": args.usb_profile, "image": str(image), "sha256": image_sha, "rootfs_sha256": rootfs_sha, "rootfs_partition_embedded": True, "required_files": len(required), "sudoers_mode": "0440", "console_account": "pi", "console_password_hash": "sha256-crypt", "console_sudo_group": "wheel", "console_getty": "tty1-single", "boot_policy": "microsd-uart-off-hdmi-1080p", "python_path_module": "hidloom_paths.py", "vial_serial_magic": "vial:f64c2b3c", "usb_keyboard_contract": "hidg0-report-id-01-9-byte+hidg2-no-report-id-8-byte"}, indent=2))
+    print(json.dumps({"schema": "hidloom.buildroot-m6.verify.v1", "usb_profile": args.usb_profile, "image": str(image), "sha256": image_sha, "rootfs_sha256": rootfs_sha, "rootfs_partition_embedded": True, "required_files": len(required), "sudoers_mode": "0440", "console_account": "pi", "console_password_hash": "sha256-crypt", "console_sudo_group": "wheel", "console_getty": "tty1-single", "boot_policy": "microsd-uart-off-hdmi-1080p", "python_path_module": "daemon/shared/hidloom_paths.py", "vial_serial_magic": "vial:f64c2b3c", "usb_keyboard_contract": "hidg0-report-id-01-9-byte+hidg2-no-report-id-8-byte"}, indent=2))
 
 
 if __name__ == "__main__":

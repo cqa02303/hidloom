@@ -2,22 +2,12 @@
   "schema": "hidloom.public-privacy-audit.v1",
   "ready": true,
   "summary": {
-    "files_scanned": 1351,
+    "files_scanned": 1356,
     "media_files": 32,
     "findings": 0,
     "blockers": 0
   },
   "media": [
-    {
-      "path": "CQA02303v5.png",
-      "type": "png",
-      "sensitive_metadata_chunks": []
-    },
-    {
-      "path": "CQA02303v5_switchLayouts9x10.png",
-      "type": "png",
-      "sensitive_metadata_chunks": []
-    },
     {
       "path": "daemon/http/static/android-chrome-192x192.png",
       "type": "png",
@@ -157,6 +147,16 @@
       "path": "docs/gallery/cqa02303v5/prototype-keyboard-and-layout-display.jpeg",
       "type": "jpeg",
       "exif": false
+    },
+    {
+      "path": "docs/gallery/keyboard/CQA02303v5.png",
+      "type": "png",
+      "sensitive_metadata_chunks": []
+    },
+    {
+      "path": "docs/gallery/keyboard/CQA02303v5_switchLayouts9x10.png",
+      "type": "png",
+      "sensitive_metadata_chunks": []
     },
     {
       "path": "docs/gallery/touchpanel/osoyoo43dsi.jpeg",

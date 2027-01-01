@@ -32,7 +32,7 @@ private linkだけで構成されるlist/table行はpublic indexから削除し�
 JSONと`metadata/PUBLIC_DOCUMENTATION_AUDIT.md`の両方に変換・削除の明細を残します。
 明細は公開source側のpathとlineだけを記録し、除外先のprivate path名や原文は再公開しません。
 除外対象ではない未知のtargetや、公開対象なのに欠落したtargetはblockerです。
-`private_documentation_path` scannerと`script/test_public_documentation_audit.py`は、同型文書が
+`private_documentation_path` scannerと`tests/test_public_documentation_audit.py`は、同型文書が
 公開対象へ再混入した場合にexportを失敗させます。
 
 公開root `README.md`からMarkdown linkを辿り、全`docs/**/*.md`へ到達できることも同じ監査で確認します。
@@ -43,9 +43,9 @@ release readinessはmanifest hashだけでなくこのsemantic inventoryも再�
 ## 確認
 
 ```bash
-python3 script/test_public_documentation_audit.py
+python3 tests/test_public_documentation_audit.py
 python3 tools/public_export.py /tmp/hidloom-public-export --draft --force
-python3 /tmp/hidloom-public-export/script/test_docs_links.py
+python3 /tmp/hidloom-public-export/tests/test_docs_links.py
 python3 /tmp/hidloom-public-export/tools/public_release_readiness.py \
   /tmp/hidloom-public-export --channel source-public
 ```

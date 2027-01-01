@@ -119,5 +119,5 @@ drop 方針:
 - `daemon/logicd/host_led_output.py`
 - `daemon/logicd/host_led_reader.py`
 - `daemon/logicd/ctrl.py`
-- `script/test_logicd_host_led_output.py`
-- `script/test_logicd_host_led_reader.py`
+- `tests/test_logicd_host_led_output.py`
+- `tests/test_logicd_host_led_reader.py`

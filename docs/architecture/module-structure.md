@@ -99,7 +99,7 @@
 
 ## httpd
 
-`daemon/http/httpd.py` は Web server の app assembly、route wiring、薄い adapter を担当します。systemd では `daemon/http/httpd.py` を直接起動するため、repo root を `sys.path` に追加して、`vil_layout.py` など repo root の共通 module を参照できるようにしています。
+`daemon/http/httpd.py` は Web server の app assembly、route wiring、薄い adapter を担当します。systemd では `daemon/http/httpd.py` を直接起動するため、repo root を `sys.path` に追加して、`daemon/shared/vil_layout.py` など repo root の共通 module を参照できるようにしています。
 
 低頻度・複雑処理は `httpd.py` に戻さず、意味単位の module へ置きます。
 
@@ -239,15 +239,15 @@ HTTP script editor の runtime script は `/mnt/p3/script` を優先するユー
 分割後の基本確認:
 
 ```bash
-python3 -m py_compile http/*.py daemon/ledd/*.py daemon/logicd/*.py script/*.py daemon/viald/*.py daemon/btd/*.py daemon/spid/*.py vialrgb_effects.py
+python3 -m py_compile http/*.py daemon/ledd/*.py daemon/logicd/*.py script/*.py daemon/viald/*.py daemon/btd/*.py daemon/spid/*.py daemon/shared/vialrgb_effects.py
 node --check daemon/http/static/keyboard.js
 node --check daemon/http/static/remap_key_groups.js
 node --check daemon/http/static/remap_panel.js
 node --check daemon/http/static/remap_kle.js
 node --check daemon/http/static/remap_vil.js
 node --check daemon/http/static/matrix_tester.js
-python3 script/test_validation_suite.py
-python3 script/test_development_suite.py
+python3 tests/test_validation_suite.py
+python3 tests/test_development_suite.py
 ```
 
 実機では `node` が入っていない環境があるため、JS 構文チェックは開発環境側で実行します。実機反映後は `systemctl is-active hidloom-logicd-core logicd-companion hidloom-hidd httpd ledd viald matrixd i2cd btd --no-pager`、`systemctl is-active usbd || true`、`curl -k -u admin:$(hostname) https://127.0.0.1/api/status`、`/api/layout` を確認します。

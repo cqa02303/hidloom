@@ -66,8 +66,8 @@ KiCad から判断できない例外は [../../config/default/vial-layout-overri
 
 ## 鮮度確認
 
-canonical inputは`kicad/cqa02303v5rpi/keymap.kicad_sch`と
-`kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb`です。
+canonical inputは`hardware/kicad/cqa02303v5rpi/keymap.kicad_sch`と
+`hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb`です。
 `make generated-artifact-check`は一時treeで依存generatorをすべて実行し、上表の生成物と
 `config/default/vial.json`がtracked内容へbyte一致することを確認します。canonical inputが存在しない場合は、
 既存JSONを再利用せず失敗します。

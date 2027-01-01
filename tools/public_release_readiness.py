@@ -133,7 +133,7 @@ def validate_public_identity(
             issues.extend(f"public-usb-contract:{issue}" for issue in exc.issues)
             if not isinstance(usb_identity, dict):
                 usb_identity = {}
-    authors_path = root / "AUTHORS.md"
+    authors_path = root / "docs/policy/legal/AUTHORS.md"
     authors = (
         authors_path.read_text(encoding="utf-8", errors="replace")
         if authors_path.is_file()
@@ -306,16 +306,16 @@ def evaluate(
     allowed_dispositions = {"pid_codes_migration_required"} if allow_pending_pid else set()
     unexpected_required = [item for item in required if item["disposition"] not in allowed_dispositions]
     required_files = (
-        ".env.example",
+        "config/.env.example",
         "README.md",
-        "INSTALL.md",
-        "AUTHORS.md",
+        "docs/ops/install/INSTALL.md",
+        "docs/policy/legal/AUTHORS.md",
         "LICENSE",
-        "SECURITY.md",
-        "CONTRIBUTING.md",
-        "SUPPORT.md",
-        "CODE_OF_CONDUCT.md",
-        "THIRD_PARTY_NOTICES.md",
+        ".github/SECURITY.md",
+        ".github/CONTRIBUTING.md",
+        ".github/SUPPORT.md",
+        ".github/CODE_OF_CONDUCT.md",
+        "docs/policy/legal/THIRD_PARTY_NOTICES.md",
         *sorted(CANONICAL_GENERATED_OUTPUT_FILES),
         ".github/ISSUE_TEMPLATE/bug.yml",
         ".github/ISSUE_TEMPLATE/config.yml",
@@ -327,15 +327,15 @@ def evaluate(
         "config/public-usb-identity.json",
         "config/public-repository-policy.json",
         "config/release-channels.json",
-        "script/test_github_workflow_security.py",
-        "script/test_development_residue_hygiene.py",
-        "script/test_pid_codes_allocation.py",
-        "script/test_pid_codes_application.py",
-        "script/test_public_usb_identity.py",
-        "script/test_public_community_health.py",
-        "script/test_public_repository_bootstrap.py",
-        "script/test_public_repository_policy.py",
-        "script/test_public_source_archive.py",
+        "tests/test_github_workflow_security.py",
+        "tests/test_development_residue_hygiene.py",
+        "tests/test_pid_codes_allocation.py",
+        "tests/test_pid_codes_application.py",
+        "tests/test_public_usb_identity.py",
+        "tests/test_public_community_health.py",
+        "tests/test_public_repository_bootstrap.py",
+        "tests/test_public_repository_policy.py",
+        "tests/test_public_source_archive.py",
         "tools/public_repository_bootstrap.py",
         "tools/public_community_health.py",
         "tools/development_residue_hygiene.py",

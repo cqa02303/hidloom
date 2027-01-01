@@ -37,7 +37,7 @@
 - session create / close。
 - process exit。
 - high-volume output。
-- 大量出力直後のprocess終了、UTF-8境界をまたぐ末尾、自然終了後のclient queue drain (`script/test_sessiond_output_drain.py`)。
+- 大量出力直後のprocess終了、UTF-8境界をまたぐ末尾、自然終了後のclient queue drain (`tests/test_sessiond_output_drain.py`)。
 - logicd client reconnect。
 - HID text transport focus / receiver unavailable。
 

@@ -134,7 +134,7 @@ ADR化だけを理由とする追加の承認gateは設けない。
 内部情報を本文に持つ新規ADRはpublic export契約でprivate-onlyへ分類する。
 ADRの追加はcommitや公開の承認ではない。
 
-検証は`script/test_docs_links.py`、`script/test_docs_reorg.py`を基本とし、
+検証は`tests/test_docs_links.py`、`tests/test_docs_reorg.py`を基本とし、
 ADR索引と実ファイル・状態の一致、根拠との照合、公開/private境界も確認する。
 
 ## コードコメント方針
@@ -177,7 +177,7 @@ docs/bluetooth/hid.md
 - `文書一覧`: 同じフォルダの `README.md` 以外の `.md` をすべてリンクし、カテゴリ外の文書は混ぜない
 - カテゴリ外の関連文書が必要な場合は `関連文書` / `関連進捗` のような別見出しへ分ける
 - 詳細な説明は各文書へ残し、カテゴリ README は索引以上に肥大化させない
-- `script/test_docs_reorg.py` で root 直下の許可リスト、カテゴリ README の存在、`まず見る文書` のカテゴリ内リンク、`文書一覧` と実ファイル一覧の完全一致を確認する
+- `tests/test_docs_reorg.py` で root 直下の許可リスト、カテゴリ README の存在、`まず見る文書` のカテゴリ内リンク、`文書一覧` と実ファイル一覧の完全一致を確認する
 
 `docs/README.md` はカテゴリ README への案内役とし、個別文書をすべて列挙しない。
 個別文書への導線が必要な test / docs は、該当カテゴリ README を確認対象にする。

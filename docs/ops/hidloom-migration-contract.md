@@ -50,7 +50,7 @@ socket、status path、environment variable、Python import、Buildroot entrypoi
 
 ```bash
 python3 tools/hidloom_name_audit.py
-python3 script/test_hidloom_identity.py
-python3 script/test_hidloom_runtime_environment.py
-python3 script/test_buildroot_fast_boot_assets.py
+python3 tests/test_hidloom_identity.py
+python3 tests/test_hidloom_runtime_environment.py
+python3 tests/test_buildroot_fast_boot_assets.py
 ```

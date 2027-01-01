@@ -7,7 +7,7 @@ import stat
 import tempfile
 from pathlib import Path
 
-from hidloom_paths import default_config_file, runtime_file
+from daemon.shared.hidloom_paths import default_config_file, runtime_file
 
 
 def mutable_path(default_or_override: Path) -> Path:

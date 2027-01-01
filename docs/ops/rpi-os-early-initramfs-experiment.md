@@ -1,6 +1,6 @@
 # Raspberry Pi OS early-initramfs experiment
 
-更新日: 2026-08-07
+更新日: 2027-01-01
 
 ## 現在の判断
 
@@ -184,12 +184,12 @@ E2合格条件:
 1. host gateを通したsourceをcommitし、そのcommitだけからcore/profileをcross-buildする。
 
    ```bash
-   python3 script/test_rpi_os_early_initramfs_tool.py
-   python3 script/test_rpi_os_early_tryboot_tool.py
-   python3 script/test_rpi_os_early_tryboot_place_tool.py
-   python3 script/test_rpi_os_early_gadget_adopt_tool.py
-   python3 script/test_rpi_os_early_gadget_handoff_wrapper.py
-   python3 script/test_validation_suite.py
+   python3 tests/test_rpi_os_early_initramfs_tool.py
+   python3 tests/test_rpi_os_early_tryboot_tool.py
+   python3 tests/test_rpi_os_early_tryboot_place_tool.py
+   python3 tests/test_rpi_os_early_gadget_adopt_tool.py
+   python3 tests/test_rpi_os_early_gadget_handoff_wrapper.py
+   python3 tests/test_validation_suite.py
    make core-deb-package
    make DEVICE_PROFILE=keyboard-ver1 profile-deb-package
    tools/package/release_candidate_check.sh --split-profile keyboard-ver1 --skip-validation
@@ -509,6 +509,7 @@ dpkg-deb --info build/artifacts/<candidate>/package/hidloom-early-boot_*_arm64.d
 dpkg-deb --contents build/artifacts/<candidate>/package/hidloom-early-boot_*_arm64.deb
 ```
 
+既存の E6 は[早期起動パッケージの更新](#早期起動パッケージの更新)に従う。以下は初回導入と個別コマンドの試験用である。
 targetではcore/profileのexact同versionを先に確認する。installはdisabledで、postinst後にboot IDと
 `config.txt` hashが不変であることを確認してから操作する。
 
@@ -529,6 +530,49 @@ kernel package postinstはimageをbuildせず、pinned releaseと異なる時に
 新kernelへ進む時はtargetでbuildせず、cross-hostで新しいexact kernel/initramfs payloadを生成・deep verifyし、
 新versionのpackageをinstall-disabledで配置してE2-E6 gateを繰り返す。remove/upgrade前は`status=disabled`を必須とし、
 既存boot payloadとnormal configのhashを比較する。
+
+### 早期起動パッケージの更新
+
+既存の `hidloom-early-boot` を更新する場合は、[ADR-0031](../policy/adr/0031-early-boot-update.md) に従い、
+Linux のビルドホストで [update_early_boot.sh](../../tools/package/update_early_boot.sh) を使う。
+SSH 接続先、更新先の完全な Git SHA、旧版の復旧用パッケージ、通常・早期の起動ファイル、
+制御状態と利用者設定のバックアップを確認する。更新前の端末に新しいツールをインストールする必要はない。
+
+```bash
+update=tools/package/update_early_boot.sh
+# device は確認済みの SSH 接続先、target は更新先の40桁の Git SHA
+"$update" prepare --host "$device" --confirm-source "$target"
+```
+
+`prepare` は旧版の有効・無効を記録し、有効なら通常起動に戻す。手動で先に無効化すると元の状態を識別できない。
+記録は端末上の `/run/hidloom-early-update/pending.json` に置く。更新中は再起動せず、同じ端末を並行更新しない。
+
+[通常版の更新手順](release-packaging-runbook.md)で core と profile を同時に導入する。従来どおり旧版の代替起動ファイルと
+配置記録を退避し、対象端末で新しい E3 を `install-disabled`、`verify-installed` まで進める。
+この端末の配置記録を使って E6 をビルドし、3 パッケージを同じ版にそろえる。各 APT 操作の直前に
+[メモリ条件](../policy/adr/0021-package-memory-admission.md)を確認する。すべて成功したら次のコマンドで更新を検証する。
+
+```bash
+"$update" complete --host "$device" --confirm-source "$target"
+```
+
+`complete` は入力を送らずにパッケージ、稼働中の実行ファイル、サービス、HID の応答、早期起動の配置を検証する。
+更新前後で起動 ID、カーネル、profile、通常起動の 4 ファイルが一致することを確認する。
+更新中に新版の `hidloom-early-boot disable` が成功した場合は、旧版の制御状態を退避した後でも通常起動を維持する。
+旧版のツールはこの指定を記録できないため、更新を中止するときは下記の `cancel` を使う。
+更新前が有効で更新中に無効指定がなければ、成功時に自動で `mode=enabled` と `restored=true` を返す。それ以外は `mode=disabled` と
+`restored=false` を返す。再起動は実行しない。管理画面の認証を変更している端末では、HTTPS 確認に
+端末内の root 専用 `/root/.netrc` の `127.0.0.1` の項目を使える。認証情報は転送・記録しない。
+
+更新処理を既にコマンド化している場合は、`"$update" run --host "$device" --confirm-source "$target" -- "$updater"`
+で準備、ホスト側の更新コマンド、検証と復元を順に実行できる。`$updater` には上記の通常版と E6 の更新を実行し、
+失敗時は非ゼロで終了するコマンドを指定する。必要な引数はその後ろに続ける。
+
+検証失敗時は通常起動のまま原因を調べる。準備済みの同一更新を修復した場合のみ `complete` で再検証する。
+中止する場合は `"$update" cancel --host "$device" --confirm-source "$target"` で更新記録だけを破棄する。
+復元開始前に記録を消費し、復元後の検証で失敗した場合は通常設定への復帰を試みる。
+通信中断や書き込み失敗時は `status` と保存した通常設定を照合する。未知の変更は上書きしない。
+パッケージを戻す場合は退避した版を使う。再起動と USB 監視は別途実施する。
 
 ## Evidence layout
 

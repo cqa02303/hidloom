@@ -264,7 +264,7 @@ Phase 2:
 4. sub keyboard の descriptor と static regression を追加する。完了済み。
    - `setup_usb_gadget.sh` が default では `hid.usb2` を作らないことを固定する。
    - opt-in 時だけ `hid.usb2` keyboard を作り、`hid.usb0` / `hid.usb1` を壊さないことを固定する。
-   - `script/test_usb_gadget_descriptor.py` に sub interface の report descriptor / symlink / config string の検査を追加する。
+   - `tests/test_usb_gadget_descriptor.py` に sub interface の report descriptor / symlink / config string の検査を追加する。
 5. Windows per-interface recognition を実機で確認する。完了済み。
    - Device Manager で main keyboard と sub keyboard が別 device instance / `MI_xx` として見えるか確認する。
    - Custom INF で main を JIS、sub を US として bind できることを確認する。

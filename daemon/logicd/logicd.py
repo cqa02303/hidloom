@@ -112,7 +112,7 @@ def _require_notifier() -> Any:
 def _vialrgb_tables() -> tuple[list[int], set[int], Any]:
     global _vialrgb_effect_sequence, _vialrgb_allowed_modes, _vialrgb_effects
     if _vialrgb_effect_sequence is None or _vialrgb_allowed_modes is None or _vialrgb_effects is None:
-        from vialrgb_effects import VIALRGB_ALLOWED_MODES, VIALRGB_EFFECT_SEQUENCE, VIALRGB_EFFECTS
+        from daemon.shared.vialrgb_effects import VIALRGB_ALLOWED_MODES, VIALRGB_EFFECT_SEQUENCE, VIALRGB_EFFECTS
 
         _vialrgb_effect_sequence = list(VIALRGB_EFFECT_SEQUENCE)
         _vialrgb_allowed_modes = set(VIALRGB_ALLOWED_MODES)
@@ -163,7 +163,7 @@ def _matrix_in_range(row: int, col: int) -> bool:
 def _fallback_script_dir() -> str:
     if FALLBACK_SCRIPT_DIR:
         return FALLBACK_SCRIPT_DIR
-    from hidloom_paths import default_config_dir
+    from daemon.shared.hidloom_paths import default_config_dir
 
     return str(default_config_dir() / "script")
 
@@ -180,7 +180,7 @@ def _socket_from_settings(settings: dict, key: str, default: str, env_name: str)
 
 def _apply_config(cfg: dict) -> None:
     global _spid_runtime_settings, _spid_direction_mapper
-    from hidloom_paths import default_config_dir
+    from daemon.shared.hidloom_paths import default_config_dir
     from .config_runtime import apply_runtime_config
     from .spid_runtime import spid_settings_from_config
     from .input_session import invalidate_input_sessions
@@ -854,7 +854,7 @@ async def _process_ctrl_json(line: str, writer: Optional[asyncio.StreamWriter] =
     runtime = _require_runtime()
     if runtime.keymap_coordinator is None:
         from .keymap_coordinator import KeymapCoordinator
-        from hidloom_paths import runtime_file, default_config_file
+        from daemon.shared.hidloom_paths import runtime_file, default_config_file
         runtime.keymap_coordinator = KeymapCoordinator(
             runtime.layers, runtime_file("keymap.json"), default_config_file("keymap.json"),
             _matrix_in_range, native_request=_send_core_ctrl_request if CORE_KEY_EVENT_CTRL_SOCKET else None,
@@ -964,7 +964,7 @@ async def _handle_ctrl_host_led_report(report: int) -> dict[str, bool]:
 
 
 def _save_runtime_keymap() -> str:
-    from hidloom_paths import default_config_file
+    from daemon.shared.hidloom_paths import default_config_file
     from .keymap_store import save_runtime_keymap
 
     runtime = _require_runtime()
@@ -974,7 +974,7 @@ def _save_runtime_keymap() -> str:
 
 
 def _reset_runtime_keymap() -> dict:
-    from hidloom_paths import default_config_file
+    from daemon.shared.hidloom_paths import default_config_file
     from .keymap_store import reset_runtime_keymap
 
     runtime = _require_runtime()

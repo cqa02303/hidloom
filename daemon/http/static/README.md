@@ -3,7 +3,7 @@
 HTTP UI の静的 asset 配置ルールです。
 
 Web iconは`tools/generate_hidloom_icons.py`で生成するHIDloom固有のloom/matrix markです。
-PNG / ICOを手で置換せず、generatorを更新して`script/test_hidloom_icon_assets.py`で再現性を確認します。
+PNG / ICOを手で置換せず、generatorを更新して`tests/test_hidloom_icon_assets.py`で再現性を確認します。
 
 ## 基本方針
 
@@ -58,11 +58,11 @@ Emil Kowalski氏が公開している
 CSS / JS の責務が崩れないよう、次の静的テストで確認します。
 
 ```bash
-python3 script/test_http_system_status.py
-python3 script/test_http_lighting_api.py
-python3 script/test_http_ui_assets.py
-python3 script/test_oled_customization.py
-python3 script/test_oled_pointer_editing.py
+python3 tests/test_http_system_status.py
+python3 tests/test_http_lighting_api.py
+python3 tests/test_http_ui_assets.py
+python3 tests/test_oled_customization.py
+python3 tests/test_oled_pointer_editing.py
 ```
 
 確認していること:

@@ -7,7 +7,7 @@ import logging
 import json
 from typing import Any
 
-from hidloom_paths import default_config_file, runtime_file
+from daemon.shared.hidloom_paths import default_config_file, runtime_file
 
 from .notifications import broadcast_json, layer_payload, write_json
 from .protocol import make_key_event_packet

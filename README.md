@@ -2,28 +2,28 @@
 
 HIDloomは、Linux SBCをprogrammable keyboard applianceとして動かすsoftware projectです。GPIO matrix / charlieplex scan、USB HID gadget、BLE HID keyboard/mouse、Vial、HTTP UI、LED/OLED表示、analog stick、runtime keymapをまとめて扱います。`cqa02303v5`は最初のdevice profileです。
 
-![CQA02303v5 Keyboard](CQA02303v5.png)
+![CQA02303v5 Keyboard](docs/gallery/keyboard/CQA02303v5.png)
 
 ## まず見る
 
-- 導入方式を選ぶ: [INSTALL.md](INSTALL.md)
+- 導入方式を選ぶ: [docs/ops/install/INSTALL.md](docs/ops/install/INSTALL.md)
 - Raspberry Pi Zero 2 W keyboardを試す: [Keyboard Package and M6 Image](docs/hardware/raspberry-pi-zero-2-w-keyboard-release.md)
 - Raspberry Pi 4 touch panelを試す: [Touch Panel Package](docs/hardware/raspberry-pi-4-touch-panel-package.md)
 - 詳細ドキュメント目次: [docs/README.md](docs/README.md)
 - 画像ギャラリー: [docs/gallery/README.md](docs/gallery/README.md)
-- 回路図PDF: [cqa02303v5 schematic](kicad/cqa02303v5rpi/cqa02303v5rpi-schematic.pdf)
-- PCB fabrication-layer PDF: [cqa02303v5 fabrication layers](kicad/cqa02303v5rpi/cqa02303v5rpi-pcb-fabrication-layers.pdf)
-- 編集可能なhardware source: [KiCad project](kicad/cqa02303v5rpi/README.md)
+- 回路図PDF: [cqa02303v5 schematic](hardware/kicad/cqa02303v5rpi/cqa02303v5rpi-schematic.pdf)
+- PCB fabrication-layer PDF: [cqa02303v5 fabrication layers](hardware/kicad/cqa02303v5rpi/cqa02303v5rpi-pcb-fabrication-layers.pdf)
+- 編集可能なhardware source: [KiCad project](hardware/kicad/cqa02303v5rpi/README.md)
 
 - メインターゲット: Raspberry Pi Zero 2 W
-- 開発・貢献手順: [CONTRIBUTING.md](CONTRIBUTING.md)
+- 開発・貢献手順: [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md)
 - 公開sourceからの再現build: [docs/ops/public-source-rebuild-runbook.md](docs/ops/public-source-rebuild-runbook.md)
 - 公開文書とprivate運用資料の境界: [docs/ops/public-documentation-boundary.md](docs/ops/public-documentation-boundary.md)
 - 実機失敗パターン: [docs/ops/failure-patterns.md](docs/ops/failure-patterns.md)
 - MCPサーバ: [read-only診断](docs/ops/keyboard-mcp-server.md) / [guarded write companion](docs/ops/keyboard-write-mcp-server.md)
-- Security: [SECURITY.md](SECURITY.md)
-- Support: [SUPPORT.md](SUPPORT.md)
-- Community conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+- Security: [.github/SECURITY.md](.github/SECURITY.md)
+- Support: [.github/SUPPORT.md](.github/SUPPORT.md)
+- Community conduct: [.github/CODE_OF_CONDUCT.md](.github/CODE_OF_CONDUCT.md)
 
 ## インストール方式を選ぶ
 
@@ -35,14 +35,14 @@ HIDloomは、Linux SBCをprogrammable keyboard applianceとして動かすsoftwa
 | Raspberry Pi OS Touch Panel | Raspberry Pi 4 + Waveshare 8.8inch DSI touch kiosk | `hidloom-core` + `touch-waveshare-8.8` profileの`.deb` |
 | Buildroot M6 image | 高速起動する offline keyboard appliance | `hidloom-<version>-buildroot-m6.img.zst` |
 
-選択基準、Release asset、導入手順: [INSTALL.md](INSTALL.md)。Zero 2 W向けのpackageとM6は
+選択基準、Release asset、導入手順: [docs/ops/install/INSTALL.md](docs/ops/install/INSTALL.md)。Zero 2 W向けのpackageとM6は
 [Keyboard Package and M6 Image](docs/hardware/raspberry-pi-zero-2-w-keyboard-release.md)にまとめています。
 
 ## Keyboard Layout
 
 - [Keyboard Layout Editor - CQA02303v5](https://www.keyboard-layout-editor.com/##@@_y:0.5%3B&=Esc&_c=%23ffffff&a:7%3B&=wheel&_c=%23cccccc&a:4%3B&=F1&=F2&=F3&=F4&_x:0.5%3B&=F5&=F6&=F7&=F8&_x:0.5%3B&=F9&=F10&=F11&=F12%3B&@_y:0.25%3B&=~%0A%60&=!%0A1&=%2F@%0A2&=%23%0A3&=$%0A4&=%25%0A5&=%5E%0A6&=%2F&%0A7&=*%0A8&=(%0A9&=)%0A0&=%2F_%0A-&=+%0A%2F=&_w:2%3B&=BackSpace%3B&@_w:1.5%3B&=Tab&=Q&=W&=E&=R&=T&=Y&=U&=I&=O&=P&=%7B%0A%5B&=%7D%0A%5D&_w:1.5%3B&=%7C%0A%5C%3B&@_w:1.75%3B&=Caps%20Lock&=A&=S&=D&=F&=G&=H&=J&=K&=L&=%2F:%0A%2F%3B&=%22%0A'&_w:2.25%3B&=Enter%3B&@_w:2.25%3B&=Shift&=Z&=X&=C&=V&=B&=N&=M&=%3C%0A,&=%3E%0A.&=%3F%0A%2F%2F&_w:1.75%3B&=Shift&_c=%23bbbbbb&a:7&h:2%3B&=LCD%3B&@_c=%23879ff5&a:4%3B&=Win%0A%0A%0A%0A%0A%0A%0A%0A%0A4,0%0Astick&_x:1.25&c=%23cccccc%3B&=Delete&_x:0.25&w:1.25%3B&=Shift&=Ctrl&_a:7&h:2%3B&=&_a:4&h:2%3B&=Enter&=BS&_w:1.25%3B&=Shift&_x:1.75%3B&=%E2%86%91%3B&@_y:-0.5&x:10.75%3B&=%E2%86%90&_x:1%3B&=%E2%86%92%3B&@_y:-0.5&x:3&w:1.25%3B&=Alt&_c=%23dddddd%3B&=Fn&_x:3%3B&=Fn&_c=%23cccccc&w:1.25%3B&=Win&_x:1.25%3B&=%E2%86%93%3B&@_y:-0.5&x:1%3B&=UP%0A%0A%0A%0A%0A%0A%0A%0A%0A0,0%3B&@=LEFT%0A%0A%0A%0A%0A%0A%0A%0A%0A1,1&_x:1%3B&=RIGHT%0A%0A%0A%0A%0A%0A%0A%0A%0A2,2&_x:0.25%3B&=UP%0A%0A%0A%0A%0A%0A91B%3B&@_x:1%3B&=DOWN%0A%0A%0A%0A%0A%0A%0A%0A%0A3,3&_x:1.25%3B&=DOWN%0A%0A%0A%0A%0A%0A91A)
 
-![KeySwitch Layouts](CQA02303v5_switchLayouts9x10.png)
+![KeySwitch Layouts](docs/gallery/keyboard/CQA02303v5_switchLayouts9x10.png)
 
 ## システム概要
 
@@ -96,22 +96,25 @@ PC / Linux input / log / Bluetooth host
 HIDloomのOLED Web UI QR機能、表示仕様、権利関係の説明は
 [OLED Web UI QR](docs/feature/oled-web-ui-qr.md)を参照してください。
 
-## Repository Layout
+## リポジトリの構成
 
-root 直下は、導入入口と主要 daemon の位置を見失わないための薄い入口として残しています。
-
-| Path | 役割 |
+| フォルダ | 内容 |
 | --- | --- |
-| `system/install/`, `system/systemd/` | install script 実体、systemd unit source |
-| `config/default/`, `config/boards/` | repository default config、board profile config |
-| `build/generated/`, `build/generators/` | tracked generated data、生成 helper |
-| `kicad/cqa02303v5rpi/` | 編集可能なKiCad hardware source、回路図・PCB review PDF |
-| `dev/mcp/keyboard/` | Codex / MCP read-only keyboard diagnostics server |
-| `dev/mcp/keyboard_write/` | key tapと1位置keymap変更だけを許すguarded write companion |
-| `tools/` | 実機操作、計測、手動 smoke helper |
-| `script/` | regression suite、install/systemd 直呼び helper、既存 live smoke 入口 |
-| `daemon/logicd/`, `daemon/http/`, `daemon/matrixd/`, `daemon/i2cd/`, `daemon/ledd/`, `daemon/usbd/`, `daemon/viald/`, `daemon/btd/`, `daemon/spid/` | Python / native daemon 本体 |
-| `setup_fresh_rpi.sh`, `setup_usb_gadget.sh`, `getkeymap.sh`, `setkeycode.sh` | root 互換 wrapper / 操作入口 |
+| [`docs/`](docs/README.md) | 導入、操作、仕様、ライセンス、製品画像 |
+| [`hardware/`](hardware/README.md) | 基板のKiCadデータとケースのCADデータ |
+| [`daemon/`](daemon/README.md) | 入力・出力・表示のサービスと共通Pythonモジュール |
+| `config/` | 既定値、基板プロファイル、配布や検証の設定 |
+| `system/` | Raspberry Pi OS向けの導入とsystemd、Windowsドライバーの導入 |
+| `build/` | Buildroot、設定やハードウェアデータの生成、ビルド出力 |
+| [`tools/`](tools/README.md) | パッケージ、操作・測定、MCP、デモのツール |
+| [`tests/`](tests/README.md) | 回帰テスト、ハードウェア検証、CIから呼ぶテスト一式 |
+| [`script/`](script/README.md) | サービスや導入手順から呼ばれる実機補助スクリプト |
+| [`macro/`](macro/README.md) | マクロの実行と記述例 |
+| [`bin/`](bin/README.md) | ビルド後に生成する実行ファイル |
+
+ルート直下には、このREADME、ライセンス、Makefile、Git設定、導入用の `setup_fresh_rpi.sh` と
+`setup_usb_gadget.sh` を置いています。開発リポジトリには `AGENTS.md` と実機診断用の
+`codex_tasks/` もあります。公開版の監査結果と部品表は `metadata/` にあります。
 
 ## 導入
 
@@ -134,9 +137,9 @@ sudo hidloom-profile keyboard-ver1 --apply --backup --restart
 引数一覧は `./setup_fresh_rpi.sh --help` で確認できます。引数なしの checkout bootstrap は
 実機 native build と package 管理外 unit install を行う legacy/recovery path です。
 
-方式の選択: [INSTALL.md](INSTALL.md)
+方式の選択: [docs/ops/install/INSTALL.md](docs/ops/install/INSTALL.md)
 
-詳しい Raspberry Pi OS 導入手順: [FRESH_INSTALL.md](FRESH_INSTALL.md)
+詳しい Raspberry Pi OS 導入手順: [docs/ops/install/FRESH_INSTALL.md](docs/ops/install/FRESH_INSTALL.md)
 
 ## 実機への反映
 
@@ -205,7 +208,7 @@ USB gadget の割り当て:
 - OLED 表示 / alert 通知
 - analog stick 入力
 - `sendkey.py` による CLI キー入力
-- `getkeymap.sh` / `setkeycode.sh` による runtime keymap 操作
+- `tools/keymap/getkeymap.sh` / `tools/keymap/setkeycode.sh` による runtime keymap 操作
 - OutputRouter による `gadget/uinput/bt/debug` output backend モデル
 - `debug` output による HID report ログ確認
 - HTTP System panel からの Bluetooth Pair on/off
@@ -216,9 +219,9 @@ USB gadget の割り当て:
 | 項目 | ドキュメント |
 |---|---|
 | 詳細ドキュメント目次 | [docs/README.md](docs/README.md) |
-| 導入方式の選択 | [INSTALL.md](INSTALL.md) |
-| Raspberry Pi OSへの導入 | [FRESH_INSTALL.md](FRESH_INSTALL.md) |
-| リリース確認 | [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) |
+| 導入方式の選択 | [docs/ops/install/INSTALL.md](docs/ops/install/INSTALL.md) |
+| Raspberry Pi OSへの導入 | [docs/ops/install/FRESH_INSTALL.md](docs/ops/install/FRESH_INSTALL.md) |
+| リリース確認 | [docs/ops/RELEASE_CHECKLIST.md](docs/ops/RELEASE_CHECKLIST.md) |
 | 全体仕様・構成 | [docs/architecture/README.md](docs/architecture/README.md) |
 | 方針・決定事項 | [docs/policy/README.md](docs/policy/README.md) |
 | daemon / IPC | [docs/daemon/README.md](docs/daemon/README.md) |
@@ -229,7 +232,7 @@ USB gadget の割り当て:
 | MCP guarded write companion | [docs/ops/keyboard-write-mcp-server.md](docs/ops/keyboard-write-mcp-server.md) |
 | MCP write-capable 境界設計 | [docs/policy/mcp-write-capable-tool-design.md](docs/policy/mcp-write-capable-tool-design.md) |
 | Technical design backlog | [docs/feature/design-todo-backlog.md](docs/feature/design-todo-backlog.md) |
-| 開発・貢献手順 | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| 開発・貢献手順 | [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md) |
 | 実機失敗パターン | [docs/ops/failure-patterns.md](docs/ops/failure-patterns.md) |
 | ドキュメント方針 | [docs/policy/documentation-policy.md](docs/policy/documentation-policy.md) |
 
@@ -237,15 +240,15 @@ USB gadget の割り当て:
 
 ```bash
 ./sendkey.py tap 0x04
-./getkeymap.sh --pretty
-./setkeycode.sh 7,0 KC_ESC
+./tools/keymap/getkeymap.sh --pretty
+./tools/keymap/setkeycode.sh 7,0 KC_ESC
 ./script/showlog.sh -s all -f
 ```
 
 詳細:
 
-- [GETKEYMAP.md](GETKEYMAP.md)
-- [SETKEYCODE.md](SETKEYCODE.md)
+- [docs/keycode/GETKEYMAP.md](docs/keycode/GETKEYMAP.md)
+- [docs/keycode/SETKEYCODE.md](docs/keycode/SETKEYCODE.md)
 - [daemon/logicd/README.md](daemon/logicd/README.md)
 - [daemon/http/README.md](daemon/http/README.md)
 - [daemon/i2cd/README.md](daemon/i2cd/README.md)
@@ -261,9 +264,9 @@ README は概要と入口に留め、長い手順・プロトコル詳細・設�
 
 HIDloom自身のsource codeは[`GPL-3.0-or-later`](LICENSE)で提供します。
 著作権は個々のcontributorに残り、包括的な権利譲渡は求めません。公開上の表記と
-contribution条件は[`AUTHORS.md`](AUTHORS.md)と[`CONTRIBUTING.md`](CONTRIBUTING.md)を参照してください。
+contribution条件は[`docs/policy/legal/AUTHORS.md`](docs/policy/legal/AUTHORS.md)と[`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md)を参照してください。
 Buildroot、Linux kernel、BusyBox、Python/Rust dependencies、KiCad library、画像などの
 第三者componentにはそれぞれのライセンスが適用されます。第三者componentの一覧と
-再配布条件の確認状況は[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)に生成します。
+再配布条件の確認状況は[`docs/policy/legal/THIRD_PARTY_NOTICES.md`](docs/policy/legal/THIRD_PARTY_NOTICES.md)に生成します。
 公開版では自動生成する12ファイルを `metadata/` にまとめています。部品表（CycloneDX 1.7）は
 `metadata/SBOM.cdx.json`、公開ファイルのSHA-256一覧は `metadata/PUBLIC_EXPORT_MANIFEST.json` です。

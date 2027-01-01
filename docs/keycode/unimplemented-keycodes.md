@@ -86,6 +86,6 @@
 - `config/default/vial.json`
 - `config/default/key_labels.json`
 - `docs/keycode/qmk-vial-keycode-support.md`
-- `script/test_shared_action_defs.py`
-- `script/test_http_remap_keycode_coverage.py`
-- `script/test_vial_keycode_codec.py`
+- `tests/test_shared_action_defs.py`
+- `tests/test_http_remap_keycode_coverage.py`
+- `tests/test_vial_keycode_codec.py`

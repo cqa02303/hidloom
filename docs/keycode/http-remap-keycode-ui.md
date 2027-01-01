@@ -163,14 +163,14 @@ HTTP UI と Vial GUI の custom keycode は、できるだけ同じ action 名�
 関連テスト:
 
 ```bash
-python3 script/test_http_remap_categories.py
-python3 script/test_http_remap_keycode_coverage.py
-python3 script/test_http_keymap_action_validation.py
-python3 script/test_jis_zenkaku_hankaku_routing.py
-python3 script/test_shared_action_defs.py
-python3 script/test_vial_keycode_codec.py
-python3 script/test_output_router_force.py
-python3 script/test_macro_output_switch.py
+python3 tests/test_http_remap_categories.py
+python3 tests/test_http_remap_keycode_coverage.py
+python3 tests/test_http_keymap_action_validation.py
+python3 tests/test_jis_zenkaku_hankaku_routing.py
+python3 tests/test_shared_action_defs.py
+python3 tests/test_vial_keycode_codec.py
+python3 tests/test_output_router_force.py
+python3 tests/test_macro_output_switch.py
 ```
 
 ## 関連ファイル

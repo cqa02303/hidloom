@@ -29,7 +29,7 @@ text-send smokeは既存の
 [`script/text_send_smoke_sequence.py`](../../script/text_send_smoke_sequence.py) が dry-run default と
 確認句つき `--send` を持つため、このcompanionへは統合せず独立したguardを維持する。
 
-実装は[`dev/mcp/keyboard_write/`](../../dev/mcp/keyboard_write/README.md)に分離した。通常の
+実装は[`tools/mcp/keyboard_write/`](../../tools/mcp/keyboard_write/README.md)に分離した。通常の
 read-only serverのtool listや登録名は変更せず、write companionは必要時だけ別profileで有効化する。
 
 ## 禁止すること

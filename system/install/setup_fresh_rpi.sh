@@ -396,9 +396,9 @@ compile_python_bytecode() {
     log "Precompiling Python bytecode"
     python3 -m compileall -q \
         "$REPO_ROOT/daemon" \
-        "$REPO_ROOT/hidloom_paths.py" \
-        "$REPO_ROOT/script_metadata.py" \
-        "$REPO_ROOT/vialrgb_effects.py" || warn "Python bytecode precompile failed"
+        "$REPO_ROOT/daemon/shared/hidloom_paths.py" \
+        "$REPO_ROOT/daemon/shared/script_metadata.py" \
+        "$REPO_ROOT/daemon/shared/vialrgb_effects.py" || warn "Python bytecode precompile failed"
 }
 
 restore_repo_user_ownership() {

@@ -66,7 +66,7 @@ except ImportError:
 
 # 設定ファイルのパス
 _BASE_DIR = Path(__file__).resolve().parents[2]
-from hidloom_paths import default_config_file
+from daemon.shared.hidloom_paths import default_config_file
 _CONFIG_PATH = default_config_file("ledd.json", _BASE_DIR)
 
 _HELP = f"""usage: python3 -m ledd.shutdown

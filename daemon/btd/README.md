@@ -353,14 +353,14 @@ sudo systemctl enable --now btd.service
 ## 回帰テスト
 
 ```bash
-python3 script/test_btd_protocol.py
-python3 script/test_btd_backend.py
-python3 script/test_btd_bluez_backend.py
-python3 script/test_btd_backend_selection.py
-python3 script/test_btd_gatt_hid.py
-python3 script/test_btd_gatt_app.py
-python3 script/test_btd_gatt_adapter.py
-python3 script/test_btd_socket_boundary.py
+python3 tests/test_btd_protocol.py
+python3 tests/test_btd_backend.py
+python3 tests/test_btd_bluez_backend.py
+python3 tests/test_btd_backend_selection.py
+python3 tests/test_btd_gatt_hid.py
+python3 tests/test_btd_gatt_app.py
+python3 tests/test_btd_gatt_adapter.py
+python3 tests/test_btd_socket_boundary.py
 python3 -m unittest tests.test_btd_sender
 ```
 

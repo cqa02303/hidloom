@@ -37,7 +37,7 @@ from .semantic_roles import (
 )
 from .strip import Color, PixelStrip, all_off, init_strip
 from .vialrgb_runtime import VialRgbRuntimeMixin
-from vialrgb_effects import (
+from daemon.shared.vialrgb_effects import (
     VIALRGB_DIRECT_MULTI_SPLASH_MODES,
     VIALRGB_DIRECT_SPLASH_MODES,
     VIALRGB_MULTI_SPLASH_MODES,
@@ -54,7 +54,7 @@ logging.basicConfig(
 logger = logging.getLogger("ledd")
 
 _BASE_DIR = Path(__file__).resolve().parents[2]
-from hidloom_paths import default_config_file, runtime_file
+from daemon.shared.hidloom_paths import default_config_file, runtime_file
 _CONFIG_PATH = default_config_file("ledd.json", _BASE_DIR)
 _KEYMAP_PATHS = (
     runtime_file("keymap.json"),

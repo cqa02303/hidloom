@@ -315,20 +315,20 @@ SPID_BACKEND=none
 ## テスト
 
 ```bash
-python3 script/test_spid_suite.py
+python3 tests/test_spid_suite.py
 ```
 
 個別に実行する場合:
 
 ```bash
-python3 script/test_spid_protocol.py
-python3 script/test_spid_backend.py
-python3 script/test_spid_daemon.py
-python3 script/test_logicd_spid_motion.py
-python3 script/test_logicd_ctrl_spid.py
-python3 script/test_logicd_spid_direction.py
-python3 script/test_logicd_spid_direction_actions.py
-python3 script/test_logicd_spid_runtime.py
+python3 tests/test_spid_protocol.py
+python3 tests/test_spid_backend.py
+python3 tests/test_spid_daemon.py
+python3 tests/test_logicd_spid_motion.py
+python3 tests/test_logicd_ctrl_spid.py
+python3 tests/test_logicd_spid_direction.py
+python3 tests/test_logicd_spid_direction_actions.py
+python3 tests/test_logicd_spid_runtime.py
 ```
 
 ## 次の実装 / 実機確認

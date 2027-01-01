@@ -1,6 +1,6 @@
 # Keyboard write MCP server
 
-`dev/mcp/keyboard_write/server.py`は、read-onlyの`keyboard` MCPを変更せずに併用する
+`tools/mcp/keyboard_write/server.py`は、read-onlyの`keyboard` MCPを変更せずに併用する
 guarded stdio companionです。network listener、任意command、任意file write、service restart、
 Bluetooth操作、reboot / shutdownは提供しません。
 
@@ -32,17 +32,17 @@ keymap変更は、full SHA、coordinator/owner世代、revisionを条件とす�
 ## Host検証
 
 ```bash
-python3 script/test_mcp_keyboard_write_server.py
-python3 script/test_mcp_native_owner.py
+python3 tests/test_mcp_keyboard_write_server.py
+python3 tests/test_mcp_native_owner.py
 python3 -m py_compile \
-  dev/mcp/keyboard_write/server.py \
-  script/test_mcp_keyboard_write_server.py
+  tools/mcp/keyboard_write/server.py \
+  tests/test_mcp_keyboard_write_server.py
 ```
 
 CLIでread-only statusだけを見る例:
 
 ```bash
-PYTHONPATH=. python3 dev/mcp/keyboard_write/server.py --tool get_control_status
+PYTHONPATH=. python3 tools/mcp/keyboard_write/server.py --tool get_control_status
 ```
 
 ## SSH stdio profile
@@ -63,7 +63,7 @@ args = [
   "-o", "BatchMode=yes",
   "-o", "ConnectTimeout=5",
   "keyboard.example",
-  "cd /srv/hidloom-mcp/current && exec env PYTHONPATH=/usr/lib/hidloom:. python3 dev/mcp/keyboard_write/server.py --stdio",
+  "cd /srv/hidloom-mcp/current && exec env PYTHONPATH=/usr/lib/hidloom:. python3 tools/mcp/keyboard_write/server.py --stdio",
 ]
 startup_timeout_sec = 15
 tool_timeout_sec = 60

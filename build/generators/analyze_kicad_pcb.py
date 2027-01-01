@@ -308,7 +308,7 @@ def main() -> None:
 	script_dir = os.path.dirname(__file__)
 	repo_root = os.path.normpath(os.path.join(script_dir, "..", ".."))
 	default_matrix_json = os.path.join(repo_root, "build", "generated", "keymap_matrix_analysis.json")
-	default_pcb = os.path.join(repo_root, "kicad", "cqa02303v5rpi", "cqa02303v5rpi.kicad_pcb")
+	default_pcb = os.path.join(repo_root, "hardware", "kicad", "cqa02303v5rpi", "cqa02303v5rpi.kicad_pcb")
 	default_output = os.path.join(repo_root, "build", "generated", "pcb_analysis.json")
 
 	# 使い方:

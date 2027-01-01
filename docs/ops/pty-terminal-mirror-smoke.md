@@ -35,20 +35,20 @@ repository root で実行します。
 まとめて回す場合:
 
 ```bash
-python3 script/test_pty_mirror_remote_suite.py
+python3 tests/test_pty_mirror_remote_suite.py
 ```
 
 内訳を個別に見る場合:
 
 ```bash
-python3 script/test_sessiond_protocol.py
-python3 script/test_sessiond_pty_mirror.py
-python3 script/test_sessiond_pty_session.py
-python3 script/test_sessiond_socket.py
-python3 script/test_sessiond_ctl.py
-python3 script/test_logicd_sessiond_client.py
-python3 script/test_logicd_pty_mirror_runtime.py
-python3 script/test_logicd_sessiond_pty_mirror_integration.py
+python3 tests/test_sessiond_protocol.py
+python3 tests/test_sessiond_pty_mirror.py
+python3 tests/test_sessiond_pty_session.py
+python3 tests/test_sessiond_socket.py
+python3 tests/test_sessiond_ctl.py
+python3 tests/test_logicd_sessiond_client.py
+python3 tests/test_logicd_pty_mirror_runtime.py
+python3 tests/test_logicd_sessiond_pty_mirror_integration.py
 ```
 
 この範囲で確認できるもの:

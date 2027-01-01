@@ -112,9 +112,9 @@ LED の意味を animation とは別に扱います。互換 fallback を有効�
 確認:
 
 ```bash
-python3 script/test_led_semantic_roles.py
-python3 script/test_logicd_host_led_output.py
-python3 script/test_logicd_host_led_reader.py
+python3 tests/test_led_semantic_roles.py
+python3 tests/test_logicd_host_led_output.py
+python3 tests/test_logicd_host_led_reader.py
 ```
 
 ## direct LED pattern / video demo の方針
@@ -176,11 +176,11 @@ LED strip
 確認:
 
 ```bash
-python3 script/test_ledd_direct_frame.py
-python3 script/test_ledd_direct_frame_socket.py
-python3 script/test_ledd_direct_frame_apply.py
-python3 script/test_ledd_direct_frame_fallback.py
-python3 script/test_led_semantic_roles.py
+python3 tests/test_ledd_direct_frame.py
+python3 tests/test_ledd_direct_frame_socket.py
+python3 tests/test_ledd_direct_frame_apply.py
+python3 tests/test_ledd_direct_frame_fallback.py
+python3 tests/test_led_semantic_roles.py
 ```
 
 ## Hardware
@@ -225,7 +225,7 @@ config/default/
 - [`docs/daemon/specs/ledd/direct-frame-socket-plan.md`](../../docs/daemon/specs/ledd/direct-frame-socket-plan.md)
 - [`docs/daemon/specs/ledd/direct-frame-fallback.md`](../../docs/daemon/specs/ledd/direct-frame-fallback.md)
 - [`docs/lighting/vialrgb-protocol.md`](../../docs/lighting/vialrgb-protocol.md)
-- [`demo/README.md`](../../demo/README.md)
+- [`tools/demo/README.md`](../../tools/demo/README.md)
 
 ## Run
 

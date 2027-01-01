@@ -20,7 +20,7 @@ import time
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from hidloom_paths import board_profiles_dir, default_config_dir, runtime_file  # noqa: E402
+from daemon.shared.hidloom_paths import board_profiles_dir, default_config_dir, runtime_file  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 BOARDS_DIR = board_profiles_dir(ROOT)

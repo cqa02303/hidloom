@@ -8,7 +8,7 @@ import os
 import tempfile
 from typing import Awaitable, Callable
 
-from vialrgb_effects import clamp_vialrgb_value_for_mode
+from daemon.shared.vialrgb_effects import clamp_vialrgb_value_for_mode
 
 log = logging.getLogger(__name__)
 

@@ -15,7 +15,7 @@ regression runbook として扱う。
 
 - `<keyboard-host>` に Rust toolchain を導入済み。
 - `tools/hidloom_hidd/build.sh` により ARM64 `bin/hidloom-hidd` を build 済み。
-- temp endpoint を使う `script/test_hidloom_hidd_tool.py` は実機上で通過済み。
+- temp endpoint を使う `tests/test_hidloom_hidd_tool.py` は実機上で通過済み。
 - `hidloom-hidd.service` は default USB HID owner として enabled / active。
   Python `usbd.service` は通常 inactive で、rollback / A/B 診断用に残す。
 - `/tmp/usbd_hid_reports.sock`、`/dev/hidg0`、`/dev/hidg1`、`/dev/hidg2` の smoke は通過済み。
@@ -55,7 +55,7 @@ systemctl is-active usbd.service || true
 systemctl is-enabled hidloom-hidd.service hidloom-logicd-core.service || true
 ls -l /dev/hidg0 /dev/hidg1 /dev/hidg2
 test -x bin/hidloom-hidd
-python3 script/test_hidloom_hidd_tool.py
+python3 tests/test_hidloom_hidd_tool.py
 ```
 
 rollback rehearsal:
@@ -88,13 +88,13 @@ systemctl is-active usbd.service || true
 ```bash
 cargo fmt --manifest-path tools/hidloom_hidd/Cargo.toml -- --check
 make -C tools/hidloom_hidd clean all
-python3 script/test_hidloom_hidd_tool.py
-python3 script/test_usbd_hid_report_broker.py
-python3 script/test_logicd_usbd_report_broker_backend.py
-python3 script/test_install_account_portability.py
-python3 script/test_power_shed_boot.py
-python3 script/test_docs_links.py
-python3 script/test_docs_reorg.py
+python3 tests/test_hidloom_hidd_tool.py
+python3 tests/test_usbd_hid_report_broker.py
+python3 tests/test_logicd_usbd_report_broker_backend.py
+python3 tests/test_install_account_portability.py
+python3 tests/test_power_shed_boot.py
+python3 tests/test_docs_links.py
+python3 tests/test_docs_reorg.py
 ```
 
 追加したい regression:
@@ -275,7 +275,7 @@ tools/hidloom_hidd/target/release/hidloom-hidd --frames 4
 
 優先候補:
 
-- `script/test_hidloom_hidd_tool.py` に invalid frame matrix を追加する。
+- `tests/test_hidloom_hidd_tool.py` に invalid frame matrix を追加する。
 - mouse coalesce の timestamp-free deterministic test を追加する。
 - endpoint reopen / write error を mock endpoint で再現する unit test を追加する。
 - status write failure test を追加する。

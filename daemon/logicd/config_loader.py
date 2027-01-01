@@ -53,7 +53,7 @@ import logging
 import os
 from typing import Any, Dict, List, Optional
 
-from hidloom_paths import default_config_file, runtime_file
+from daemon.shared.hidloom_paths import default_config_file, runtime_file
 
 log = logging.getLogger(__name__)
 

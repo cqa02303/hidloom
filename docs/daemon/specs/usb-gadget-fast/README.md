@@ -35,13 +35,13 @@
 
 ## テスト観点
 
-- `script/test_usb_gadget_fast_helper.py`
+- `tests/test_usb_gadget_fast_helper.py`
   - descriptor constants。
   - configfs write order。
   - shell fallback との互換。
-- `script/test_usb_gadget_descriptor.py`
+- `tests/test_usb_gadget_descriptor.py`
   - descriptor / report length。
-- `script/test_rpi_os_early_gadget_adopt_tool.py` / `script/test_rpi_os_early_gadget_handoff_wrapper.py`
+- `tests/test_rpi_os_early_gadget_adopt_tool.py` / `tests/test_rpi_os_early_gadget_handoff_wrapper.py`
   - configfs不変のadopt、stop時のmarker限定cleanup、restart recreate、bound不一致のfail-closed routing。
 - 実機 smoke
   - `/dev/hidg0` / `/dev/hidg1` / `/dev/hidg2` が期待通り作られる。

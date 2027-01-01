@@ -14,6 +14,8 @@ QMK / Vial keycode completion、alias、translation、runtime suppression 関連
 
 文書一覧:
 
+- [GETKEYMAP.md](GETKEYMAP.md)
+- [SETKEYCODE.md](SETKEYCODE.md)
 - [action-validation-unification-plan.md](action-validation-unification-plan.md)
 - [action-inventory.md](action-inventory.md)
 - [action-patterns.md](action-patterns.md)

@@ -199,19 +199,19 @@ MORSE(symbols)
 
 ## 関連テスト
 
-- `script/test_morse_behavior.py`
-- `script/test_morse_interaction_config.py`
-- `script/test_interaction_engine_morse.py`
-- `script/test_morse_inspector.py`
-- `script/test_morse_feedback.py`
-- `script/test_morse_feedback_api.py`
-- `script/test_morse_ctrl_feedback.py`
-- `script/test_morse_oled_alert.py`
-- `script/test_i2cd_immediate_alert.py`
-- `script/test_morse_led_feedback.py`
-- `script/test_morse_documentation.py`
-- `script/test_morse_browser_smoke_tool.py`
-- `script/test_morse_browser_dom.py`
+- `tests/test_morse_behavior.py`
+- `tests/test_morse_interaction_config.py`
+- `tests/test_interaction_engine_morse.py`
+- `tests/test_morse_inspector.py`
+- `tests/test_morse_feedback.py`
+- `tests/test_morse_feedback_api.py`
+- `tests/test_morse_ctrl_feedback.py`
+- `tests/test_morse_oled_alert.py`
+- `tests/test_i2cd_immediate_alert.py`
+- `tests/test_morse_led_feedback.py`
+- `tests/test_morse_documentation.py`
+- `tests/test_morse_browser_smoke_tool.py`
+- `tests/test_morse_browser_dom.py`
 
 ## 残り
 
@@ -263,17 +263,17 @@ LED feedback は通常の lighting 表示を止めず、対象キーだけ pendi
 確認コマンド:
 
 ```sh
-python3 script/test_morse_behavior.py
-python3 script/test_morse_interaction_config.py
-python3 script/test_interaction_engine_morse.py
-python3 script/test_morse_inspector.py
-python3 script/test_morse_feedback.py
-python3 script/test_morse_feedback_api.py
-python3 script/test_morse_ctrl_feedback.py
-python3 script/test_morse_oled_alert.py
-python3 script/test_morse_led_feedback.py
-python3 script/test_morse_browser_smoke_tool.py
-python3 script/test_morse_documentation.py
-python3 script/test_validation_suite.py
+python3 tests/test_morse_behavior.py
+python3 tests/test_morse_interaction_config.py
+python3 tests/test_interaction_engine_morse.py
+python3 tests/test_morse_inspector.py
+python3 tests/test_morse_feedback.py
+python3 tests/test_morse_feedback_api.py
+python3 tests/test_morse_ctrl_feedback.py
+python3 tests/test_morse_oled_alert.py
+python3 tests/test_morse_led_feedback.py
+python3 tests/test_morse_browser_smoke_tool.py
+python3 tests/test_morse_documentation.py
+python3 tests/test_validation_suite.py
 git diff --check
 ```

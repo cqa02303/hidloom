@@ -34,7 +34,7 @@
       "pattern": "(?i)c[q]a02303(?!v5|/)",
       "exclude_path_globs": [
         "config/publication-policy.json",
-        "kicad/**"
+        "hardware/kicad/**"
       ]
     },
     {

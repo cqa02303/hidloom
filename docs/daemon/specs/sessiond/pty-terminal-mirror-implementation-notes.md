@@ -284,8 +284,8 @@
 
 追加した確認:
 
-- `script/test_sessiond_socket.py` で non-socket path を削除しないこと。
-- `script/test_sessiond_ctl.py` で `write あ --enter` が拒否されること。
+- `tests/test_sessiond_socket.py` で non-socket path を削除しないこと。
+- `tests/test_sessiond_ctl.py` で `write あ --enter` が拒否されること。
 
 ## 2026-06-14 output switch bypass slice
 
@@ -937,7 +937,7 @@
 
 追加した確認:
 
-- `script/test_sessiond_pty_mirror.py` で Enter / Backspace alias が PTY bytes へ変換されることを確認。
+- `tests/test_sessiond_pty_mirror.py` で Enter / Backspace alias が PTY bytes へ変換されることを確認。
 
 ## 2026-06-14 space / readline backspace echo follow-up
 
@@ -960,8 +960,8 @@
 
 追加した確認:
 
-- `script/test_sessiond_pty_mirror.py` で `KC_SPC` が space byte へ変換されることを確認。
-- `script/test_logicd_pty_terminal_text.py` で `\x08 \x08` が `Ctrl-H`, Space, `Ctrl-H` の HID tap に
+- `tests/test_sessiond_pty_mirror.py` で `KC_SPC` が space byte へ変換されることを確認。
+- `tests/test_logicd_pty_terminal_text.py` で `\x08 \x08` が `Ctrl-H`, Space, `Ctrl-H` の HID tap に
   変換されることを確認。
 
 ## 2026-06-14 chunked output backpressure follow-up
@@ -1264,7 +1264,7 @@
 
 追加した準備:
 
-- `script/test_pty_mirror_remote_suite.py` を追加し、PTY mirror の実機なし確認セットを
+- `tests/test_pty_mirror_remote_suite.py` を追加し、PTY mirror の実機なし確認セットを
   1コマンドで回せるようにした。
 - [../../../ops/pty-terminal-mirror-smoke.md](../../../ops/pty-terminal-mirror-smoke.md) に、リモートで確認できる項目と
   実機待ちに残す項目を分けて記録した。

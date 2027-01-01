@@ -26,4 +26,4 @@ USB descriptor、INF、host layout変更時はfresh enumerationとJP/US両入力
 ## 根拠・関連仕様
 
 - [docs/research/windows-split-keyboard-identity.md](../../research/windows-split-keyboard-identity.md)
-- [windows-driver/README.md](../../../windows-driver/README.md)
+- [system/windows/README.md](../../../system/windows/README.md)

@@ -26,5 +26,5 @@ default configとtrace由来fixtureへ反映済み。保存済みchecklistには
 ## 根拠・関連仕様
 
 - [config/default/matrixd.json](../../../config/default/matrixd.json)
-- [script/test_matrixd_debounce.py](../../../script/test_matrixd_debounce.py)
+- [tests/test_matrixd_debounce.py](../../../tests/test_matrixd_debounce.py)
 - [docs/daemon/specs/matrixd/variable-scan-debounce-note.md](../../daemon/specs/matrixd/variable-scan-debounce-note.md)

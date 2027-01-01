@@ -76,18 +76,18 @@ bitmap file の形式は 8行固定ですが、daemon status row の描画では
 
 以下を更新済みです。
 
-- `script/test_i2cd_oled_icons.py`
+- `tests/test_i2cd_oled_icons.py`
   - `daemon/i2cd/connectivity_icon_bitmaps.txt` に接続 / daemon 各 icon のコメント付き 0/1 bitmap があること、8x8、非空、`icon_bitmap()` / hot reload 対応を確認する。
-- `script/test_i2cd_connectivity.py`
+- `tests/test_i2cd_connectivity.py`
   - output mode と Wi-Fi snapshot から icon row を決定する helper を確認する。
   - Wi-Fi off / unavailable は非表示、powered 未接続は `wifi0` 通常、connected は `wifi3` 反転を固定する。
-- `script/test_i2cd_output_mode_label.py`
+- `tests/test_i2cd_output_mode_label.py`
   - 出力モード行が文字ではなく icon row を描くことを確認する。
   - active icon は反転描画されることを確認する。
   - daemon status は ready icon が反転描画されることを確認する。
   - daemon status icon の上下空行を詰めて描くことを確認する。
   - unknown mode は文字 fallback になることを確認する。
-- `script/test_i2cd_direct_frame_fps.py`
+- `tests/test_i2cd_direct_frame_fps.py`
   - Booting 画面でも daemon icon row を使い、旧 `matrix …` / `logicd …` text に戻らないことを確認する。
 
 ## 未実装 / 残り

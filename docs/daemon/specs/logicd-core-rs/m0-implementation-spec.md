@@ -412,7 +412,7 @@ If `matrixd` disconnects while keys are physically held, release_all is usually 
 Current local regression entrypoint:
 
 - `cargo test` in `tools/hidloom_logicd_core/`
-- `python3 script/test_logicd_core_rs_tool.py`
+- `python3 tests/test_logicd_core_rs_tool.py`
 
 The current shadow unit is opt-in / disabled by default:
 
@@ -426,7 +426,7 @@ The current shadow unit is opt-in / disabled by default:
 
 - ARM64 release build passed.
 - `bin/hidloom-logicd-core --check-config` loaded the real default keymap/keycodes.
-- `python3 script/test_logicd_core_rs_tool.py` passed on the device.
+- `python3 tests/test_logicd_core_rs_tool.py` passed on the device.
 - `hidloom-logicd-core.service` started as disabled shadow service and listened on `/tmp/matrix_events_shadow.sock`.
 - Non-root synthetic `P00\nR00\n` injection updated status to `matrix_events=2`, `report_previews=2`, `broker_frames_sent=0`, `pressed_matrix=0`.
 - Service was stopped after the smoke; `logicd`, `matrixd`, and `hidloom-hidd` stayed active.
@@ -448,7 +448,7 @@ The current shadow unit is opt-in / disabled by default:
   split route config, rollback dry-run, boot marker helper, and runtime status snapshots without
   restarting services or sending HID reports.
 - The parser accepts both matrixd newline terminator and existing Python helper NUL terminator for packet byte 3.
-- `script/test_logicd_core_rs_tool.py` covers replay helper -> shadow socket -> preview log -> status counter,
+- `tests/test_logicd_core_rs_tool.py` covers replay helper -> shadow socket -> preview log -> status counter,
   plus capture / compare helper behavior.
 
 2026-06-20 real-device M2 preflight on `<keyboard-host>` / `<keyboard-host>`:
@@ -463,10 +463,10 @@ The current shadow unit is opt-in / disabled by default:
 - Preview log recorded the default-keymap `0,0` report `0000520000000000` followed by a null report.
 - After stopping the shadow service, `logicd`, `matrixd`, and `hidloom-hidd` stayed active, and
   `hidloom-hidd` status still had `write_errors=0` / `dropped_reports=0`.
-- `<keyboard-host>` passed `python3 script/test_logicd_core_rs_tool.py`.
+- `<keyboard-host>` passed `python3 tests/test_logicd_core_rs_tool.py`.
 - `<keyboard-host>` has no Rust toolchain, but the capture / compare helpers were synced and their
   datagram smoke passed.
-- After adding isolated Python replay, `<keyboard-host>` passed `python3 script/test_logicd_core_rs_tool.py`
+- After adding isolated Python replay, `<keyboard-host>` passed `python3 tests/test_logicd_core_rs_tool.py`
   again, including core preview vs Python broker-frame byte parity for the default keymap `P70\nR70\n`
   sequence. `logicd`, `matrixd`, and `hidloom-hidd` remained active while `logicd-core` was inactive after smoke.
 - After adding the keymap parity suite, `<keyboard-host>` passed `sequences=68`, `matched=68`,
@@ -524,9 +524,9 @@ Python parity references:
 - `daemon/logicd/protocol.py`
 - `daemon/logicd/hid_report.py`
 - `daemon/logicd/keymap.py`
-- `script/test_input_event_tap_output.py`
-- `script/test_logicd_usbd_report_broker_backend.py`
-- `script/test_logicd_matrix_event_processing_boundary.py`
+- `tests/test_input_event_tap_output.py`
+- `tests/test_logicd_usbd_report_broker_backend.py`
+- `tests/test_logicd_matrix_event_processing_boundary.py`
 
 Captured replay tests:
 
