@@ -14,27 +14,27 @@ revision から作るための checklist です。該当しない section は re
 - [ ] tracked/public pathにWindows予約名、禁止文字、casefold衝突、long pathがない
 - [ ] tracked/public textがUTF-8 BOMなし、LF、final newlineあり、末尾空白なしで、全`*.sh`が実行可能になっている
 - [ ] merge marker、debug hook、placeholder macro、名称移行由来の自己fallback/重複文がない
-- [ ] ignored build/bin出力にretired software名の実行物がなく、deploy対象がcanonical fileへ限定されている
+- [ ] ignored development/build/bin出力にretired software名の実行物がなく、deploy対象がcanonical fileへ限定されている
 - [ ] source領域のignored cache/bytecode/editor一時物がなく、build・venv・operator stateをcleanup対象にしていない
 - [ ] local `.env`が0600かつcanonical `HIDLOOM_*`名だけを使い、値がlog/reportへ出ていない
 - [ ] local key migrationが必要な場合はdry-runを確認し、collisionなし・明示token・backupなしのatomic rewriteだけを使った
 - [ ] release 対象 commit SHA を記録した
-- [ ] release version が`config/project-identity.json`の初回版またはその後継として説明できる
+- [ ] release version が`config/policies/project-identity.json`の初回版またはその後継として説明できる
 - [ ] rollback 対象の直前 package/image を保持した
 
 ```bash
 git status --short --branch
 git diff --check
 git log --oneline -8
-python3 tools/repository_hygiene.py
-python3 tools/source_syntax_hygiene.py
-python3 tools/development_residue_hygiene.py
-python3 tools/generated_binary_hygiene.py
-python3 tools/workspace_debris_hygiene.py
-python3 tools/local_environment_hygiene.py
-python3 tools/local_environment_hygiene.py --rewrite-retired-keys
-python3 tools/public_community_health.py
-python3 tools/pid_codes_application.py
+python3 development/tools/repository_hygiene.py
+python3 development/tools/source_syntax_hygiene.py
+python3 development/tools/development_residue_hygiene.py
+python3 development/tools/generated_binary_hygiene.py
+python3 development/tools/workspace_debris_hygiene.py
+python3 development/tools/local_environment_hygiene.py
+python3 development/tools/local_environment_hygiene.py --rewrite-retired-keys
+python3 development/tools/public_community_health.py
+python3 development/tools/pid_codes_application.py
 ```
 
 ## 2. Host-side Validation
@@ -50,13 +50,13 @@ Raspberry Pi では build/test の重い処理を実行せず、x86_64 build hos
 - [ ] test 後も worktree が clean
 
 ```bash
-python3 tests/test_validation_suite.py
+python3 development/tests/test_validation_suite.py
 make generated-artifact-check
 for manifest in \
-  tools/hidloom_hidd/Cargo.toml \
-  tools/hidloom_uidd/Cargo.toml \
-  tools/hidloom_outputd/Cargo.toml \
-  tools/hidloom_logicd_core/Cargo.toml; do
+  src/native/hidloom_hidd/Cargo.toml \
+  src/native/hidloom_uidd/Cargo.toml \
+  src/native/hidloom_outputd/Cargo.toml \
+  src/native/hidloom_logicd_core/Cargo.toml; do
   cargo test --locked --manifest-path "$manifest"
 done
 git diff --check
@@ -75,7 +75,7 @@ git status --short
 標準キーボード:
 
 ```bash
-tools/package/release_candidate_check.sh --split-profile keyboard-ver1
+development/packaging/release_candidate_check.sh --split-profile keyboard-ver1
 ```
 
 release candidate check は clean tree、validation、cross-build、package metadata、contents、
@@ -207,7 +207,7 @@ python3 /tmp/hidloom-public-export/tools/public_release_readiness.py \
 ```
 
 初回 public repository は GitHub 側で README/LICENSE を生成しない空 repository とし、
-`tools/public_repository_bootstrap.py` の non-force、manifest-bounded 手順を使います。
+`development/tools/public_repository_bootstrap.py` の non-force、manifest-bounded 手順を使います。
 
 ## 11. Buildroot M6 Artifact
 
@@ -219,14 +219,14 @@ python3 /tmp/hidloom-public-export/tools/public_release_readiness.py \
 
 ```bash
 make buildroot-compliance-verify
-python3 tools/public_release_readiness.py . \
+python3 development/tools/public_release_readiness.py . \
   --channel internal-rc \
-  --compliance-bundle build/artifacts/hidloom-buildroot-m6-compliance.tar.zst
-python3 tools/public_release_bundle.py --verify <release-directory>
-python3 tools/public_release_bundle.py \
+  --compliance-bundle development/artifacts/hidloom-buildroot-m6-compliance.tar.zst
+python3 development/tools/public_release_bundle.py --verify <release-directory>
+python3 development/tools/public_release_bundle.py \
   --verify <release-directory> \
   --require-channel-ready internal-rc
-python3 tools/public_release_bundle.py \
+python3 development/tools/public_release_bundle.py \
   --verify <stable-release-directory> \
   --require-channel-ready stable-public
 ```

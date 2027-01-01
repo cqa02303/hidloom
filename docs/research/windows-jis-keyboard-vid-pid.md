@@ -203,7 +203,7 @@ Generated `.reg` files contain machine-specific HID instance paths and are
 ignored. The reusable template is kept at:
 
 ```text
-system/windows/hidloom-keyboard-layout-override-template.reg
+config/drivers/windows/*-keyboard-layout-override-template.reg
 ```
 
 Use the template only as a manual experiment fallback. The preferred route is
@@ -296,7 +296,7 @@ A project INF experiment was started for the original cqa02303v5 VID/PID:
 ```text
 VID_1D6B&PID_0105
 Keyboard hardware ID: HID\VID_1D6B&PID_0105&MI_00&Col01
-INF: system/windows/hidloom-jis-keyboard.inf
+INF: config/drivers/windows/*-jis-keyboard.inf
 Installed as: oem*.inf
 ```
 
@@ -468,12 +468,12 @@ Kana                       -> JIS main keyboard (/dev/hidg0)
 Implementation details:
 
 ```text
-config/default/config.json:
+config/defaults/config.json:
   settings.usb_split_keyboard.enabled = true
   settings.usb_split_keyboard.route   = "jis_special_us_default"
   settings.usbd_hid_report_broker      = true
 
-daemon/logicd/config_runtime.py:
+src/daemon/logicd/config_runtime.py:
   route "jis_special_us_default"
     default reports -> KIND_US_SUB_KEYBOARD -> /dev/hidg2
     selected JIS-special reports -> KIND_KEYBOARD -> /dev/hidg0

@@ -59,7 +59,7 @@ GitHub CLI とこの source tree がある場合は、download、checksum、pack
 整合を helper で検証できます。
 
 ```bash
-tools/package/install_github_release_deb.sh \
+development/packaging/install_github_release_deb.sh \
   --repository cqa02303/hidloom \
   --tag <tag> \
   --profile keyboard-ver1
@@ -128,7 +128,7 @@ GitHub Releaseからbuild host経由で導入する場合は、keyboard profile�
 `--profile touch-waveshare-8.8`を指定できます。
 
 ```bash
-tools/package/install_github_release_deb.sh \
+development/packaging/install_github_release_deb.sh \
   --repository cqa02303/hidloom \
   --tag <tag> \
   --profile touch-waveshare-8.8 \
@@ -160,24 +160,24 @@ Buildroot M6 は Wi-Fi、SSH、httpd を含まない offline appliance です。
 touch-panel向けの配布assetとRelease説明を再生成する入口は次です。
 
 ```bash
-tools/public_build_rehearsal.sh --package --profile touch-waveshare-8.8
-tools/package/build_touch_panel_release.sh
+development/tools/public_build_rehearsal.sh --package --profile touch-waveshare-8.8
+development/packaging/build_touch_panel_release.sh
 ```
 
 Zero 2 W向けkeyboard packageとM6 imageを同じdirectoryへまとめる入口は次です。
 
 ```bash
-tools/public_build_rehearsal.sh --all --profile keyboard-ver1
-tools/package/build_zero2w_keyboard_release.sh
+development/tools/public_build_rehearsal.sh --all --profile keyboard-ver1
+development/packaging/build_zero2w_keyboard_release.sh
 ```
 
 同じGitHub Releaseへtouch profileも並べる最終候補では、同じsourceからtouch package setも作り、
 一つの`SHA256SUMS`へ統合します。
 
 ```bash
-OUT_DIR=build/public-touch-rebuild \
-  tools/public_build_rehearsal.sh --package --profile touch-waveshare-8.8
-tools/package/build_zero2w_keyboard_release.sh \
-  --touch-package-dir build/public-touch-rebuild \
-  --touch-provenance build/public-touch-rebuild/PUBLIC_BUILD_PROVENANCE.json
+OUT_DIR=development/build/public-touch-rebuild \
+  development/tools/public_build_rehearsal.sh --package --profile touch-waveshare-8.8
+development/packaging/build_zero2w_keyboard_release.sh \
+  --touch-package-dir development/build/public-touch-rebuild \
+  --touch-provenance development/build/public-touch-rebuild/PUBLIC_BUILD_PROVENANCE.json
 ```

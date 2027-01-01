@@ -24,7 +24,7 @@ Windows 側で Vial を閉じてから実行する。
 
 ```powershell
 py -m pip install hidapi
-py script\windows_ime_raw_hid_receiver_poc.py --count 2
+py src\scripts\windows_ime_raw_hid_receiver_poc.py --count 2
 ```
 
 Pi 側の first slice は legacy `usbd` socket を使った診断 PoC として残っている。
@@ -38,14 +38,14 @@ sudo systemctl edit usbd
 # Environment=USBD_WINDOWS_IME_SOCKET_ENABLED=1
 
 sudo systemctl restart usbd
-python3 script/send_windows_ime_raw_hid_frame.py KC_HENKAN
+python3 src/scripts/send_windows_ime_raw_hid_frame.py KC_HENKAN
 ```
 
 PoC は `SendInput` / TSF / IME API を呼ばず、受信 frame を表示するだけにする。
 
 ## 内側の入力 report
 
-`daemon/logicd/windows_ime_custom_hid.py` の encoder と同じ形式を使う。
+`src/daemon/logicd/windows_ime_custom_hid.py` の encoder と同じ形式を使う。
 
 | byte | meaning |
 | --- | --- |

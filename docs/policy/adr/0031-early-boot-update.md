@@ -6,7 +6,7 @@
 
 ## 決定と理由
 
-[更新ツール](../../../tools/package/update_early_boot.sh)で旧版を無効にする前に既定の起動モードを記録し、
+[更新ツール](../../../development/packaging/update_early_boot.sh)で旧版を無効にする前に既定の起動モードを記録し、
 更新と検証に合格した場合に限り、新版で同じモードを設定する。パッケージの入れ替えで旧版の制御情報は退避される。
 インストール時点では稼働中の実行ファイルや入力経路の検証も終わっていないため、postinst での有効化は行わない。
 
@@ -20,4 +20,4 @@
 
 [パッケージの分割](0014-core-profile-packages.md)と[メモリ条件](0021-package-memory-admission.md)を維持する。
 [更新手順](../../ops/rpi-os-early-initramfs-experiment.md#早期起動パッケージの更新)と
-[回帰試験](../../../tests/test_rpi_os_early_boot_control.py)を参照する。
+[回帰試験](../../../development/tests/test_rpi_os_early_boot_control.py)を参照する。

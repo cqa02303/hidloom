@@ -33,7 +33,7 @@
 
 ## Runtime boundary
 
-- Lighting key action は `daemon/logicd/lighting.py` の owner 候補。
+- Lighting key action は `src/daemon/logicd/lighting.py` の owner 候補。
 - ledd effect renderer は state を受け取る consumer。
 - direct-frame preview / role preview は runtime-only route として扱う。
 - semantic role override / preset sharing は別設計。

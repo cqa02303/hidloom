@@ -42,8 +42,8 @@ notes for an image carrying this account must repeat this warning.
 ## Build and CI supply chain
 
 - Every external action in `.github/workflows` is pinned to a reviewed full-length commit SHA. Mutable tags and
-  unreviewed action repositories are rejected by `tests/test_github_workflow_security.py`.
-- `config/github-actions-lock.json` records the matching release, commit, and license. A workflow reference and its
+  unreviewed action repositories are rejected by `development/tests/test_github_workflow_security.py`.
+- `config/policies/github-actions-lock.json` records the matching release, commit, and license. A workflow reference and its
   lock entry must be updated together after reviewing the upstream release.
 - `.github/dependabot.yml` checks GitHub Actions weekly, but an update is not accepted until the lock and regression
   suite agree. Publicly shipped action references are also listed in the CycloneDX SBOM as non-redistributed CI dependencies.

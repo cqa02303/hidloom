@@ -18,25 +18,25 @@
 - `MIN_INTERVAL_US` による busy loop 保護
 - 負値設定の丸め
 - `send()` 成功後にだけ debounce state を commit
-- `tests/test_matrixd_debounce.py`
-- `tests/test_matrixd_build.py`
-- `tests/test_matrixd_scan_optimization.py`
+- `development/tests/test_matrixd_debounce.py`
+- `development/tests/test_matrixd_build.py`
+- `development/tests/test_matrixd_scan_optimization.py`
 
 ## 2026-06-02 自動実機 smoke
 
-`<keyboard-host>` (`pi@<keyboard-ip>`) に `main` (`9002a3a`) を同期し、`daemon/matrixd/matrixd`
+`<keyboard-host>` (`pi@<keyboard-ip>`) に `main` (`9002a3a`) を同期し、`src/daemon/matrixd/matrixd`
 を Pi 上で ARM aarch64 binary として rebuild した。
 
 確認済み:
 
-- `daemon/matrixd/matrixd`: `ELF 64-bit LSB pie executable, ARM aarch64`
+- `src/daemon/matrixd/matrixd`: `ELF 64-bit LSB pie executable, ARM aarch64`
 - `matrixd` / `logicd` / `ledd` / `httpd` / `viald` / `usbd` / `btd` / `i2cd` は active。
 - `/tmp/matrix_events.sock` / `/tmp/ctrl_events.sock` / `/tmp/ledd_events.sock` / `/tmp/viald_events.sock` が存在。
 - `systemctl show matrixd` は `Nice=-20`, `CPUSchedulingPolicy=fifo`, `CPUSchedulingPriority=99`。
-- Pi 上で `tests/test_matrixd_debounce.py`, `tests/test_matrixd_build.py`, `tests/test_matrixd_scan_optimization.py`,
-  `tests/test_logicd_matrix_input_priority.py`, `tests/test_logicd_matrix_event_processing_boundary.py`,
-  `tests/test_logicd_output_router_boundary.py`, `tests/test_logicd_resolved_action_heavy_boundary.py` が通過。
-- `config/default/matrixd.json` に `debounce_mode=time`, `debounce_ms=5`, `post_row_settle_us=2` を設定し、
+- Pi 上で `development/tests/test_matrixd_debounce.py`, `development/tests/test_matrixd_build.py`, `development/tests/test_matrixd_scan_optimization.py`,
+  `development/tests/test_logicd_matrix_input_priority.py`, `development/tests/test_logicd_matrix_event_processing_boundary.py`,
+  `development/tests/test_logicd_output_router_boundary.py`, `development/tests/test_logicd_resolved_action_heavy_boundary.py` が通過。
+- `config/defaults/matrixd.json` に `debounce_mode=time`, `debounce_ms=5`, `post_row_settle_us=2` を設定し、
   `matrixd` journal で `デバウンス方式: time (debounce_ms=5)` と `logicd に接続しました` を確認。
 - Multisplash 低輝度 (`mode=40`, `v=64`) と通常輝度 (`mode=40`, `v=180`) を `save=false` で各 15 秒流し、
   `matrixd` 送信失敗、`logicd` input path warning、`ledd` 異常 log は 0 件。
@@ -55,7 +55,7 @@
 - 同じ本命設定で `/tmp/ledd_events.sock` を 90 秒監視し、初期/status message は 3 件、
   `key_message_count=0`、異常 log 0 件。report は実機の
   `/tmp/hidloom-smoke/ledd-events-idle-multisplash-2026-06-02.txt` に保存。
-- この観測を再実行する helper として `tools/matrixd_stability_smoke.py` を追加した。
+- この観測を再実行する helper として `development/tools/matrixd_stability_smoke.py` を追加した。
 - helper 実走では、Multisplash 低輝度 (`v=64`) 20 秒、通常輝度 (`v=180`) 20 秒、
   通常輝度 (`v=180`) 60 秒はいずれも pass。`key_event_count=0`, `key_message_count=0`,
   `interesting_log_count=0`。通常輝度 60 秒 report は実機の
@@ -71,7 +71,7 @@
   一方、元 effect (`speed=32`, `h=183`, `s=163`, `v=180`) 60 秒、`v=64` 60 秒、
   `v=128` 60 秒、`v=160` 60 秒、`v=170` 60 秒はいずれも `key_event_count=0`。
   `mode=40`, `speed=128`, `h=80`, `s=255`, `v=180` 付近の brightness / current 負荷が疑わしい。
-- `tools/matrixd_stability_smoke.py` の既定 brightness は最終的に `v=160` に下げた。`v=170` 既定値の 60 秒 smoke は
+- `development/tools/matrixd_stability_smoke.py` の既定 brightness は最終的に `v=160` に下げた。`v=170` 既定値の 60 秒 smoke は
   `key_event_count=0`, `key_message_count=0`, `interesting_log_count=0` で pass。
   report は実機の `/tmp/hidloom-smoke/matrixd-stability-default-v170-tool-60s-2026-06-02.md` に保存。
 - `v=170` guard 反映後に `--value 180` を再確認したところ、effective `v=170` でも 60 秒で
@@ -94,27 +94,27 @@
 - `/dev/hidg0` / `/dev/hidg1` と `/tmp/matrix_events.sock` / `/tmp/ctrl_events.sock` /
   `/tmp/ledd_events.sock` / `/tmp/key_events.sock` / `/tmp/btd_events.sock` が存在。
 - `/api/status` は `hid.connected=true`, `wifi.connected=true`, `output.display_label=AUTO USB`。
-- Pi 上で `tests/test_matrixd_debounce.py`, `tests/test_matrixd_build.py`,
-  `tests/test_matrixd_scan_optimization.py`, `tests/test_logicd_matrix_input_priority.py`,
-  `tests/test_logicd_matrix_event_processing_boundary.py`, `tests/test_logicd_output_router_boundary.py`,
-  `tests/test_logicd_resolved_action_heavy_boundary.py` が通過。
-- Pi 上で `tests/test_i2cd_oled_icons.py`, `tests/test_i2cd_connectivity.py`,
-  `tests/test_i2cd_output_mode_label.py` が通過。
-- `tools/matrixd_stability_smoke.py --duration 60 --value 180 --output /tmp/hidloom-smoke/matrixd-nonvisual-v180-request-2026-06-03.md`
+- Pi 上で `development/tests/test_matrixd_debounce.py`, `development/tests/test_matrixd_build.py`,
+  `development/tests/test_matrixd_scan_optimization.py`, `development/tests/test_logicd_matrix_input_priority.py`,
+  `development/tests/test_logicd_matrix_event_processing_boundary.py`, `development/tests/test_logicd_output_router_boundary.py`,
+  `development/tests/test_logicd_resolved_action_heavy_boundary.py` が通過。
+- Pi 上で `development/tests/test_i2cd_oled_icons.py`, `development/tests/test_i2cd_connectivity.py`,
+  `development/tests/test_i2cd_output_mode_label.py` が通過。
+- `development/tools/matrixd_stability_smoke.py --duration 60 --value 180 --output /tmp/hidloom-smoke/matrixd-nonvisual-v180-request-2026-06-03.md`
   は fail。
   - request は `v=180` だが、effective LED state は `mode=40`, `speed=128`, `h=80`, `s=255`, `v=160`。
   - `key_event_count=53`
   - `ledd_key_message_count=53`
   - `interesting_log_count=0`
   - 主要 service active、matrixd は RT99 のまま。
-- `tools/matrixd_stability_smoke.py --duration 60 --value 160 --output /tmp/hidloom-smoke/matrixd-nonvisual-v160-request-2026-06-03.md`
+- `development/tools/matrixd_stability_smoke.py --duration 60 --value 160 --output /tmp/hidloom-smoke/matrixd-nonvisual-v160-request-2026-06-03.md`
   も fail。
   - effective LED state は `mode=40`, `speed=128`, `h=80`, `s=255`, `v=160`。
   - `key_event_count=42`
   - `ledd_key_message_count=42`
   - `interesting_log_count=0`
 - 現在の通常 effect と同じ `speed=32`, `h=183`, `s=163`, `v=160` は
-  `tools/matrixd_stability_smoke.py --duration 60 --speed 32 --hue 183 --saturation 163 --value 160 --output /tmp/hidloom-smoke/matrixd-nonvisual-current-effect-2026-06-03.md`
+  `development/tools/matrixd_stability_smoke.py --duration 60 --speed 32 --hue 183 --saturation 163 --value 160 --output /tmp/hidloom-smoke/matrixd-nonvisual-current-effect-2026-06-03.md`
   で pass。
   - `key_event_count=0`
   - `ledd_key_message_count=0`
@@ -187,7 +187,7 @@
 
 確認済み:
 
-- Pi 上で一時配置した `daemon/matrixd` source は `make clean all` に成功。
+- Pi 上で一時配置した `src/daemon/matrixd` source は `make clean all` に成功。
 - 一時 socket server に接続し、5 秒間の event 受信を確認。
 - `event_bytes=0`。未接続 switch / encoder GPIO の浮きによる press / release は出なかった。
 - 追加 instance の CPU samples は `[0.0, 0.0, 0.9, 0.6, 0.9, 0.7, 0.9, 0.7, 0.6, 0.8]`。
@@ -230,9 +230,9 @@ journalctl -u matrixd -u hidloom-logicd-core -u logicd-companion -u hidloom-hidd
 Pi 上で実行する。
 
 ```bash
-python3 tests/test_matrixd_debounce.py
-python3 tests/test_matrixd_build.py
-python3 tests/test_matrixd_scan_optimization.py
+python3 development/tests/test_matrixd_debounce.py
+python3 development/tests/test_matrixd_build.py
+python3 development/tests/test_matrixd_scan_optimization.py
 ```
 
 期待:
@@ -259,7 +259,7 @@ python3 tests/test_matrixd_scan_optimization.py
 
 ## 3. time debounce 条件
 
-`config/default/matrixd.json` または runtime config に以下を設定して確認する。
+`config/defaults/matrixd.json` または runtime config に以下を設定して確認する。
 
 ```json
 {
@@ -290,8 +290,8 @@ LED effect を multi splash にして確認する。
 まず keyboard に触れない非接触 stress を実行する。
 
 ```bash
-sudo python3 tools/matrixd_led_stress_sweep.py --quick --duration 30 --output /tmp/hidloom-smoke/matrixd-led-stress-quick.md
-sudo python3 tools/matrixd_led_stress_sweep.py --duration 60 --output /tmp/hidloom-smoke/matrixd-led-stress-full.md
+sudo python3 development/tools/matrixd_led_stress_sweep.py --quick --duration 30 --output /tmp/hidloom-smoke/matrixd-led-stress-quick.md
+sudo python3 development/tools/matrixd_led_stress_sweep.py --duration 60 --output /tmp/hidloom-smoke/matrixd-led-stress-full.md
 ```
 
 非接触 stress では `matrix_events.sock` へ入力を注入しない。dummy splash は `ctrl_events.sock` の

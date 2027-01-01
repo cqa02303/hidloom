@@ -3,7 +3,7 @@
 作成日: 2026-06-01
 
 この文書は QMK Autocorrect 相当の安全設計です。
-2026-06-08 に default-off の `daemon/logicd/autocorrect.py` runtime first slice を追加し、
+2026-06-08 に default-off の `src/daemon/logicd/autocorrect.py` runtime first slice を追加し、
 辞書形式、trigger / replacement owner、host IME / layout 依存、Send String との境界、キャンセル条件を固定しました。
 live HID dispatch と Send String runner への接続はまだ行いません。
 
@@ -162,7 +162,7 @@ LED:
 
 ## Static tests with implementation
 
-`tests/test_autocorrect_runtime.py` で runtime first slice を固定する。
+`development/tests/test_autocorrect_runtime.py` で runtime first slice を固定する。
 
 - [x] dictionary validation: ASCII、length、empty replacement 相当の lower-case word 制約。
 - [x] default disabled。

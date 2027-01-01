@@ -31,8 +31,8 @@
 ```text
 /mnt/p3/sequences/midi/<name>.json
 /mnt/p3/sequences/audio/<name>.json
-config/default/sequences/midi/<name>.json
-config/default/sequences/audio/<name>.json
+config/defaults/sequences/midi/<name>.json
+config/defaults/sequences/audio/<name>.json
 ```
 
 最小 JSON 候補:
@@ -56,7 +56,7 @@ config/default/sequences/audio/<name>.json
 - keymap action に長い sequence を直接埋め込まない。
 - named sequence を参照する。
 - `/mnt/p3` は user-edited runtime sequence。
-- `config/default/` は fallback / sample。
+- `config/defaults/` は fallback / sample。
 - format は versioned JSON から始める。
 
 ## Candidate actions

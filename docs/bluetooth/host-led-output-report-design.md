@@ -15,7 +15,7 @@ BLE host から来る Keyboard LED Output Report を、既存の USB host lock L
 - BLE HID GATT には Keyboard Output Report characteristic と Boot Keyboard Output Report
   characteristic がある。
 - iOS から Keyboard Output Report へ `WriteValue value=0100` が来ることは確認済み。
-- USB `/dev/hidg0` OUT report は `daemon/logicd/host_led_reader.py` で読み、
+- USB `/dev/hidg0` OUT report は `src/daemon/logicd/host_led_reader.py` で読み、
   `HOST_LED` ctrl message と同じ処理へ渡している。
 - `logicd` は `{"t":"HOST_LED","report":2}` を受けると、設定済みの
   `caps_lock` / `num_lock` / `scroll_lock` / `compose` / `kana` を
@@ -34,7 +34,7 @@ BLE の Output Report は新しい意味を作らず、USB と同じ 1-byte keyb
 {"t":"HOST_LED","report":2}
 ```
 
-bit の意味は `daemon/logicd/host_led_output.py` の定義に合わせる。
+bit の意味は `src/daemon/logicd/host_led_output.py` の定義に合わせる。
 
 | bit | state |
 | --- | --- |
@@ -115,9 +115,9 @@ drop 方針:
 - [ble-gatt-hid-spec.md](ble-gatt-hid-spec.md)
 - [lighting/led-semantic-roles.md](../lighting/led-semantic-roles.md)
 - [../daemon/specs/btd/socket-protocol.md](../daemon/specs/btd/socket-protocol.md)
-- `daemon/btd/gatt_adapter.py`
-- `daemon/logicd/host_led_output.py`
-- `daemon/logicd/host_led_reader.py`
-- `daemon/logicd/ctrl.py`
-- `tests/test_logicd_host_led_output.py`
-- `tests/test_logicd_host_led_reader.py`
+- `src/daemon/btd/gatt_adapter.py`
+- `src/daemon/logicd/host_led_output.py`
+- `src/daemon/logicd/host_led_reader.py`
+- `src/daemon/logicd/ctrl.py`
+- `development/tests/test_logicd_host_led_output.py`
+- `development/tests/test_logicd_host_led_reader.py`

@@ -41,7 +41,7 @@ SPID_BACKEND=none
 | `PAW3805EK` backend | 実装済み。CS0 試験機で ID 読みと motion report 生成まで確認済み |
 | `logicd.spid_motion` | 実装済み |
 | `logicd.spid_direction` | mapper / key tap dispatch 実装済み |
-| `tests/test_spid_suite.py` | 実装済み |
+| `development/tests/test_spid_suite.py` | 実装済み |
 
 ## 対応センサ
 
@@ -106,13 +106,13 @@ SPID_BACKEND=none
 起動例:
 
 ```bash
-SPID_ENABLED=true SPID_BACKEND=PAW3805EK SPID_SPI_DEVICE=0 PYTHONPATH=daemon python3 -m spid.spid
+SPID_ENABLED=true SPID_BACKEND=PAW3805EK SPID_SPI_DEVICE=0 PYTHONPATH=src/daemon:src:. python3 -m spid.spid
 ```
 
 CE1 を使う場合:
 
 ```bash
-SPID_ENABLED=true SPID_BACKEND=PAW3805EK SPID_SPI_DEVICE=1 PYTHONPATH=daemon python3 -m spid.spid
+SPID_ENABLED=true SPID_BACKEND=PAW3805EK SPID_SPI_DEVICE=1 PYTHONPATH=src/daemon:src:. python3 -m spid.spid
 ```
 
 ## 理由
@@ -226,7 +226,7 @@ OutputRouter / Bluetooth mouse report への統合は実装済みです。PAW380
 
 状態: 完了。
 
-- `daemon/spid/` directory
+- `src/daemon/spid/` directory
 - daemon entrypoint
 - systemd unit draft
 - Unix socket server/client 境界
@@ -285,7 +285,7 @@ OutputRouter / Bluetooth mouse report への統合は実装済みです。PAW380
 
 ## 設定候補
 
-`config/default/config.json` の `settings.spid` 候補:
+`config/defaults/config.json` の `settings.spid` 候補:
 
 ```json
 {
@@ -328,13 +328,13 @@ OutputRouter / Bluetooth mouse report への統合は実装済みです。PAW380
 ## 実機不要テスト
 
 ```bash
-python3 tests/test_spid_suite.py
+python3 development/tests/test_spid_suite.py
 ```
 
 開発用一括テストにも `test_spid_suite.py` を含めます。
 
 ```bash
-python3 tests/test_development_suite.py
+python3 development/tests/test_development_suite.py
 ```
 
 ## 注意

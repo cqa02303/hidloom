@@ -2,7 +2,7 @@
 
 更新日: 2026-06-02
 
-この文書は、`daemon/logicd/input_events.py` の `handle_resolved_action()` を将来的に action family ごとへ分割するための設計TODOです。
+この文書は、`src/daemon/logicd/input_events.py` の `handle_resolved_action()` を将来的に action family ごとへ分割するための設計TODOです。
 
 ## 背景
 
@@ -25,7 +25,7 @@ matrix socket intake と `process_matrix_event()` は軽量に保つ方針を静
 関連:
 
 - [matrixd/stability-docs.md](specs/matrixd/stability-docs.md)
-- [daemon/logicd/README.md](../../daemon/logicd/README.md)
+- [src/daemon/logicd/README.md](../../src/daemon/logicd/README.md)
 
 ## 基本方針
 
@@ -54,7 +54,7 @@ handle_macro_resolved_action()
 ```
 
 最初から過剰に class 化しない。
-まずは `daemon/logicd/input_events.py` 内の private helper に分割し、テストで境界を固定してから必要に応じて module 分割を検討します。
+まずは `src/daemon/logicd/input_events.py` 内の private helper に分割し、テストで境界を固定してから必要に応じて module 分割を検討します。
 
 ## 処理順序
 
@@ -79,10 +79,10 @@ handle_macro_resolved_action()
 
 分割実装を行う場合、最低限以下を満たす。
 
-- `tests/test_logicd_matrix_input_priority.py` が通る。
-- `tests/test_logicd_matrix_event_processing_boundary.py` が通る。
-- `tests/test_logicd_output_router_boundary.py` が通る。
-- `tests/test_logicd_resolved_action_heavy_boundary.py` が通る。
+- `development/tests/test_logicd_matrix_input_priority.py` が通る。
+- `development/tests/test_logicd_matrix_event_processing_boundary.py` が通る。
+- `development/tests/test_logicd_output_router_boundary.py` が通る。
+- `development/tests/test_logicd_resolved_action_heavy_boundary.py` が通る。
 - 既存の layer / lighting / BT / Wi-Fi / macro 関連テストが通る。
 - `handle_resolved_action()` の外部 signature を変えない。
 - `process_matrix_event()` に BT / Wi-Fi / macro / output preparation を戻さない。
@@ -103,7 +103,7 @@ handle_macro_resolved_action()
 1. 現行 `handle_resolved_action()` の順序を静的テストで固定する。
 2. 1つずつ private helper に切り出す。
 3. 各 helper に短いコメントを付け、重い action が raw matrix path へ戻らないようにする。
-4. `daemon/logicd/README.md` に resolved action boundary を短く記録する。
+4. `src/daemon/logicd/README.md` に resolved action boundary を短く記録する。
 
 ## 実機確認
 

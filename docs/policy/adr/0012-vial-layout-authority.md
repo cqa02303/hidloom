@@ -26,5 +26,5 @@ mkvial.pyとoverride設定を根拠にする。生成後は未割当欄を確認
 ## 根拠・関連仕様
 
 - [docs/policy/decisions-spec.md](../decisions-spec.md)
-- [build/generators/mkvial.py](../../../build/generators/mkvial.py)
-- [config/default/vial-layout-overrides.json](../../../config/default/vial-layout-overrides.json)
+- [development/generators/mkvial.py](../../../development/generators/mkvial.py)
+- [config/defaults/vial-layout-overrides.json](../../../config/defaults/vial-layout-overrides.json)

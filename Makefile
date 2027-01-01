@@ -16,142 +16,142 @@ RELEASE_PACKAGE_ARGS = --repository "$(RELEASE_REPOSITORY)" --profile "$(RELEASE
 .PHONY: repository-hygiene source-syntax-hygiene development-residue-hygiene generated-binary-hygiene workspace-debris-hygiene workspace-debris-clean workspace-debris-contract local-environment-hygiene local-environment-contract local-environment-migration-plan local-environment-migration-apply public-community-health generated-artifact-check public-export-check public-repository-create-check public-repository-create-plan public-repository-create-audit public-repository-bootstrap-check public-sync-plan public-sync-branch-check public-repository-policy-plan public-repository-policy-audit public-package-rebuild public-buildroot-configure public-buildroot-image public-release-bundle-check license-evidence buildroot-source-prepare buildroot-legal-info-plan buildroot-compliance-lock buildroot-compliance-bundle buildroot-compliance-verify
 PUBLIC_EXPORT_DIR ?= /tmp/hidloom-public-export
 LICENSE_EVIDENCE_DIR ?= /tmp/hidloom-license-evidence
-BUILDROOT_OUTPUT ?= build/artifacts/buildroot-m6-output
-BUILDROOT_COMPLIANCE ?= build/artifacts/hidloom-buildroot-m6-compliance.tar.zst
+BUILDROOT_OUTPUT ?= development/artifacts/buildroot-m6-output
+BUILDROOT_COMPLIANCE ?= development/artifacts/hidloom-buildroot-m6-compliance.tar.zst
 LOCAL_ENV_MIGRATION_CONFIRM ?=
 
 cross-build-host-check:
-	HIDLOOM_RPI_DEVICE=$(DEVICE) tools/cross_build_host_check.sh --target $(RPI_RUST_TARGET)
+	HIDLOOM_RPI_DEVICE=$(DEVICE) development/tools/cross_build_host_check.sh --target $(RPI_RUST_TARGET)
 
 repository-hygiene:
-	python3 tools/repository_hygiene.py
-	python3 tests/test_repository_hygiene.py
+	python3 development/tools/repository_hygiene.py
+	python3 development/tests/test_repository_hygiene.py
 
 source-syntax-hygiene:
-	python3 tools/source_syntax_hygiene.py
-	python3 tests/test_source_syntax_hygiene.py
+	python3 development/tools/source_syntax_hygiene.py
+	python3 development/tests/test_source_syntax_hygiene.py
 
 development-residue-hygiene:
-	python3 tools/development_residue_hygiene.py
-	python3 tests/test_development_residue_hygiene.py
+	python3 development/tools/development_residue_hygiene.py
+	python3 development/tests/test_development_residue_hygiene.py
 
 generated-binary-hygiene:
-	python3 tools/generated_binary_hygiene.py
-	python3 tests/test_generated_binary_hygiene.py
+	python3 development/tools/generated_binary_hygiene.py
+	python3 development/tests/test_generated_binary_hygiene.py
 
 workspace-debris-hygiene:
-	python3 tools/workspace_debris_hygiene.py
+	python3 development/tools/workspace_debris_hygiene.py
 
 workspace-debris-clean:
-	python3 tools/workspace_debris_hygiene.py --clean
+	python3 development/tools/workspace_debris_hygiene.py --clean
 
 workspace-debris-contract:
-	python3 tests/test_workspace_debris_hygiene.py
+	python3 development/tests/test_workspace_debris_hygiene.py
 
 local-environment-hygiene:
-	python3 tools/local_environment_hygiene.py
+	python3 development/tools/local_environment_hygiene.py
 
 local-environment-contract:
-	python3 tests/test_local_environment_hygiene.py
+	python3 development/tests/test_local_environment_hygiene.py
 
 local-environment-migration-plan:
-	python3 tools/local_environment_hygiene.py --rewrite-retired-keys
+	python3 development/tools/local_environment_hygiene.py --rewrite-retired-keys
 
 local-environment-migration-apply:
 	@test "$(LOCAL_ENV_MIGRATION_CONFIRM)" = "REWRITE-LOCAL-ENV-KEYS" || { echo 'set LOCAL_ENV_MIGRATION_CONFIRM=REWRITE-LOCAL-ENV-KEYS' >&2; exit 1; }
-	python3 tools/local_environment_hygiene.py --rewrite-retired-keys --apply --confirm "$(LOCAL_ENV_MIGRATION_CONFIRM)"
+	python3 development/tools/local_environment_hygiene.py --rewrite-retired-keys --apply --confirm "$(LOCAL_ENV_MIGRATION_CONFIRM)"
 
 public-community-health:
-	python3 tools/public_community_health.py
-	python3 tests/test_public_community_health.py
+	python3 development/tools/public_community_health.py
+	python3 development/tests/test_public_community_health.py
 
 generated-artifact-check:
-	python3 tests/test_kicad_generation.py
+	python3 development/tests/test_kicad_generation.py
 
 public-export-check: repository-hygiene source-syntax-hygiene development-residue-hygiene generated-binary-hygiene workspace-debris-hygiene workspace-debris-contract local-environment-contract public-community-health generated-artifact-check
-	python3 tools/public_export.py $(PUBLIC_EXPORT_DIR) --draft --force
-	python3 tests/test_public_export.py
-	python3 tests/test_public_export_bundle.py
-	python3 tests/test_public_buildroot_rebuild.py
-	python3 tests/test_public_reference_audit.py
-	python3 tests/test_buildroot_compliance_bundle.py
-	python3 tests/test_public_release_bundle.py
-	python3 tests/test_public_repository_create.py
-	python3 tests/test_public_repository_bootstrap.py
-	python3 tests/test_public_sync_branch.py
-	python3 tests/test_public_release_readiness.py
-	python3 tests/test_public_repository_policy.py
-	python3 $(PUBLIC_EXPORT_DIR)/tools/public_release_readiness.py $(PUBLIC_EXPORT_DIR) --channel source-public
+	python3 development/tools/public_export.py $(PUBLIC_EXPORT_DIR) --draft --force
+	python3 development/tests/test_public_export.py
+	python3 development/tests/test_public_export_bundle.py
+	python3 development/tests/test_public_buildroot_rebuild.py
+	python3 development/tests/test_public_reference_audit.py
+	python3 development/tests/test_buildroot_compliance_bundle.py
+	python3 development/tests/test_public_release_bundle.py
+	python3 development/tests/test_public_repository_create.py
+	python3 development/tests/test_public_repository_bootstrap.py
+	python3 development/tests/test_public_sync_branch.py
+	python3 development/tests/test_public_release_readiness.py
+	python3 development/tests/test_public_repository_policy.py
+	python3 $(PUBLIC_EXPORT_DIR)/development/tools/public_release_readiness.py $(PUBLIC_EXPORT_DIR) --channel source-public
 
 public-sync-plan: public-export-check
-	python3 $(PUBLIC_EXPORT_DIR)/tools/public_sync_plan.py $(PUBLIC_EXPORT_DIR) --channel source-public
+	python3 $(PUBLIC_EXPORT_DIR)/development/tools/public_sync_plan.py $(PUBLIC_EXPORT_DIR) --channel source-public
 
 public-repository-create-check:
-	python3 tests/test_public_repository_create.py
+	python3 development/tests/test_public_repository_create.py
 
 public-repository-create-plan:
-	python3 tools/public_repository_create.py plan
+	python3 development/tools/public_repository_create.py plan
 
 public-repository-create-audit:
-	python3 tools/public_repository_create.py audit
+	python3 development/tools/public_repository_create.py audit
 
 public-repository-bootstrap-check:
-	python3 tests/test_public_repository_bootstrap.py
+	python3 development/tests/test_public_repository_bootstrap.py
 
 public-sync-branch-check:
-	python3 tests/test_public_sync_branch.py
+	python3 development/tests/test_public_sync_branch.py
 
 public-repository-policy-plan:
-	python3 tools/public_repository_policy.py plan
+	python3 development/tools/public_repository_policy.py plan
 
 public-repository-policy-audit:
-	python3 tools/public_repository_policy.py audit
+	python3 development/tools/public_repository_policy.py audit
 
 public-package-rebuild:
-	tools/public_build_rehearsal.sh --package
+	development/tools/public_build_rehearsal.sh --package
 
 public-buildroot-configure:
-	tools/public_build_rehearsal.sh --buildroot-configure
+	development/tools/public_build_rehearsal.sh --buildroot-configure
 
 public-buildroot-image:
-	tools/public_build_rehearsal.sh --buildroot-image
+	development/tools/public_build_rehearsal.sh --buildroot-image
 
 public-release-bundle-check:
-	python3 tests/test_buildroot_compliance_bundle.py
-	python3 tests/test_public_release_bundle.py
+	python3 development/tests/test_buildroot_compliance_bundle.py
+	python3 development/tests/test_public_release_bundle.py
 
 license-evidence:
-	python3 tools/collect_license_evidence.py $(LICENSE_EVIDENCE_DIR)
+	python3 development/tools/collect_license_evidence.py $(LICENSE_EVIDENCE_DIR)
 
 buildroot-legal-info-plan:
-	python3 tools/buildroot_legal_info.py --output $(BUILDROOT_OUTPUT)
+	python3 development/tools/buildroot_legal_info.py --output $(BUILDROOT_OUTPUT)
 
 buildroot-compliance-lock:
-	python3 tools/buildroot_compliance_bundle.py lock --refresh
+	python3 development/tools/buildroot_compliance_bundle.py lock --refresh
 
 buildroot-compliance-bundle:
-	python3 tools/buildroot_compliance_bundle.py build --fetch-missing --output $(BUILDROOT_COMPLIANCE)
+	python3 development/tools/buildroot_compliance_bundle.py build --fetch-missing --output $(BUILDROOT_COMPLIANCE)
 
 buildroot-compliance-verify:
-	python3 tools/buildroot_compliance_bundle.py verify $(BUILDROOT_COMPLIANCE)
+	python3 development/tools/buildroot_compliance_bundle.py verify $(BUILDROOT_COMPLIANCE)
 
 rust-build:
-	tools/build_rpi_rust.sh --target $(RPI_RUST_TARGET)
+	development/tools/build_rpi_rust.sh --target $(RPI_RUST_TARGET)
 
 rust-build-no-sccache:
-	tools/build_rpi_rust.sh --target $(RPI_RUST_TARGET) --no-sccache
+	development/tools/build_rpi_rust.sh --target $(RPI_RUST_TARGET) --no-sccache
 
 package:
-	tools/package/build_release_bundle.sh --allow-dirty
+	development/packaging/build_release_bundle.sh --allow-dirty
 
 deb-package:
-	tools/package/build_deb_package.sh --build-bundle
+	development/packaging/build_deb_package.sh --build-bundle
 
 core-deb-package:
-	tools/package/build_deb_package.sh --build-bundle --package-id hidloom-core
+	development/packaging/build_deb_package.sh --build-bundle --package-id hidloom-core
 
 profile-deb-package:
-	tools/package/build_device_profile_deb.sh --profile $(DEVICE_PROFILE)
+	development/packaging/build_device_profile_deb.sh --profile $(DEVICE_PROFILE)
 
 touch-waveshare-profile-deb:
 	$(MAKE) DEVICE_PROFILE=touch-waveshare-8.8 profile-deb-package
@@ -163,129 +163,129 @@ keyboard-ver0-profile-deb:
 	$(MAKE) DEVICE_PROFILE=keyboard-ver0-prototype profile-deb-package
 
 release-candidate-check:
-	tools/package/release_candidate_check.sh
+	development/packaging/release_candidate_check.sh
 
 release-prerelease-plan:
-	tools/package/publish_github_prerelease.sh
+	development/packaging/publish_github_prerelease.sh
 
 release-prerelease-publish:
-	tools/package/publish_github_prerelease.sh --execute
+	development/packaging/publish_github_prerelease.sh --execute
 
 release-download-verify:
 	@if [ -z "$(RELEASE_TAG)" ]; then echo "set RELEASE_TAG=v0.0.<rev>+git<sha>"; exit 2; fi
-	tools/package/verify_github_release_assets.sh --tag "$(RELEASE_TAG)" $(RELEASE_PACKAGE_ARGS)
+	development/packaging/verify_github_release_assets.sh --tag "$(RELEASE_TAG)" $(RELEASE_PACKAGE_ARGS)
 
 release-stable-check:
 	@if [ -z "$(RELEASE_TAG)" ]; then echo "set RELEASE_TAG=v0.0.<rev>+git<sha>"; exit 2; fi
-	tools/package/check_github_release_stable_ready.sh --tag "$(RELEASE_TAG)" $(RELEASE_PACKAGE_ARGS)
+	development/packaging/check_github_release_stable_ready.sh --tag "$(RELEASE_TAG)" $(RELEASE_PACKAGE_ARGS)
 
 release-deb-download:
 	@if [ -z "$(RELEASE_TAG)" ]; then echo "set RELEASE_TAG=v0.0.<rev>+git<sha>"; exit 2; fi
-	tools/package/install_github_release_deb.sh --tag "$(RELEASE_TAG)" $(RELEASE_PACKAGE_ARGS)
+	development/packaging/install_github_release_deb.sh --tag "$(RELEASE_TAG)" $(RELEASE_PACKAGE_ARGS)
 
 release-deb-dry-run:
 	@if [ -z "$(RELEASE_TAG)" ]; then echo "set RELEASE_TAG=v0.0.<rev>+git<sha>"; exit 2; fi
-	tools/package/install_github_release_deb.sh --tag "$(RELEASE_TAG)" $(RELEASE_PACKAGE_ARGS) $(RELEASE_DEB_REMOTE_ARG) --dry-run
+	development/packaging/install_github_release_deb.sh --tag "$(RELEASE_TAG)" $(RELEASE_PACKAGE_ARGS) $(RELEASE_DEB_REMOTE_ARG) --dry-run
 
 release-deb-install:
 	@if [ -z "$(RELEASE_TAG)" ]; then echo "set RELEASE_TAG=v0.0.<rev>+git<sha>"; exit 2; fi
-	tools/package/install_github_release_deb.sh --tag "$(RELEASE_TAG)" $(RELEASE_PACKAGE_ARGS) $(RELEASE_DEB_REMOTE_ARG) --install
+	development/packaging/install_github_release_deb.sh --tag "$(RELEASE_TAG)" $(RELEASE_PACKAGE_ARGS) $(RELEASE_DEB_REMOTE_ARG) --install
 
 release-deb-deploy-dry-run:
 	@if [ -z "$(RELEASE_TAG)" ]; then echo "set RELEASE_TAG=v0.0.<rev>+git<sha>"; exit 2; fi
-	tools/package/deploy_github_release_deb.sh --tag "$(RELEASE_TAG)" $(RELEASE_PACKAGE_ARGS) $(RELEASE_DEB_REMOTE_ARG) --dry-run
+	development/packaging/deploy_github_release_deb.sh --tag "$(RELEASE_TAG)" $(RELEASE_PACKAGE_ARGS) $(RELEASE_DEB_REMOTE_ARG) --dry-run
 
 release-deb-deploy:
 	@if [ -z "$(RELEASE_TAG)" ]; then echo "set RELEASE_TAG=v0.0.<rev>+git<sha>"; exit 2; fi
-	tools/package/deploy_github_release_deb.sh --tag "$(RELEASE_TAG)" $(RELEASE_PACKAGE_ARGS) $(RELEASE_DEB_REMOTE_ARG) --install
+	development/packaging/deploy_github_release_deb.sh --tag "$(RELEASE_TAG)" $(RELEASE_PACKAGE_ARGS) $(RELEASE_DEB_REMOTE_ARG) --install
 
 deb-package-dry-run-01:
-	tools/package/deploy_deb_package.sh --device 01 --dry-run --apt
+	development/packaging/deploy_deb_package.sh --device 01 --dry-run --apt
 
 deb-package-dry-run-02:
-	tools/package/deploy_deb_package.sh --device 02 --dry-run --apt
+	development/packaging/deploy_deb_package.sh --device 02 --dry-run --apt
 
 deb-package-install-01:
-	tools/package/deploy_deb_package.sh --device 01 --install --apt
+	development/packaging/deploy_deb_package.sh --device 01 --install --apt
 
 deb-package-install-02:
-	tools/package/deploy_deb_package.sh --device 02 --install --apt
+	development/packaging/deploy_deb_package.sh --device 02 --install --apt
 
 deb-unit-switch-dry-run-01:
-	tools/package/deploy_deb_unit_switch.sh --device 01 --dry-run
+	development/packaging/deploy_deb_unit_switch.sh --device 01 --dry-run
 
 deb-unit-switch-dry-run-02:
-	tools/package/deploy_deb_unit_switch.sh --device 02 --dry-run
+	development/packaging/deploy_deb_unit_switch.sh --device 02 --dry-run
 
 deb-unit-switch-01:
-	tools/package/deploy_deb_unit_switch.sh --device 01 --profile keyboard-ver1 --restart
+	development/packaging/deploy_deb_unit_switch.sh --device 01 --profile keyboard-ver1 --restart
 
 deb-unit-switch-02:
-	tools/package/deploy_deb_unit_switch.sh --device 02 --profile keyboard-ver1 --restart
+	development/packaging/deploy_deb_unit_switch.sh --device 02 --profile keyboard-ver1 --restart
 
 deb-verify-01:
-	tools/package/deploy_deb_verify.sh --device 01
+	development/packaging/deploy_deb_verify.sh --device 01
 
 deb-verify-02:
-	tools/package/deploy_deb_verify.sh --device 02
+	development/packaging/deploy_deb_verify.sh --device 02
 
 deb-verify-smoke-01:
-	tools/package/deploy_deb_verify.sh --device 01 --smoke
+	development/packaging/deploy_deb_verify.sh --device 01 --smoke
 
 deb-verify-smoke-02:
-	tools/package/deploy_deb_verify.sh --device 02 --smoke
+	development/packaging/deploy_deb_verify.sh --device 02 --smoke
 
 deb-deploy-01: deb-package deb-package-install-01 deb-unit-switch-01 deb-verify-smoke-01
 
 deb-deploy-02: deb-package deb-package-install-02 deb-unit-switch-02 deb-verify-smoke-02
 
 package-dry-run-02:
-	tools/package/deploy_release_bundle.sh --device 02 --dry-run
+	development/packaging/deploy_release_bundle.sh --device 02 --dry-run
 
 package-deploy-02:
-	tools/package/deploy_release_bundle.sh --device 02 --restart
+	development/packaging/deploy_release_bundle.sh --device 02 --restart
 
 package-opt-dry-run-02:
-	tools/package/deploy_release_bundle.sh --device 02 --opt-release --dry-run
+	development/packaging/deploy_release_bundle.sh --device 02 --opt-release --dry-run
 
 package-opt-deploy-02:
-	tools/package/deploy_release_bundle.sh --device 02 --opt-release --restart
+	development/packaging/deploy_release_bundle.sh --device 02 --opt-release --restart
 
 package-deb-dry-run-02:
-	tools/package/deploy_release_bundle.sh --device 02 --deb-layout --dry-run
+	development/packaging/deploy_release_bundle.sh --device 02 --deb-layout --dry-run
 
 package-deb-deploy-02:
-	tools/package/deploy_release_bundle.sh --device 02 --deb-layout --restart
+	development/packaging/deploy_release_bundle.sh --device 02 --deb-layout --restart
 
 package-rollback-dry-run-02:
-	tools/package/deploy_release_rollback.sh --device 02 --previous --dry-run
+	development/packaging/deploy_release_rollback.sh --device 02 --previous --dry-run
 
 package-rollback-02:
-	tools/package/deploy_release_rollback.sh --device 02 --previous --restart
+	development/packaging/deploy_release_rollback.sh --device 02 --previous --restart
 
 sync-01:
-	tools/sync_rpi_checkout.sh --device 01
+	development/tools/sync_rpi_checkout.sh --device 01
 
 sync-02:
-	tools/sync_rpi_checkout.sh --device 02
+	development/tools/sync_rpi_checkout.sh --device 02
 
 deploy-01:
-	tools/deploy_rpi_rust.sh --device 01 --target $(RPI_RUST_TARGET) --restart
+	development/tools/deploy_rpi_rust.sh --device 01 --target $(RPI_RUST_TARGET) --restart
 
 deploy-02:
-	tools/deploy_rpi_rust.sh --device 02 --target $(RPI_RUST_TARGET) --restart
+	development/tools/deploy_rpi_rust.sh --device 02 --target $(RPI_RUST_TARGET) --restart
 
 smoke-01:
-	tools/deploy_rpi_rust.sh --device 01 --target $(RPI_RUST_TARGET) --smoke
+	development/tools/deploy_rpi_rust.sh --device 01 --target $(RPI_RUST_TARGET) --smoke
 
 smoke-02:
-	tools/deploy_rpi_rust.sh --device 02 --target $(RPI_RUST_TARGET) --smoke
+	development/tools/deploy_rpi_rust.sh --device 02 --target $(RPI_RUST_TARGET) --smoke
 
 boot-report:
-	python3 tools/remote_boot_baseline_collect.py $(BOOT_REPORT_REMOTE) --label $(BOOT_REPORT_LABEL) --samples 1 --sudo
+	python3 development/tools/remote_boot_baseline_collect.py $(BOOT_REPORT_REMOTE) --label $(BOOT_REPORT_LABEL) --samples 1 --sudo
 
 boot-report-reboot:
-	python3 tools/remote_boot_baseline_collect.py $(BOOT_REPORT_REMOTE) --label $(BOOT_REPORT_LABEL) --samples 1 --sudo --reboot-before-sample
+	python3 development/tools/remote_boot_baseline_collect.py $(BOOT_REPORT_REMOTE) --label $(BOOT_REPORT_LABEL) --samples 1 --sudo --reboot-before-sample
 
 boot-report-01:
 	$(MAKE) DEVICE=01 boot-report
@@ -300,7 +300,7 @@ boot-report-reboot-02:
 	$(MAKE) DEVICE=02 boot-report-reboot
 
 docs-check:
-	python3 tests/test_docs_links.py
-	python3 tests/test_tools_readme.py
+	python3 development/tests/test_docs_links.py
+	python3 development/tests/test_tools_readme.py
 buildroot-source-prepare:
-	python3 tools/buildroot_source_prepare.py
+	python3 development/tools/buildroot_source_prepare.py

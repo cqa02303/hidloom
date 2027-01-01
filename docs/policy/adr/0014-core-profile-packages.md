@@ -26,5 +26,5 @@ core/profile互換性をversion範囲で保証できるようになった時に�
 ## 根拠・関連仕様
 
 - [docs/ops/package-profile-split-plan.md](../../ops/package-profile-split-plan.md)
-- [tools/package/README.md](../../../tools/package/README.md)
+- [development/packaging/README.md](../../../development/packaging/README.md)
 - [docs/ops/release-packaging-runbook.md](../../ops/release-packaging-runbook.md)

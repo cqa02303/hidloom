@@ -2,7 +2,7 @@
 
 この文書は、keymap / Vial / HTTP / macro から入る action を、
 内部処理と出力先ごとの扱いへ落とすための一覧表です。
-個別の HID usage / Linux code の正本は [../../config/default/keycodes.json](../../config/default/keycodes.json) とし、
+個別の HID usage / Linux code の正本は [../../config/defaults/keycodes.json](../../config/defaults/keycodes.json) とし、
 この文書は「分類」「特殊処理」「出力 route」「移植時の確認点」を固定します。
 
 ## 目的
@@ -18,15 +18,15 @@
 
 | 種類 | 正本 | この文書で固定する内容 |
 |---|---|---|
-| 個別 keycode 名、HID usage、Linux code | `config/default/keycodes.json` | 分類、route、特殊処理の読み方 |
-| Vial custom 表示名 | `config/default/vial.json` | local action が Vial へ出る時の注意 |
-| keymap action shape | `config/default/keymap.json`、runtime `/mnt/p3/keymap.json` | action 文字列をどの処理クラスへ送るか |
-| resolved action runtime | `daemon/logicd/interaction_engine.py` | layer / tap-hold / one-shot などの解決後 event |
-| native fast path | `tools/hidloom_logicd_core/src/main.rs` | boot-critical subset と broker frame route |
+| 個別 keycode 名、HID usage、Linux code | `config/defaults/keycodes.json` | 分類、route、特殊処理の読み方 |
+| Vial custom 表示名 | `config/defaults/vial.json` | local action が Vial へ出る時の注意 |
+| keymap action shape | `config/defaults/keymap.json`、runtime `/mnt/p3/keymap.json` | action 文字列をどの処理クラスへ送るか |
+| resolved action runtime | `src/daemon/logicd/interaction_engine.py` | layer / tap-hold / one-shot などの解決後 event |
+| native fast path | `src/native/hidloom_logicd_core/src/main.rs` | boot-critical subset と broker frame route |
 
 個別 315 件の keycode 表は JSON を正本にします。
 文書へ手で全件を重複転記すると古くなりやすいため、完全表が必要な時は
-`tools/keycode_action_inventory.py` で Markdown 表を生成します。
+`development/tools/keycode_action_inventory.py` で Markdown 表を生成します。
 
 ## Action 分類一覧
 
@@ -107,7 +107,7 @@ status counter / preview log に unsupported として残します。
 `MO(n)` / `LT(...)` のような構文 pattern は [action-patterns.md](action-patterns.md) に分けます。
 
 ```bash
-python3 tools/keycode_action_inventory.py > /tmp/keycode-action-inventory.md
+python3 development/tools/keycode_action_inventory.py > /tmp/keycode-action-inventory.md
 ```
 
 | column | 内容 |
@@ -130,7 +130,7 @@ python3 tools/keycode_action_inventory.py > /tmp/keycode-action-inventory.md
 
 ## 更新ルール
 
-- `config/default/keycodes.json` に keycode を追加したら、この文書の分類表に該当分類があるか確認する。
+- `config/defaults/keycodes.json` に keycode を追加したら、この文書の分類表に該当分類があるか確認する。
 - 新しい出力 target を追加したら「出力先別扱い」を更新する。
 - 特殊な host profile 依存を追加したら「特殊処理一覧」に入れる。
 - `logicd-core-rs` の対応範囲を広げたら「logicd-core-rs 投入時の対応範囲」を更新する。

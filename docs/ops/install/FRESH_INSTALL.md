@@ -32,7 +32,7 @@ clean な source revision で canonical validation を通します。
 
 ```bash
 git status --short --branch
-python3 tests/test_validation_suite.py
+python3 development/tests/test_validation_suite.py
 git diff --check
 ```
 
@@ -49,18 +49,18 @@ Waveshare 8.8inch touch panel用profile packageを作る場合は、次のtarget
 make DEVICE_PROFILE=touch-waveshare-8.8 profile-deb-package
 ```
 
-生成物は `build/packages/` に置かれます。core と profile は同じ source revision から
+生成物は `development/build/packages/` に置かれます。core と profile は同じ source revision から
 作り、Debian version が一致することを確認します。
 
 ```bash
-CORE=$(ls -1t build/packages/hidloom-core_*_arm64.deb | head -n 1)
-PROFILE=$(ls -1t build/packages/hidloom-profile-keyboard-ver1_*_arm64.deb | head -n 1)
+CORE=$(ls -1t development/build/packages/hidloom-core_*_arm64.deb | head -n 1)
+PROFILE=$(ls -1t development/build/packages/hidloom-profile-keyboard-ver1_*_arm64.deb | head -n 1)
 CORE_VERSION=$(dpkg-deb -f "$CORE" Version)
 PROFILE_VERSION=$(dpkg-deb -f "$PROFILE" Version)
 printf 'core=%s\nprofile=%s\n' "$CORE_VERSION" "$PROFILE_VERSION"
 test "$CORE_VERSION" = "$PROFILE_VERSION"
-(cd build/packages && sha256sum -c "$(basename "$CORE").sha256")
-(cd build/packages && sha256sum -c "$(basename "$PROFILE").sha256")
+(cd development/build/packages && sha256sum -c "$(basename "$CORE").sha256")
+(cd development/build/packages && sha256sum -c "$(basename "$PROFILE").sha256")
 ```
 
 `make core-deb-package` と profile target は committed `HEAD` を package source とします。
@@ -77,7 +77,7 @@ repository checkout 由来の systemd unit install は行いません。
 ```bash
 rsync -a --relative \
   setup_fresh_rpi.sh \
-  system/install/setup_fresh_rpi.sh \
+  development/install/setup_fresh_rpi.sh \
   <user>@<keyboard-ip>:~/hidloom-bootstrap/
 ssh <user>@<keyboard-ip> \
   'cd ~/hidloom-bootstrap && sudo ./setup_fresh_rpi.sh --prepare-only'

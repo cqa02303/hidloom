@@ -1,16 +1,16 @@
 # HIDloom Public Export Report
 
-- Source base commit: `f17e88ab829d2748669438402e0b803ae6dc4386`
+- Source base commit: `cf41601d703079a2cd7ce2c05847e868f07f9b67`
 - Source mode: `clean-head`
 - Publishable source: `true`
-- Selected source snapshot: `5c374b398430ad9396e487c1103c6e7bf8fa193ad7de9ec095535f3f8c9a08ef`
-- Files: 1351
-- Tracked source paths: 1428
+- Selected source snapshot: `466ec6cbde1e85b1e7c3c5c2b2676f10a2bb58b29807ef33c924a3a228bac2e2`
+- Files: 1355
+- Tracked source paths: 1432
 - Private-only paths: 77
 - Tracked generated outputs: 0
 - Unclassified paths: 0
 - Blocking findings: 0
-- Warnings: 1178
+- Warnings: 1179
 - Untriaged warnings: 0
 - Action-required warnings: 19
 
@@ -20,152 +20,219 @@
 - `warn` `credential_word` `.github/SECURITY.md:10` `documentation_security_keyword` — `Do not open a public issue for an unpatched vulnerability, credential, private key, or device-specific secret.`
 - `warn` `credential_word` `.github/SECURITY.md:37` `documentation_security_keyword` — `The current experimental M6 Buildroot image creates the local console account `pi` with the initial password `pi`.`
 - `warn` `credential_word` `.github/workflows/public-ci.yml:124` `implementation_security_keyword` — `GH_TOKEN: ${{ github.token }}`
-- `warn` `legacy_project_name` `.gitignore:11` `allowed_device_profile` — `!hardware/kicad/cqa02303v5rpi/cqa02303v5rpi-hardware-pdf-exports.json`
+- `warn` `legacy_project_name` `.gitignore:11` `allowed_device_profile` — `!hardware/pcb/cqa02303v5rpi/cqa02303v5rpi-hardware-pdf-exports.json`
 - `warn` `credential_word` `LICENSE:340` `documentation_security_keyword` — `source code form), and must require no special password or key for`
-- `warn` `legacy_project_name` `README.md:14` `allowed_device_profile` — `- 回路図PDF: [cqa02303v5 schematic](hardware/kicad/cqa02303v5rpi/cqa02303v5rpi-schematic.pdf)`
-- `warn` `legacy_project_name` `README.md:15` `allowed_device_profile` — `- PCB fabrication-layer PDF: [cqa02303v5 fabrication layers](hardware/kicad/cqa02303v5rpi/cqa02303v5rpi-pcb-fabrication-layers.pdf)`
-- `warn` `legacy_project_name` `README.md:16` `allowed_device_profile` — `- 編集可能なhardware source: [KiCad project](hardware/kicad/cqa02303v5rpi/README.md)`
-- `warn` `linux_foundation_vid` `build/buildroot/hidloom-external/board/hidloom/rootfs_overlay/usr/bin/hidloom-hid-gadget-m1:14` `pid_codes_migration_required` — `VENDOR_ID="${HIDLOOM_M1_VENDOR_ID:-0x1d6b}"`
-- `warn` `linux_foundation_vid` `build/buildroot/hidloom-external/board/hidloom/rootfs_overlay_m4/usr/bin/hidloom-hid-gadget-m4:28` `pid_codes_migration_required` — `printf '0x1d6b\n' > idVendor`
-- `warn` `credential_word` `build/buildroot/hidloom-external/package/hidloom-m3-router/src/COPYING:340` `documentation_security_keyword` — `source code form), and must require no special password or key for`
-- `warn` `legacy_project_name` `build/generated/README.md:69` `allowed_device_profile` — `canonical inputは`hardware/kicad/cqa02303v5rpi/keymap.kicad_sch`と`
-- `warn` `legacy_project_name` `build/generated/README.md:70` `allowed_device_profile` — ``hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb`です。`
-- `warn` `legacy_project_name` `build/generated/pcb_analysis_sw_report.txt:3` `allowed_device_profile` — `入力PCB: hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb`
-- `warn` `legacy_project_name` `build/generators/analyze_kicad_matrix.py:378` `allowed_device_profile` — `os.path.join(repo_root, "hardware", "kicad", "cqa02303v5rpi", "keymap.kicad_sch")`
-- `warn` `legacy_project_name` `build/generators/analyze_kicad_pcb.py:311` `allowed_device_profile` — `default_pcb = os.path.join(repo_root, "hardware", "kicad", "cqa02303v5rpi", "cqa02303v5rpi.kicad_pcb")`
-- `warn` `legacy_project_name` `build/generators/analyze_kicad_pcb_led.py:20` `allowed_device_profile` — `PCB_FILE  : hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb`
-- `warn` `legacy_project_name` `build/generators/analyze_kicad_pcb_led.py:165` `allowed_device_profile` — `repo_root, "hardware", "kicad", "cqa02303v5rpi", "cqa02303v5rpi.kicad_pcb"`
-- `warn` `credential_word` `build/generators/mkvial.py:114` `implementation_security_keyword` — `token = m.group(1)`
-- `warn` `credential_word` `build/generators/mkvial.py:115` `implementation_security_keyword` — `ref = token if token.upper().startswith(("SW", "JOY")) else f"SW{token}"`
-- `warn` `linux_foundation_vid` `config/default/config.json:4` `pid_codes_migration_required` — `"vendor_id": "0x1d6b",`
-- `warn` `credential_word` `config/default/config.json:110` `implementation_security_keyword` — `"password": "__HOSTNAME__"`
-- `warn` `credential_word` `config/default/script/KC_SH3.sh:19` `implementation_security_keyword` — `# 接続中 Wi-Fi の SSID を取得（利用可能なコマンドを順に試す）`
-- `warn` `credential_word` `config/default/script/KC_SH3.sh:20` `implementation_security_keyword` — `SSID=""`
-- `warn` `credential_word` `config/default/script/KC_SH3.sh:22` `implementation_security_keyword` — `SSID=$(iwgetid -r 2>/dev/null)`
-- `warn` `credential_word` `config/default/script/KC_SH3.sh:24` `implementation_security_keyword` — `if [ -z "$SSID" ] && command -v nmcli >/dev/null 2>&1; then`
-- `warn` `credential_word` `config/default/script/KC_SH3.sh:25` `implementation_security_keyword` — `SSID=$(nmcli -t -f active,ssid dev wifi 2>/dev/null \`
-- `warn` `credential_word` `config/default/script/KC_SH3.sh:28` `implementation_security_keyword` — `[ -z "$SSID" ] && SSID="N/A"`
-- `warn` `credential_word` `config/default/script/KC_SH3.sh:29` `implementation_security_keyword` — `SSID=$(ascii_oled_text "$SSID")`
-- `warn` `credential_word` `config/default/script/KC_SH3.sh:30` `implementation_security_keyword` — `[ -z "$SSID" ] && SSID="N/A"`
-- `warn` `credential_word` `config/default/script/KC_SH3.sh:43` `implementation_security_keyword` — `hidloom-notify alert "Node: ${NODE} SSID: ${SSID} IP: ${IP}" 4 || exit $?`
-- `warn` `legacy_project_name` `config/public-assets.json:152` `allowed_device_profile` — `"hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb",`
-- `warn` `legacy_project_name` `config/public-assets.json:153` `allowed_device_profile` — `"hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pro",`
-- `warn` `legacy_project_name` `config/public-assets.json:154` `allowed_device_profile` — `"hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch",`
-- `warn` `legacy_project_name` `config/public-assets.json:155` `allowed_device_profile` — `"hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch",`
-- `warn` `legacy_project_name` `config/public-assets.json:156` `allowed_device_profile` — `"hardware/kicad/cqa02303v5rpi-01/led.kicad_sch",`
-- `warn` `legacy_project_name` `config/public-assets.json:157` `allowed_device_profile` — `"hardware/kicad/cqa02303v5rpi-01/mouse_sch.kicad_sch",`
-- `warn` `legacy_project_name` `config/public-assets.json:158` `allowed_device_profile` — `"hardware/kicad/cqa02303v5rpi-01/other.kicad_sch",`
-- `warn` `legacy_project_name` `config/public-assets.json:159` `allowed_device_profile` — `"hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb",`
-- `warn` `legacy_project_name` `config/public-assets.json:160` `allowed_device_profile` — `"hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pro",`
-- `warn` `legacy_project_name` `config/public-assets.json:161` `allowed_device_profile` — `"hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch",`
-- `warn` `legacy_project_name` `config/public-assets.json:162` `allowed_device_profile` — `"hardware/kicad/cqa02303v5rpi/keymap.kicad_sch",`
-- `warn` `legacy_project_name` `config/public-assets.json:163` `allowed_device_profile` — `"hardware/kicad/cqa02303v5rpi/led.kicad_sch",`
-- `warn` `legacy_project_name` `config/public-assets.json:164` `allowed_device_profile` — `"hardware/kicad/cqa02303v5rpi/mouse_sch.kicad_sch",`
-- `warn` `legacy_project_name` `config/public-assets.json:165` `allowed_device_profile` — `"hardware/kicad/cqa02303v5rpi/other.kicad_sch"`
-- `warn` `legacy_project_name` `config/public-assets.json:189` `allowed_device_profile` — `"hardware/kicad/cqa02303v5rpi/cqa02303v5rpi-pcb-fabrication-layers.pdf",`
-- `warn` `legacy_project_name` `config/public-assets.json:190` `allowed_device_profile` — `"hardware/kicad/cqa02303v5rpi/cqa02303v5rpi-schematic.pdf"`
-- `warn` `credential_word` `config/public-export-deny-patterns.json:56` `implementation_security_keyword` — `"pattern": "(?i)\\b(?:password|passwd|secret|token|ssid|psk)\\b"`
-- `warn` `linux_foundation_vid` `config/public-export-deny-patterns.json:64` `scanner_definition` — `"pattern": "(?i)0x1d6b"`
-- `warn` `credential_word` `config/public-export.json:104` `implementation_security_keyword` — `"macro/examples/password.kml",`
-- `warn` `credential_word` `config/public-export.json:253` `implementation_security_keyword` — `"reason": "reviewed authentication and credential-aware daemon paths necessarily name credential concepts; concrete token patterns remain blockers"`
-- `warn` `credential_word` `config/public-export.json:259` `implementation_security_keyword` — `"reason": "credential words are validation fixtures; concrete token patterns remain blockers"`
-- `warn` `credential_word` `config/public-export.json:305` `implementation_security_keyword` — `"reason": "security documentation names credential concepts; concrete secret patterns remain blockers"`
-- `warn` `credential_word` `config/public-export.json:335` `implementation_security_keyword` — `"reason": "reviewed implementation or configuration paths name credential concepts or parse command-line tokens; concrete secret patterns remain blockers"`
-- `warn` `legacy_project_name` `config/publication-policy.json:12` `scanner_definition` — `"cqa02303/cqa02303v5rpi"`
-- `warn` `legacy_project_name` `config/repository-hygiene.json:133` `allowed_device_profile` — `"hardware/kicad/cqa02303v5rpi/cqa02303v5rpi-pcb-fabrication-layers.pdf"`
-- `warn` `legacy_project_name` `config/repository-hygiene.json:196` `allowed_device_profile` — `"hardware/kicad/cqa02303v5rpi-01/fabrication-toolkit-options.json",`
-- `warn` `legacy_project_name` `config/repository-hygiene.json:197` `allowed_device_profile` — `"hardware/kicad/cqa02303v5rpi/fabrication-toolkit-options.json"`
-- `warn` `legacy_project_name` `config/repository-hygiene.json:203` `allowed_device_profile` — `"hardware/kicad/cqa02303v5rpi-01/other.kicad_sch",`
-- `warn` `legacy_project_name` `config/repository-hygiene.json:204` `allowed_device_profile` — `"hardware/kicad/cqa02303v5rpi/other.kicad_sch"`
-- `warn` `linux_foundation_vid` `daemon/btd/gatt_hid.py:94` `pid_codes_migration_required` — `_env_u16("HIDLOOM_USB_VENDOR_ID", 0x1D6B),`
-- `warn` `credential_word` `daemon/http/README.md:20` `security_implementation_keyword` — `| Basic 認証 | 全ページ、API、WebSocket を Basic 認証で保護。Settings から password を変更可能 |`
-- `warn` `credential_word` `daemon/http/README.md:112` `security_implementation_keyword` — `Basic 認証の初期値は `config/default/config.json` の `settings.http_basic_auth` から読みます。未設定時の初期値は user `admin`、password は node 名（`hostname` コマンドの出力）です。Settings タブから password を変更した場合は `HTTPD_BASIC_AUTH_FILE` の小`
-- `warn` `credential_word` `daemon/http/README.md:138` `security_implementation_keyword` — `| `/api/settings/http-auth` | POST | Basic 認証 password 変更 |`
-- `warn` `credential_word` `daemon/http/README.md:158` `security_implementation_keyword` — `- POST / PUT / DELETE と `/ws` は CSRF token を要求する。`/` と API GET で`
-- `warn` `credential_word` `daemon/http/auth_tls.py:31` `security_implementation_keyword` — `def hash_http_basic_auth_password(password: str, *, iterations: int = 200_000) -> str:`
-- `warn` `credential_word` `daemon/http/auth_tls.py:33` `security_implementation_keyword` — `digest = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), bytes.fromhex(salt), iterations)`
-- `warn` `credential_word` `daemon/http/auth_tls.py:37` `security_implementation_keyword` — `def verify_http_basic_auth_password(password: str, stored: str) -> bool:`
-- `warn` `credential_word` `daemon/http/auth_tls.py:43` `security_implementation_keyword` — `actual = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), bytes.fromhex(salt_hex), iterations)`
-- `warn` `credential_word` `daemon/http/auth_tls.py:47` `security_implementation_keyword` — `return hmac.compare_digest(password, stored)`
-- `warn` `credential_word` `daemon/http/auth_tls.py:60` `security_implementation_keyword` — `password = socket.gethostname()`
-- `warn` `credential_word` `daemon/http/auth_tls.py:66` `security_implementation_keyword` — `if "password" in auth_cfg:`
-- `warn` `credential_word` `daemon/http/auth_tls.py:67` `security_implementation_keyword` — `password = resolve_initial_http_basic_auth_password(auth_cfg.get("password"))`
-- `warn` `credential_word` `daemon/http/auth_tls.py:69` `security_implementation_keyword` — `password = auth_cfg["password_hash"]`
-- `warn` `credential_word` `daemon/http/auth_tls.py:78` `security_implementation_keyword` — `if isinstance(auth_data.get("password"), str):`
-- `warn` `credential_word` `daemon/http/auth_tls.py:79` `security_implementation_keyword` — `password = auth_data["password"]`
-- `warn` `credential_word` `daemon/http/auth_tls.py:81` `security_implementation_keyword` — `password = auth_data["password_hash"]`
-- `warn` `credential_word` `daemon/http/auth_tls.py:84` `security_implementation_keyword` — `return username, password`
-- `warn` `credential_word` `daemon/http/auth_tls.py:89` `security_implementation_keyword` — `password: str,`
-- `warn` `credential_word` `daemon/http/auth_tls.py:97` `security_implementation_keyword` — `password_hash = hash_password(password)`
-- `warn` `private_ipv4` `daemon/http/httpd.py:231` `allowed_private_network_range` — `ipaddress.ip_network("10.0.0.0/8"),`
-- `warn` `private_ipv4` `daemon/http/httpd.py:232` `allowed_private_network_range` — `ipaddress.ip_network("172.16.0.0/12"),`
-- `warn` `private_ipv4` `daemon/http/httpd.py:233` `allowed_private_network_range` — `ipaddress.ip_network("192.168.0.0/16"),`
-- `warn` `credential_word` `daemon/http/httpd.py:276` `security_implementation_keyword` — `set_csrf_cookie(response, cookie_name=HTTPD_CSRF_COOKIE, token=HTTPD_CSRF_TOKEN)`
-- `warn` `credential_word` `daemon/http/httpd.py:299` `security_implementation_keyword` — `def _hash_http_basic_auth_password(password: str, *, iterations: int = 200_000) -> str:`
-- `warn` `credential_word` `daemon/http/httpd.py:300` `security_implementation_keyword` — `return hash_http_basic_auth_password(password, iterations=iterations)`
-- `warn` `credential_word` `daemon/http/httpd.py:303` `security_implementation_keyword` — `def _verify_http_basic_auth_password(password: str, stored: str) -> bool:`
-- `warn` `credential_word` `daemon/http/httpd.py:304` `security_implementation_keyword` — `return verify_http_basic_auth_password(password, stored)`
-- `warn` `credential_word` `daemon/http/httpd.py:318` `security_implementation_keyword` — `def _write_http_basic_auth_file(username: str, password: str) -> tuple[Path, str]:`
-- `warn` `credential_word` `daemon/http/httpd.py:321` `security_implementation_keyword` — `password,`
-- `warn` `credential_word` `daemon/http/httpd.py:364` `security_implementation_keyword` — `log.warning("Rejecting request with invalid CSRF token: method=%s path=%s", request.method, request.path)`
-- `warn` `credential_word` `daemon/http/security_middleware.py:47` `security_implementation_keyword` — `def csrf_token_valid(value: str | None, token: str) -> bool:`
-- `warn` `credential_word` `daemon/http/security_middleware.py:50` `security_implementation_keyword` — `return hmac.compare_digest(value, token)`
-- `warn` `credential_word` `daemon/http/security_middleware.py:63` `security_implementation_keyword` — `def set_csrf_cookie(response: web.StreamResponse, *, cookie_name: str, token: str) -> None:`
-- `warn` `credential_word` `daemon/http/security_middleware.py:66` `security_implementation_keyword` — `token,`
-- `warn` `credential_word` `daemon/http/settings_api.py:157` `security_implementation_keyword` — `return web.json_response({"result": "error", "msg": "password fields must be strings"}, status=400), None`
-- `warn` `credential_word` `daemon/http/settings_api.py:159` `security_implementation_keyword` — `return web.json_response({"result": "error", "msg": "current password does not match"}, status=403), None`
-- `warn` `credential_word` `daemon/http/settings_api.py:161` `security_implementation_keyword` — `return web.json_response({"result": "error", "msg": "new password confirmation does not match"}, status=400), None`
-- `warn` `credential_word` `daemon/http/settings_api.py:163` `security_implementation_keyword` — `return web.json_response({"result": "error", "msg": "new password must not be empty"}, status=400), None`
-- `warn` `credential_word` `daemon/http/settings_api.py:165` `security_implementation_keyword` — `return web.json_response({"result": "error", "msg": "new password is too long"}, status=400), None`
-- `warn` `credential_word` `daemon/http/settings_api.py:170` `security_implementation_keyword` — `log.warning("HTTP Basic auth password update failed: %s", exc)`
-- `warn` `credential_word` `daemon/http/settings_api.py:174` `security_implementation_keyword` — `log.info("HTTP Basic auth password updated for user=%s file=%s", username, auth_file)`
-- `warn` `credential_word` `daemon/http/settings_api.py:177` `security_implementation_keyword` — `"msg": "password updated",`
-- `warn` `credential_word` `daemon/http/static/csrf.js:22` `security_implementation_keyword` — `const token = csrfToken();`
-- `warn` `credential_word` `daemon/http/static/csrf.js:23` `security_implementation_keyword` — `if (token) headers.set(HIDLOOM_CSRF_HEADER, token);`
-- `warn` `credential_word` `daemon/http/static/csrf.js:30` `security_implementation_keyword` — `const token = csrfToken();`
-- `warn` `credential_word` `daemon/http/static/csrf.js:31` `security_implementation_keyword` — `if (token) url.searchParams.set("csrf", token);`
-- `warn` `credential_word` `daemon/http/static/i18n.js:72` `security_implementation_keyword` — `"ユーザー名": "Username", "現在のパスワード": "Current password",`
-- `warn` `credential_word` `daemon/http/static/i18n.js:73` `security_implementation_keyword` — `"新しいパスワード": "New password", "新しいパスワード（確認）": "Confirm new password",`
-- `warn` `credential_word` `daemon/http/static/i18n.js:74` `security_implementation_keyword` — `"パスワードを変更": "Change password", "定型文送信": "Saved text entries",`
-- `warn` `credential_word` `daemon/http/static/i18n.js:115` `security_implementation_keyword` — `"この管理画面へアクセスするときのパスワードを変更します。ユーザー名は変更できません。": "Change the password used to access this interface. The username cannot be changed.",`
-- `warn` `credential_word` `daemon/http/static/i18n.js:146` `security_implementation_keyword` — `["check用パスワードが一致しません", "The confirmation password does not match"],`
-- `warn` `credential_word` `daemon/http/static/i18n.js:147` `security_implementation_keyword` — `["Saved。次のアクセスから新しいパスワードでlogインしてください。", "Saved. Use the new password on your next visit."],`
-- `warn` `credential_word` `daemon/http/static/i18n.js:309` `security_implementation_keyword` — `["確認用パスワードが一致しません", "The confirmation password does not match"],`
-- `warn` `credential_word` `daemon/http/static/i18n.js:310` `security_implementation_keyword` — `["新しいパスワードを入力してください", "Enter a new password"],`
-- `warn` `credential_word` `daemon/http/static/i18n.js:311` `security_implementation_keyword` — `["次のアクセスから新しいパスワードでログインしてください。", "Use the new password on your next visit."],`
-- `warn` `credential_word` `daemon/http/static/index.html:381` `security_implementation_keyword` — `<label for="settings-current-password">現在のパスワード</label>`
-- `warn` `credential_word` `daemon/http/static/index.html:382` `security_implementation_keyword` — `<input id="settings-current-password" type="password" autocomplete="current-password">`
-- `warn` `credential_word` `daemon/http/static/index.html:385` `security_implementation_keyword` — `<label for="settings-new-password">新しいパスワード</label>`
-- `warn` `credential_word` `daemon/http/static/index.html:386` `security_implementation_keyword` — `<input id="settings-new-password" type="password" autocomplete="new-password">`
-- `warn` `credential_word` `daemon/http/static/index.html:389` `security_implementation_keyword` — `<label for="settings-confirm-password">新しいパスワード（確認）</label>`
-- `warn` `credential_word` `daemon/http/static/index.html:390` `security_implementation_keyword` — `<input id="settings-confirm-password" type="password" autocomplete="new-password">`
-- `warn` `credential_word` `daemon/http/static/settings_panel.js:15` `security_implementation_keyword` — `for (const id of ["settings-current-password", "settings-new-password", "settings-confirm-password"]) {`
-- `warn` `credential_word` `daemon/http/static/settings_panel.js:518` `security_implementation_keyword` — `const currentPassword = settingsEl("settings-current-password")?.value || "";`
-- `warn` `credential_word` `daemon/http/static/settings_panel.js:519` `security_implementation_keyword` — `const newPassword = settingsEl("settings-new-password")?.value || "";`
-- `warn` `credential_word` `daemon/http/static/settings_panel.js:520` `security_implementation_keyword` — `const confirmPassword = settingsEl("settings-confirm-password")?.value || "";`
-- `warn` `credential_word` `daemon/http/static/status_panel.js:94` `security_implementation_keyword` — `wifiEl.textContent = wifi.ssid ? `On ${wifi.ssid}` : "Connected";`
-- `warn` `credential_word` `daemon/http/static/status_panel.js:105` `security_implementation_keyword` — `wifiEl.title = `Wi-Fi: interface=${wifi.interface || ""}, powered=${wifi.powered}, blocked=${wifi.blocked}, connected=${wifi.connected}, ssid=${wifi.ssid || ""}, ${mode}${errors}`;`
-- `warn` `credential_word` `daemon/http/wifi_status.py:40` `security_implementation_keyword` — `connected, ssid = _parse_nmcli_wifi_status(nmcli_out, interface) if nmcli_code == 0 else (None, "")`
-- `warn` `credential_word` `daemon/http/wifi_status.py:47` `security_implementation_keyword` — `"ssid": ssid,`
-- `warn` `credential_word` `daemon/i2cd/connectivity.py:149` `security_implementation_keyword` — `connected, ssid = _parse_nmcli_wifi_status(nmcli_out, interface) if nmcli_code == 0 else (None, "")`
-- `warn` `credential_word` `daemon/i2cd/connectivity.py:156` `security_implementation_keyword` — `"ssid": ssid,`
-- `warn` `credential_word` `daemon/logicd/generate_config.py:38` `security_implementation_keyword` — `# The lookup uses the LAST non-empty "\n"-separated token of the label.`
-- `warn` `credential_word` `daemon/logicd/generate_config.py:104` `security_implementation_keyword` — `# Fall back to last non-empty token (e.g. "~\n`" → "`")`
-- `warn` `credential_word` `daemon/logicd/input_events.py:752` `security_implementation_keyword` — `message = f"Wi-Fi ON\n{status.ssid or 'connected'}"`
-- `warn` `credential_word` `daemon/logicd/macro_integration.py:167` `security_implementation_keyword` — `if any(token in text for token in _FORBIDDEN_TOKENS):`
-- `warn` `credential_word` `daemon/logicd/text_send_safety.py:708` `security_implementation_keyword` — `"secret / password text is out of scope",`
-- `warn` `credential_word` `daemon/logicd/wifi_manager.py:22` `security_implementation_keyword` — `ssid: str = ""`
-- `warn` `credential_word` `daemon/logicd/wifi_manager.py:33` `security_implementation_keyword` — `ssid = f" ssid={self.ssid}" if self.ssid else ""`
-- `warn` `credential_word` `daemon/logicd/wifi_manager.py:34` `security_implementation_keyword` — `return f"Wi-Fi {state}{ssid}"`
-- `warn` `credential_word` `daemon/logicd/wifi_manager.py:96` `security_implementation_keyword` — `ssid = ""`
-- `warn` `credential_word` `daemon/logicd/wifi_manager.py:99` `security_implementation_keyword` — `connected, ssid = _parse_nmcli_wifi_status(nmcli, self.interface)`
-- `warn` `credential_word` `daemon/logicd/wifi_manager.py:100` `security_implementation_keyword` — `return WifiStatus(blocked=blocked, connected=connected, ssid=ssid)`
-- `warn` `credential_word` `daemon/matrixd/COPYING:340` `security_implementation_keyword` — `source code form), and must require no special password or key for`
-- `warn` `credential_word` `daemon/spid/README.md:125` `security_implementation_keyword` — `- Linux HID gadget は USB IN polling token を userspace callback として直接通知しない。`
-- `warn` `credential_word` `daemon/viald/README.md:122` `security_implementation_keyword` — `実行用 macro token へ変換します。`
-- `warn` `credential_word` `docs/architecture/module-structure.md:121` `documentation_security_keyword` — `| `daemon/http/auth_tls.py` | HTTP Basic auth、password hash / verify、auth override file、TLS cert/key path、SSL context |`
-- `warn` `credential_word` `docs/architecture/module-structure.md:122` `documentation_security_keyword` — `| `daemon/http/security_middleware.py` | private-network allowlist、CSRF token / cookie、audit log helper |`
-- `warn` `credential_word` `docs/architecture/specification.md:191` `documentation_security_keyword` — ``config/default/config.json` の初期 password は `__HOSTNAME__` を指定でき、その場合は`
+- `warn` `legacy_project_name` `README.md:15` `allowed_device_profile` — `- 回路図PDF: [cqa02303v5 schematic](hardware/pcb/cqa02303v5rpi/cqa02303v5rpi-schematic.pdf)`
+- `warn` `legacy_project_name` `README.md:16` `allowed_device_profile` — `- PCB fabrication-layer PDF: [cqa02303v5 fabrication layers](hardware/pcb/cqa02303v5rpi/cqa02303v5rpi-pcb-fabrication-layers.pdf)`
+- `warn` `legacy_project_name` `README.md:17` `allowed_device_profile` — `- 編集可能なhardware source: [KiCad project](hardware/pcb/cqa02303v5rpi/README.md)`
+- `warn` `linux_foundation_vid` `config/defaults/config.json:4` `pid_codes_migration_required` — `"vendor_id": "0x1d6b",`
+- `warn` `credential_word` `config/defaults/config.json:110` `implementation_security_keyword` — `"password": "__HOSTNAME__"`
+- `warn` `credential_word` `config/defaults/script/KC_SH3.sh:19` `implementation_security_keyword` — `# 接続中 Wi-Fi の SSID を取得（利用可能なコマンドを順に試す）`
+- `warn` `credential_word` `config/defaults/script/KC_SH3.sh:20` `implementation_security_keyword` — `SSID=""`
+- `warn` `credential_word` `config/defaults/script/KC_SH3.sh:22` `implementation_security_keyword` — `SSID=$(iwgetid -r 2>/dev/null)`
+- `warn` `credential_word` `config/defaults/script/KC_SH3.sh:24` `implementation_security_keyword` — `if [ -z "$SSID" ] && command -v nmcli >/dev/null 2>&1; then`
+- `warn` `credential_word` `config/defaults/script/KC_SH3.sh:25` `implementation_security_keyword` — `SSID=$(nmcli -t -f active,ssid dev wifi 2>/dev/null \`
+- `warn` `credential_word` `config/defaults/script/KC_SH3.sh:28` `implementation_security_keyword` — `[ -z "$SSID" ] && SSID="N/A"`
+- `warn` `credential_word` `config/defaults/script/KC_SH3.sh:29` `implementation_security_keyword` — `SSID=$(ascii_oled_text "$SSID")`
+- `warn` `credential_word` `config/defaults/script/KC_SH3.sh:30` `implementation_security_keyword` — `[ -z "$SSID" ] && SSID="N/A"`
+- `warn` `credential_word` `config/defaults/script/KC_SH3.sh:43` `implementation_security_keyword` — `hidloom-notify alert "Node: ${NODE} SSID: ${SSID} IP: ${IP}" 4 || exit $?`
+- `warn` `legacy_project_name` `config/drivers/windows/README.md:9` `allowed_device_profile` — `- `build-sign-install-cqa-jis-inf-admin.ps1`: INF を package 化し、自己署名 catalog を作成して install する管理者用 script。`
+- `warn` `legacy_project_name` `config/drivers/windows/README.md:10` `allowed_device_profile` — `- `install-cqa-jis-inf-admin.ps1`: 署名済み package を使わず、INF を直接 `pnputil` に渡す最小 script。`
+- `warn` `legacy_project_name` `config/drivers/windows/README.md:30` `allowed_device_profile` — `違う version の Windows SDK を使う場合は、`build-sign-install-cqa-jis-inf-admin.ps1` の`
+- `warn` `legacy_project_name` `config/drivers/windows/README.md:47` `allowed_device_profile` — `.\build-sign-install-cqa-jis-inf-admin.ps1`
+- `warn` `legacy_project_name` `config/drivers/windows/README.md:52` `allowed_device_profile` — `で install される。log は `build-sign-install-cqa-jis-inf.log` に残る。`
+- `warn` `legacy_project_name` `config/drivers/windows/README.md:77` `allowed_device_profile` — ``build-sign-install-cqa-jis-inf-admin.ps1` が失敗した場合は、まず log を見る。`
+- `warn` `legacy_project_name` `config/drivers/windows/README.md:80` `allowed_device_profile` — `Get-Content .\build-sign-install-cqa-jis-inf.log -Tail 80`
+- `warn` `legacy_project_name` `config/drivers/windows/README.md:91` `allowed_device_profile` — `必要に応じて repository root の `src\scripts\cleanup_windows_cqa_stale_devices.ps1` を使う。`
+- `warn` `legacy_project_name` `config/drivers/windows/build-sign-install-cqa-jis-inf-admin.ps1:9` `allowed_device_profile` — `$LogPath = Join-Path $Root "build-sign-install-cqa-jis-inf.log"`
+- `warn` `legacy_project_name` `config/policies/public-assets.json:152` `allowed_device_profile` — `"hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb",`
+- `warn` `legacy_project_name` `config/policies/public-assets.json:153` `allowed_device_profile` — `"hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pro",`
+- `warn` `legacy_project_name` `config/policies/public-assets.json:154` `allowed_device_profile` — `"hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch",`
+- `warn` `legacy_project_name` `config/policies/public-assets.json:155` `allowed_device_profile` — `"hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch",`
+- `warn` `legacy_project_name` `config/policies/public-assets.json:156` `allowed_device_profile` — `"hardware/pcb/cqa02303v5rpi-01/led.kicad_sch",`
+- `warn` `legacy_project_name` `config/policies/public-assets.json:157` `allowed_device_profile` — `"hardware/pcb/cqa02303v5rpi-01/mouse_sch.kicad_sch",`
+- `warn` `legacy_project_name` `config/policies/public-assets.json:158` `allowed_device_profile` — `"hardware/pcb/cqa02303v5rpi-01/other.kicad_sch",`
+- `warn` `legacy_project_name` `config/policies/public-assets.json:159` `allowed_device_profile` — `"hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb",`
+- `warn` `legacy_project_name` `config/policies/public-assets.json:160` `allowed_device_profile` — `"hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pro",`
+- `warn` `legacy_project_name` `config/policies/public-assets.json:161` `allowed_device_profile` — `"hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch",`
+- `warn` `legacy_project_name` `config/policies/public-assets.json:162` `allowed_device_profile` — `"hardware/pcb/cqa02303v5rpi/keymap.kicad_sch",`
+- `warn` `legacy_project_name` `config/policies/public-assets.json:163` `allowed_device_profile` — `"hardware/pcb/cqa02303v5rpi/led.kicad_sch",`
+- `warn` `legacy_project_name` `config/policies/public-assets.json:164` `allowed_device_profile` — `"hardware/pcb/cqa02303v5rpi/mouse_sch.kicad_sch",`
+- `warn` `legacy_project_name` `config/policies/public-assets.json:165` `allowed_device_profile` — `"hardware/pcb/cqa02303v5rpi/other.kicad_sch"`
+- `warn` `legacy_project_name` `config/policies/public-assets.json:189` `allowed_device_profile` — `"hardware/pcb/cqa02303v5rpi/cqa02303v5rpi-pcb-fabrication-layers.pdf",`
+- `warn` `legacy_project_name` `config/policies/public-assets.json:190` `allowed_device_profile` — `"hardware/pcb/cqa02303v5rpi/cqa02303v5rpi-schematic.pdf"`
+- `warn` `credential_word` `config/policies/public-export-deny-patterns.json:56` `implementation_security_keyword` — `"pattern": "(?i)\\b(?:password|passwd|secret|token|ssid|psk)\\b"`
+- `warn` `linux_foundation_vid` `config/policies/public-export-deny-patterns.json:64` `scanner_definition` — `"pattern": "(?i)0x1d6b"`
+- `warn` `credential_word` `config/policies/public-export.json:105` `implementation_security_keyword` — `"src/macro/examples/password.kml",`
+- `warn` `credential_word` `config/policies/public-export.json:254` `implementation_security_keyword` — `"reason": "reviewed authentication and credential-aware daemon paths necessarily name credential concepts; concrete token patterns remain blockers"`
+- `warn` `credential_word` `config/policies/public-export.json:260` `implementation_security_keyword` — `"reason": "credential words are validation fixtures; concrete token patterns remain blockers"`
+- `warn` `credential_word` `config/policies/public-export.json:306` `implementation_security_keyword` — `"reason": "security documentation names credential concepts; concrete secret patterns remain blockers"`
+- `warn` `credential_word` `config/policies/public-export.json:336` `implementation_security_keyword` — `"reason": "reviewed implementation or configuration paths name credential concepts or parse command-line tokens; concrete secret patterns remain blockers"`
+- `warn` `legacy_project_name` `config/policies/publication-policy.json:12` `scanner_definition` — `"cqa02303/cqa02303v5rpi"`
+- `warn` `legacy_project_name` `config/policies/repository-hygiene.json:133` `allowed_device_profile` — `"hardware/pcb/cqa02303v5rpi/cqa02303v5rpi-pcb-fabrication-layers.pdf"`
+- `warn` `legacy_project_name` `config/policies/repository-hygiene.json:196` `allowed_device_profile` — `"hardware/pcb/cqa02303v5rpi-01/fabrication-toolkit-options.json",`
+- `warn` `legacy_project_name` `config/policies/repository-hygiene.json:197` `allowed_device_profile` — `"hardware/pcb/cqa02303v5rpi/fabrication-toolkit-options.json"`
+- `warn` `legacy_project_name` `config/policies/repository-hygiene.json:203` `allowed_device_profile` — `"hardware/pcb/cqa02303v5rpi-01/other.kicad_sch",`
+- `warn` `legacy_project_name` `config/policies/repository-hygiene.json:204` `allowed_device_profile` — `"hardware/pcb/cqa02303v5rpi/other.kicad_sch"`
+- `warn` `linux_foundation_vid` `development/build/buildroot/hidloom-external/board/hidloom/rootfs_overlay/usr/bin/hidloom-hid-gadget-m1:14` `pid_codes_migration_required` — `VENDOR_ID="${HIDLOOM_M1_VENDOR_ID:-0x1d6b}"`
+- `warn` `linux_foundation_vid` `development/build/buildroot/hidloom-external/board/hidloom/rootfs_overlay_m4/usr/bin/hidloom-hid-gadget-m4:28` `pid_codes_migration_required` — `printf '0x1d6b\n' > idVendor`
+- `warn` `credential_word` `development/build/buildroot/hidloom-external/package/hidloom-m3-router/src/COPYING:340` `documentation_security_keyword` — `source code form), and must require no special password or key for`
+- `warn` `legacy_project_name` `development/build/generated/README.md:69` `allowed_device_profile` — `canonical inputは`hardware/pcb/cqa02303v5rpi/keymap.kicad_sch`と`
+- `warn` `legacy_project_name` `development/build/generated/README.md:70` `allowed_device_profile` — ``hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb`です。`
+- `warn` `legacy_project_name` `development/build/generated/pcb_analysis_sw_report.txt:3` `allowed_device_profile` — `入力PCB: hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb`
+- `warn` `legacy_project_name` `development/generators/analyze_kicad_matrix.py:378` `allowed_device_profile` — `os.path.join(repo_root, "hardware", "pcb", "cqa02303v5rpi", "keymap.kicad_sch")`
+- `warn` `legacy_project_name` `development/generators/analyze_kicad_pcb.py:311` `allowed_device_profile` — `default_pcb = os.path.join(repo_root, "hardware", "pcb", "cqa02303v5rpi", "cqa02303v5rpi.kicad_pcb")`
+- `warn` `legacy_project_name` `development/generators/analyze_kicad_pcb_led.py:20` `allowed_device_profile` — `PCB_FILE  : hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb`
+- `warn` `legacy_project_name` `development/generators/analyze_kicad_pcb_led.py:165` `allowed_device_profile` — `repo_root, "hardware", "pcb", "cqa02303v5rpi", "cqa02303v5rpi.kicad_pcb"`
+- `warn` `credential_word` `development/generators/mkvial.py:114` `implementation_security_keyword` — `token = m.group(1)`
+- `warn` `credential_word` `development/generators/mkvial.py:115` `implementation_security_keyword` — `ref = token if token.upper().startswith(("SW", "JOY")) else f"SW{token}"`
+- `warn` `credential_word` `development/install/setup_fresh_rpi.sh:208` `implementation_security_keyword` — `local token="$2"`
+- `warn` `credential_word` `development/install/setup_fresh_rpi.sh:213` `implementation_security_keyword` — `printf '%s\n' "$line" | tr ' ' '\n' | awk -v token="$token" '$0 != token' | paste -sd' ' - >"$file"`
+- `warn` `credential_word` `development/install/setup_fresh_rpi.sh:327` `implementation_security_keyword` — `user_home="$(getent passwd "$SUDO_USER" | cut -d: -f6)"`
+- `warn` `linux_foundation_vid` `development/install/setup_usb_gadget.sh:11` `pid_codes_migration_required` — `VENDOR_ID="0x1d6b"`
+- `warn` `linux_foundation_vid` `development/install/setup_usb_gadget.sh:37` `pid_codes_migration_required` — `sh("VENDOR_ID"; .device.vendor_id // "0x1d6b"),`
+- `warn` `credential_word` `development/tests/test_boot_marker_baseline_tool.py:196` `test_fixture` — `outside = work / "outside-secret"`
+- `warn` `credential_word` `development/tests/test_boot_marker_baseline_tool.py:497` `test_fixture` — `(race_outside / "outside-secret.txt").write_text(`
+- `warn` `credential_word` `development/tests/test_boot_marker_baseline_tool.py:521` `test_fixture` — `assert not any(item.path.endswith("outside-secret.txt") for item in race_tree)`
+- `warn` `linux_foundation_vid` `development/tests/test_buildroot_fast_boot_assets.py:93` `pid_codes_migration_required` — `assert json.loads((target / "mnt/p3/config.json").read_text())["device"]["vendor_id"] == "0x1d6b"`
+- `warn` `credential_word` `development/tests/test_buildroot_fast_boot_assets.py:360` `test_fixture` — `assert 'filesystem_file(debugfs, rootfs, "/etc/passwd")' in m6_verify_text`
+- `warn` `credential_word` `development/tests/test_control_owner_sessions.py:102` `test_fixture` — `# EOF is observed even while this source executes a long token macro.`
+- `warn` `credential_word` `development/tests/test_current_status_doc.py:264` `test_fixture` — `assert config["settings"]["http_basic_auth"]["password"] == "__HOSTNAME__"`
+- `warn` `legacy_project_name` `development/tests/test_hardware_pdf_exports.py:16` `allowed_device_profile` — `PROJECT = ROOT / "hardware/pcb" / "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `development/tests/test_hardware_pdf_exports.py:18` `allowed_device_profile` — `"cqa02303v5rpi-schematic.pdf",`
+- `warn` `legacy_project_name` `development/tests/test_hardware_pdf_exports.py:19` `allowed_device_profile` — `"cqa02303v5rpi-pcb-fabrication-layers.pdf",`
+- `warn` `legacy_project_name` `development/tests/test_hardware_pdf_exports.py:21` `allowed_device_profile` — `PROVENANCE = "cqa02303v5rpi-hardware-pdf-exports.json"`
+- `warn` `credential_word` `development/tests/test_http_interaction_ui_assets.py:128` `test_fixture` — `assert 'id="settings-current-password"' in index_html`
+- `warn` `credential_word` `development/tests/test_http_interaction_ui_assets.py:129` `test_fixture` — `assert 'id="settings-new-password"' in index_html`
+- `warn` `credential_word` `development/tests/test_http_interaction_ui_assets.py:130` `test_fixture` — `assert 'id="settings-confirm-password"' in index_html`
+- `warn` `credential_word` `development/tests/test_http_runtime_config.py:38` `test_fixture` — `document = {"settings": {"interaction": {"tapping_term": 0.2}, "http_basic_auth": {"username": "fixture", "password": "fixture-only"}}, "macros": {"USER": ["KC_A"]}, "unknown": {"preserve": 7}}`
+- `warn` `credential_word` `development/tests/test_http_script_store.py:52` `test_fixture` — `assert "SSID: ${SSID}" in default_sh3`
+- `warn` `private_ipv4` `development/tests/test_http_security.py:22` `test_fixture` — `assert httpd._remote_ip_allowed("10.1.2.3")`
+- `warn` `private_ipv4` `development/tests/test_http_security.py:23` `test_fixture` — `assert httpd._remote_ip_allowed("172.16.0.1")`
+- `warn` `private_ipv4` `development/tests/test_http_security.py:24` `test_fixture` — `assert httpd._remote_ip_allowed("172.31.255.254")`
+- `warn` `credential_word` `development/tests/test_http_settings_api.py:36` `test_fixture` — `"password": "old-pass",`
+- `warn` `credential_word` `development/tests/test_http_settings_api.py:100` `test_fixture` — `assert stored_config["settings"]["http_basic_auth"]["password"] == "old-pass"`
+- `warn` `credential_word` `development/tests/test_http_settings_api.py:103` `test_fixture` — `assert "password" not in stored_auth`
+- `warn` `credential_word` `development/tests/test_http_settings_api.py:256` `test_fixture` — `print("ok: HTTP Settings API updates Basic auth password")`
+- `warn` `legacy_project_name` `development/tests/test_kicad_generation.py:40` `allowed_device_profile` — `"hardware/pcb/cqa02303v5rpi/keymap.kicad_sch",`
+- `warn` `legacy_project_name` `development/tests/test_kicad_generation.py:41` `allowed_device_profile` — `"hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb",`
+- `warn` `legacy_project_name` `development/tests/test_kicad_generation.py:54` `allowed_device_profile` — `(fixture / "hardware/pcb/cqa02303v5rpi/keymap.kicad_sch").unlink()`
+- `warn` `legacy_project_name` `development/tests/test_kicad_generation.py:98` `allowed_device_profile` — `raw_leds = led_gen._extract_led_positions(str(ROOT / "hardware/pcb" / "cqa02303v5rpi" / "cqa02303v5rpi.kicad_pcb"))`
+- `warn` `credential_word` `development/tests/test_local_environment_hygiene.py:50` `test_fixture` — `secret = "fixture-secret-value"`
+- `warn` `credential_word` `development/tests/test_local_environment_hygiene.py:53` `test_fixture` — `f"HIDLOOM_HTTPD_BASIC_AUTH_PASSWORD={secret}\n",`
+- `warn` `credential_word` `development/tests/test_local_environment_hygiene.py:59` `test_fixture` — `assert secret not in canonical.stdout + canonical.stderr`
+- `warn` `credential_word` `development/tests/test_local_environment_hygiene.py:62` `test_fixture` — `f"{retired_key}={secret}\n",`
+- `warn` `credential_word` `development/tests/test_local_environment_hygiene.py:69` `test_fixture` — `assert secret not in retired.stdout + retired.stderr`
+- `warn` `credential_word` `development/tests/test_local_environment_hygiene.py:82` `test_fixture` — `secret = "fixture-secret-value"`
+- `warn` `credential_word` `development/tests/test_local_environment_hygiene.py:85` `test_fixture` — `f"HIDLOOM_HTTPD_BASIC_AUTH_PASSWORD={secret}\n"`
+- `warn` `credential_word` `development/tests/test_local_environment_hygiene.py:92` `test_fixture` — `assert secret not in canonical.stdout + canonical.stderr`
+- `warn` `credential_word` `development/tests/test_local_environment_hygiene.py:95` `test_fixture` — `env_file.write_text(f"{retired_key}={secret}\n", encoding="utf-8")`
+- `warn` `credential_word` `development/tests/test_local_environment_hygiene.py:100` `test_fixture` — `assert secret not in retired.stdout + retired.stderr`
+- `warn` `credential_word` `development/tests/test_local_environment_hygiene.py:106` `test_fixture` — `f" export {retired_key} = {secret}\n"`
+- `warn` `credential_word` `development/tests/test_local_environment_hygiene.py:115` `test_fixture` — `assert secret not in planned.stdout + planned.stderr`
+- `warn` `credential_word` `development/tests/test_local_environment_hygiene.py:129` `test_fixture` — `assert secret not in wrong_confirmation.stdout + wrong_confirmation.stderr`
+- `warn` `credential_word` `development/tests/test_local_environment_hygiene.py:150` `test_fixture` — `assert secret not in applied.stdout + applied.stderr`
+- `warn` `credential_word` `development/tests/test_local_environment_hygiene.py:155` `test_fixture` — `f"{retired_key}={secret}\n"`
+- `warn` `credential_word` `development/tests/test_local_environment_hygiene.py:163` `test_fixture` — `assert secret not in collision_plan.stdout + collision_plan.stderr`
+- `warn` `credential_word` `development/tests/test_local_environment_hygiene.py:176` `test_fixture` — `env_file.write_text("not an assignment with secret material\n", encoding="utf-8")`
+- `warn` `credential_word` `development/tests/test_local_environment_hygiene.py:180` `test_fixture` — `assert "secret material" not in malformed.stderr`
+- `warn` `credential_word` `development/tests/test_local_environment_hygiene.py:189` `test_fixture` — `env_file.write_text(f"{retired_key}={secret}\n", encoding="utf-8")`
+- `warn` `credential_word` `development/tests/test_local_environment_hygiene.py:193` `test_fixture` — `assert env_file.read_text(encoding="utf-8") == f"{retired_key}={secret}\n"`
+- `warn` `credential_word` `development/tests/test_local_environment_hygiene.py:194` `test_fixture` — `assert secret not in insecure_plan.stdout + insecure_plan.stderr`
+- `warn` `credential_word` `development/tests/test_logicd_wifi_actions.py:85` `test_fixture` — `wifi.status = WifiStatus(blocked=False, connected=True, ssid="HomeAP")`
+- `warn` `credential_word` `development/tests/test_logicd_wifi_manager.py:57` `test_fixture` — `assert status.ssid == "HomeAP"`
+- `warn` `credential_word` `development/tests/test_matrixd_trace_archive.py:44` `test_fixture` — `self.profile.write_text('{"id":"keyboard-ver1","password":"MUST_NOT_BE_SAVED"}')`
+- `warn` `credential_word` `development/tests/test_matrixd_trace_archive.py:55` `test_fixture` — `send_failures=0, tap_send_failures=0, password="MUST_NOT_BE_SAVED")))`
+- `warn` `credential_word` `development/tests/test_matrixd_trace_archive.py:92` `test_fixture` — `self.assertNotIn(b"password", content)`
+- `warn` `credential_word` `development/tests/test_matrixd_trace_archive_reader.py:55` `test_fixture` — `send_failures=0, tap_send_failures=0, secret="never export")`
+- `warn` `credential_word` `development/tests/test_matrixd_trace_archive_reader.py:78` `test_fixture` — `self.assertNotIn("secret", json.dumps(output))`
+- `warn` `credential_word` `development/tests/test_mcp_keyboard_server.py:1389` `test_fixture` — `(root / "done" / "task-a.result.md").write_text("secret body should not return", encoding="utf-8")`
+- `warn` `credential_word` `development/tests/test_mcp_keyboard_server.py:1401` `test_fixture` — `assert "secret body" not in encoded`
+- `warn` `credential_word` `development/tests/test_mcp_keyboard_write_server.py:266` `test_fixture` — `assert "password" not in serialized`
+- `warn` `credential_word` `development/tests/test_mcp_keyboard_write_server.py:267` `test_fixture` — `assert "token" not in serialized`
+- `warn` `credential_word` `development/tests/test_public_export.py:60` `test_fixture` — `"src/macro/examples/password.kml",`
+- `warn` `credential_word` `development/tests/test_public_export.py:259` `test_fixture` — `unknown.write_text("password\n", encoding="utf-8")`
+- `warn` `credential_word` `development/tests/test_public_export.py:262` `test_fixture` — `reviewed.write_text("password\n", encoding="utf-8")`
+- `warn` `credential_word` `development/tests/test_public_export.py:265` `test_fixture` — `reviewed_scanner.write_text("token\n", encoding="utf-8")`
+- `warn` `credential_word` `development/tests/test_public_export.py:267` `test_fixture` — `control.write_text("token\n" + "ghp_" + "X" * 24 + "\n", encoding="utf-8")`
+- `warn` `credential_word` `development/tests/test_public_export.py:269` `test_fixture` — `other.write_text("token\n", encoding="utf-8")`
+- `warn` `credential_word` `development/tests/test_public_privacy_audit.py:60` `test_fixture` — `print("ok: privacy audit blocks secret files and embedded image metadata")`
+- `warn` `credential_word` `development/tests/test_public_usb_identity.py:338` `test_fixture` — `contract["source_bindings"]["usb_config"] = "../../etc/passwd"`
+- `warn` `linux_foundation_vid` `development/tests/test_rpi_os_early_gadget_adopt_tool.py:34` `pid_codes_migration_required` — `"HIDLOOM_USB_VENDOR_ID": "0x1d6b",`
+- `warn` `linux_foundation_vid` `development/tests/test_rpi_os_early_gadget_adopt_tool.py:264` `pid_codes_migration_required` — `"idVendor": "0x1d6b",`
+- `warn` `linux_foundation_vid` `development/tests/test_rpi_os_early_initramfs_tool.py:31` `pid_codes_migration_required` — `HIDLOOM_USB_VENDOR_ID=0x1D6B`
+- `warn` `linux_foundation_vid` `development/tests/test_rpi_os_early_tryboot_tool.py:144` `pid_codes_migration_required` — `"""HIDLOOM_USB_VENDOR_ID=0x1d6b`
+- `warn` `credential_word` `development/tests/test_text_send_safety.py:123` `test_fixture` — `assert not send_string_name_valid("../secret")`
+- `warn` `credential_word` `development/tests/test_unicode_send_string_safety_design_doc.py:62` `test_fixture` — `assert "secret / password" in text`
+- `warn` `linux_foundation_vid` `development/tests/test_usb_gadget_descriptor.py:50` `test_fixture` — `assert "`0x1d6b:0x0105`" in documentation`
+- `warn` `linux_foundation_vid` `development/tests/test_vial_raw_hid_host.py:17` `pid_codes_migration_required` — `VENDOR_ID = 0x1D6B`
+- `warn` `credential_word` `development/tests/test_workspace_debris_hygiene.py:46` `test_fixture` — `secret = "fixture-secret-value"`
+- `warn` `credential_word` `development/tests/test_workspace_debris_hygiene.py:47` `test_fixture` — `environment_text = f"HIDLOOM_SECRET={secret}\n"`
+- `warn` `credential_word` `development/tests/test_workspace_debris_hygiene.py:60` `test_fixture` — `write(review_backup, secret)`
+- `warn` `credential_word` `development/tests/test_workspace_debris_hygiene.py:61` `test_fixture` — `write(nested_environment, secret)`
+- `warn` `credential_word` `development/tests/test_workspace_debris_hygiene.py:95` `test_fixture` — `assert secret not in failed.stdout + failed.stderr`
+- `warn` `credential_word` `development/tests/test_workspace_debris_hygiene.py:103` `test_fixture` — `assert review_backup.read_text(encoding="utf-8") == secret`
+- `warn` `credential_word` `development/tests/test_workspace_debris_hygiene.py:105` `test_fixture` — `assert nested_environment.read_text(encoding="utf-8") == secret`
+- `warn` `credential_word` `development/tests/test_workspace_debris_hygiene.py:111` `test_fixture` — `assert secret not in cleaned.stdout + cleaned.stderr`
+- `warn` `credential_word` `development/tests/test_workspace_debris_hygiene.py:120` `test_fixture` — `assert secret not in clean.stdout + clean.stderr`
+- `warn` `credential_word` `development/tools/README.md:112` `documentation_security_keyword` — `したがって、review済みscope外のfileへpassword、token、SSID等のcredential語が追加された場合は、既存の`
+- `warn` `credential_word` `development/tools/btd_bluez_pairing_window.py:53` `implementation_security_keyword` — `token in line`
+- `warn` `credential_word` `development/tools/btd_bluez_pairing_window.py:54` `implementation_security_keyword` — `for token in (`
+- `warn` `credential_word` `development/tools/buildroot_m1_compare.py:71` `implementation_security_keyword` — `if any(token in line for token in ("hid", "usb", "cqa02303v5", "1d6b:0105")):`
+- `warn` `linux_foundation_vid` `development/tools/buildroot_m6_identity.py:23` `pid_codes_migration_required` — `"printf '0x1d6b\\n' > idVendor": ('idVendor', values['vendor_id']),`
+- `warn` `credential_word` `development/tools/buildroot_m6_verify.py:142` `implementation_security_keyword` — `filesystem_file(debugfs, rootfs, "/etc/passwd"),`
+- `warn` `credential_word` `development/tools/buildroot_m6_verify.py:144` `implementation_security_keyword` — `f"{rootfs}:/etc/passwd",`
+- `warn` `credential_word` `development/tools/buildroot_m6_verify.py:147` `implementation_security_keyword` — `raise SystemExit("invalid M6 pi passwd entry")`
+- `warn` `credential_word` `development/tools/buildroot_m6_verify.py:157` `implementation_security_keyword` — `raise SystemExit("M6 pi password hash does not match the SHA-256 users table")`
+- `warn` `credential_word` `development/tools/collect_license_evidence.py:103` `implementation_security_keyword` — `if not any(token in relative.name.upper() for token in ("LICENSE", "COPYING", "NOTICE")):`
+- `warn` `credential_word` `development/tools/development_residue_hygiene.py:122` `implementation_security_keyword` — `for token in tokens:`
+- `warn` `credential_word` `development/tools/development_residue_hygiene.py:123` `implementation_security_keyword` — `if token.type != tokenize.COMMENT:`
+- `warn` `credential_word` `development/tools/development_residue_hygiene.py:125` `implementation_security_keyword` — `line_number, column = token.start`
+- `warn` `credential_word` `development/tools/development_residue_hygiene.py:127` `implementation_security_keyword` — `comments[offset : offset + len(token.string)] = token.string`
+- `warn` `legacy_project_name` `development/tools/export_hardware_pdfs.py:17` `allowed_device_profile` — `DEFAULT_PROJECT_DIR = ROOT / "hardware/pcb" / "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `development/tools/export_hardware_pdfs.py:19` `allowed_device_profile` — `SCHEMATIC_PDF = "cqa02303v5rpi-schematic.pdf"`
+- `warn` `legacy_project_name` `development/tools/export_hardware_pdfs.py:20` `allowed_device_profile` — `PCB_PDF = "cqa02303v5rpi-pcb-fabrication-layers.pdf"`
+- `warn` `legacy_project_name` `development/tools/export_hardware_pdfs.py:21` `allowed_device_profile` — `PROVENANCE_JSON = "cqa02303v5rpi-hardware-pdf-exports.json"`
+- `warn` `legacy_project_name` `development/tools/export_hardware_pdfs.py:23` `allowed_device_profile` — `"cqa02303v5rpi.kicad_pro",`
+- `warn` `legacy_project_name` `development/tools/export_hardware_pdfs.py:24` `allowed_device_profile` — `"cqa02303v5rpi.kicad_sch",`
+- `warn` `legacy_project_name` `development/tools/export_hardware_pdfs.py:29` `allowed_device_profile` — `"cqa02303v5rpi.kicad_pcb",`
+- `warn` `legacy_project_name` `development/tools/export_hardware_pdfs.py:177` `allowed_device_profile` — `str(project_dir / "cqa02303v5rpi.kicad_sch"),`
+- `warn` `legacy_project_name` `development/tools/export_hardware_pdfs.py:198` `allowed_device_profile` — `str(project_dir / "cqa02303v5rpi.kicad_pcb"),`
+- `warn` `credential_word` `development/tools/generate_third_party_inventory.py:81` `implementation_security_keyword` — `values.extend(token for token in lexer if re.fullmatch(r"[A-Za-z0-9_.+-]+", token))`
+- `warn` `credential_word` `development/tools/local_environment_hygiene.py:283` `implementation_security_keyword` — `metavar="TOKEN",`
+- `warn` `credential_word` `development/tools/mcp/keyboard/README.md:124` `documentation_security_keyword` — `This stdio server does not use MCP-level bearer token or OAuth authentication.`
+- `warn` `credential_word` `development/tools/mcp/keyboard/README.md:276` `documentation_security_keyword` — `at this checkout's stdio command. It redacts environment values, bearer token`
+- `warn` `credential_word` `development/tools/mcp/keyboard/README.md:307` `documentation_security_keyword` — `returns values only for a small allowlist of non-secret operational flags, and`
+- `warn` `credential_word` `development/tools/mcp/keyboard/server.py:2421` `implementation_security_keyword` — `"token": confirmation_token,`
+- `warn` `credential_word` `development/tools/mcp/keyboard/server.py:2423` `implementation_security_keyword` — `"note": "The token is informational only; this read-only tool never accepts or executes confirmation.",`
+- `warn` `credential_word` `development/tools/mcp/keyboard/server.py:2947` `implementation_security_keyword` — `"auth_boundary": "stdio uses OS user, SSH, trusted-project, and filesystem permissions; no MCP bearer token or OAuth is used",`
+- `warn` `credential_word` `development/tools/mcp/keyboard/server.py:2948` `implementation_security_keyword` — `"redaction": "env values, bearer token env names, and HTTP header values are not returned",`
+- `warn` `credential_word` `development/tools/mcp/keyboard/server.py:3099` `implementation_security_keyword` — `password: str | None = None,`
+- `warn` `credential_word` `development/tools/mcp/keyboard/server.py:3104` `implementation_security_keyword` — `password_value = password if password is not None else socket.gethostname()`
+- `warn` `credential_word` `development/tools/mcp/keyboard/server.py:3106` `implementation_security_keyword` — `token = base64.b64encode(f"{username}:{password_value}".encode("utf-8")).decode("ascii")`
+- `warn` `credential_word` `development/tools/mcp/keyboard/server.py:3107` `implementation_security_keyword` — `request.add_header("Authorization", f"Basic {token}")`
+- `warn` `credential_word` `development/tools/mcp/keyboard/server.py:4669` `implementation_security_keyword` — `"password": {"type": "string"},`
+- `warn` `credential_word` `development/tools/mcp/keyboard/server.py:4678` `implementation_security_keyword` — `password=str(args.get("password")) if args.get("password") is not None else None,`
+- `warn` `credential_word` `development/tools/mcp/keyboard/server.py:4903` `implementation_security_keyword` — `parser.add_argument("--password", help="HTTP basic auth password for get_http_status_summary; defaults to hostname")`
+- `warn` `credential_word` `development/tools/mcp/keyboard/server.py:5069` `implementation_security_keyword` — `if args.password is not None:`
+- `warn` `credential_word` `development/tools/mcp/keyboard/server.py:5070` `implementation_security_keyword` — `tool_args["password"] = args.password`
+- `warn` `credential_word` `development/tools/morse_browser_smoke.py:222` `implementation_security_keyword` — `token = base64.b64encode(f"{args.username}:{args.password}".encode("utf-8")).decode("ascii")`
+- `warn` `credential_word` `development/tools/morse_browser_smoke.py:223` `implementation_security_keyword` — `client.call("Network.setExtraHTTPHeaders", {"headers": {"Authorization": f"Basic {token}"}})`
+- `warn` `credential_word` `development/tools/morse_browser_smoke.py:327` `implementation_security_keyword` — `parser.add_argument("--password", default="<keyboard-host>")`
+- `warn` `credential_word` `development/tools/rpi_os_early_boot_control.py:713` `implementation_security_keyword` — `user, _, password = auth or ("admin", "", socket.gethostname())`
+- `warn` `credential_word` `development/tools/rpi_os_early_boot_control.py:714` `implementation_security_keyword` — `token = base64.b64encode(f"{user}:{password}".encode()).decode("ascii")`
+- `warn` `credential_word` `development/tools/rpi_os_early_boot_control.py:718` `implementation_security_keyword` — `conn.request("GET", "/api/status", headers={"Authorization": f"Basic {token}"})`
+- `warn` `linux_foundation_vid` `development/tools/rpi_os_early_gadget_adopt.py:63` `pid_codes_migration_required` — `"HIDLOOM_USB_VENDOR_ID": "0x1d6b",`
+- `warn` `credential_word` `development/tools/rpi_os_early_initramfs.py:426` `implementation_security_keyword` — `if any(token in value for token in ("$", "`", "\\", "__HOSTNAME__")):`
+- `warn` `credential_word` `development/tools/rpi_os_early_tryboot.py:226` `implementation_security_keyword` — `if any(token.startswith("hidloom.early=") for token in tokens):`
+- `warn` `credential_word` `development/tools/rpi_os_early_tryboot.py:227` `implementation_security_keyword` — `raise StageError("cmdline.txt already contains a hidloom.early token")`
+- `warn` `credential_word` `development/tools/rpi_os_early_tryboot.py:228` `implementation_security_keyword` — `if any(token.startswith("panic=") for token in tokens):`
+- `warn` `credential_word` `development/tools/rpi_os_early_tryboot.py:229` `implementation_security_keyword` — `raise StageError("cmdline.txt already contains a panic token")`
+- `warn` `credential_word` `development/tools/sessiond_ctl.py:156` `implementation_security_keyword` — `for token in tokens:`
+- `warn` `credential_word` `development/tools/sessiond_ctl.py:158` `implementation_security_keyword` — `data = token.encode("ascii")`
+- `warn` `credential_word` `docs/architecture/module-structure.md:121` `documentation_security_keyword` — `| `src/daemon/http/auth_tls.py` | HTTP Basic auth、password hash / verify、auth override file、TLS cert/key path、SSL context |`
+- `warn` `credential_word` `docs/architecture/module-structure.md:122` `documentation_security_keyword` — `| `src/daemon/http/security_middleware.py` | private-network allowlist、CSRF token / cookie、audit log helper |`
+- `warn` `credential_word` `docs/architecture/specification.md:191` `documentation_security_keyword` — ``config/defaults/config.json` の初期 password は `__HOSTNAME__` を指定でき、その場合は`
 - `warn` `credential_word` `docs/architecture/specification.md:194` `documentation_security_keyword` — `password は平文ではなく `password_hash` として保存します。`
 - `warn` `credential_word` `docs/architecture/specification.md:251` `documentation_security_keyword` — `logicd macro token へ変換します。`
 - `warn` `credential_word` `docs/architecture/specification.md:283` `documentation_security_keyword` — ``httpd` は Basic 認証付きの HTTPS UI を提供します。初期値は user `admin`、password は node 名（`hostname` コマンドの出力）です。`
@@ -190,7 +257,7 @@
 - `warn` `credential_word` `docs/keycode/action-patterns.md:41` `documentation_security_keyword` — `| Macro runner | text / tap / down / up / delay token を順に実行し、cancel 条件を維持 |`
 - `warn` `credential_word` `docs/keycode/action-routing-matrix.md:51` `documentation_security_keyword` — `| Macro | `MACRO:name`, `M0`, Vial macro | token sequence へ展開 | 展開後に送る | text / tap / down / up / delay の cancel 条件を維持 |`
 - `warn` `credential_word` `docs/keycode/qmk-vial-keycode-support.md:130` `documentation_security_keyword` — `| QMK Macro | `QK_MACRO_*` 系 | 一部対応 | Vial Macro buffer を `settings.vial_macro_buffer` に保持し、`M0`-`M7` を `MACRO:VIAL0`-`MACRO:VIAL7` として実行する。text / tap / down / up / delay は実行用 token へ変換する |`
-- `warn` `credential_word` `docs/macro/compatibility-plan.md:40` `documentation_security_keyword` — `-> daemon/logicd/macro.py token runner`
+- `warn` `credential_word` `docs/macro/compatibility-plan.md:40` `documentation_security_keyword` — `-> src/daemon/logicd/macro.py token runner`
 - `warn` `credential_word` `docs/macro/kml-qmk-macro-keycode-design.md:137` `documentation_security_keyword` — `- script / system / connectivity / power / arbitrary C 相当 token の rejection。`
 - `warn` `credential_word` `docs/ops/buildroot-fast-boot-experiment.md:555` `documentation_security_keyword` — `M6 runtime artifact、image内`pi`/`wheel`/SHA-256 password hash、kernel disable設定をpassした。`
 - `warn` `credential_word` `docs/ops/codex-ssh-stdio-mcp-profile.md:20` `documentation_security_keyword` — `- SSH key、IP address、token、password、`.env` の値は docs に書かない。`
@@ -204,7 +271,7 @@
 - `warn` `credential_word` `docs/ops/failure-patterns.md:905` `documentation_security_keyword` — `- recovery: `--rewrite-retired-keys`のdry-runでkey mappingだけを確認し、operator承認後に明示token付き`--apply`を使う。atomic replaceでmode `0600`とvalue byteを維持し、secret-bearing backupやcompatibility aliasを作らない。`
 - `warn` `credential_word` `docs/ops/failure-patterns.md:1350` `documentation_security_keyword` — `- symptom: source checkoutのshell scriptはLFで`bash -n`をpassするが、public export先の同scriptだけが`syntax error near unexpected token $'{\r''`で停止する。またはexport後のmanifest hygieneがSBOM、privacy、asset、referenceの生成JSON/`
 - `warn` `credential_word` `docs/ops/install/INSTALL.md:149` `documentation_security_keyword` — ``pi` / `pi` です。長期利用前に password を変更してください。`
-- `warn` `linux_foundation_vid` `docs/ops/install/USB_GADGET_SETUP.md:8` `migration_documentation` — `現在の`config/default/config.json`にある`0x1d6b:0x0105`は、既存実機との互換確認と開発rehearsalだけに使う暫定値です。`
+- `warn` `linux_foundation_vid` `docs/ops/install/USB_GADGET_SETUP.md:8` `migration_documentation` — `現在の`config/defaults/config.json`にある`0x1d6b:0x0105`は、既存実機との互換確認と開発rehearsalだけに使う暫定値です。`
 - `warn` `linux_foundation_vid` `docs/ops/install/USB_GADGET_SETUP.md:9` `migration_documentation` — ``0x1d6b`はLinux FoundationのVIDであり、HIDloomの公開製品IDとして割り当てられたものではありません。`
 - `warn` `credential_word` `docs/ops/keyboard-mcp-server.md:54` `documentation_security_keyword` — `MCP レベルの bearer token / OAuth は使わず、起動できる OS user、Codex の trusted project 設定、`
 - `warn` `credential_word` `docs/ops/keyboard-mcp-server.md:82` `documentation_security_keyword` — `| loopback HTTP | local bearer token など | 後続候補 | browser / 複数 client 共有が必要になった時だけ |`
@@ -224,7 +291,7 @@
 - `warn` `credential_word` `docs/ops/script-safety-metadata.md:52` `documentation_security_keyword` — `- 危険 script の通常 run が backend 経由になった場合、API 側でも確認 token なし実行を拒否する。`
 - `warn` `credential_word` `docs/ops/test-script-inventory.md:91` `documentation_security_keyword` — `- public repositoryのvisibility/main、feature/merge設定、secret scanning、private vulnerability reporting、Actions allowlist、`
 - `warn` `credential_word` `docs/policy/decisions-spec.md:136` `documentation_security_keyword` — `- HTTP UI に Settings タブを追加し、Basic 認証 password を変更できるようにする。`
-- `warn` `credential_word` `docs/policy/decisions-spec.md:138` `documentation_security_keyword` — `- `config/default/config.json` の `settings.http_basic_auth.password` は `__HOSTNAME__` を許可し、`
+- `warn` `credential_word` `docs/policy/decisions-spec.md:138` `documentation_security_keyword` — `- `config/defaults/config.json` の `settings.http_basic_auth.password` は `__HOSTNAME__` を許可し、`
 - `warn` `credential_word` `docs/policy/decisions-spec.md:139` `documentation_security_keyword` — `fresh install の初期 password は node 名 (`hostname` の出力) とする。`
 - `warn` `credential_word` `docs/policy/decisions-spec.md:141` `documentation_security_keyword` — `- password 変更値は専用 override ファイルへ保存する。`
 - `warn` `credential_word` `docs/policy/decisions-spec.md:145` `documentation_security_keyword` — `- 保存形式は平文 `password` ではなく、salt 付き PBKDF2-SHA256 の `password_hash` とする。`
@@ -239,958 +306,892 @@
 - `warn` `credential_word` `docs/policy/http-mcp-transport-design.md:95` `documentation_security_keyword` — `audience, scopes, callback URL, token lifetime, and revocation path before implementation.`
 - `warn` `credential_word` `docs/policy/mcp-write-capable-tool-design.md:16` `documentation_security_keyword` — `- secret、Bluetooth address full value、長い log body、任意 diff hunk は返さない。`
 - `warn` `credential_word` `docs/research/device-side-codex-keyboard-extension-possibilities.md:128` `documentation_security_keyword` — `3. install / update / disable / uninstall、auth、`CODEX_HOME`、secret storage の運用が書ける。`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:1316` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:3146` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:4479` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:5206` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:6144` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:6231` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:10603` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:12777` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:21546` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:22210` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:28524` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:31095` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:34075` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:35486` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:36902` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:51369` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:61781` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:69888` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:70705` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:70858` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:71315` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:71472` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pro:508` `allowed_device_profile` — `"filename": "cqa02303v5rpi-01.kicad_pro",`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pro:608` `allowed_device_profile` — `"bom_export_filename": "cqa02303v5rpi.csv",`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pro:807` `allowed_device_profile` — `"filename": "cqa02303v5rpi-01.kicad_sch",`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pro:808` `allowed_device_profile` — `"name": "cqa02303v5rpi-01",`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pro:822` `allowed_device_profile` — `"cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:6207` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:6289` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:6369` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:6475` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:6570` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:6650` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:6732` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:6810` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:6888` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:6970` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:7052` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:7134` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:7222` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:7300` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:7378` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:7456` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:7538` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:7616` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:7694` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:7772` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:7969` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:8051` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:8129` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:8207` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:8293` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:8371` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:8454` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:8532` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:8619` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:8735` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:9021` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:7229` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:7307` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:7389` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:7468` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:7551` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:7630` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:7708` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:7790` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:7869` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:7948` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:8027` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:8106` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:8185` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:8264` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:8343` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:8421` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:8504` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:8582` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:8665` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:8747` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:8842` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:8925` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:9003` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:9082` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:9161` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:9244` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:9322` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:9400` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:9478` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:9561` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:9640` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:9719` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:9802` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:9881` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:9959` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:10038` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:10117` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:10195` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:10273` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:10356` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:10438` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:10517` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:10596` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:10679` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:10757` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:10836` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:10918` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:10997` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:11080` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:11159` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:11238` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:11317` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:11400` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:11478` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:11557` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:11639` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:11718` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:11796` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:11874` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:11953` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:12031` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:12110` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:12189` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:12268` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:12346` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:12425` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:12504` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:12587` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:12666` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:12749` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:12827` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:12910` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:12993` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:13071` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:13150` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:13232` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:13311` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:13394` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:13473` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:13558` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:13637` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:13719` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:13798` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:13876` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:13971` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:14049` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:14127` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:14206` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:14289` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:14368` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:14447` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:14530` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:14613` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:14692` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:14770` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:14848` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:14931` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:15009` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:15088` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:15167` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:15245` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:15328` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:15407` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:15490` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:15586` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:15669` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:15752` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:15831` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:15914` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:15993` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:16072` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:16151` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:16234` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:16317` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:16396` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:16478` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:16561` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:16644` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:16722` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:16804` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:16887` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:16970` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:17048` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:17131` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:17210` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:17293` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:17372` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:17451` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:17530` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:17613` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:17691` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:17773` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:17852` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:17931` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:18014` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:18092` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:18170` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:18248` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:18327` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:18406` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:18489` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:18568` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:18647` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:18730` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:18812` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch:18891` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:5448` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:5530` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:5608` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:5690` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:5777` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:5864` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:5942` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:6029` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:6111` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:6193` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:6280` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:6367` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:6454` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:6536` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:6623` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:6705` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:6792` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:6874` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:6956` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:7034` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:7121` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:7208` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:7290` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:7372` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:7454` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:7541` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:7623` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:7705` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:7792` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:7874` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:7961` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:8048` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:8130` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:8212` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:8294` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:8381` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:8463` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:8545` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:8632` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:8719` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:8801` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:8888` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:8975` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:9062` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:9149` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:9231` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:9318` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:9400` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:9487` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:9569` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:9651` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:9738` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:9825` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:9912` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:9994` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:10076` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:10163` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:10241` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:10328` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:10415` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:10497` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:10575` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:10662` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:10749` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:10836` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:10918` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:11000` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:11082` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:11169` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:11251` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:11338` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:11425` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:11512` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:11594` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:11676` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:11763` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:11845` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:11927` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:12009` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:12096` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:12183` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:12270` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:12357` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:12444` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:12531` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:12618` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:12705` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:12792` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:12874` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:12956` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:13043` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:13130` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:13212` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:13294` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:13376` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:13463` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:13545` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:13632` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:13719` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:13801` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:13888` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:13970` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:14052` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:14139` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:14221` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:14303` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:14385` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:14472` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:14559` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:14646` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:14733` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:14815` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:14902` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:14989` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:15076` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:15163` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:15245` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:15327` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:15409` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:15491` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:15573` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:15660` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:15742` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:15824` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:15906` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:15988` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:16070` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:16152` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:16234` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:16321` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:16403` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:16485` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:16563` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:16645` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:16727` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:16809` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:16896` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:16978` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:17065` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:17152` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:17234` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:17321` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:17408` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:17495` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:17582` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:17664` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:17746` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:17833` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:17920` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:18007` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:18094` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:18181` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:18268` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:18355` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:18437` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:18524` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:18606` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:18693` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:18780` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:18862` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:18949` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:19031` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:19109` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:19196` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:19278` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:19360` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:19442` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:19529` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:19616` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:19698` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:19785` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:19867` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:19949` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:20036` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:20118` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:20205` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:20292` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:20379` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:20461` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:20543` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:20625` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:20707` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/led.kicad_sch:20789` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/mouse_sch.kicad_sch:1099` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/mouse_sch.kicad_sch:1180` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/mouse_sch.kicad_sch:1262` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi-01/mouse_sch.kicad_sch:1372` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/README.md:1` `allowed_device_profile` — `# cqa02303v5rpi Hardware`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/README.md:8` `allowed_device_profile` — `- [Schematic PDF](cqa02303v5rpi-schematic.pdf) contains all four hierarchical`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/README.md:10` `allowed_device_profile` — `- [PCB fabrication-layer PDF](cqa02303v5rpi-pcb-fabrication-layers.pdf) contains`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi-hardware-pdf-exports.json:6` `allowed_device_profile` — `"path": "cqa02303v5rpi-pcb-fabrication-layers.pdf",`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi-hardware-pdf-exports.json:11` `allowed_device_profile` — `"path": "cqa02303v5rpi-schematic.pdf",`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi-hardware-pdf-exports.json:36` `allowed_device_profile` — `"project": "cqa02303v5rpi",`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi-hardware-pdf-exports.json:44` `allowed_device_profile` — `"cqa02303v5rpi.kicad_pcb": {`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi-hardware-pdf-exports.json:45` `allowed_device_profile` — `"path": "cqa02303v5rpi.kicad_pcb",`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi-hardware-pdf-exports.json:49` `allowed_device_profile` — `"cqa02303v5rpi.kicad_pro": {`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi-hardware-pdf-exports.json:50` `allowed_device_profile` — `"path": "cqa02303v5rpi.kicad_pro",`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi-hardware-pdf-exports.json:54` `allowed_device_profile` — `"cqa02303v5rpi.kicad_sch": {`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi-hardware-pdf-exports.json:55` `allowed_device_profile` — `"path": "cqa02303v5rpi.kicad_sch",`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:1316` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:3146` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:4479` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:5206` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:6144` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:6231` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:10603` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:12777` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:21546` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:22210` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:28524` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:31095` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:34075` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:35486` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:36902` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:51369` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:61781` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:69888` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:70705` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:70858` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:71315` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:71472` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pro:492` `allowed_device_profile` — `"filename": "cqa02303v5rpi.kicad_pro",`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pro:592` `allowed_device_profile` — `"bom_export_filename": "cqa02303v5rpi.csv",`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pro:791` `allowed_device_profile` — `"filename": "cqa02303v5rpi.kicad_sch",`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pro:792` `allowed_device_profile` — `"name": "cqa02303v5rpi",`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pro:806` `allowed_device_profile` — `"cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:6207` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:6289` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:6369` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:6475` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:6570` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:6650` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:6732` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:6810` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:6888` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:6970` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:7052` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:7134` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:7222` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:7300` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:7378` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:7456` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:7538` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:7616` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:7694` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:7772` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:7969` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:8051` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:8129` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:8207` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:8293` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:8371` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:8454` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:8532` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:8619` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:8735` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:9021` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:7229` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:7307` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:7389` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:7468` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:7551` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:7630` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:7708` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:7790` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:7869` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:7948` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:8027` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:8106` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:8185` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:8264` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:8343` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:8421` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:8504` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:8582` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:8665` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:8747` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:8842` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:8925` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:9003` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:9082` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:9161` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:9244` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:9322` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:9400` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:9478` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:9561` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:9640` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:9719` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:9802` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:9881` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:9959` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:10038` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:10117` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:10195` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:10273` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:10356` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:10438` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:10517` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:10596` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:10679` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:10757` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:10836` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:10918` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:10997` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:11080` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:11159` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:11238` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:11317` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:11400` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:11478` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:11557` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:11639` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:11718` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:11796` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:11874` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:11953` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:12031` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:12110` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:12189` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:12268` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:12346` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:12425` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:12504` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:12587` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:12666` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:12749` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:12827` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:12910` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:12993` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:13071` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:13150` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:13232` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:13311` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:13394` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:13473` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:13558` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:13637` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:13719` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:13798` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:13876` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:13971` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:14049` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:14127` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:14206` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:14289` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:14368` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:14447` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:14530` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:14613` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:14692` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:14770` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:14848` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:14931` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:15009` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:15088` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:15167` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:15245` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:15328` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:15407` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:15490` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:15586` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:15669` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:15752` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:15831` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:15914` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:15993` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:16072` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:16151` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:16234` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:16317` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:16396` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:16478` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:16561` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:16644` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:16722` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:16804` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:16887` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:16970` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:17048` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:17131` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:17210` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:17293` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:17372` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:17451` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:17530` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:17613` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:17691` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:17773` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:17852` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:17931` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:18014` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:18092` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:18170` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:18248` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:18327` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:18406` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:18489` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:18568` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:18647` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:18730` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:18812` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/keymap.kicad_sch:18891` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:5448` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:5530` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:5608` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:5690` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:5777` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:5864` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:5942` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:6029` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:6111` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:6193` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:6280` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:6367` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:6454` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:6536` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:6623` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:6705` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:6792` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:6874` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:6956` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:7034` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:7121` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:7208` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:7290` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:7372` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:7454` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:7541` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:7623` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:7705` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:7792` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:7874` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:7961` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:8048` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:8130` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:8212` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:8294` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:8381` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:8463` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:8545` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:8632` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:8719` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:8801` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:8888` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:8975` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:9062` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:9149` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:9231` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:9318` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:9400` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:9487` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:9569` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:9651` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:9738` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:9825` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:9912` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:9994` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:10076` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:10163` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:10241` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:10328` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:10415` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:10497` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:10575` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:10662` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:10749` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:10836` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:10918` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:11000` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:11082` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:11169` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:11251` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:11338` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:11425` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:11512` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:11594` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:11676` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:11763` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:11845` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:11927` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:12009` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:12096` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:12183` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:12270` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:12357` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:12444` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:12531` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:12618` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:12705` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:12792` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:12874` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:12956` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:13043` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:13130` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:13212` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:13294` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:13376` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:13463` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:13545` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:13632` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:13719` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:13801` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:13888` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:13970` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:14052` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:14139` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:14221` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:14303` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:14385` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:14472` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:14559` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:14646` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:14733` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:14815` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:14902` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:14989` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:15076` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:15163` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:15245` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:15327` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:15409` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:15491` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:15573` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:15660` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:15742` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:15824` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:15906` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:15988` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:16070` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:16152` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:16234` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:16321` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:16403` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:16485` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:16563` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:16645` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:16727` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:16809` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:16896` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:16978` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:17065` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:17152` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:17234` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:17321` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:17408` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:17495` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:17582` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:17664` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:17746` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:17833` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:17920` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:18007` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:18094` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:18181` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:18268` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:18355` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:18437` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:18524` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:18606` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:18693` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:18780` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:18862` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:18949` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:19031` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:19109` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:19196` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:19278` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:19360` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:19442` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:19529` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:19616` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:19698` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:19785` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:19867` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:19949` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:20036` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:20118` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:20205` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:20292` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:20379` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:20461` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:20543` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:20625` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:20707` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/led.kicad_sch:20789` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/mouse_sch.kicad_sch:1099` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/mouse_sch.kicad_sch:1180` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/mouse_sch.kicad_sch:1262` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `hardware/kicad/cqa02303v5rpi/mouse_sch.kicad_sch:1372` `allowed_device_profile` — `(project "cqa02303v5rpi"`
-- `warn` `credential_word` `macro/README.md:65` `documentation_security_keyword` — `- `examples/password.kml` - パスワード入力デモ`
-- `warn` `credential_word` `script/start_touch_panel_browser.sh:234` `implementation_security_keyword` — `--password-store=basic \`
-- `warn` `linux_foundation_vid` `script/windows_ime_raw_hid_receiver_poc.py:25` `pid_codes_migration_required` — `VENDOR_ID = 0x1D6B`
-- `warn` `credential_word` `system/install/setup_fresh_rpi.sh:208` `implementation_security_keyword` — `local token="$2"`
-- `warn` `credential_word` `system/install/setup_fresh_rpi.sh:213` `implementation_security_keyword` — `printf '%s\n' "$line" | tr ' ' '\n' | awk -v token="$token" '$0 != token' | paste -sd' ' - >"$file"`
-- `warn` `credential_word` `system/install/setup_fresh_rpi.sh:327` `implementation_security_keyword` — `user_home="$(getent passwd "$SUDO_USER" | cut -d: -f6)"`
-- `warn` `linux_foundation_vid` `system/install/setup_usb_gadget.sh:11` `pid_codes_migration_required` — `VENDOR_ID="0x1d6b"`
-- `warn` `linux_foundation_vid` `system/install/setup_usb_gadget.sh:37` `pid_codes_migration_required` — `sh("VENDOR_ID"; .device.vendor_id // "0x1d6b"),`
-- `warn` `legacy_project_name` `system/windows/README.md:9` `allowed_device_profile` — `- `build-sign-install-cqa-jis-inf-admin.ps1`: INF を package 化し、自己署名 catalog を作成して install する管理者用 script。`
-- `warn` `legacy_project_name` `system/windows/README.md:10` `allowed_device_profile` — `- `install-cqa-jis-inf-admin.ps1`: 署名済み package を使わず、INF を直接 `pnputil` に渡す最小 script。`
-- `warn` `legacy_project_name` `system/windows/README.md:30` `allowed_device_profile` — `違う version の Windows SDK を使う場合は、`build-sign-install-cqa-jis-inf-admin.ps1` の`
-- `warn` `legacy_project_name` `system/windows/README.md:47` `allowed_device_profile` — `.\build-sign-install-cqa-jis-inf-admin.ps1`
-- `warn` `legacy_project_name` `system/windows/README.md:52` `allowed_device_profile` — `で install される。log は `build-sign-install-cqa-jis-inf.log` に残る。`
-- `warn` `legacy_project_name` `system/windows/README.md:77` `allowed_device_profile` — ``build-sign-install-cqa-jis-inf-admin.ps1` が失敗した場合は、まず log を見る。`
-- `warn` `legacy_project_name` `system/windows/README.md:80` `allowed_device_profile` — `Get-Content .\build-sign-install-cqa-jis-inf.log -Tail 80`
-- `warn` `legacy_project_name` `system/windows/README.md:91` `allowed_device_profile` — `必要に応じて repository root の `script\cleanup_windows_cqa_stale_devices.ps1` を使う。`
-- `warn` `legacy_project_name` `system/windows/build-sign-install-cqa-jis-inf-admin.ps1:9` `allowed_device_profile` — `$LogPath = Join-Path $Root "build-sign-install-cqa-jis-inf.log"`
-- `warn` `credential_word` `tests/test_boot_marker_baseline_tool.py:190` `test_fixture` — `outside = work / "outside-secret"`
-- `warn` `credential_word` `tests/test_boot_marker_baseline_tool.py:491` `test_fixture` — `(race_outside / "outside-secret.txt").write_text(`
-- `warn` `credential_word` `tests/test_boot_marker_baseline_tool.py:515` `test_fixture` — `assert not any(item.path.endswith("outside-secret.txt") for item in race_tree)`
-- `warn` `linux_foundation_vid` `tests/test_buildroot_fast_boot_assets.py:93` `pid_codes_migration_required` — `assert json.loads((target / "mnt/p3/config.json").read_text())["device"]["vendor_id"] == "0x1d6b"`
-- `warn` `credential_word` `tests/test_buildroot_fast_boot_assets.py:348` `test_fixture` — `assert 'filesystem_file(debugfs, rootfs, "/etc/passwd")' in m6_verify_text`
-- `warn` `credential_word` `tests/test_control_owner_sessions.py:102` `test_fixture` — `# EOF is observed even while this source executes a long token macro.`
-- `warn` `credential_word` `tests/test_current_status_doc.py:264` `test_fixture` — `assert config["settings"]["http_basic_auth"]["password"] == "__HOSTNAME__"`
-- `warn` `legacy_project_name` `tests/test_hardware_pdf_exports.py:16` `allowed_device_profile` — `PROJECT = ROOT / "hardware/kicad" / "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `tests/test_hardware_pdf_exports.py:18` `allowed_device_profile` — `"cqa02303v5rpi-schematic.pdf",`
-- `warn` `legacy_project_name` `tests/test_hardware_pdf_exports.py:19` `allowed_device_profile` — `"cqa02303v5rpi-pcb-fabrication-layers.pdf",`
-- `warn` `legacy_project_name` `tests/test_hardware_pdf_exports.py:21` `allowed_device_profile` — `PROVENANCE = "cqa02303v5rpi-hardware-pdf-exports.json"`
-- `warn` `credential_word` `tests/test_http_interaction_ui_assets.py:128` `test_fixture` — `assert 'id="settings-current-password"' in index_html`
-- `warn` `credential_word` `tests/test_http_interaction_ui_assets.py:129` `test_fixture` — `assert 'id="settings-new-password"' in index_html`
-- `warn` `credential_word` `tests/test_http_interaction_ui_assets.py:130` `test_fixture` — `assert 'id="settings-confirm-password"' in index_html`
-- `warn` `credential_word` `tests/test_http_runtime_config.py:38` `test_fixture` — `document = {"settings": {"interaction": {"tapping_term": 0.2}, "http_basic_auth": {"username": "fixture", "password": "fixture-only"}}, "macros": {"USER": ["KC_A"]}, "unknown": {"preserve": 7}}`
-- `warn` `credential_word` `tests/test_http_script_store.py:50` `test_fixture` — `assert "SSID: ${SSID}" in default_sh3`
-- `warn` `private_ipv4` `tests/test_http_security.py:21` `test_fixture` — `assert httpd._remote_ip_allowed("10.1.2.3")`
-- `warn` `private_ipv4` `tests/test_http_security.py:22` `test_fixture` — `assert httpd._remote_ip_allowed("172.16.0.1")`
-- `warn` `private_ipv4` `tests/test_http_security.py:23` `test_fixture` — `assert httpd._remote_ip_allowed("172.31.255.254")`
-- `warn` `credential_word` `tests/test_http_settings_api.py:35` `test_fixture` — `"password": "old-pass",`
-- `warn` `credential_word` `tests/test_http_settings_api.py:99` `test_fixture` — `assert stored_config["settings"]["http_basic_auth"]["password"] == "old-pass"`
-- `warn` `credential_word` `tests/test_http_settings_api.py:102` `test_fixture` — `assert "password" not in stored_auth`
-- `warn` `credential_word` `tests/test_http_settings_api.py:255` `test_fixture` — `print("ok: HTTP Settings API updates Basic auth password")`
-- `warn` `legacy_project_name` `tests/test_kicad_generation.py:40` `allowed_device_profile` — `"hardware/kicad/cqa02303v5rpi/keymap.kicad_sch",`
-- `warn` `legacy_project_name` `tests/test_kicad_generation.py:41` `allowed_device_profile` — `"hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb",`
-- `warn` `legacy_project_name` `tests/test_kicad_generation.py:54` `allowed_device_profile` — `(fixture / "hardware/kicad/cqa02303v5rpi/keymap.kicad_sch").unlink()`
-- `warn` `legacy_project_name` `tests/test_kicad_generation.py:98` `allowed_device_profile` — `raw_leds = led_gen._extract_led_positions(str(ROOT / "hardware/kicad" / "cqa02303v5rpi" / "cqa02303v5rpi.kicad_pcb"))`
-- `warn` `credential_word` `tests/test_local_environment_hygiene.py:50` `test_fixture` — `secret = "fixture-secret-value"`
-- `warn` `credential_word` `tests/test_local_environment_hygiene.py:53` `test_fixture` — `f"HIDLOOM_HTTPD_BASIC_AUTH_PASSWORD={secret}\n",`
-- `warn` `credential_word` `tests/test_local_environment_hygiene.py:59` `test_fixture` — `assert secret not in canonical.stdout + canonical.stderr`
-- `warn` `credential_word` `tests/test_local_environment_hygiene.py:62` `test_fixture` — `f"{retired_key}={secret}\n",`
-- `warn` `credential_word` `tests/test_local_environment_hygiene.py:69` `test_fixture` — `assert secret not in retired.stdout + retired.stderr`
-- `warn` `credential_word` `tests/test_local_environment_hygiene.py:82` `test_fixture` — `secret = "fixture-secret-value"`
-- `warn` `credential_word` `tests/test_local_environment_hygiene.py:85` `test_fixture` — `f"HIDLOOM_HTTPD_BASIC_AUTH_PASSWORD={secret}\n"`
-- `warn` `credential_word` `tests/test_local_environment_hygiene.py:92` `test_fixture` — `assert secret not in canonical.stdout + canonical.stderr`
-- `warn` `credential_word` `tests/test_local_environment_hygiene.py:95` `test_fixture` — `env_file.write_text(f"{retired_key}={secret}\n", encoding="utf-8")`
-- `warn` `credential_word` `tests/test_local_environment_hygiene.py:100` `test_fixture` — `assert secret not in retired.stdout + retired.stderr`
-- `warn` `credential_word` `tests/test_local_environment_hygiene.py:106` `test_fixture` — `f" export {retired_key} = {secret}\n"`
-- `warn` `credential_word` `tests/test_local_environment_hygiene.py:115` `test_fixture` — `assert secret not in planned.stdout + planned.stderr`
-- `warn` `credential_word` `tests/test_local_environment_hygiene.py:129` `test_fixture` — `assert secret not in wrong_confirmation.stdout + wrong_confirmation.stderr`
-- `warn` `credential_word` `tests/test_local_environment_hygiene.py:150` `test_fixture` — `assert secret not in applied.stdout + applied.stderr`
-- `warn` `credential_word` `tests/test_local_environment_hygiene.py:155` `test_fixture` — `f"{retired_key}={secret}\n"`
-- `warn` `credential_word` `tests/test_local_environment_hygiene.py:163` `test_fixture` — `assert secret not in collision_plan.stdout + collision_plan.stderr`
-- `warn` `credential_word` `tests/test_local_environment_hygiene.py:176` `test_fixture` — `env_file.write_text("not an assignment with secret material\n", encoding="utf-8")`
-- `warn` `credential_word` `tests/test_local_environment_hygiene.py:180` `test_fixture` — `assert "secret material" not in malformed.stderr`
-- `warn` `credential_word` `tests/test_local_environment_hygiene.py:189` `test_fixture` — `env_file.write_text(f"{retired_key}={secret}\n", encoding="utf-8")`
-- `warn` `credential_word` `tests/test_local_environment_hygiene.py:193` `test_fixture` — `assert env_file.read_text(encoding="utf-8") == f"{retired_key}={secret}\n"`
-- `warn` `credential_word` `tests/test_local_environment_hygiene.py:194` `test_fixture` — `assert secret not in insecure_plan.stdout + insecure_plan.stderr`
-- `warn` `credential_word` `tests/test_logicd_wifi_actions.py:84` `test_fixture` — `wifi.status = WifiStatus(blocked=False, connected=True, ssid="HomeAP")`
-- `warn` `credential_word` `tests/test_logicd_wifi_manager.py:56` `test_fixture` — `assert status.ssid == "HomeAP"`
-- `warn` `credential_word` `tests/test_matrixd_trace_archive.py:44` `test_fixture` — `self.profile.write_text('{"id":"keyboard-ver1","password":"MUST_NOT_BE_SAVED"}')`
-- `warn` `credential_word` `tests/test_matrixd_trace_archive.py:55` `test_fixture` — `send_failures=0, tap_send_failures=0, password="MUST_NOT_BE_SAVED")))`
-- `warn` `credential_word` `tests/test_matrixd_trace_archive.py:92` `test_fixture` — `self.assertNotIn(b"password", content)`
-- `warn` `credential_word` `tests/test_matrixd_trace_archive_reader.py:55` `test_fixture` — `send_failures=0, tap_send_failures=0, secret="never export")`
-- `warn` `credential_word` `tests/test_matrixd_trace_archive_reader.py:78` `test_fixture` — `self.assertNotIn("secret", json.dumps(output))`
-- `warn` `credential_word` `tests/test_mcp_keyboard_server.py:1371` `test_fixture` — `(root / "done" / "task-a.result.md").write_text("secret body should not return", encoding="utf-8")`
-- `warn` `credential_word` `tests/test_mcp_keyboard_server.py:1383` `test_fixture` — `assert "secret body" not in encoded`
-- `warn` `credential_word` `tests/test_mcp_keyboard_write_server.py:265` `test_fixture` — `assert "password" not in serialized`
-- `warn` `credential_word` `tests/test_mcp_keyboard_write_server.py:266` `test_fixture` — `assert "token" not in serialized`
-- `warn` `credential_word` `tests/test_public_export.py:252` `test_fixture` — `unknown.write_text("password\n", encoding="utf-8")`
-- `warn` `credential_word` `tests/test_public_export.py:255` `test_fixture` — `reviewed.write_text("password\n", encoding="utf-8")`
-- `warn` `credential_word` `tests/test_public_export.py:258` `test_fixture` — `reviewed_scanner.write_text("token\n", encoding="utf-8")`
-- `warn` `credential_word` `tests/test_public_export.py:260` `test_fixture` — `control.write_text("token\n" + "ghp_" + "X" * 24 + "\n", encoding="utf-8")`
-- `warn` `credential_word` `tests/test_public_export.py:262` `test_fixture` — `other.write_text("token\n", encoding="utf-8")`
-- `warn` `credential_word` `tests/test_public_privacy_audit.py:60` `test_fixture` — `print("ok: privacy audit blocks secret files and embedded image metadata")`
-- `warn` `credential_word` `tests/test_public_usb_identity.py:338` `test_fixture` — `contract["source_bindings"]["usb_config"] = "../../etc/passwd"`
-- `warn` `linux_foundation_vid` `tests/test_rpi_os_early_gadget_adopt_tool.py:34` `pid_codes_migration_required` — `"HIDLOOM_USB_VENDOR_ID": "0x1d6b",`
-- `warn` `linux_foundation_vid` `tests/test_rpi_os_early_gadget_adopt_tool.py:264` `pid_codes_migration_required` — `"idVendor": "0x1d6b",`
-- `warn` `linux_foundation_vid` `tests/test_rpi_os_early_initramfs_tool.py:31` `pid_codes_migration_required` — `HIDLOOM_USB_VENDOR_ID=0x1D6B`
-- `warn` `linux_foundation_vid` `tests/test_rpi_os_early_tryboot_tool.py:144` `pid_codes_migration_required` — `"""HIDLOOM_USB_VENDOR_ID=0x1d6b`
-- `warn` `credential_word` `tests/test_text_send_safety.py:122` `test_fixture` — `assert not send_string_name_valid("../secret")`
-- `warn` `credential_word` `tests/test_unicode_send_string_safety_design_doc.py:62` `test_fixture` — `assert "secret / password" in text`
-- `warn` `linux_foundation_vid` `tests/test_usb_gadget_descriptor.py:49` `test_fixture` — `assert "`0x1d6b:0x0105`" in documentation`
-- `warn` `linux_foundation_vid` `tests/test_vial_raw_hid_host.py:17` `pid_codes_migration_required` — `VENDOR_ID = 0x1D6B`
-- `warn` `credential_word` `tests/test_workspace_debris_hygiene.py:46` `test_fixture` — `secret = "fixture-secret-value"`
-- `warn` `credential_word` `tests/test_workspace_debris_hygiene.py:47` `test_fixture` — `environment_text = f"HIDLOOM_SECRET={secret}\n"`
-- `warn` `credential_word` `tests/test_workspace_debris_hygiene.py:60` `test_fixture` — `write(review_backup, secret)`
-- `warn` `credential_word` `tests/test_workspace_debris_hygiene.py:61` `test_fixture` — `write(nested_environment, secret)`
-- `warn` `credential_word` `tests/test_workspace_debris_hygiene.py:92` `test_fixture` — `assert secret not in failed.stdout + failed.stderr`
-- `warn` `credential_word` `tests/test_workspace_debris_hygiene.py:100` `test_fixture` — `assert review_backup.read_text(encoding="utf-8") == secret`
-- `warn` `credential_word` `tests/test_workspace_debris_hygiene.py:102` `test_fixture` — `assert nested_environment.read_text(encoding="utf-8") == secret`
-- `warn` `credential_word` `tests/test_workspace_debris_hygiene.py:108` `test_fixture` — `assert secret not in cleaned.stdout + cleaned.stderr`
-- `warn` `credential_word` `tests/test_workspace_debris_hygiene.py:117` `test_fixture` — `assert secret not in clean.stdout + clean.stderr`
-- `warn` `credential_word` `tools/README.md:112` `documentation_security_keyword` — `したがって、review済みscope外のfileへpassword、token、SSID等のcredential語が追加された場合は、既存の`
-- `warn` `credential_word` `tools/btd_bluez_pairing_window.py:53` `implementation_security_keyword` — `token in line`
-- `warn` `credential_word` `tools/btd_bluez_pairing_window.py:54` `implementation_security_keyword` — `for token in (`
-- `warn` `credential_word` `tools/buildroot_m1_compare.py:71` `implementation_security_keyword` — `if any(token in line for token in ("hid", "usb", "cqa02303v5", "1d6b:0105")):`
-- `warn` `linux_foundation_vid` `tools/buildroot_m6_identity.py:23` `pid_codes_migration_required` — `"printf '0x1d6b\\n' > idVendor": ('idVendor', values['vendor_id']),`
-- `warn` `credential_word` `tools/buildroot_m6_verify.py:142` `implementation_security_keyword` — `filesystem_file(debugfs, rootfs, "/etc/passwd"),`
-- `warn` `credential_word` `tools/buildroot_m6_verify.py:144` `implementation_security_keyword` — `f"{rootfs}:/etc/passwd",`
-- `warn` `credential_word` `tools/buildroot_m6_verify.py:147` `implementation_security_keyword` — `raise SystemExit("invalid M6 pi passwd entry")`
-- `warn` `credential_word` `tools/buildroot_m6_verify.py:157` `implementation_security_keyword` — `raise SystemExit("M6 pi password hash does not match the SHA-256 users table")`
-- `warn` `credential_word` `tools/collect_license_evidence.py:103` `implementation_security_keyword` — `if not any(token in relative.name.upper() for token in ("LICENSE", "COPYING", "NOTICE")):`
-- `warn` `credential_word` `tools/development_residue_hygiene.py:122` `implementation_security_keyword` — `for token in tokens:`
-- `warn` `credential_word` `tools/development_residue_hygiene.py:123` `implementation_security_keyword` — `if token.type != tokenize.COMMENT:`
-- `warn` `credential_word` `tools/development_residue_hygiene.py:125` `implementation_security_keyword` — `line_number, column = token.start`
-- `warn` `credential_word` `tools/development_residue_hygiene.py:127` `implementation_security_keyword` — `comments[offset : offset + len(token.string)] = token.string`
-- `warn` `legacy_project_name` `tools/export_hardware_pdfs.py:17` `allowed_device_profile` — `DEFAULT_PROJECT_DIR = ROOT / "hardware/kicad" / "cqa02303v5rpi"`
-- `warn` `legacy_project_name` `tools/export_hardware_pdfs.py:19` `allowed_device_profile` — `SCHEMATIC_PDF = "cqa02303v5rpi-schematic.pdf"`
-- `warn` `legacy_project_name` `tools/export_hardware_pdfs.py:20` `allowed_device_profile` — `PCB_PDF = "cqa02303v5rpi-pcb-fabrication-layers.pdf"`
-- `warn` `legacy_project_name` `tools/export_hardware_pdfs.py:21` `allowed_device_profile` — `PROVENANCE_JSON = "cqa02303v5rpi-hardware-pdf-exports.json"`
-- `warn` `legacy_project_name` `tools/export_hardware_pdfs.py:23` `allowed_device_profile` — `"cqa02303v5rpi.kicad_pro",`
-- `warn` `legacy_project_name` `tools/export_hardware_pdfs.py:24` `allowed_device_profile` — `"cqa02303v5rpi.kicad_sch",`
-- `warn` `legacy_project_name` `tools/export_hardware_pdfs.py:29` `allowed_device_profile` — `"cqa02303v5rpi.kicad_pcb",`
-- `warn` `legacy_project_name` `tools/export_hardware_pdfs.py:177` `allowed_device_profile` — `str(project_dir / "cqa02303v5rpi.kicad_sch"),`
-- `warn` `legacy_project_name` `tools/export_hardware_pdfs.py:198` `allowed_device_profile` — `str(project_dir / "cqa02303v5rpi.kicad_pcb"),`
-- `warn` `credential_word` `tools/generate_third_party_inventory.py:81` `implementation_security_keyword` — `values.extend(token for token in lexer if re.fullmatch(r"[A-Za-z0-9_.+-]+", token))`
-- `warn` `linux_foundation_vid` `tools/hidloom_usb_gadget_fast/README.md:19` `pid_codes_migration_required` — `- `HIDLOOM_USB_VENDOR_ID` defaults to `0x1d6b``
-- `warn` `linux_foundation_vid` `tools/hidloom_usb_gadget_fast/hidloom_usb_gadget_fast.c:21` `pid_codes_migration_required` — `#define DEFAULT_VENDOR_ID "0x1d6b"`
-- `warn` `credential_word` `tools/hidloom_usb_gadget_fast/hidloom_usb_gadget_fast.c:306` `implementation_security_keyword` — `char *password = strchr(group_name, ':');`
-- `warn` `credential_word` `tools/hidloom_usb_gadget_fast/hidloom_usb_gadget_fast.c:307` `implementation_security_keyword` — `if (!password) continue;`
-- `warn` `credential_word` `tools/hidloom_usb_gadget_fast/hidloom_usb_gadget_fast.c:308` `implementation_security_keyword` — `*password = '\0';`
-- `warn` `credential_word` `tools/hidloom_usb_gadget_fast/hidloom_usb_gadget_fast.c:311` `implementation_security_keyword` — `char *gid_text = strchr(password + 1, ':');`
-- `warn` `credential_word` `tools/local_environment_hygiene.py:283` `implementation_security_keyword` — `metavar="TOKEN",`
-- `warn` `credential_word` `tools/mcp/keyboard/README.md:124` `documentation_security_keyword` — `This stdio server does not use MCP-level bearer token or OAuth authentication.`
-- `warn` `credential_word` `tools/mcp/keyboard/README.md:276` `documentation_security_keyword` — `at this checkout's stdio command. It redacts environment values, bearer token`
-- `warn` `credential_word` `tools/mcp/keyboard/README.md:307` `documentation_security_keyword` — `returns values only for a small allowlist of non-secret operational flags, and`
-- `warn` `credential_word` `tools/mcp/keyboard/server.py:2412` `implementation_security_keyword` — `"token": confirmation_token,`
-- `warn` `credential_word` `tools/mcp/keyboard/server.py:2414` `implementation_security_keyword` — `"note": "The token is informational only; this read-only tool never accepts or executes confirmation.",`
-- `warn` `credential_word` `tools/mcp/keyboard/server.py:2938` `implementation_security_keyword` — `"auth_boundary": "stdio uses OS user, SSH, trusted-project, and filesystem permissions; no MCP bearer token or OAuth is used",`
-- `warn` `credential_word` `tools/mcp/keyboard/server.py:2939` `implementation_security_keyword` — `"redaction": "env values, bearer token env names, and HTTP header values are not returned",`
-- `warn` `credential_word` `tools/mcp/keyboard/server.py:3090` `implementation_security_keyword` — `password: str | None = None,`
-- `warn` `credential_word` `tools/mcp/keyboard/server.py:3095` `implementation_security_keyword` — `password_value = password if password is not None else socket.gethostname()`
-- `warn` `credential_word` `tools/mcp/keyboard/server.py:3097` `implementation_security_keyword` — `token = base64.b64encode(f"{username}:{password_value}".encode("utf-8")).decode("ascii")`
-- `warn` `credential_word` `tools/mcp/keyboard/server.py:3098` `implementation_security_keyword` — `request.add_header("Authorization", f"Basic {token}")`
-- `warn` `credential_word` `tools/mcp/keyboard/server.py:4660` `implementation_security_keyword` — `"password": {"type": "string"},`
-- `warn` `credential_word` `tools/mcp/keyboard/server.py:4669` `implementation_security_keyword` — `password=str(args.get("password")) if args.get("password") is not None else None,`
-- `warn` `credential_word` `tools/mcp/keyboard/server.py:4894` `implementation_security_keyword` — `parser.add_argument("--password", help="HTTP basic auth password for get_http_status_summary; defaults to hostname")`
-- `warn` `credential_word` `tools/mcp/keyboard/server.py:5060` `implementation_security_keyword` — `if args.password is not None:`
-- `warn` `credential_word` `tools/mcp/keyboard/server.py:5061` `implementation_security_keyword` — `tool_args["password"] = args.password`
-- `warn` `credential_word` `tools/morse_browser_smoke.py:222` `implementation_security_keyword` — `token = base64.b64encode(f"{args.username}:{args.password}".encode("utf-8")).decode("ascii")`
-- `warn` `credential_word` `tools/morse_browser_smoke.py:223` `implementation_security_keyword` — `client.call("Network.setExtraHTTPHeaders", {"headers": {"Authorization": f"Basic {token}"}})`
-- `warn` `credential_word` `tools/morse_browser_smoke.py:327` `implementation_security_keyword` — `parser.add_argument("--password", default="<keyboard-host>")`
-- `warn` `credential_word` `tools/rpi_os_early_boot_control.py:713` `implementation_security_keyword` — `user, _, password = auth or ("admin", "", socket.gethostname())`
-- `warn` `credential_word` `tools/rpi_os_early_boot_control.py:714` `implementation_security_keyword` — `token = base64.b64encode(f"{user}:{password}".encode()).decode("ascii")`
-- `warn` `credential_word` `tools/rpi_os_early_boot_control.py:718` `implementation_security_keyword` — `conn.request("GET", "/api/status", headers={"Authorization": f"Basic {token}"})`
-- `warn` `linux_foundation_vid` `tools/rpi_os_early_gadget_adopt.py:63` `pid_codes_migration_required` — `"HIDLOOM_USB_VENDOR_ID": "0x1d6b",`
-- `warn` `credential_word` `tools/rpi_os_early_initramfs.py:426` `implementation_security_keyword` — `if any(token in value for token in ("$", "`", "\\", "__HOSTNAME__")):`
-- `warn` `credential_word` `tools/rpi_os_early_tryboot.py:226` `implementation_security_keyword` — `if any(token.startswith("hidloom.early=") for token in tokens):`
-- `warn` `credential_word` `tools/rpi_os_early_tryboot.py:227` `implementation_security_keyword` — `raise StageError("cmdline.txt already contains a hidloom.early token")`
-- `warn` `credential_word` `tools/rpi_os_early_tryboot.py:228` `implementation_security_keyword` — `if any(token.startswith("panic=") for token in tokens):`
-- `warn` `credential_word` `tools/rpi_os_early_tryboot.py:229` `implementation_security_keyword` — `raise StageError("cmdline.txt already contains a panic token")`
-- `warn` `credential_word` `tools/sessiond_ctl.py:155` `implementation_security_keyword` — `for token in tokens:`
-- `warn` `credential_word` `tools/sessiond_ctl.py:157` `implementation_security_keyword` — `data = token.encode("ascii")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:1316` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:3146` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:4479` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:5206` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:6144` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:6231` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:10603` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:12777` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:21546` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:22210` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:28524` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:31095` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:34075` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:35486` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:36902` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:51369` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:61781` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:69888` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:70705` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:70858` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:71315` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb:71472` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi-01.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pro:508` `allowed_device_profile` — `"filename": "cqa02303v5rpi-01.kicad_pro",`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pro:608` `allowed_device_profile` — `"bom_export_filename": "cqa02303v5rpi.csv",`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pro:807` `allowed_device_profile` — `"filename": "cqa02303v5rpi-01.kicad_sch",`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pro:808` `allowed_device_profile` — `"name": "cqa02303v5rpi-01",`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pro:822` `allowed_device_profile` — `"cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:6207` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:6289` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:6369` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:6475` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:6570` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:6650` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:6732` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:6810` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:6888` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:6970` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:7052` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:7134` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:7222` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:7300` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:7378` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:7456` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:7538` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:7616` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:7694` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:7772` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:7969` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:8051` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:8129` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:8207` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:8293` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:8371` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:8454` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:8532` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:8619` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:8735` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch:9021` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:7229` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:7307` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:7389` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:7468` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:7551` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:7630` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:7708` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:7790` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:7869` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:7948` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:8027` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:8106` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:8185` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:8264` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:8343` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:8421` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:8504` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:8582` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:8665` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:8747` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:8842` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:8925` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:9003` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:9082` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:9161` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:9244` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:9322` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:9400` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:9478` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:9561` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:9640` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:9719` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:9802` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:9881` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:9959` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:10038` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:10117` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:10195` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:10273` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:10356` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:10438` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:10517` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:10596` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:10679` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:10757` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:10836` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:10918` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:10997` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:11080` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:11159` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:11238` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:11317` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:11400` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:11478` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:11557` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:11639` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:11718` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:11796` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:11874` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:11953` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:12031` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:12110` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:12189` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:12268` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:12346` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:12425` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:12504` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:12587` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:12666` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:12749` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:12827` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:12910` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:12993` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:13071` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:13150` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:13232` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:13311` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:13394` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:13473` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:13558` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:13637` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:13719` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:13798` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:13876` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:13971` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:14049` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:14127` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:14206` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:14289` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:14368` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:14447` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:14530` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:14613` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:14692` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:14770` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:14848` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:14931` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:15009` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:15088` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:15167` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:15245` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:15328` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:15407` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:15490` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:15586` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:15669` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:15752` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:15831` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:15914` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:15993` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:16072` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:16151` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:16234` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:16317` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:16396` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:16478` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:16561` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:16644` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:16722` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:16804` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:16887` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:16970` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:17048` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:17131` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:17210` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:17293` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:17372` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:17451` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:17530` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:17613` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:17691` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:17773` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:17852` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:17931` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:18014` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:18092` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:18170` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:18248` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:18327` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:18406` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:18489` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:18568` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:18647` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:18730` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:18812` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch:18891` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:5448` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:5530` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:5608` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:5690` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:5777` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:5864` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:5942` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:6029` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:6111` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:6193` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:6280` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:6367` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:6454` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:6536` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:6623` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:6705` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:6792` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:6874` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:6956` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:7034` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:7121` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:7208` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:7290` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:7372` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:7454` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:7541` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:7623` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:7705` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:7792` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:7874` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:7961` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:8048` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:8130` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:8212` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:8294` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:8381` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:8463` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:8545` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:8632` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:8719` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:8801` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:8888` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:8975` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:9062` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:9149` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:9231` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:9318` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:9400` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:9487` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:9569` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:9651` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:9738` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:9825` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:9912` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:9994` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:10076` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:10163` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:10241` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:10328` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:10415` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:10497` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:10575` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:10662` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:10749` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:10836` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:10918` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:11000` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:11082` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:11169` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:11251` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:11338` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:11425` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:11512` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:11594` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:11676` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:11763` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:11845` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:11927` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:12009` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:12096` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:12183` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:12270` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:12357` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:12444` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:12531` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:12618` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:12705` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:12792` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:12874` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:12956` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:13043` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:13130` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:13212` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:13294` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:13376` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:13463` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:13545` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:13632` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:13719` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:13801` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:13888` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:13970` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:14052` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:14139` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:14221` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:14303` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:14385` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:14472` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:14559` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:14646` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:14733` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:14815` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:14902` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:14989` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:15076` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:15163` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:15245` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:15327` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:15409` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:15491` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:15573` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:15660` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:15742` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:15824` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:15906` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:15988` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:16070` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:16152` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:16234` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:16321` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:16403` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:16485` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:16563` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:16645` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:16727` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:16809` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:16896` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:16978` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:17065` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:17152` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:17234` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:17321` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:17408` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:17495` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:17582` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:17664` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:17746` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:17833` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:17920` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:18007` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:18094` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:18181` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:18268` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:18355` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:18437` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:18524` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:18606` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:18693` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:18780` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:18862` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:18949` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:19031` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:19109` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:19196` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:19278` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:19360` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:19442` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:19529` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:19616` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:19698` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:19785` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:19867` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:19949` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:20036` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:20118` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:20205` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:20292` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:20379` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:20461` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:20543` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:20625` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:20707` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/led.kicad_sch:20789` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/mouse_sch.kicad_sch:1099` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/mouse_sch.kicad_sch:1180` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/mouse_sch.kicad_sch:1262` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi-01/mouse_sch.kicad_sch:1372` `allowed_device_profile` — `(project "cqa02303v5rpi-01"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/README.md:1` `allowed_device_profile` — `# cqa02303v5rpi Hardware`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/README.md:8` `allowed_device_profile` — `- [Schematic PDF](cqa02303v5rpi-schematic.pdf) contains all four hierarchical`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/README.md:10` `allowed_device_profile` — `- [PCB fabrication-layer PDF](cqa02303v5rpi-pcb-fabrication-layers.pdf) contains`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi-hardware-pdf-exports.json:6` `allowed_device_profile` — `"path": "cqa02303v5rpi-pcb-fabrication-layers.pdf",`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi-hardware-pdf-exports.json:11` `allowed_device_profile` — `"path": "cqa02303v5rpi-schematic.pdf",`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi-hardware-pdf-exports.json:36` `allowed_device_profile` — `"project": "cqa02303v5rpi",`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi-hardware-pdf-exports.json:44` `allowed_device_profile` — `"cqa02303v5rpi.kicad_pcb": {`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi-hardware-pdf-exports.json:45` `allowed_device_profile` — `"path": "cqa02303v5rpi.kicad_pcb",`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi-hardware-pdf-exports.json:49` `allowed_device_profile` — `"cqa02303v5rpi.kicad_pro": {`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi-hardware-pdf-exports.json:50` `allowed_device_profile` — `"path": "cqa02303v5rpi.kicad_pro",`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi-hardware-pdf-exports.json:54` `allowed_device_profile` — `"cqa02303v5rpi.kicad_sch": {`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi-hardware-pdf-exports.json:55` `allowed_device_profile` — `"path": "cqa02303v5rpi.kicad_sch",`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:1316` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:3146` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:4479` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:5206` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:6144` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:6231` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:10603` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:12777` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:21546` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:22210` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:28524` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:31095` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:34075` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:35486` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:36902` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:51369` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:61781` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:69888` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:70705` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:70858` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:71315` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb:71472` `allowed_device_profile` — `(sheetfile "cqa02303v5rpi.kicad_sch")`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pro:492` `allowed_device_profile` — `"filename": "cqa02303v5rpi.kicad_pro",`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pro:592` `allowed_device_profile` — `"bom_export_filename": "cqa02303v5rpi.csv",`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pro:791` `allowed_device_profile` — `"filename": "cqa02303v5rpi.kicad_sch",`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pro:792` `allowed_device_profile` — `"name": "cqa02303v5rpi",`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pro:806` `allowed_device_profile` — `"cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:6207` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:6289` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:6369` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:6475` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:6570` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:6650` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:6732` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:6810` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:6888` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:6970` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:7052` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:7134` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:7222` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:7300` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:7378` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:7456` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:7538` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:7616` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:7694` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:7772` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:7969` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:8051` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:8129` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:8207` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:8293` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:8371` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:8454` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:8532` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:8619` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:8735` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch:9021` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:7229` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:7307` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:7389` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:7468` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:7551` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:7630` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:7708` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:7790` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:7869` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:7948` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:8027` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:8106` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:8185` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:8264` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:8343` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:8421` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:8504` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:8582` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:8665` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:8747` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:8842` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:8925` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:9003` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:9082` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:9161` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:9244` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:9322` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:9400` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:9478` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:9561` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:9640` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:9719` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:9802` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:9881` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:9959` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:10038` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:10117` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:10195` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:10273` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:10356` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:10438` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:10517` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:10596` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:10679` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:10757` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:10836` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:10918` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:10997` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:11080` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:11159` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:11238` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:11317` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:11400` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:11478` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:11557` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:11639` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:11718` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:11796` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:11874` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:11953` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:12031` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:12110` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:12189` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:12268` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:12346` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:12425` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:12504` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:12587` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:12666` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:12749` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:12827` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:12910` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:12993` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:13071` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:13150` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:13232` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:13311` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:13394` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:13473` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:13558` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:13637` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:13719` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:13798` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:13876` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:13971` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:14049` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:14127` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:14206` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:14289` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:14368` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:14447` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:14530` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:14613` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:14692` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:14770` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:14848` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:14931` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:15009` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:15088` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:15167` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:15245` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:15328` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:15407` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:15490` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:15586` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:15669` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:15752` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:15831` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:15914` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:15993` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:16072` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:16151` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:16234` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:16317` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:16396` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:16478` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:16561` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:16644` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:16722` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:16804` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:16887` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:16970` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:17048` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:17131` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:17210` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:17293` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:17372` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:17451` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:17530` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:17613` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:17691` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:17773` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:17852` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:17931` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:18014` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:18092` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:18170` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:18248` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:18327` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:18406` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:18489` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:18568` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:18647` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:18730` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:18812` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/keymap.kicad_sch:18891` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:5448` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:5530` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:5608` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:5690` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:5777` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:5864` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:5942` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:6029` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:6111` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:6193` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:6280` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:6367` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:6454` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:6536` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:6623` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:6705` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:6792` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:6874` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:6956` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:7034` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:7121` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:7208` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:7290` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:7372` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:7454` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:7541` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:7623` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:7705` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:7792` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:7874` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:7961` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:8048` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:8130` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:8212` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:8294` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:8381` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:8463` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:8545` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:8632` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:8719` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:8801` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:8888` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:8975` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:9062` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:9149` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:9231` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:9318` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:9400` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:9487` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:9569` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:9651` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:9738` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:9825` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:9912` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:9994` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:10076` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:10163` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:10241` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:10328` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:10415` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:10497` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:10575` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:10662` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:10749` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:10836` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:10918` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:11000` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:11082` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:11169` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:11251` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:11338` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:11425` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:11512` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:11594` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:11676` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:11763` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:11845` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:11927` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:12009` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:12096` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:12183` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:12270` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:12357` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:12444` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:12531` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:12618` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:12705` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:12792` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:12874` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:12956` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:13043` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:13130` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:13212` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:13294` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:13376` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:13463` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:13545` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:13632` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:13719` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:13801` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:13888` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:13970` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:14052` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:14139` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:14221` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:14303` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:14385` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:14472` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:14559` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:14646` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:14733` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:14815` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:14902` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:14989` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:15076` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:15163` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:15245` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:15327` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:15409` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:15491` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:15573` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:15660` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:15742` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:15824` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:15906` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:15988` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:16070` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:16152` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:16234` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:16321` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:16403` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:16485` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:16563` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:16645` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:16727` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:16809` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:16896` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:16978` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:17065` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:17152` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:17234` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:17321` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:17408` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:17495` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:17582` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:17664` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:17746` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:17833` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:17920` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:18007` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:18094` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:18181` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:18268` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:18355` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:18437` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:18524` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:18606` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:18693` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:18780` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:18862` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:18949` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:19031` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:19109` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:19196` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:19278` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:19360` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:19442` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:19529` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:19616` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:19698` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:19785` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:19867` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:19949` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:20036` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:20118` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:20205` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:20292` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:20379` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:20461` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:20543` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:20625` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:20707` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/led.kicad_sch:20789` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/mouse_sch.kicad_sch:1099` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/mouse_sch.kicad_sch:1180` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/mouse_sch.kicad_sch:1262` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `legacy_project_name` `hardware/pcb/cqa02303v5rpi/mouse_sch.kicad_sch:1372` `allowed_device_profile` — `(project "cqa02303v5rpi"`
+- `warn` `linux_foundation_vid` `src/daemon/btd/gatt_hid.py:94` `pid_codes_migration_required` — `_env_u16("HIDLOOM_USB_VENDOR_ID", 0x1D6B),`
+- `warn` `credential_word` `src/daemon/http/README.md:20` `security_implementation_keyword` — `| Basic 認証 | 全ページ、API、WebSocket を Basic 認証で保護。Settings から password を変更可能 |`
+- `warn` `credential_word` `src/daemon/http/README.md:112` `security_implementation_keyword` — `Basic 認証の初期値は `config/defaults/config.json` の `settings.http_basic_auth` から読みます。未設定時の初期値は user `admin`、password は node 名（`hostname` コマンドの出力）です。Settings タブから password を変更した場合は `HTTPD_BASIC_AUTH_FILE` の`
+- `warn` `credential_word` `src/daemon/http/README.md:138` `security_implementation_keyword` — `| `/api/settings/http-auth` | POST | Basic 認証 password 変更 |`
+- `warn` `credential_word` `src/daemon/http/README.md:158` `security_implementation_keyword` — `- POST / PUT / DELETE と `/ws` は CSRF token を要求する。`/` と API GET で`
+- `warn` `credential_word` `src/daemon/http/auth_tls.py:31` `security_implementation_keyword` — `def hash_http_basic_auth_password(password: str, *, iterations: int = 200_000) -> str:`
+- `warn` `credential_word` `src/daemon/http/auth_tls.py:33` `security_implementation_keyword` — `digest = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), bytes.fromhex(salt), iterations)`
+- `warn` `credential_word` `src/daemon/http/auth_tls.py:37` `security_implementation_keyword` — `def verify_http_basic_auth_password(password: str, stored: str) -> bool:`
+- `warn` `credential_word` `src/daemon/http/auth_tls.py:43` `security_implementation_keyword` — `actual = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), bytes.fromhex(salt_hex), iterations)`
+- `warn` `credential_word` `src/daemon/http/auth_tls.py:47` `security_implementation_keyword` — `return hmac.compare_digest(password, stored)`
+- `warn` `credential_word` `src/daemon/http/auth_tls.py:60` `security_implementation_keyword` — `password = socket.gethostname()`
+- `warn` `credential_word` `src/daemon/http/auth_tls.py:66` `security_implementation_keyword` — `if "password" in auth_cfg:`
+- `warn` `credential_word` `src/daemon/http/auth_tls.py:67` `security_implementation_keyword` — `password = resolve_initial_http_basic_auth_password(auth_cfg.get("password"))`
+- `warn` `credential_word` `src/daemon/http/auth_tls.py:69` `security_implementation_keyword` — `password = auth_cfg["password_hash"]`
+- `warn` `credential_word` `src/daemon/http/auth_tls.py:78` `security_implementation_keyword` — `if isinstance(auth_data.get("password"), str):`
+- `warn` `credential_word` `src/daemon/http/auth_tls.py:79` `security_implementation_keyword` — `password = auth_data["password"]`
+- `warn` `credential_word` `src/daemon/http/auth_tls.py:81` `security_implementation_keyword` — `password = auth_data["password_hash"]`
+- `warn` `credential_word` `src/daemon/http/auth_tls.py:84` `security_implementation_keyword` — `return username, password`
+- `warn` `credential_word` `src/daemon/http/auth_tls.py:89` `security_implementation_keyword` — `password: str,`
+- `warn` `credential_word` `src/daemon/http/auth_tls.py:97` `security_implementation_keyword` — `password_hash = hash_password(password)`
+- `warn` `private_ipv4` `src/daemon/http/httpd.py:231` `allowed_private_network_range` — `ipaddress.ip_network("10.0.0.0/8"),`
+- `warn` `private_ipv4` `src/daemon/http/httpd.py:232` `allowed_private_network_range` — `ipaddress.ip_network("172.16.0.0/12"),`
+- `warn` `private_ipv4` `src/daemon/http/httpd.py:233` `allowed_private_network_range` — `ipaddress.ip_network("192.168.0.0/16"),`
+- `warn` `credential_word` `src/daemon/http/httpd.py:276` `security_implementation_keyword` — `set_csrf_cookie(response, cookie_name=HTTPD_CSRF_COOKIE, token=HTTPD_CSRF_TOKEN)`
+- `warn` `credential_word` `src/daemon/http/httpd.py:299` `security_implementation_keyword` — `def _hash_http_basic_auth_password(password: str, *, iterations: int = 200_000) -> str:`
+- `warn` `credential_word` `src/daemon/http/httpd.py:300` `security_implementation_keyword` — `return hash_http_basic_auth_password(password, iterations=iterations)`
+- `warn` `credential_word` `src/daemon/http/httpd.py:303` `security_implementation_keyword` — `def _verify_http_basic_auth_password(password: str, stored: str) -> bool:`
+- `warn` `credential_word` `src/daemon/http/httpd.py:304` `security_implementation_keyword` — `return verify_http_basic_auth_password(password, stored)`
+- `warn` `credential_word` `src/daemon/http/httpd.py:318` `security_implementation_keyword` — `def _write_http_basic_auth_file(username: str, password: str) -> tuple[Path, str]:`
+- `warn` `credential_word` `src/daemon/http/httpd.py:321` `security_implementation_keyword` — `password,`
+- `warn` `credential_word` `src/daemon/http/httpd.py:364` `security_implementation_keyword` — `log.warning("Rejecting request with invalid CSRF token: method=%s path=%s", request.method, request.path)`
+- `warn` `credential_word` `src/daemon/http/security_middleware.py:47` `security_implementation_keyword` — `def csrf_token_valid(value: str | None, token: str) -> bool:`
+- `warn` `credential_word` `src/daemon/http/security_middleware.py:50` `security_implementation_keyword` — `return hmac.compare_digest(value, token)`
+- `warn` `credential_word` `src/daemon/http/security_middleware.py:63` `security_implementation_keyword` — `def set_csrf_cookie(response: web.StreamResponse, *, cookie_name: str, token: str) -> None:`
+- `warn` `credential_word` `src/daemon/http/security_middleware.py:66` `security_implementation_keyword` — `token,`
+- `warn` `credential_word` `src/daemon/http/settings_api.py:159` `security_implementation_keyword` — `return web.json_response({"result": "error", "msg": "password fields must be strings"}, status=400), None`
+- `warn` `credential_word` `src/daemon/http/settings_api.py:161` `security_implementation_keyword` — `return web.json_response({"result": "error", "msg": "current password does not match"}, status=403), None`
+- `warn` `credential_word` `src/daemon/http/settings_api.py:163` `security_implementation_keyword` — `return web.json_response({"result": "error", "msg": "new password confirmation does not match"}, status=400), None`
+- `warn` `credential_word` `src/daemon/http/settings_api.py:165` `security_implementation_keyword` — `return web.json_response({"result": "error", "msg": "new password must not be empty"}, status=400), None`
+- `warn` `credential_word` `src/daemon/http/settings_api.py:167` `security_implementation_keyword` — `return web.json_response({"result": "error", "msg": "new password is too long"}, status=400), None`
+- `warn` `credential_word` `src/daemon/http/settings_api.py:172` `security_implementation_keyword` — `log.warning("HTTP Basic auth password update failed: %s", exc)`
+- `warn` `credential_word` `src/daemon/http/settings_api.py:176` `security_implementation_keyword` — `log.info("HTTP Basic auth password updated for user=%s file=%s", username, auth_file)`
+- `warn` `credential_word` `src/daemon/http/settings_api.py:179` `security_implementation_keyword` — `"msg": "password updated",`
+- `warn` `credential_word` `src/daemon/http/static/csrf.js:22` `security_implementation_keyword` — `const token = csrfToken();`
+- `warn` `credential_word` `src/daemon/http/static/csrf.js:23` `security_implementation_keyword` — `if (token) headers.set(HIDLOOM_CSRF_HEADER, token);`
+- `warn` `credential_word` `src/daemon/http/static/csrf.js:30` `security_implementation_keyword` — `const token = csrfToken();`
+- `warn` `credential_word` `src/daemon/http/static/csrf.js:31` `security_implementation_keyword` — `if (token) url.searchParams.set("csrf", token);`
+- `warn` `credential_word` `src/daemon/http/static/i18n.js:72` `security_implementation_keyword` — `"ユーザー名": "Username", "現在のパスワード": "Current password",`
+- `warn` `credential_word` `src/daemon/http/static/i18n.js:73` `security_implementation_keyword` — `"新しいパスワード": "New password", "新しいパスワード（確認）": "Confirm new password",`
+- `warn` `credential_word` `src/daemon/http/static/i18n.js:74` `security_implementation_keyword` — `"パスワードを変更": "Change password", "定型文送信": "Saved text entries",`
+- `warn` `credential_word` `src/daemon/http/static/i18n.js:115` `security_implementation_keyword` — `"この管理画面へアクセスするときのパスワードを変更します。ユーザー名は変更できません。": "Change the password used to access this interface. The username cannot be changed.",`
+- `warn` `credential_word` `src/daemon/http/static/i18n.js:146` `security_implementation_keyword` — `["check用パスワードが一致しません", "The confirmation password does not match"],`
+- `warn` `credential_word` `src/daemon/http/static/i18n.js:147` `security_implementation_keyword` — `["Saved。次のアクセスから新しいパスワードでlogインしてください。", "Saved. Use the new password on your next visit."],`
+- `warn` `credential_word` `src/daemon/http/static/i18n.js:309` `security_implementation_keyword` — `["確認用パスワードが一致しません", "The confirmation password does not match"],`
+- `warn` `credential_word` `src/daemon/http/static/i18n.js:310` `security_implementation_keyword` — `["新しいパスワードを入力してください", "Enter a new password"],`
+- `warn` `credential_word` `src/daemon/http/static/i18n.js:311` `security_implementation_keyword` — `["次のアクセスから新しいパスワードでログインしてください。", "Use the new password on your next visit."],`
+- `warn` `credential_word` `src/daemon/http/static/index.html:381` `security_implementation_keyword` — `<label for="settings-current-password">現在のパスワード</label>`
+- `warn` `credential_word` `src/daemon/http/static/index.html:382` `security_implementation_keyword` — `<input id="settings-current-password" type="password" autocomplete="current-password">`
+- `warn` `credential_word` `src/daemon/http/static/index.html:385` `security_implementation_keyword` — `<label for="settings-new-password">新しいパスワード</label>`
+- `warn` `credential_word` `src/daemon/http/static/index.html:386` `security_implementation_keyword` — `<input id="settings-new-password" type="password" autocomplete="new-password">`
+- `warn` `credential_word` `src/daemon/http/static/index.html:389` `security_implementation_keyword` — `<label for="settings-confirm-password">新しいパスワード（確認）</label>`
+- `warn` `credential_word` `src/daemon/http/static/index.html:390` `security_implementation_keyword` — `<input id="settings-confirm-password" type="password" autocomplete="new-password">`
+- `warn` `credential_word` `src/daemon/http/static/settings_panel.js:15` `security_implementation_keyword` — `for (const id of ["settings-current-password", "settings-new-password", "settings-confirm-password"]) {`
+- `warn` `credential_word` `src/daemon/http/static/settings_panel.js:518` `security_implementation_keyword` — `const currentPassword = settingsEl("settings-current-password")?.value || "";`
+- `warn` `credential_word` `src/daemon/http/static/settings_panel.js:519` `security_implementation_keyword` — `const newPassword = settingsEl("settings-new-password")?.value || "";`
+- `warn` `credential_word` `src/daemon/http/static/settings_panel.js:520` `security_implementation_keyword` — `const confirmPassword = settingsEl("settings-confirm-password")?.value || "";`
+- `warn` `credential_word` `src/daemon/http/static/status_panel.js:94` `security_implementation_keyword` — `wifiEl.textContent = wifi.ssid ? `On ${wifi.ssid}` : "Connected";`
+- `warn` `credential_word` `src/daemon/http/static/status_panel.js:105` `security_implementation_keyword` — `wifiEl.title = `Wi-Fi: interface=${wifi.interface || ""}, powered=${wifi.powered}, blocked=${wifi.blocked}, connected=${wifi.connected}, ssid=${wifi.ssid || ""}, ${mode}${errors}`;`
+- `warn` `credential_word` `src/daemon/http/wifi_status.py:40` `security_implementation_keyword` — `connected, ssid = _parse_nmcli_wifi_status(nmcli_out, interface) if nmcli_code == 0 else (None, "")`
+- `warn` `credential_word` `src/daemon/http/wifi_status.py:47` `security_implementation_keyword` — `"ssid": ssid,`
+- `warn` `credential_word` `src/daemon/i2cd/connectivity.py:149` `security_implementation_keyword` — `connected, ssid = _parse_nmcli_wifi_status(nmcli_out, interface) if nmcli_code == 0 else (None, "")`
+- `warn` `credential_word` `src/daemon/i2cd/connectivity.py:156` `security_implementation_keyword` — `"ssid": ssid,`
+- `warn` `credential_word` `src/daemon/logicd/generate_config.py:39` `security_implementation_keyword` — `# The lookup uses the LAST non-empty "\n"-separated token of the label.`
+- `warn` `credential_word` `src/daemon/logicd/generate_config.py:105` `security_implementation_keyword` — `# Fall back to last non-empty token (e.g. "~\n`" → "`")`
+- `warn` `credential_word` `src/daemon/logicd/input_events.py:752` `security_implementation_keyword` — `message = f"Wi-Fi ON\n{status.ssid or 'connected'}"`
+- `warn` `credential_word` `src/daemon/logicd/macro_integration.py:167` `security_implementation_keyword` — `if any(token in text for token in _FORBIDDEN_TOKENS):`
+- `warn` `credential_word` `src/daemon/logicd/text_send_safety.py:708` `security_implementation_keyword` — `"secret / password text is out of scope",`
+- `warn` `credential_word` `src/daemon/logicd/wifi_manager.py:22` `security_implementation_keyword` — `ssid: str = ""`
+- `warn` `credential_word` `src/daemon/logicd/wifi_manager.py:33` `security_implementation_keyword` — `ssid = f" ssid={self.ssid}" if self.ssid else ""`
+- `warn` `credential_word` `src/daemon/logicd/wifi_manager.py:34` `security_implementation_keyword` — `return f"Wi-Fi {state}{ssid}"`
+- `warn` `credential_word` `src/daemon/logicd/wifi_manager.py:96` `security_implementation_keyword` — `ssid = ""`
+- `warn` `credential_word` `src/daemon/logicd/wifi_manager.py:99` `security_implementation_keyword` — `connected, ssid = _parse_nmcli_wifi_status(nmcli, self.interface)`
+- `warn` `credential_word` `src/daemon/logicd/wifi_manager.py:100` `security_implementation_keyword` — `return WifiStatus(blocked=blocked, connected=connected, ssid=ssid)`
+- `warn` `credential_word` `src/daemon/matrixd/COPYING:340` `security_implementation_keyword` — `source code form), and must require no special password or key for`
+- `warn` `credential_word` `src/daemon/spid/README.md:125` `security_implementation_keyword` — `- Linux HID gadget は USB IN polling token を userspace callback として直接通知しない。`
+- `warn` `credential_word` `src/daemon/viald/README.md:122` `security_implementation_keyword` — `実行用 macro token へ変換します。`
+- `warn` `credential_word` `src/macro/README.md:65` `documentation_security_keyword` — `- `examples/password.kml` - パスワード入力デモ`
+- `warn` `linux_foundation_vid` `src/native/hidloom_usb_gadget_fast/README.md:19` `pid_codes_migration_required` — `- `HIDLOOM_USB_VENDOR_ID` defaults to `0x1d6b``
+- `warn` `linux_foundation_vid` `src/native/hidloom_usb_gadget_fast/hidloom_usb_gadget_fast.c:21` `pid_codes_migration_required` — `#define DEFAULT_VENDOR_ID "0x1d6b"`
+- `warn` `credential_word` `src/native/hidloom_usb_gadget_fast/hidloom_usb_gadget_fast.c:306` `implementation_security_keyword` — `char *password = strchr(group_name, ':');`
+- `warn` `credential_word` `src/native/hidloom_usb_gadget_fast/hidloom_usb_gadget_fast.c:307` `implementation_security_keyword` — `if (!password) continue;`
+- `warn` `credential_word` `src/native/hidloom_usb_gadget_fast/hidloom_usb_gadget_fast.c:308` `implementation_security_keyword` — `*password = '\0';`
+- `warn` `credential_word` `src/native/hidloom_usb_gadget_fast/hidloom_usb_gadget_fast.c:311` `implementation_security_keyword` — `char *gid_text = strchr(password + 1, ':');`
+- `warn` `credential_word` `src/scripts/start_touch_panel_browser.sh:234` `implementation_security_keyword` — `--password-store=basic \`
+- `warn` `linux_foundation_vid` `src/scripts/windows_ime_raw_hid_receiver_poc.py:26` `pid_codes_migration_required` — `VENDOR_ID = 0x1D6B`

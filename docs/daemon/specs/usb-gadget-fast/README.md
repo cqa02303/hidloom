@@ -16,9 +16,9 @@
 
 ## 所有するリソース
 
-- 実装: `tools/hidloom_usb_gadget_fast/`
-- systemd: `system/systemd/hidloom-usb-gadget.service`
-- systemd start wrapper: `system/install/hidloom_usb_gadget_start.sh`
+- 実装: `src/native/hidloom_usb_gadget_fast/`
+- systemd: `config/systemd/hidloom-usb-gadget.service`
+- systemd start wrapper: `development/install/hidloom_usb_gadget_start.sh`
 - fallback: `setup_usb_gadget.sh`
 
 ## 実装時に守る条件
@@ -35,13 +35,13 @@
 
 ## テスト観点
 
-- `tests/test_usb_gadget_fast_helper.py`
+- `development/tests/test_usb_gadget_fast_helper.py`
   - descriptor constants。
   - configfs write order。
   - shell fallback との互換。
-- `tests/test_usb_gadget_descriptor.py`
+- `development/tests/test_usb_gadget_descriptor.py`
   - descriptor / report length。
-- `tests/test_rpi_os_early_gadget_adopt_tool.py` / `tests/test_rpi_os_early_gadget_handoff_wrapper.py`
+- `development/tests/test_rpi_os_early_gadget_adopt_tool.py` / `development/tests/test_rpi_os_early_gadget_handoff_wrapper.py`
   - configfs不変のadopt、stop時のmarker限定cleanup、restart recreate、bound不一致のfail-closed routing。
 - 実機 smoke
   - `/dev/hidg0` / `/dev/hidg1` / `/dev/hidg2` が期待通り作られる。

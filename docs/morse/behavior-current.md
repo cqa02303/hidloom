@@ -135,9 +135,9 @@ MORSE(symbols)
 ### HTTP / Web UI
 
 - `GET /api/interaction/morse-inspector` を登録済み。
-- `daemon/http/morse_inspector.py` が read-only inspector payload を返す。
+- `src/daemon/http/morse_inspector.py` が read-only inspector payload を返す。
 - `GET /api/interaction/morse-feedback` を登録済み。
-- `daemon/http/morse_feedback_api.py` が ctrl socket `MORSE_FEEDBACK` を read-only HTTP drain endpoint として公開する。
+- `src/daemon/http/morse_feedback_api.py` が ctrl socket `MORSE_FEEDBACK` を read-only HTTP drain endpoint として公開する。
 - Interaction tab で `/static/morse_inspector_panel.js` を lazy load。
 - JSON editor の `morse_behaviors` から read-only Morse Tree を描画。
 - leaf / prefix / force_commit / cancel を表示。
@@ -199,19 +199,19 @@ MORSE(symbols)
 
 ## 関連テスト
 
-- `tests/test_morse_behavior.py`
-- `tests/test_morse_interaction_config.py`
-- `tests/test_interaction_engine_morse.py`
-- `tests/test_morse_inspector.py`
-- `tests/test_morse_feedback.py`
-- `tests/test_morse_feedback_api.py`
-- `tests/test_morse_ctrl_feedback.py`
-- `tests/test_morse_oled_alert.py`
-- `tests/test_i2cd_immediate_alert.py`
-- `tests/test_morse_led_feedback.py`
-- `tests/test_morse_documentation.py`
-- `tests/test_morse_browser_smoke_tool.py`
-- `tests/test_morse_browser_dom.py`
+- `development/tests/test_morse_behavior.py`
+- `development/tests/test_morse_interaction_config.py`
+- `development/tests/test_interaction_engine_morse.py`
+- `development/tests/test_morse_inspector.py`
+- `development/tests/test_morse_feedback.py`
+- `development/tests/test_morse_feedback_api.py`
+- `development/tests/test_morse_ctrl_feedback.py`
+- `development/tests/test_morse_oled_alert.py`
+- `development/tests/test_i2cd_immediate_alert.py`
+- `development/tests/test_morse_led_feedback.py`
+- `development/tests/test_morse_documentation.py`
+- `development/tests/test_morse_browser_smoke_tool.py`
+- `development/tests/test_morse_browser_dom.py`
 
 ## 残り
 
@@ -245,13 +245,13 @@ LED feedback は通常の lighting 表示を止めず、対象キーだけ pendi
 2. Morse Feedback panel が表示され、standby 表示になる。
 3. 実ブラウザ相当の実機 headless Chromium で screenshot を取得済み。
 4. Chromium を使わない Node DOM smoke で `Morseを保存してreload` 前段の editor 反映、Morse Tree の leaf / prefix / force_commit / cancel row、`Copy MORSE(name)` 相当の `MORSE(ui_smoke)` コピーを確認済み。
-5. workstation 側の Google Chrome から実機 HTTP UI に接続し、`tools/morse_browser_smoke.py` で同じ builder 操作、Morse Tree row、`MORSE(ui_smoke)` コピー動線を確認済み。
+5. workstation 側の Google Chrome から実機 HTTP UI に接続し、`development/tools/morse_browser_smoke.py` で同じ builder 操作、Morse Tree row、`MORSE(ui_smoke)` コピー動線を確認済み。
 
 ブラウザで未確認:
 
 1. `MORSE(main)` をキーへ割り当て、短押し / 長押し / timeout / fallback が期待通り HID 出力されること。
 
-`tools/morse_browser_smoke.py` は、workstation などメモリに余裕がある環境の headless Chromium から
+`development/tools/morse_browser_smoke.py` は、workstation などメモリに余裕がある環境の headless Chromium から
 実機 HTTP UI を開き、Morse Tree の leaf / prefix / force / cancel row を自動確認するための helper。
 512MB Raspberry Pi 実機上では Chromium を起動しない。
 
@@ -263,17 +263,17 @@ LED feedback は通常の lighting 表示を止めず、対象キーだけ pendi
 確認コマンド:
 
 ```sh
-python3 tests/test_morse_behavior.py
-python3 tests/test_morse_interaction_config.py
-python3 tests/test_interaction_engine_morse.py
-python3 tests/test_morse_inspector.py
-python3 tests/test_morse_feedback.py
-python3 tests/test_morse_feedback_api.py
-python3 tests/test_morse_ctrl_feedback.py
-python3 tests/test_morse_oled_alert.py
-python3 tests/test_morse_led_feedback.py
-python3 tests/test_morse_browser_smoke_tool.py
-python3 tests/test_morse_documentation.py
-python3 tests/test_validation_suite.py
+python3 development/tests/test_morse_behavior.py
+python3 development/tests/test_morse_interaction_config.py
+python3 development/tests/test_interaction_engine_morse.py
+python3 development/tests/test_morse_inspector.py
+python3 development/tests/test_morse_feedback.py
+python3 development/tests/test_morse_feedback_api.py
+python3 development/tests/test_morse_ctrl_feedback.py
+python3 development/tests/test_morse_oled_alert.py
+python3 development/tests/test_morse_led_feedback.py
+python3 development/tests/test_morse_browser_smoke_tool.py
+python3 development/tests/test_morse_documentation.py
+python3 development/tests/test_validation_suite.py
 git diff --check
 ```

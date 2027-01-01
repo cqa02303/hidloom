@@ -1,9 +1,9 @@
 # HIDloom Public Documentation Audit
 
 - Ready: `true`
-- Markdown files scanned: 286
-- Public docs: 241
-- Reachable public docs: 241
+- Markdown files scanned: 290
+- Public docs: 242
+- Reachable public docs: 242
 - Private links converted to text: 124
 - Private-only navigation lines removed: 85
 - Broken links: 0
@@ -19,24 +19,21 @@
 
 ## Removed private navigation
 
-- `daemon/i2cd/README.md:363` (private-only navigation removed)
-- `daemon/logicd/README.md:131` (private-only navigation removed)
-- `daemon/matrixd/README.md:423` (private-only navigation removed)
-- `docs/README.md:16` (private-only navigation removed)
-- `docs/README.md:17` (private-only navigation removed)
-- `docs/README.md:19` (private-only navigation removed)
 - `docs/README.md:20` (private-only navigation removed)
 - `docs/README.md:21` (private-only navigation removed)
-- `docs/README.md:22` (private-only navigation removed)
-- `docs/README.md:43` (private-only navigation removed)
-- `docs/README.md:44` (private-only navigation removed)
-- `docs/README.md:45` (private-only navigation removed)
-- `docs/README.md:46` (private-only navigation removed)
-- `docs/README.md:76` (private-only navigation removed)
-- `docs/README.md:78` (private-only navigation removed)
-- `docs/README.md:79` (private-only navigation removed)
+- `docs/README.md:23` (private-only navigation removed)
+- `docs/README.md:24` (private-only navigation removed)
+- `docs/README.md:25` (private-only navigation removed)
+- `docs/README.md:26` (private-only navigation removed)
+- `docs/README.md:47` (private-only navigation removed)
+- `docs/README.md:48` (private-only navigation removed)
+- `docs/README.md:49` (private-only navigation removed)
+- `docs/README.md:50` (private-only navigation removed)
 - `docs/README.md:80` (private-only navigation removed)
-- `docs/README.md:81` (private-only navigation removed)
+- `docs/README.md:82` (private-only navigation removed)
+- `docs/README.md:83` (private-only navigation removed)
+- `docs/README.md:84` (private-only navigation removed)
+- `docs/README.md:85` (private-only navigation removed)
 - `docs/architecture/system-overview.md:33` (private-only navigation removed)
 - `docs/bluetooth/consumer-control-gatt-opt-in-design.md:97` (private-only navigation removed)
 - `docs/daemon/logicd-resolved-action-handler-split-design.md:27` (private-only navigation removed)
@@ -104,27 +101,27 @@
 - `docs/policy/documentation-policy.md:15` (private-only navigation removed)
 - `docs/policy/http-mcp-transport-design.md:12` (private-only navigation removed)
 - `docs/policy/mcp-write-capable-tool-design.md:75` (private-only navigation removed)
+- `src/daemon/i2cd/README.md:363` (private-only navigation removed)
+- `src/daemon/logicd/README.md:131` (private-only navigation removed)
+- `src/daemon/matrixd/README.md:423` (private-only navigation removed)
 
 ## Omitted private links
 
-- `daemon/i2cd/README.md:363` (file target omitted)
-- `daemon/logicd/README.md:131` (file target omitted)
-- `daemon/matrixd/README.md:423` (file target omitted)
-- `docs/README.md:16` (file target omitted)
-- `docs/README.md:17` (file target omitted)
-- `docs/README.md:19` (file target omitted)
 - `docs/README.md:20` (file target omitted)
 - `docs/README.md:21` (file target omitted)
-- `docs/README.md:22` (file target omitted)
-- `docs/README.md:43` (file target omitted)
-- `docs/README.md:44` (file target omitted)
-- `docs/README.md:45` (file target omitted)
-- `docs/README.md:46` (file target omitted)
-- `docs/README.md:76` (file target omitted)
-- `docs/README.md:78` (directory target omitted)
-- `docs/README.md:79` (directory target omitted)
-- `docs/README.md:80` (directory target omitted)
-- `docs/README.md:81` (directory target omitted)
+- `docs/README.md:23` (file target omitted)
+- `docs/README.md:24` (file target omitted)
+- `docs/README.md:25` (file target omitted)
+- `docs/README.md:26` (file target omitted)
+- `docs/README.md:47` (file target omitted)
+- `docs/README.md:48` (file target omitted)
+- `docs/README.md:49` (file target omitted)
+- `docs/README.md:50` (file target omitted)
+- `docs/README.md:80` (file target omitted)
+- `docs/README.md:82` (directory target omitted)
+- `docs/README.md:83` (directory target omitted)
+- `docs/README.md:84` (directory target omitted)
+- `docs/README.md:85` (directory target omitted)
 - `docs/architecture/system-overview.md:33` (file target omitted)
 - `docs/bluetooth/consumer-control-gatt-opt-in-design.md:97` (file target omitted)
 - `docs/bluetooth/hid-backend-plan.md:9` (file target omitted)
@@ -231,3 +228,6 @@
 - `docs/research/device-side-codex-keyboard-extension-possibilities.md:11` (file target omitted)
 - `docs/research/windows-split-keyboard-identity.md:7` (file target omitted)
 - `docs/research/windows-split-keyboard-identity.md:9` (file target omitted)
+- `src/daemon/i2cd/README.md:363` (file target omitted)
+- `src/daemon/logicd/README.md:131` (file target omitted)
+- `src/daemon/matrixd/README.md:423` (file target omitted)

@@ -17,7 +17,7 @@
 canonical GitHub ownerを保持するpublication policyだけを監査除外とし、実行可能source、
 その他のbuild asset、現行docsには除外を設けない。
 
-機械監査は`tools/hidloom_name_audit.py`を正本とする。禁止patternまたは禁止pathを検出した場合は
+機械監査は`development/tools/hidloom_name_audit.py`を正本とする。禁止patternまたは禁止pathを検出した場合は
 CIを失敗させる。hardware名`cqa02303v5`単体とcanonical GitHub owner URLは許可するが、
 owner由来tokenをsoftware suffix/prefix、D-Bus path、schema、表示名へ転用することは許可しない。
 

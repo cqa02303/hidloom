@@ -26,10 +26,10 @@ Keyboard MCP の標準 server は read-only のまま維持する。実キー送
 | `restart_keyboard_service` | allowlist service の restart | 後続候補。post-smoke が固定されるまで入れない | `RESTART_KEYBOARD_SERVICE` |
 
 text-send smokeは既存の
-[`script/text_send_smoke_sequence.py`](../../script/text_send_smoke_sequence.py) が dry-run default と
+[`src/scripts/text_send_smoke_sequence.py`](../../src/scripts/text_send_smoke_sequence.py) が dry-run default と
 確認句つき `--send` を持つため、このcompanionへは統合せず独立したguardを維持する。
 
-実装は[`tools/mcp/keyboard_write/`](../../tools/mcp/keyboard_write/README.md)に分離した。通常の
+実装は[`development/tools/mcp/keyboard_write/`](../../development/tools/mcp/keyboard_write/README.md)に分離した。通常の
 read-only serverのtool listや登録名は変更せず、write companionは必要時だけ別profileで有効化する。
 
 ## 禁止すること

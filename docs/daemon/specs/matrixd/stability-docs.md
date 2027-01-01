@@ -19,9 +19,9 @@ LED multi splash 中に、触れていない Space bar が短時間 press / rele
 | 4 | [variable-scan-debounce-note.md](variable-scan-debounce-note.md) | 可変scan周期を維持したまま実時間debounceへ寄せる方針 |
 | 5 | [runtime-priority-ideal.md](runtime-priority-ideal.md) | `matrixd` / `logicd` / `ledd` / `httpd` の優先度階層、socket送信、busy loop保護の理想条件 |
 | 7 | [real-device-stability-checklist.md](real-device-stability-checklist.md) | 実機が使える時の確認手順 |
-| 8 | [../daemon/matrixd/README.md](../../../../daemon/matrixd/README.md) | `matrixd` の通常README。設定項目、debounce mode、systemd rollback 手順 |
-| 9 | [../daemon/logicd/README.md](../../../../daemon/logicd/README.md) | `logicd` の通常README。matrix input priority と飢餓回避方針 |
-| 10 | [ops/test-script-inventory.md](../../../ops/test-script-inventory.md) | `tests/test_matrixd_*` と `tests/test_logicd_matrix_*` の棚卸しとローカル確認セット |
+| 8 | [../../../../src/daemon/matrixd/README.md](../../../../src/daemon/matrixd/README.md) | `matrixd` の通常README。設定項目、debounce mode、systemd rollback 手順 |
+| 9 | [../../../../src/daemon/logicd/README.md](../../../../src/daemon/logicd/README.md) | `logicd` の通常README。matrix input priority と飢餓回避方針 |
+| 10 | [ops/test-script-inventory.md](../../../ops/test-script-inventory.md) | `development/tests/test_matrixd_*` と `development/tests/test_logicd_matrix_*` の棚卸しとローカル確認セット |
 
 ## source of truth
 
@@ -51,19 +51,19 @@ LED multi splash 中に、触れていない Space bar が短時間 press / rele
 
 ### 設定・運用
 
-- [../daemon/matrixd/README.md](../../../../daemon/matrixd/README.md)
-- [../daemon/logicd/README.md](../../../../daemon/logicd/README.md)
+- [../../../../src/daemon/matrixd/README.md](../../../../src/daemon/matrixd/README.md)
+- [../../../../src/daemon/logicd/README.md](../../../../src/daemon/logicd/README.md)
 
 ### テスト
 
 - [ops/test-script-inventory.md](../../../ops/test-script-inventory.md)
-- `tests/test_matrixd_debounce.py`
-- `tests/test_matrixd_build.py`
-- `tests/test_matrixd_scan_optimization.py`
-- `tests/test_logicd_matrix_input_priority.py`
-- `tests/test_logicd_matrix_event_processing_boundary.py`
-- `tests/test_logicd_output_router_boundary.py`
-- `tests/test_logicd_resolved_action_heavy_boundary.py`
+- `development/tests/test_matrixd_debounce.py`
+- `development/tests/test_matrixd_build.py`
+- `development/tests/test_matrixd_scan_optimization.py`
+- `development/tests/test_logicd_matrix_input_priority.py`
+- `development/tests/test_logicd_matrix_event_processing_boundary.py`
+- `development/tests/test_logicd_output_router_boundary.py`
+- `development/tests/test_logicd_resolved_action_heavy_boundary.py`
 
 ### TODO / 優先度
 
@@ -85,7 +85,7 @@ LED multi splash 中に、触れていない Space bar が短時間 press / rele
 - `send()` 成功後にだけ debounce state を commit
 - `matrixd.c + debounce.c` の build regression test
 - `matrixd/README.md` の rollback 手順
-- `daemon/logicd/README.md` の matrix input priority 方針
+- `src/daemon/logicd/README.md` の matrix input priority 方針
 - `logicd` の matrix socket intake が軽量な queue 投入に留まることを固定する静的テスト
 - `logicd` の `process_matrix_event()` にファイルI/Oや保存処理を直接持ち込まないことを固定する静的テスト
 - `OutputRouter` への出力経路が matrix socket intake と直接結合しないことを固定する静的テスト
@@ -112,11 +112,11 @@ LED multi splash 中に、触れていない Space bar が短時間 press / rele
 実機なしで確認できる主なテスト:
 
 ```bash
-python3 tests/test_matrixd_debounce.py
-python3 tests/test_matrixd_build.py
-python3 tests/test_matrixd_scan_optimization.py
-python3 tests/test_logicd_matrix_input_priority.py
-python3 tests/test_logicd_matrix_event_processing_boundary.py
-python3 tests/test_logicd_output_router_boundary.py
-python3 tests/test_logicd_resolved_action_heavy_boundary.py
+python3 development/tests/test_matrixd_debounce.py
+python3 development/tests/test_matrixd_build.py
+python3 development/tests/test_matrixd_scan_optimization.py
+python3 development/tests/test_logicd_matrix_input_priority.py
+python3 development/tests/test_logicd_matrix_event_processing_boundary.py
+python3 development/tests/test_logicd_output_router_boundary.py
+python3 development/tests/test_logicd_resolved_action_heavy_boundary.py
 ```

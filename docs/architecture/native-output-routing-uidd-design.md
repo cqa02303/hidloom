@@ -78,12 +78,12 @@ logicd-companion ─ mode notification ─► ledd / i2cd / httpd status
 
 ## `hidloom-uidd` first slice
 
-`hidloom-uidd` は Python 版 `daemon/logicd/uinput.py` の責務を native daemon として切り出します。
+`hidloom-uidd` は Python 版 `src/daemon/logicd/uinput.py` の責務を native daemon として切り出します。
 
 最小機能:
 
 - `/dev/uinput` を open し、keyboard 用 virtual device を作る
-- `config/default/keycodes.json` または runtime keycodes から HID usage -> Linux keycode mapping を読む
+- `config/defaults/keycodes.json` または runtime keycodes から HID usage -> Linux keycode mapping を読む
 - modifier byte と 6-key slots の差分から EV_KEY press/release を発行する
 - EV_SYN を各差分の後に送る
 - repeat delay / repeat period を `settings.uinput` 互換で設定する

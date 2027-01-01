@@ -1,8 +1,8 @@
 # CQA02303v5キーボード マトリックス・座標・Vial対応データ
 
 このファイルは以下の最新生成物に合わせています。
-- `build/generated/keymap_matrix_analysis.json`
-- `build/generated/pcb_analysis.json`
+- `development/build/generated/keymap_matrix_analysis.json`
+- `development/build/generated/pcb_analysis.json`
 
 ## 現在の前提
 - 実装スイッチ数: 83
@@ -102,7 +102,7 @@
 ## 座標変換式（現行）
 
 ```python
-# build/generated/pcb_analysis.json の pcb_position_top_right を入力とする
+# development/build/generated/pcb_analysis.json の pcb_position_top_right を入力とする
 def pcb_to_1u(x_mm, y_mm, min_y=79.1206):
     x_1u = x_mm / 19.05
     y_1u = (y_mm - min_y) / 19.05

@@ -1,17 +1,12 @@
 # HIDloom Public Privacy Audit
 
 - Ready: `true`
-- Files scanned: 1356
+- Files scanned: 1360
 - Media files: 32
 - Blockers: 0
 
 ## Media
 
-- `daemon/http/static/android-chrome-192x192.png`: png
-- `daemon/http/static/android-chrome-512x512.png`: png
-- `daemon/http/static/apple-touch-icon.png`: png
-- `daemon/http/static/favicon-32x32.png`: png
-- `daemon/http/static/hidloom-mark.svg`: svg
 - `docs/architecture/system-overview.svg`: svg
 - `docs/gallery/WebUI/01-keyboard-detailed-status.png`: png
 - `docs/gallery/WebUI/02-keyboard-compact-status.png`: png
@@ -39,6 +34,11 @@
 - `docs/gallery/keyboard/CQA02303v5_switchLayouts9x10.png`: png
 - `docs/gallery/touchpanel/osoyoo43dsi.jpeg`: jpeg
 - `docs/gallery/touchpanel/waveshare88touch.jpeg`: jpeg
+- `src/daemon/http/static/android-chrome-192x192.png`: png
+- `src/daemon/http/static/android-chrome-512x512.png`: png
+- `src/daemon/http/static/apple-touch-icon.png`: png
+- `src/daemon/http/static/favicon-32x32.png`: png
+- `src/daemon/http/static/hidloom-mark.svg`: svg
 
 ## Findings
 

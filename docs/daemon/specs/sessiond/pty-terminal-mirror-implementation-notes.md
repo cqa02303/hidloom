@@ -53,8 +53,8 @@
 
 実装範囲:
 
-- `daemon/sessiond/protocol.py` に JSON-line message helper と M0 default constants を追加。
-- `daemon/sessiond/pty_mirror.py` に US ASCII / control code の PTY byte 変換、120x35 前提でも使える row-level diff helper を追加。
+- `src/daemon/sessiond/protocol.py` に JSON-line message helper と M0 default constants を追加。
+- `src/daemon/sessiond/pty_mirror.py` に US ASCII / control code の PTY byte 変換、120x35 前提でも使える row-level diff helper を追加。
 - この slice は socket を開かず、PTY process も起動しない。
 
 未実装:
@@ -101,9 +101,9 @@
 
 採用した判断:
 
-- `tools/sessiond_ctl.py` を追加し、`start` / `stop` / `status` だけを扱う。
+- `development/tools/sessiond_ctl.py` を追加し、`start` / `stop` / `status` だけを扱う。
 - CLI は sessiond socket に 1 request を送り、最初の `pty_status` を受け取って終了する。
-- `KC_SH7.sh` は `tools/sessiond_ctl.py start --shell bash --columns 120 --rows 35 --source KC_SH7` を呼ぶ。
+- `KC_SH7.sh` は `development/tools/sessiond_ctl.py start --shell bash --columns 120 --rows 35 --source KC_SH7` を呼ぶ。
 - `KC_SH7.sh` は開始前に OLED alert `PTY START` を出し、CLI 失敗時だけ `PTY ERROR` warning を出す。
 - `sessiond.service` はまだ追加しない。user 権限の扱いを崩さないため、実 service 化は次 slice で詰める。
 
@@ -176,7 +176,7 @@
 - `dispatch_action_event()` / `handle_resolved_action()` に任意の `source` metadata を渡せるようにする。
 - PTY text plan 由来の合成 tap は `source=pty_terminal_mirror` として dispatch し、
   active mirror 中でも PTY input routing に戻さない。
-- PTY text plan の dispatch は `daemon/logicd/pty_mirror_output_runner.py` に分ける。
+- PTY text plan の dispatch は `src/daemon/logicd/pty_mirror_output_runner.py` に分ける。
   `sessiond_client` は plan 作成、`PtyMirrorRuntime` は状態、output runner は HID tap dispatch という責務にする。
 - output runner の初期値は `tap_hold_sec=0.006`, `tap_gap_sec=0.020`。
   既存 text-send runner より速いが、M0 は WSL command wrapper が長くなるため初期実験値として採用する。
@@ -256,7 +256,7 @@
 
 採用した判断:
 
-- HID / logicd を通す前に bash PTY 操作を確認できるよう、`tools/sessiond_ctl.py write TEXT --enter`
+- HID / logicd を通す前に bash PTY 操作を確認できるよう、`development/tools/sessiond_ctl.py write TEXT --enter`
   を追加する。
 - `write` は M0 の手動 smoke 用で、`pty_key_input bytes_hex` を使って sessiond の active PTY に文字列を送る。
 - `start` / `status` / `stop` は従来通り status response で早く終了し、
@@ -284,8 +284,8 @@
 
 追加した確認:
 
-- `tests/test_sessiond_socket.py` で non-socket path を削除しないこと。
-- `tests/test_sessiond_ctl.py` で `write あ --enter` が拒否されること。
+- `development/tests/test_sessiond_socket.py` で non-socket path を削除しないこと。
+- `development/tests/test_sessiond_ctl.py` で `write あ --enter` が拒否されること。
 
 ## 2026-06-14 output switch bypass slice
 
@@ -372,7 +372,7 @@
 
 採用した判断:
 
-- `tools/sessiond_ctl.py key ACTION --modifier MOD` を追加し、`pty_key_input` の action path を
+- `development/tools/sessiond_ctl.py key ACTION --modifier MOD` を追加し、`pty_key_input` の action path を
   manual smoke から直接叩けるようにする。
 - `write` は引き続き ASCII text 専用のままにして、M0 の文字列入力 scope を広げすぎない。
 
@@ -937,7 +937,7 @@
 
 追加した確認:
 
-- `tests/test_sessiond_pty_mirror.py` で Enter / Backspace alias が PTY bytes へ変換されることを確認。
+- `development/tests/test_sessiond_pty_mirror.py` で Enter / Backspace alias が PTY bytes へ変換されることを確認。
 
 ## 2026-06-14 space / readline backspace echo follow-up
 
@@ -960,8 +960,8 @@
 
 追加した確認:
 
-- `tests/test_sessiond_pty_mirror.py` で `KC_SPC` が space byte へ変換されることを確認。
-- `tests/test_logicd_pty_terminal_text.py` で `\x08 \x08` が `Ctrl-H`, Space, `Ctrl-H` の HID tap に
+- `development/tests/test_sessiond_pty_mirror.py` で `KC_SPC` が space byte へ変換されることを確認。
+- `development/tests/test_logicd_pty_terminal_text.py` で `\x08 \x08` が `Ctrl-H`, Space, `Ctrl-H` の HID tap に
   変換されることを確認。
 
 ## 2026-06-14 chunked output backpressure follow-up
@@ -1152,7 +1152,7 @@
   まとめて処理される挙動は解消した。
 - 2回目の `env` 出力中に次のコマンドを入力したところ、入力は反応した。
 - その一方で、`env` の長い `LS_COLORS` 行や後続の prompt 表示には、typeahead の文字が混ざって
-  `LS_COuLORS`、`COLUMS`、`USER=fujik0awa`、`_=/usr/` 改行 `bin/env...` のような表示崩れが見えた。
+  `LS_COuLORS`、`COLUMS`、`USER=fujik0awa`、`_=/usr/` 改行 `development/artifacts/bin/env...` のような表示崩れが見えた。
 
 採用した判断:
 
@@ -1264,7 +1264,7 @@
 
 追加した準備:
 
-- `tests/test_pty_mirror_remote_suite.py` を追加し、PTY mirror の実機なし確認セットを
+- `development/tests/test_pty_mirror_remote_suite.py` を追加し、PTY mirror の実機なし確認セットを
   1コマンドで回せるようにした。
 - [../../../ops/pty-terminal-mirror-smoke.md](../../../ops/pty-terminal-mirror-smoke.md) に、リモートで確認できる項目と
   実機待ちに残す項目を分けて記録した。
@@ -1275,4 +1275,4 @@
    欠けないことを regression 化する。
 2. 長い `env` / `ls -alF` 相当の plan で、chunk boundary、CRLF、space-run 圧縮、OSC strip の境界を増やす。
 3. output queue cancel 後に stale plan / stale error が残らないことを、より大きな queue で確認する。
-4. 実機 smoke のログ採取コマンドを `tools/` helper 化し、Windows 目視結果と Pi 側 journal を突き合わせやすくする。
+4. 実機 smoke のログ採取コマンドを `development/tools/` helper 化し、Windows 目視結果と Pi 側 journal を突き合わせやすくする。

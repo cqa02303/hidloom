@@ -74,15 +74,15 @@
 
 ## テスト観点
 
-- `tests/test_power_shed_boot.py`
+- `development/tests/test_power_shed_boot.py`
   - boot-critical service ordering。
   - native hot path の service dependency。
   - USB gadget service wrapperとhidd hard dependency。
   - late service / network timer。
   - native tools build and install path。
-- `tests/test_install_account_portability.py`
+- `development/tests/test_install_account_portability.py`
   - fresh install で service path が account 非依存に展開される。
-- `tests/test_touch_panel_profile.py`
+- `development/tests/test_touch_panel_profile.py`
   - touch panel profile selector と runtime keymap / layout。
 - 実機 smoke
   - cold boot 後に USB keyboard endpoint が先に見える。

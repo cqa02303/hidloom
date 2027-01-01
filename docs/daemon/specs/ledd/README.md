@@ -15,7 +15,7 @@
 
 ## 所有するリソース
 
-- 実装: `daemon/ledd/`
+- 実装: `src/daemon/ledd/`
 - direct-frame socket: [direct-frame-socket-plan.md](direct-frame-socket-plan.md)
 - direct-frame fallback: [direct-frame-fallback.md](direct-frame-fallback.md)
 - early startup: [early-startup-plan.md](early-startup-plan.md)

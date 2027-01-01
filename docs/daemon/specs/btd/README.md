@@ -15,7 +15,7 @@
 
 ## 所有するリソース
 
-- 実装: `daemon/btd/`
+- 実装: `src/daemon/btd/`
 - socket protocol: [socket-protocol.md](socket-protocol.md)
 - 関連 docs: [../../../bluetooth/README.md](../../../bluetooth/README.md)
 - 入力: report send request、pairing / control request

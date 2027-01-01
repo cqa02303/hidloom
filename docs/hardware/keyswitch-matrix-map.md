@@ -64,7 +64,7 @@ y_1u = (y_mm - 79.12) / 19.05
 - LINE9: GPIO23 (Pin 16)
 - LINE10: GPIO27 (Pin 13)
 
-`config/default/matrixd.json`:
+`config/defaults/matrixd.json`:
 
 ```json
 "row_gpios": [13, 26, 6, 5, 4, 25, 24, 22, 23, 27],

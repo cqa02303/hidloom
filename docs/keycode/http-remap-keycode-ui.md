@@ -26,7 +26,7 @@ HTTP UI の「キーコード変更」popup の分類と、Bluetooth / output �
 ## 内部キーコードの網羅
 
 よく使うキーは各カテゴリの固定ボタンとして表示する。
-それとは別に、`/api/layout` は `config/default/keycodes.json` の内部キーコード一覧を `keycodes`
+それとは別に、`/api/layout` は `config/defaults/keycodes.json` の内部キーコード一覧を `keycodes`
 として返す。
 
 HTTP UI はその一覧から、既存カテゴリにまだ出ていないキーコードを `Other` タブの
@@ -77,7 +77,7 @@ MO(1)
 LT(1,KC_X)
 ```
 
-HTTP 側では `daemon/http/keymap_actions.py` の検証を通すため、未対応の wrapper 名や危険な文字を含む入力は保存しない。
+HTTP 側では `src/daemon/http/keymap_actions.py` の検証を通すため、未対応の wrapper 名や危険な文字を含む入力は保存しない。
 `LSFT(LGUI(KC_F23))` のような modifier wrapper は `logicd.action_expansion` で press/release に展開される。
 `LSFT(LGUI(KC_F23))` は Copilot 用キーとして `Other` タブの「ショートカット」にも候補表示する。
 
@@ -147,7 +147,7 @@ KC_BT        -> OutputRouter.force_bt()
 
 HTTP UI と Vial GUI の custom keycode は、できるだけ同じ action 名を見せる。
 
-`config/default/vial.json` の `customKeycodes` と `logicd.shared_action_defs.VIAL_CUSTOM_ACTIONS` の順序は一致させる。
+`config/defaults/vial.json` の `customKeycodes` と `logicd.shared_action_defs.VIAL_CUSTOM_ACTIONS` の順序は一致させる。
 
 注意:
 
@@ -163,27 +163,27 @@ HTTP UI と Vial GUI の custom keycode は、できるだけ同じ action 名�
 関連テスト:
 
 ```bash
-python3 tests/test_http_remap_categories.py
-python3 tests/test_http_remap_keycode_coverage.py
-python3 tests/test_http_keymap_action_validation.py
-python3 tests/test_jis_zenkaku_hankaku_routing.py
-python3 tests/test_shared_action_defs.py
-python3 tests/test_vial_keycode_codec.py
-python3 tests/test_output_router_force.py
-python3 tests/test_macro_output_switch.py
+python3 development/tests/test_http_remap_categories.py
+python3 development/tests/test_http_remap_keycode_coverage.py
+python3 development/tests/test_http_keymap_action_validation.py
+python3 development/tests/test_jis_zenkaku_hankaku_routing.py
+python3 development/tests/test_shared_action_defs.py
+python3 development/tests/test_vial_keycode_codec.py
+python3 development/tests/test_output_router_force.py
+python3 development/tests/test_macro_output_switch.py
 ```
 
 ## 関連ファイル
 
-- `daemon/http/static/index.html`
-- `daemon/http/static/remap_key_groups.js`
-- `daemon/http/static/remap_kle.js`
-- `daemon/http/static/remap_panel.js`
-- `daemon/http/static/remap_vil.js`
-- `daemon/http/static/extra_key_groups.js`
-- `daemon/http/keymap_actions.py`
-- `daemon/logicd/output_router.py`
-- `daemon/logicd/macro.py`
-- `daemon/logicd/shared_action_defs.py`
-- `config/default/vial.json`
-- `config/default/keycodes.json`
+- `src/daemon/http/static/index.html`
+- `src/daemon/http/static/remap_key_groups.js`
+- `src/daemon/http/static/remap_kle.js`
+- `src/daemon/http/static/remap_panel.js`
+- `src/daemon/http/static/remap_vil.js`
+- `src/daemon/http/static/extra_key_groups.js`
+- `src/daemon/http/keymap_actions.py`
+- `src/daemon/logicd/output_router.py`
+- `src/daemon/logicd/macro.py`
+- `src/daemon/logicd/shared_action_defs.py`
+- `config/defaults/vial.json`
+- `config/defaults/keycodes.json`

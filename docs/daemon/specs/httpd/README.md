@@ -15,7 +15,7 @@
 
 ## 所有するリソース
 
-- 実装: `daemon/http/`
+- 実装: `src/daemon/http/`
 - 入力: HTTP request、static UI access
 - 出力: JSON response、daemon control request
 

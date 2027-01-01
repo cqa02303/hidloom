@@ -9,7 +9,7 @@ The pages intentionally stay small:
 - `man5`: stable configuration file entrypoints
 - `man8`: daemons and package-managed services
 
-`tools/package/build_deb_package.sh` expands these placeholders while building
+`development/packaging/build_deb_package.sh` expands these placeholders while building
 the package:
 
 - `@HIDLOOM_VERSION@`

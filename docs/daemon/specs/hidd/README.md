@@ -17,8 +17,8 @@
 
 ## 所有するリソース
 
-- 実装: `tools/hidloom_hidd/`
-- systemd: `system/systemd/hidloom-hidd.service`
+- 実装: `src/native/hidloom_hidd/`
+- systemd: `config/systemd/hidloom-hidd.service`
 - 関連仕様: [m0-implementation-spec.md](m0-implementation-spec.md)
 - USB gadget / broker plan: [usb-gadget-multi-report-plan.md](usb-gadget-multi-report-plan.md)
 - 入力: `/tmp/usbd_hid_reports.sock` の compatible broker frame

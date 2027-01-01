@@ -171,7 +171,7 @@ first implementation では既存 Python helper を拡張してもよい。
 候補:
 
 ```text
-script/apply_device_profile.py
+src/scripts/apply_device_profile.py
 ```
 
 責務:
@@ -199,17 +199,17 @@ device profile は package / runtime / service policy の上位概念として�
 
 ### M1: profile inventory helper
 
-- `config/default` / `config/boards` / `config/default/touch-panel` から
+- `config/defaults` / `config/boards` / `config/defaults/touch-panel` から
   profile candidate を列挙する read-only helper を追加する。
 - `touch-waveshare-8.8` と `touch-osoyoo-4.3` の `profile.json` first draft を追加する。
-- `tests/test_device_profile_inventory.py` で id、required files、service policy を固定する。
+- `development/tests/test_device_profile_inventory.py` で id、required files、service policy を固定する。
 - first slice として `config/device-profiles/*.json` と
-  `script/device_profile_inventory.py` を追加済み。ここでは `/mnt/p3` や systemd へは
+  `src/scripts/device_profile_inventory.py` を追加済み。ここでは `/mnt/p3` や systemd へは
   まだ書き込まず、M2 の dry-run apply で変更計画を表示する。
 
 ### M2: dry-run apply
 
-- `script/apply_device_profile.py --list` と `--dry-run` を追加する。
+- `src/scripts/apply_device_profile.py --list` と `--dry-run` を追加する。
 - `/mnt/p3` 書き込みなしで、copy plan、backup plan、service enable / disable plan を表示する。
 - `<keyboard-host>` に対して dry-run し、現行 `/etc/systemd/system` shadow と
   touch-panel runtime 不足を検出できることを確認する。
@@ -242,7 +242,7 @@ Status: implemented.
   `0.0.1782+git40d214b` を build し、`-40` で install / apply / reboot smoke を通した。
   core だけを先に更新すると apt が mismatch profile package を remove 対象にするため、
   core/profile は同じ version で同時に install する運用にする。
-- 2026-07-05 に `tools/package/release_candidate_check.sh --split-profile touch-waveshare-8.8`
+- 2026-07-05 に `development/packaging/release_candidate_check.sh --split-profile touch-waveshare-8.8`
   を追加し、core/profile package contents、sha256、exact version dependency、
   retired checkout path 混入なしを local candidate gate で確認できるようにした。
   `0.0.1784+gitc0b40f16` で build 付き split gate が通過済み。
@@ -271,7 +271,7 @@ Status: partially complete; package structure is validated, release publication 
 - Profile apply は dry-run で copy / backup / service changes をすべて表示する。
 - Non-dry-run は `/mnt/p3` の既存 runtime files を backup してから変更する。
 - Package unit shadow がある場合は検出し、意図せず古い checkout から起動しない。
-- `tests/test_real_device_touch_panel_suite.py` と package smoke が通る。
+- `development/tests/test_real_device_touch_panel_suite.py` と package smoke が通る。
 - Release note には tested device profile を明記する。
 
 ## Current status on <keyboard-host>

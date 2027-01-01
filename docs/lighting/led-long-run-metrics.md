@@ -27,16 +27,16 @@ LED video / direct-frame を長時間動かす時の観測入口です。
 
 ## 手動観測 helper
 
-`tools/demo/led_direct_frame_metrics_watch.py` は、`/tmp/ledd_direct_frame_status.json` を読み、
+`development/tools/demo/led_direct_frame_metrics_watch.py` は、`/tmp/ledd_direct_frame_status.json` を読み、
 一定間隔で差分 rate を表示します。
 HTTP UI を開かずに観測できるため、長時間再生時の軽量な監視に使います。
 
 例:
 
 ```bash
-python3 tools/demo/led_direct_frame_metrics_watch.py --interval 1
-python3 tools/demo/led_direct_frame_metrics_watch.py --interval 2 --count 30
-LEDD_DIRECT_FRAME_STATUS=/tmp/ledd_direct_frame_status.json python3 tools/demo/led_direct_frame_metrics_watch.py
+python3 development/tools/demo/led_direct_frame_metrics_watch.py --interval 1
+python3 development/tools/demo/led_direct_frame_metrics_watch.py --interval 2 --count 30
+LEDD_DIRECT_FRAME_STATUS=/tmp/ledd_direct_frame_status.json python3 development/tools/demo/led_direct_frame_metrics_watch.py
 ```
 
 出力例:
@@ -51,27 +51,27 @@ active=1 source=json_file accepted=240(24.0/s) applied=238(23.8/s) ignored=0 rej
 
 ```bash
 curl -k -u admin:$(hostname) https://127.0.0.1/api/status
-python3 tools/demo/led_direct_frame_metrics_watch.py --interval 1 --count 5
+python3 development/tools/demo/led_direct_frame_metrics_watch.py --interval 1 --count 5
 ```
 
 ### 2. short smoke
 
 ```bash
-python3 tools/demo/play_led_video.py --backend ledd-direct --seconds 10 --fps 24
-python3 tools/demo/led_direct_frame_metrics_watch.py --interval 1 --count 15
+python3 development/tools/demo/play_led_video.py --backend ledd-direct --seconds 10 --fps 24
+python3 development/tools/demo/led_direct_frame_metrics_watch.py --interval 1 --count 15
 ```
 
 ### 3. long-run
 
 ```bash
-python3 tools/demo/play_led_video.py --backend ledd-direct --seconds 300 --fps 24
-python3 tools/demo/led_direct_frame_metrics_watch.py --interval 5 --count 70
+python3 development/tools/demo/play_led_video.py --backend ledd-direct --seconds 300 --fps 24
+python3 development/tools/demo/led_direct_frame_metrics_watch.py --interval 5 --count 70
 ```
 
 別 terminal で resource baseline を取る場合:
 
 ```bash
-python3 tools/perf_baseline.py --output /tmp/hidloom-led-long-run.md --ps-samples 30 --ps-interval 10
+python3 development/tools/perf_baseline.py --output /tmp/hidloom-led-long-run.md --ps-samples 30 --ps-interval 10
 ```
 
 ## 記録すること
@@ -98,7 +98,7 @@ python3 tools/perf_baseline.py --output /tmp/hidloom-led-long-run.md --ps-sample
 - [../daemon/specs/ledd/direct-frame-socket-plan.md](../daemon/specs/ledd/direct-frame-socket-plan.md)
 - [../daemon/specs/ledd/direct-frame-fallback.md](../daemon/specs/ledd/direct-frame-fallback.md)
 - [ops/performance-tuning-plan.md](../ops/performance-tuning-plan.md)
-- [tools/README.md](../../tools/README.md)
+- [development/tools/README.md](../../development/tools/README.md)
 
 ## Pattern editor boundary
 
@@ -118,7 +118,7 @@ Out of scope:
 - layer overlay color editing.
 - host lock LED editing.
 - per-key LED role reassignment.
-- direct writes to `config/default/ledd.json` from preview.
+- direct writes to `config/defaults/ledd.json` from preview.
 
 ## Preview / restore policy
 
@@ -133,7 +133,7 @@ Preview must be side-effect-free:
 
 ## Save format
 
-Do not write pattern editor changes directly into `config/default/ledd.json` in the first slice.
+Do not write pattern editor changes directly into `config/defaults/ledd.json` in the first slice.
 
 Use a draft / user override boundary:
 
@@ -162,7 +162,7 @@ Candidate storage:
 
 Rules:
 
-- `config/default/ledd.json` remains the default effect configuration owner.
+- `config/defaults/ledd.json` remains the default effect configuration owner.
 - `/mnt/p3/led_pattern_editor.json` stores user drafts / overrides.
 - Exported presets are versioned JSON and do not include runtime metrics.
 - Import starts preview-only, then save after restore safety passes.
@@ -192,8 +192,8 @@ Demo asset notes should include the asset name, duration, FPS, and whether the r
 
 ## 2026-06-10 pattern / metrics groundwork
 
-`daemon/ledd/led_pattern_metrics.py` を追加し、pattern editor / long-run metrics の no-device
-groundwork を固定した。この helper は LED へ frame を送らず、`config/default/ledd.json` も変更しない。
+`src/daemon/ledd/led_pattern_metrics.py` を追加し、pattern editor / long-run metrics の no-device
+groundwork を固定した。この helper は LED へ frame を送らず、`config/defaults/ledd.json` も変更しない。
 
 完了した範囲:
 

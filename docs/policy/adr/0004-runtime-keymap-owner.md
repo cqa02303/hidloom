@@ -7,7 +7,7 @@
 
 ## 決定
 
-利用者のkeymapは`/mnt/p3/keymap.json`を優先し、`config/default/keymap.json`は初期値とする。HTTP/Vialのremapはlogicdを通し、native coreへはsnapshot/reloadで反映する。
+利用者のkeymapは`/mnt/p3/keymap.json`を優先し、`config/defaults/keymap.json`は初期値とする。HTTP/Vialのremapはlogicdを通し、native coreへはsnapshot/reloadで反映する。
 
 ## 理由
 

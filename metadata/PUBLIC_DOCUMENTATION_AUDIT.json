@@ -2,45 +2,15 @@
   "schema": "hidloom.public-documentation-audit.v2",
   "ready": true,
   "summary": {
-    "files_scanned": 286,
-    "public_docs": 241,
-    "reachable_public_docs": 241,
+    "files_scanned": 290,
+    "public_docs": 242,
+    "reachable_public_docs": 242,
     "omitted_private_links": 124,
     "removed_private_navigation_lines": 85,
     "broken_links": 0,
     "orphaned_documents": 0
   },
   "omitted_private_links": [
-    {
-      "path": "daemon/i2cd/README.md",
-      "line": 363,
-      "target_type": "file"
-    },
-    {
-      "path": "daemon/logicd/README.md",
-      "line": 131,
-      "target_type": "file"
-    },
-    {
-      "path": "daemon/matrixd/README.md",
-      "line": 423,
-      "target_type": "file"
-    },
-    {
-      "path": "docs/README.md",
-      "line": 16,
-      "target_type": "file"
-    },
-    {
-      "path": "docs/README.md",
-      "line": 17,
-      "target_type": "file"
-    },
-    {
-      "path": "docs/README.md",
-      "line": 19,
-      "target_type": "file"
-    },
     {
       "path": "docs/README.md",
       "line": 20,
@@ -53,52 +23,67 @@
     },
     {
       "path": "docs/README.md",
-      "line": 22,
+      "line": 23,
       "target_type": "file"
     },
     {
       "path": "docs/README.md",
-      "line": 43,
+      "line": 24,
       "target_type": "file"
     },
     {
       "path": "docs/README.md",
-      "line": 44,
+      "line": 25,
       "target_type": "file"
     },
     {
       "path": "docs/README.md",
-      "line": 45,
+      "line": 26,
       "target_type": "file"
     },
     {
       "path": "docs/README.md",
-      "line": 46,
+      "line": 47,
       "target_type": "file"
     },
     {
       "path": "docs/README.md",
-      "line": 76,
+      "line": 48,
       "target_type": "file"
     },
     {
       "path": "docs/README.md",
-      "line": 78,
-      "target_type": "directory"
+      "line": 49,
+      "target_type": "file"
     },
     {
       "path": "docs/README.md",
-      "line": 79,
-      "target_type": "directory"
+      "line": 50,
+      "target_type": "file"
     },
     {
       "path": "docs/README.md",
       "line": 80,
+      "target_type": "file"
+    },
+    {
+      "path": "docs/README.md",
+      "line": 82,
       "target_type": "directory"
     },
     {
       "path": "docs/README.md",
-      "line": 81,
+      "line": 83,
+      "target_type": "directory"
+    },
+    {
+      "path": "docs/README.md",
+      "line": 84,
+      "target_type": "directory"
+    },
+    {
+      "path": "docs/README.md",
+      "line": 85,
       "target_type": "directory"
     },
     {
@@ -630,33 +615,24 @@
       "path": "docs/research/windows-split-keyboard-identity.md",
       "line": 9,
       "target_type": "file"
+    },
+    {
+      "path": "src/daemon/i2cd/README.md",
+      "line": 363,
+      "target_type": "file"
+    },
+    {
+      "path": "src/daemon/logicd/README.md",
+      "line": 131,
+      "target_type": "file"
+    },
+    {
+      "path": "src/daemon/matrixd/README.md",
+      "line": 423,
+      "target_type": "file"
     }
   ],
   "removed_private_navigation_lines": [
-    {
-      "path": "daemon/i2cd/README.md",
-      "line": 363
-    },
-    {
-      "path": "daemon/logicd/README.md",
-      "line": 131
-    },
-    {
-      "path": "daemon/matrixd/README.md",
-      "line": 423
-    },
-    {
-      "path": "docs/README.md",
-      "line": 16
-    },
-    {
-      "path": "docs/README.md",
-      "line": 17
-    },
-    {
-      "path": "docs/README.md",
-      "line": 19
-    },
     {
       "path": "docs/README.md",
       "line": 20
@@ -667,35 +643,35 @@
     },
     {
       "path": "docs/README.md",
-      "line": 22
+      "line": 23
     },
     {
       "path": "docs/README.md",
-      "line": 43
+      "line": 24
     },
     {
       "path": "docs/README.md",
-      "line": 44
+      "line": 25
     },
     {
       "path": "docs/README.md",
-      "line": 45
+      "line": 26
     },
     {
       "path": "docs/README.md",
-      "line": 46
+      "line": 47
     },
     {
       "path": "docs/README.md",
-      "line": 76
+      "line": 48
     },
     {
       "path": "docs/README.md",
-      "line": 78
+      "line": 49
     },
     {
       "path": "docs/README.md",
-      "line": 79
+      "line": 50
     },
     {
       "path": "docs/README.md",
@@ -703,7 +679,19 @@
     },
     {
       "path": "docs/README.md",
-      "line": 81
+      "line": 82
+    },
+    {
+      "path": "docs/README.md",
+      "line": 83
+    },
+    {
+      "path": "docs/README.md",
+      "line": 84
+    },
+    {
+      "path": "docs/README.md",
+      "line": 85
     },
     {
       "path": "docs/architecture/system-overview.md",
@@ -972,6 +960,18 @@
     {
       "path": "docs/policy/mcp-write-capable-tool-design.md",
       "line": 75
+    },
+    {
+      "path": "src/daemon/i2cd/README.md",
+      "line": 363
+    },
+    {
+      "path": "src/daemon/logicd/README.md",
+      "line": 131
+    },
+    {
+      "path": "src/daemon/matrixd/README.md",
+      "line": 423
     }
   ],
   "broken_links": [],

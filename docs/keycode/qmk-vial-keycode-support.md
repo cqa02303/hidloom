@@ -30,12 +30,12 @@ HIDloom がどこまで対応しているかを整理したものです。
 
 | 入口 | 対応内容 |
 | --- | --- |
-| `config/default/keycodes.json` | 通常HID Keyboard Page、Consumer Control、マウス、独自 `KC_SHn` などの action 定義 |
-| `daemon/logicd/macro.py` | `KC_*` 実行、Consumer Control、Mouse HID、スクリプトキー、出力先切替 |
-| `daemon/logicd/keymap.py` | レイヤ解決、`MO(n)`、`TG(n)`、`TO(n)`、`DF(n)` |
-| `daemon/viald/keycode_codec.py` | Vial keycode と内部 action 文字列の変換 |
-| `daemon/http/static/keyboard.js` | HTTPキーコード変更UIの候補表示 |
-| `config/default/vial.json` | Vial GUI 用 custom keycode 表示 |
+| `config/defaults/keycodes.json` | 通常HID Keyboard Page、Consumer Control、マウス、独自 `KC_SHn` などの action 定義 |
+| `src/daemon/logicd/macro.py` | `KC_*` 実行、Consumer Control、Mouse HID、スクリプトキー、出力先切替 |
+| `src/daemon/logicd/keymap.py` | レイヤ解決、`MO(n)`、`TG(n)`、`TO(n)`、`DF(n)` |
+| `src/daemon/viald/keycode_codec.py` | Vial keycode と内部 action 文字列の変換 |
+| `src/daemon/http/static/keyboard.js` | HTTPキーコード変更UIの候補表示 |
+| `config/defaults/vial.json` | Vial GUI 用 custom keycode 表示 |
 
 ## 対応済み・一部対応
 
@@ -128,7 +128,7 @@ HIDloom がどこまで対応しているかを整理したものです。
 | グループ | 代表キー | 状態 | 実装メモ |
 | --- | --- | --- | --- |
 | QMK Macro | `QK_MACRO_*` 系 | 一部対応 | Vial Macro buffer を `settings.vial_macro_buffer` に保持し、`M0`-`M7` を `MACRO:VIAL0`-`MACRO:VIAL7` として実行する。text / tap / down / up / delay は実行用 token へ変換する |
-| Dynamic Macro | `DM_REC1`, `DM_REC2`, `DM_RSTP`, `DM_PLY1`, `DM_PLY2` | runtime-only groundwork 完了 | `daemon/logicd/dynamic_macro_leader.py` が 2 slot buffer、record filter、playback re-entry guard、cancel boundary を固定済み。実 HID 送信と実キー体感確認は未実装 |
+| Dynamic Macro | `DM_REC1`, `DM_REC2`, `DM_RSTP`, `DM_PLY1`, `DM_PLY2` | runtime-only groundwork 完了 | `src/daemon/logicd/dynamic_macro_leader.py` が 2 slot buffer、record filter、playback re-entry guard、cancel boundary を固定済み。実 HID 送信と実キー体感確認は未実装 |
 | Key Toggle / Key Lock | `KEY_TOGGLE(kc)`, `KEY_LOCK(kc)`, `DRAG_LOCK` | 設計TODOへ昇格 | QMK 互換名ではなく local interaction 候補。[feature/key-toggle-lock-design.md](../feature/key-toggle-lock-design.md) で synthetic source 分離と全解除を設計済み |
 | Mod-Morph / Grave Escape | `GRAVE_ESCAPE`, `MOD_MORPH(name)` | 設計TODOへ昇格 | local interaction preset 候補。[feature/mod-morph-grave-escape-design.md](../feature/mod-morph-grave-escape-design.md) で Key Override との境界を設計済み |
 | Leader | `QK_LEAD` | runtime-only groundwork 完了 | Leader settings validation、default disabled、pending / match / timeout / cancel を固定済み。live InteractionEngine 接続は未実装 |
@@ -143,9 +143,9 @@ HIDloom がどこまで対応しているかを整理したものです。
 
 | グループ | 代表キー | 状態 | 実装メモ |
 | --- | --- | --- | --- |
-| QMK Unicode | `UC(c)`, `UM(i)`, `UP(i,j)` | read-only groundwork 完了 | `daemon/logicd/qmk_unicode.py` が unicode map validation と action plan preview を固定済み。実 HID 送信は real runner と host profile gate が安定してから扱う |
+| QMK Unicode | `UC(c)`, `UM(i)`, `UP(i,j)` | read-only groundwork 完了 | `src/daemon/logicd/qmk_unicode.py` が unicode map validation と action plan preview を固定済み。実 HID 送信は real runner と host profile gate が安定してから扱う |
 | Unicode mode | `UC_NEXT`, `UC_PREV`, `UC_MAC`, `UC_LINX`, `UC_WIN`, `UC_WINC`, `UC_EMAC` | read-only groundwork 完了 | `UC_LINX` / `UC_WIN` / `UC_WINC` は preview-only、unsupported / cycle action は blocking reason を返す。永続 mode mutation は未実装 |
-| ローカル `U+XXXX` | 一部対応 | `daemon/logicd/macro.py` の独自action | QMK互換ではなく、Windows Unicode入力寄りのローカル機能 |
+| ローカル `U+XXXX` | 一部対応 | `src/daemon/logicd/macro.py` の独自action | QMK互換ではなく、Windows Unicode入力寄りのローカル機能 |
 
 ### 10. Joystick / Programmable Button / Hardware固有
 

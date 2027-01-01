@@ -24,7 +24,7 @@ socket、status path、environment variable、Python import、Buildroot entrypoi
 | BLE D-Bus / manufacturer | `/org/hidloom/btd`, `HIDloom` |
 | system config drop-in | `90-hidloom-*` |
 | project-owned schema | `hidloom.*` |
-| Buildroot external tree | `build/buildroot/hidloom-external` |
+| Buildroot external tree | `development/build/buildroot/hidloom-external` |
 | Hardware profile | `cqa02303v5` |
 
 ## 共有データ
@@ -32,7 +32,7 @@ socket、status path、environment variable、Python import、Buildroot entrypoi
 - `/mnt/p3/keymap.json`、`device_profile.json`、board profile、Vial definitionはRaspberry Pi OSとBuildrootで共有する。
 - keymap schema、Vial UID、matrix座標、layer数、keycode表は名称移行だけでは変更しない。
 - `/mnt/p3`は永続データpathであり、software namespaceではないため維持する。
-- VID/PID、USB product identityはhardware profileとして扱う。`config/public-usb-identity.json`で
+- VID/PID、USB product identityはhardware profileとして扱う。`config/policies/public-usb-identity.json`で
   `development_compatibility`と`public_formal`を分離し、pid.codes merge前は後者を生成・適用しない。
 - 名称移行だけではVial UIDを変更しない。公開profileも同一layout UIDを維持し、USB/Vial表示名とserialだけを
   canonical HIDloom値へ切り替える。
@@ -49,8 +49,8 @@ socket、status path、environment variable、Python import、Buildroot entrypoi
 ## 検証
 
 ```bash
-python3 tools/hidloom_name_audit.py
-python3 tests/test_hidloom_identity.py
-python3 tests/test_hidloom_runtime_environment.py
-python3 tests/test_buildroot_fast_boot_assets.py
+python3 development/tools/hidloom_name_audit.py
+python3 development/tests/test_hidloom_identity.py
+python3 development/tests/test_hidloom_runtime_environment.py
+python3 development/tests/test_buildroot_fast_boot_assets.py
 ```

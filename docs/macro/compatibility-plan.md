@@ -13,8 +13,8 @@
 |---|---|---|
 | `KC_SH0`-`KC_SH10` | 正規の script 実行経路 | HTTP Script editor、fresh install、C helper command が揃っている |
 | Vial Macro buffer / `M0`-`M7` | 対応済みの互換入口 | raw buffer を `settings.vial_macro_buffer` に保存し、`MACRO:VIAL0`-`MACRO:VIAL7` へ変換して実行する |
-| local `MACRO:name` | local config 専用の named macro | `config/default/config.json` / runtime config の `macros` を `daemon/logicd/macro.py` が実行する |
-| KML | 実装前設計TODOへ昇格 | `macro/kml.py` を独自路線の runner として残し、`KC_KMLn` / HTTP editor 連携の境界を先に固定する |
+| local `MACRO:name` | local config 専用の named macro | `config/defaults/config.json` / runtime config の `macros` を `src/daemon/logicd/macro.py` が実行する |
+| KML | 実装前設計TODOへ昇格 | `src/macro/kml.py` を独自路線の runner として残し、`KC_KMLn` / HTTP editor 連携の境界を先に固定する |
 | QMK macro compatible subset | 実装前設計TODOへ昇格 | `KC_QMn` / 外部 runner / parser subset / editor 連携の境界を先に固定する |
 | Vial advanced macro 完全互換 | 実装前設計TODOへ昇格 | Vial Macro の基本 buffer 互換、KML / QMK macro、Dynamic Macro とは別物として扱う |
 
@@ -26,8 +26,8 @@
 
 ```text
 KC_SHn
-  -> daemon/logicd/macro.py
-  -> /mnt/p3/script/KC_SHn.sh or config/default/script/KC_SHn.sh
+  -> src/daemon/logicd/macro.py
+  -> /mnt/p3/script/KC_SHn.sh or config/defaults/script/KC_SHn.sh
   -> shell process
   -> hidloom-key / hidloom-keytext / hidloom-oled / hidloom-notify / hidloom-ctrl
 ```
@@ -37,13 +37,13 @@ M0-M7 in Vial
   -> viald/httpd import/export
   -> settings.vial_macro_buffer
   -> MACRO:VIAL0 ... MACRO:VIAL7
-  -> daemon/logicd/macro.py token runner
+  -> src/daemon/logicd/macro.py token runner
 ```
 
 ```text
 MACRO:name
   -> config macros dict
-  -> daemon/logicd/macro.py
+  -> src/daemon/logicd/macro.py
   -> key / delay / unicode / IME tokens
 ```
 
@@ -56,7 +56,7 @@ KML と QMK macro syntax は別物。
 現在の:
 
 ```text
-macro/kml.py
+src/macro/kml.py
 ```
 
 は:
@@ -105,7 +105,7 @@ QMK macro互換は `logicd` に内蔵しない。KMLと同じく外部runner方�
 ```text
 KML
     ↓
-macro/kml.py
+src/macro/kml.py
     ↓
 key event sequence
 ```
@@ -130,10 +130,10 @@ QMK macro compatibility layer
 
 以下は `KC_KMLn` / `KC_QMn` の実装前設計TODOで固定する配置案です。
 
-初期テンプレートは `config/default/macros/` に置く。
+初期テンプレートは `config/defaults/macros/` に置く。
 
 ```text
-config/default/
+config/defaults/
   macros/
     kml/
       example.kml
@@ -151,10 +151,10 @@ config/default/
 優先順位は user-edited runtime macro を factory default より優先する。
 
 1. `/mnt/p3/macros/<kind>/`
-2. `config/default/macros/<kind>/`
+2. `config/defaults/macros/<kind>/`
 
-`/mnt/p3/kml/`、`config/default/kml/`、`/mnt/p3/qmk_macro/`、`config/default/qmk_macro/` は初期採用しない。
-既存 `script/` と同じ直下配置に見えるため、runner owner と syntax 境界が曖昧になる。
+`/mnt/p3/kml/`、`config/defaults/kml/`、`/mnt/p3/qmk_macro/`、`config/defaults/qmk_macro/` は初期採用しない。
+既存 `src/scripts/` と同じ直下配置に見えるため、runner owner と syntax 境界が曖昧になる。
 
 ## 追加キーコード案
 
@@ -165,8 +165,8 @@ KML / QMK macro の first slice は fixed slot keycode を追加せず、
 
 | キーコード | 対応ファイル | 用途 |
 |---|---|---|
-| `KML(name)` | `/mnt/p3/macros/kml/<name>.kml` / `config/default/macros/kml/<name>.kml` | KML runnerで実行 |
-| `QMK_MACRO(name)` | `/mnt/p3/macros/qmk/<name>.qmk` / `config/default/macros/qmk/<name>.qmk` | QMK macro互換runnerで実行 |
+| `KML(name)` | `/mnt/p3/macros/kml/<name>.kml` / `config/defaults/macros/kml/<name>.kml` | KML runnerで実行 |
+| `QMK_MACRO(name)` | `/mnt/p3/macros/qmk/<name>.qmk` / `config/defaults/macros/qmk/<name>.qmk` | QMK macro互換runnerで実行 |
 
 将来 `KC_KMLn` / `KC_QMn` を追加する場合も、まず `0`-`7` の 8 slot / family から始める。
 `KC_KML0`-`KC_KML10` / `KC_QM0`-`KC_QM10` や `0`-`15` の広い枠は初期採用しない。
@@ -274,22 +274,22 @@ exit code と validation / runtime error の summary は `i2cd` へ通知する�
 
 `KML(name)` / `QMK_MACRO(name)` を実装対象に昇格した時に更新する。
 
-- `daemon/logicd/macro.py` または runner wrapper: structured request / result と dry-run
-- `macro/` または新規 module: KML runner / QMK macro compatible runner 本体
-- `config/default/macros/kml/`, `config/default/macros/qmk/`: 初期テンプレート
+- `src/daemon/logicd/macro.py` または runner wrapper: structured request / result と dry-run
+- `src/macro/` または新規 module: KML runner / QMK macro compatible runner 本体
+- `config/defaults/macros/kml/`, `config/defaults/macros/qmk/`: 初期テンプレート
 - HTTP viewer: read-only file picker と validation / dry-run 結果表示
 - tests: parser、runner dry-run、action validation、配置優先順位、`key_events.sock` 非直書き
 
 first slice では以下を更新しない。
 
-- `config/default/keycodes.json`: `KC_KMLn` / `KC_QMn` は追加しない
-- `config/default/vial.json`: Vial custom keycode として表示しない
-- `daemon/http/static/keyboard.js`: 通常 key picker へ slot keycode を追加しない
+- `config/defaults/keycodes.json`: `KC_KMLn` / `KC_QMn` は追加しない
+- `config/defaults/vial.json`: Vial custom keycode として表示しない
+- `src/daemon/http/static/keyboard.js`: 通常 key picker へ slot keycode を追加しない
 
 ## 注意点
 
 - KMLは独自路線として拡張する。
 - QMK macro互換は、Vial/QMKと記述・概念を合わせるための互換レイヤとする。
-- 現在 `macro/kml.py` が QMK macro syntax を解析しているわけではない。
+- 現在 `src/macro/kml.py` が QMK macro syntax を解析しているわけではない。
 - 「QMK Cをコンパイルして実行する」機能ではない。
 - first slice では Vial GUI に custom keycode として見せない。Vial Macro機能そのものへの完全対応は別TODO。

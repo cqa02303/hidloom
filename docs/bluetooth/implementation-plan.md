@@ -75,36 +75,36 @@ logicd input action dispatch
 
 logicd:
 
-- `daemon/logicd/bt_manager.py`
-- `daemon/logicd/bt_passkey.py`
-- `daemon/logicd/btd_sender.py`
-- `daemon/logicd/input_events.py`
-- `daemon/logicd/ctrl.py`
-- `daemon/logicd/runtime_notifications.py`
+- `src/daemon/logicd/bt_manager.py`
+- `src/daemon/logicd/bt_passkey.py`
+- `src/daemon/logicd/btd_sender.py`
+- `src/daemon/logicd/input_events.py`
+- `src/daemon/logicd/ctrl.py`
+- `src/daemon/logicd/runtime_notifications.py`
 
 btd:
 
-- `daemon/btd/btd.py`
-- `daemon/btd/bluez_backend.py`
-- `daemon/btd/gatt_hid.py`
-- `daemon/btd/gatt_app.py`
-- `daemon/btd/gatt_adapter.py`
-- `daemon/btd/advertising.py`
-- `daemon/btd/pairing.py`
-- `daemon/btd/protocol.py`
+- `src/daemon/btd/btd.py`
+- `src/daemon/btd/bluez_backend.py`
+- `src/daemon/btd/gatt_hid.py`
+- `src/daemon/btd/gatt_app.py`
+- `src/daemon/btd/gatt_adapter.py`
+- `src/daemon/btd/advertising.py`
+- `src/daemon/btd/pairing.py`
+- `src/daemon/btd/protocol.py`
 
 HTTP / UI:
 
-- `daemon/http/bluetooth_api.py`
-- `daemon/http/system_api.py`
-- `daemon/http/static/status_panel.js`
-- `daemon/http/static/index.html`
+- `src/daemon/http/bluetooth_api.py`
+- `src/daemon/http/system_api.py`
+- `src/daemon/http/static/status_panel.js`
+- `src/daemon/http/static/index.html`
 
 tools:
 
-- `tools/btd_bluez_pairing_window.py`
-- `tools/bt_reconnect_watch.py`
-- `script/send_btd_report.py`
+- `development/tools/btd_bluez_pairing_window.py`
+- `development/tools/bt_reconnect_watch.py`
+- `src/scripts/send_btd_report.py`
 
 ## 常用 systemd 設定
 
@@ -182,9 +182,9 @@ curl -k -u admin:$(hostname) https://127.0.0.1/api/status | jq .bluetooth
 HOME 相当 report 送信:
 
 ```bash
-python3 script/send_btd_report.py 08000b0000000000
+python3 src/scripts/send_btd_report.py 08000b0000000000
 sleep 0.12
-python3 script/send_btd_report.py 0000000000000000
+python3 src/scripts/send_btd_report.py 0000000000000000
 ```
 
 Pairing window:
@@ -210,7 +210,7 @@ curl -k -u admin:$(hostname) -X POST https://127.0.0.1/api/bluetooth/forget
 Reconnect watcher:
 
 ```bash
-python3 tools/bt_reconnect_watch.py --mac 14:35:B7:EF:AB:72 --duration 60
+python3 development/tools/bt_reconnect_watch.py --mac 14:35:B7:EF:AB:72 --duration 60
 ```
 
 ## 注意点

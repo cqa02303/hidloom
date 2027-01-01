@@ -20,7 +20,7 @@
 現在は:
 
 ```text
-daemon/logicd/shared_action_defs.py
+src/daemon/logicd/shared_action_defs.py
 ```
 
 へ徐々に集約中。

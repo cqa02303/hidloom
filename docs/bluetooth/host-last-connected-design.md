@@ -103,13 +103,13 @@ read-only host overview は実装済みですが、どの時点を「接続」�
 
 理由:
 
-- host metadata はユーザー運用データであり、`config/default/config.json` より runtime persistent data に近い。
+- host metadata はユーザー運用データであり、`config/defaults/config.json` より runtime persistent data に近い。
 - rename / notes / host preference などを将来追加しやすい。
 - keymap / Vial / layout と混ぜない方が安全。
 
 不採用:
 
-- `config/default/config.json` の `settings.bluetooth.hosts`
+- `config/defaults/config.json` の `settings.bluetooth.hosts`
   - 設定としては読みやすいが、host runtime metadata が config に混ざる。
 - BlueZ device metadata のみに依存
   - 実装は軽いが、UI向けの任意メタデータを持ちにくい。

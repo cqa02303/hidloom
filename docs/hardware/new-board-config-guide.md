@@ -12,7 +12,7 @@
 
 - `config/boards/<board-version>/board.json` と `conf/` 6 ファイルがそろっている。
 - `matrixd.json`、`keymap.json`、`keyboard-layout.json`、`vial.json`、`ledd.json`、`i2cd.json` の座標体系が同じ matrix row / col を参照している。
-- `script/apply_board_profile.py --list` と `tests/test_board_profiles.py` が、新しい profile の存在と必須ファイルを検査できる。
+- `src/scripts/apply_board_profile.py --list` と `development/tests/test_board_profiles.py` が、新しい profile の存在と必須ファイルを検査できる。
 - docs から、新しい profile の目的、適用条件、実機待ち項目へ辿れる。
 
 実機なしの段階では、次を完了条件にしません。
@@ -90,7 +90,7 @@ config/boards/<board-version>/
 }
 ```
 
-`prototype=true` の profile は、`script/apply_board_profile.py` で `--prototype` を付けないと選べません。
+`prototype=true` の profile は、`src/scripts/apply_board_profile.py` で `--prototype` を付けないと選べません。
 危険な試作配線や未確定配線を通常 fallback に混ぜないためです。
 
 ## 3. Matrix 座標を固定する
@@ -205,7 +205,7 @@ repo 内に profile を追加するだけなら、実機操作は不要です。
 標準的な適用は次の形です。
 
 ```sh
-sudo python3 script/apply_board_profile.py <board-version> \
+sudo python3 src/scripts/apply_board_profile.py <board-version> \
   --repo-conf \
   --write-marker \
   --device-name "$(hostname)" \
@@ -216,7 +216,7 @@ sudo python3 script/apply_board_profile.py <board-version> \
 試作 profile では `--prototype` を追加します。
 
 ```sh
-sudo python3 script/apply_board_profile.py <board-version> \
+sudo python3 src/scripts/apply_board_profile.py <board-version> \
   --prototype \
   --repo-conf \
   --write-marker \
@@ -245,12 +245,12 @@ sudo python3 script/apply_board_profile.py <board-version> \
 実行する確認:
 
 ```sh
-python3 script/apply_board_profile.py --list
-python3 tests/test_board_profiles.py
-python3 tests/test_docs_links.py
+python3 src/scripts/apply_board_profile.py --list
+python3 development/tests/test_board_profiles.py
+python3 development/tests/test_docs_links.py
 ```
 
-新しい static test を追加する場合は、`tests/test_board_profiles.py` へ profile の必須ファイル、manifest、
+新しい static test を追加する場合は、`development/tests/test_board_profiles.py` へ profile の必須ファイル、manifest、
 代表 keymap action を足します。
 profile ごとの詳細な座標検査が増える場合は、別 test に分けても構いません。
 
@@ -268,14 +268,14 @@ profile ごとの詳細な座標検査が増える場合は、別 test に分け
 - Windows / Linux / macOS host で keyboard / mouse / consumer route が期待通り認識される。
 
 実機確認で profile の誤りが見つかった場合は、まず repo の `config/boards/<board-version>/conf/` を直し、
-必要なら `config/default/` へ再適用します。
+必要なら `config/defaults/` へ再適用します。
 runtime keymap だけを手で直して解決した扱いにすると、fresh install や reset 後に同じ問題が戻ります。
 
 ## 12. よくある失敗
 
 ### 古い runtime keymap を流用してしまう
 
-`/mnt/p3/keymap.json` は `config/default/keymap.json` より優先されます。
+`/mnt/p3/keymap.json` は `config/defaults/keymap.json` より優先されます。
 matrix 座標が変わる board profile では、runtime keymap を reset しないと古い座標の action が残ります。
 
 ### UI layout だけ直して scan 定義を直していない

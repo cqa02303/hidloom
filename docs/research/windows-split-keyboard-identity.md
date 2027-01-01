@@ -53,7 +53,7 @@ Japan は `15`、US は `33` などが定義されている。
 仕様上も「key caps の language を示せる」程度の位置づけで、OS ごとの扱いは保証されない。
 そのため、Windows の US / JP 認識切替の主手段にはしない。
 
-2026-06-07 に `config/default/config.json` の `device.hid_country_code` と `setup_usb_gadget.sh` の
+2026-06-07 に `config/defaults/config.json` の `device.hid_country_code` と `setup_usb_gadget.sh` の
 条件付き適用 path を追加した。現行実機の configfs HID function では
 `country_code` / `bCountryCode` 属性が公開されていないため、非 0 値を指定した場合は
 warning を出して適用しない。対応 kernel / gadget function が属性を公開する場合だけ、
@@ -161,9 +161,9 @@ scan code へ変換し、`KBDCLASS.sys` と keyboard layout が最終的な意�
 対象 hardware ID / compatible ID に紐づく extension INF で `Device Parameters` を
 付与する方式を別途検討する。
 
-手動検証では、`build/generators/make_windows_keyboard_layout_override_reg.py` で
+手動検証では、`development/generators/make_windows_keyboard_layout_override_reg.py` で
 対象 device instance path から UTF-16 LE の `.reg` を生成し、値名の typo を避ける。
-INF 化する場合は、`build/generators/make_windows_keyboard_layout_override_inf.py` で extension INF の
+INF 化する場合は、`development/generators/make_windows_keyboard_layout_override_inf.py` で extension INF の
 雛形を生成できる。ただし Windows の通常運用では INF driver package に catalog 署名が必要になるため、
 署名なし INF を本命手段にしない。まず `.reg` で `MI_02` の override が効くことを確認し、
 効いた場合だけ WDK / test signing / production signing のどれを使うか判断する。
@@ -230,7 +230,7 @@ Vial Raw HID の `/dev/hidg1` を維持したまま endpoint を空ける。
 
 1. Vial magic prefix を保った serial suffix の実機検出を確認する。
 2. `/dev/hidg0` の US keyboard / mouse / consumer control multi-report 統合を実機 smoke まで固定する。
-3. `config/default/config.json` の `device` を US / JP identity profile として切り替えられるようにする。
+3. `config/defaults/config.json` の `device` を US / JP identity profile として切り替えられるようにする。
 4. `setup_usb_gadget.sh` が profile ごとの `product_id` / `product_name` / `serial_number` を使えるようにする。
 5. 空いた HID function に JP thin keyboard を追加する。first slice では `hid.usb2` / `/dev/hidg2` を使う。
 6. Windows host で main keyboard と sub keyboard は別 device instance として認識され、custom INF で

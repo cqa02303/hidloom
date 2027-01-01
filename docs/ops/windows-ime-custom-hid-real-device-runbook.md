@@ -71,10 +71,10 @@ od -An -tx1 -v /sys/kernel/config/usb_gadget/cqa02303v5/functions/hid.usb0/repor
 3. 標準 keyboard report の dry-run を確認する。
 
 ```bash
-python3 script/send_standard_keyboard_report.py KC_HENKAN --dry-run
-python3 script/send_standard_keyboard_report.py KC_MUHENKAN --dry-run
-python3 script/send_standard_keyboard_report.py KC_LANG1 --dry-run
-python3 script/send_standard_keyboard_report.py KC_LANG2 --dry-run
+python3 src/scripts/send_standard_keyboard_report.py KC_HENKAN --dry-run
+python3 src/scripts/send_standard_keyboard_report.py KC_MUHENKAN --dry-run
+python3 src/scripts/send_standard_keyboard_report.py KC_LANG1 --dry-run
+python3 src/scripts/send_standard_keyboard_report.py KC_LANG2 --dry-run
 ```
 
 期待値:
@@ -169,10 +169,10 @@ Get-PnpDevice -PresentOnly | Where-Object InstanceId -like '*VID_1D6B*PID_0105*'
    `--transport direct --device /dev/hidg0` を明示した診断時だけにする。
 
 ```bash
-python3 script/send_standard_keyboard_report.py KC_HENKAN
-python3 script/send_standard_keyboard_report.py KC_MUHENKAN
-python3 script/send_standard_keyboard_report.py KC_LANG1
-python3 script/send_standard_keyboard_report.py KC_LANG2
+python3 src/scripts/send_standard_keyboard_report.py KC_HENKAN
+python3 src/scripts/send_standard_keyboard_report.py KC_MUHENKAN
+python3 src/scripts/send_standard_keyboard_report.py KC_LANG1
+python3 src/scripts/send_standard_keyboard_report.py KC_LANG2
 ```
 
 4. 見ること:
@@ -299,7 +299,7 @@ OverrideKeyboardSubtype REG_DWORD  2
    `.reg` を作る場合は、Device Manager でコピーした instance path を次の helper に渡す。
 
 ```bash
-python3 build/generators/make_windows_keyboard_layout_override_reg.py \
+python3 development/generators/make_windows_keyboard_layout_override_reg.py \
   'HID\VID_1D6B&PID_0105&MI_02\...' \
   --layout jp_106 \
   --output windows-jp-ime-mi02.reg
@@ -311,7 +311,7 @@ python3 build/generators/make_windows_keyboard_layout_override_reg.py \
    `ハードウェア ID` を使う。例:
 
 ```bash
-python3 build/generators/make_windows_keyboard_layout_override_inf.py \
+python3 development/generators/make_windows_keyboard_layout_override_inf.py \
   'HID\VID_1D6B&PID_0105&MI_02' \
   --layout jp_106 \
   --extension-id 11111111-2222-3333-4444-555555555555 \
@@ -377,7 +377,7 @@ test ! -e /dev/hidg4 || ls -l /dev/hidg4
 1. Pi 側で descriptor 候補を確認する。
 
 ```bash
-python3 script/describe_windows_ime_custom_hid_descriptor.py
+python3 src/scripts/describe_windows_ime_custom_hid_descriptor.py
 ```
 
 2. 出力された `hid.usb4` / `/dev/hidg4` / report length / descriptor を記録する。
@@ -406,13 +406,13 @@ ls -l /dev/hidg4
 
 ```powershell
 py -m pip install hidapi
-py script\windows_ime_raw_hid_receiver_poc.py --count 2
+py src\scripts\windows_ime_raw_hid_receiver_poc.py --count 2
 ```
 7. Pi 側から Raw HID multiplex report を送る。
 
 ```bash
-python3 script/send_windows_ime_raw_hid_frame.py KC_HENKAN
-python3 script/send_windows_ime_raw_hid_frame.py KC_MUHENKAN
+python3 src/scripts/send_windows_ime_raw_hid_frame.py KC_HENKAN
+python3 src/scripts/send_windows_ime_raw_hid_frame.py KC_MUHENKAN
 ```
 
 8. 既存機能の smoke を先に見る。

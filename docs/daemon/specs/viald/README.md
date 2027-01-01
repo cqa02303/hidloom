@@ -15,7 +15,7 @@
 
 ## 所有するリソース
 
-- 実装: `daemon/viald/`
+- 実装: `src/daemon/viald/`
 - architecture: [architecture.md](architecture.md)
 - 入力: Vial / VIL request
 - 出力: response、keymap update、logicd control
@@ -26,7 +26,7 @@
 - unsupported command は誤成功にしない。
 - keymap 更新は validation 後に適用する。
 - logicd 反映に失敗した場合、永続 store と runtime state の不一致を診断できるようにする。
-- `conf/vial.json` / board profile layout / HTTP layout の物理配置をずらさない。
+- `config/defaults/vial.json` / board profile layout / HTTP layout の物理配置をずらさない。
 - `/mnt/p3/keymap.json` が repo default より優先される実機では、Vial 表示の判断に runtime keymap の有無を含める。
 - Raw HID endpoint の report length / interface identity を descriptor 変更の副作用で壊さない。
 

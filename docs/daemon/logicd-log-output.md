@@ -17,7 +17,7 @@
 
 ```bash
 cd /path/to/hidloom
-sudo LOG_LEVEL=INFO LOGICD_OUTPUTS=debug PYTHONPATH=daemon python3 -m logicd.logicd
+sudo LOG_LEVEL=INFO LOGICD_OUTPUTS=debug PYTHONPATH=src/daemon:src:. python3 -m logicd.logicd
 ```
 
 ## 使い方: fan-out の一部として debug も有効化
@@ -25,7 +25,7 @@ sudo LOG_LEVEL=INFO LOGICD_OUTPUTS=debug PYTHONPATH=daemon python3 -m logicd.log
 `debug` は通常 backend の 1 つなので、実出力しながら同じ report をログにも出せる。
 
 ```bash
-sudo LOG_LEVEL=INFO LOGICD_OUTPUTS=gadget,uinput,debug PYTHONPATH=daemon python3 -m logicd.logicd
+sudo LOG_LEVEL=INFO LOGICD_OUTPUTS=gadget,uinput,debug PYTHONPATH=src/daemon:src:. python3 -m logicd.logicd
 ```
 
 ## ログ例
@@ -45,8 +45,8 @@ DebugOutput: report=0000000000000000
 ## テスト
 
 ```bash
-python3 -m unittest tests.test_log_output
-python3 -m unittest tests.test_output_router
+PYTHONPATH=src/daemon:src:. python3 -m unittest development.tests.unit.test_log_output
+PYTHONPATH=src/daemon:src:. python3 -m unittest development.tests.unit.test_output_router
 ```
 
 ## 関連 Issue

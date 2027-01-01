@@ -15,7 +15,7 @@
 
 ## 代替案・影響
 
-全作業をPID待ちで止める案や内部identityのbinary公開は採らない。正式昇格には検証済みRCのexact sourceへidentityを適用して再build/最終smokeが必要になる。
+全作業をPID待ちで止める案や内部identityのbinary公開は採らない。正式昇格には検証済みRCのexact sourceへidentityを適用して再development/build/最終smokeが必要になる。
 
 ## 現状と再検討条件
 
@@ -26,7 +26,7 @@ release-channels.jsonとrelease readinessがchannelを区別する。このADR�
 ## 根拠・関連仕様
 
 - [docs/ops/release-channel-policy.md](../../ops/release-channel-policy.md)
-- [config/release-channels.json](../../../config/release-channels.json)
+- [config/policies/release-channels.json](../../../config/policies/release-channels.json)
 
 ## 2026-09-28: 正式identityのM6搭載
 

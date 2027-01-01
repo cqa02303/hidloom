@@ -44,7 +44,7 @@ KC_USB
 現在は:
 
 ```text
-daemon/logicd/shared_action_defs.py
+src/daemon/logicd/shared_action_defs.py
 ```
 
 を中心に整理している。
@@ -100,19 +100,19 @@ OSL(*)
 ### HTTP validation
 
 ```text
-daemon/http/keymap_actions.py
+src/daemon/http/keymap_actions.py
 ```
 
 ### runtime parser tests
 
 ```text
-tests/test_shared_action_defs.py
+development/tests/test_shared_action_defs.py
 ```
 
 ### shared regression tests
 
 ```text
-tests/test_vial_keycode_codec.py
+development/tests/test_vial_keycode_codec.py
 ```
 
 ## 残り
@@ -122,7 +122,7 @@ tests/test_vial_keycode_codec.py
 対象:
 
 ```text
-daemon/viald/keycode_codec.py
+src/daemon/viald/keycode_codec.py
 ```
 
 削除予定:
@@ -154,7 +154,7 @@ tests
 将来的には:
 
 ```text
-config/default/keycodes.json
+config/defaults/keycodes.json
         ↓
 auto-generated metadata
 ```

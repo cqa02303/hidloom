@@ -8,8 +8,8 @@ push-trigger effect です。初期実装では VialRGB mode `1001`
 
 ## 方針
 
-- renderer の中心ロジックは `daemon/ledd/life_game.py` に副作用なしで分離する。
-- PCB 座標 (`config/default/ledd.json` の `leds`) は、行ごとの x 順へ変換し、
+- renderer の中心ロジックは `src/daemon/ledd/life_game.py` に副作用なしで分離する。
+- PCB 座標 (`config/defaults/ledd.json` の `leds`) は、行ごとの x 順へ変換し、
   row-stagger に沿う neighbor graph として扱う。同一行は左右、上下行は x が揃っている時だけ
   真上/真下と左右をつなぎ、半キーずれている時は近い斜めだけをつなぐ。
 - key press では該当 LED 1 セルだけを pending seed として queue し、renderer thread を起こす。
@@ -38,11 +38,11 @@ push-trigger effect です。初期実装では VialRGB mode `1001`
 
 ## 実装
 
-- `daemon/shared/vialrgb_effects.py`
+- `src/daemon/shared/vialrgb_effects.py`
   - mode `1001`: `LED Life Game`
   - category: `experimental`
   - render group: `life_game`
-- `daemon/ledd/life_game.py`
+- `src/daemon/ledd/life_game.py`
   - `cells_from_led_positions()`
   - row-stagger-aware neighbor graph
   - `LedLifeGameState.seed_index()`
@@ -51,11 +51,11 @@ push-trigger effect です。初期実装では VialRGB mode `1001`
   - `LedLifeGameState.transition_frame()`
   - `LedLifeGameState.transition_intensity_frame()`
   - `LedLifeGameState.tick_count`
-- `daemon/ledd/vialrgb_runtime.py`
+- `src/daemon/ledd/vialrgb_runtime.py`
   - mode `1001` で `_run_vialrgb_life_game` thread を開始する。
-- `daemon/ledd/vialrgb_reactive_renderers.py`
+- `src/daemon/ledd/vialrgb_reactive_renderers.py`
   - active cell frame を HSV color として描画する。
-- `daemon/ledd/ledd.py`
+- `src/daemon/ledd/ledd.py`
   - key press から active LED index だけを pending seed にし、renderer thread を wake する。
 
 ## 受け入れ条件

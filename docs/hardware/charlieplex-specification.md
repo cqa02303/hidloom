@@ -22,7 +22,7 @@ LINE9  - Raspberry Pi GPIO23 (Pin 16)
 LINE10 - Raspberry Pi GPIO27 (Pin 13)
 ```
 
-`config/default/matrixd.json`:
+`config/defaults/matrixd.json`:
 
 ```
 row_gpios = [13, 26, 6, 5, 4, 25, 24, 22, 23, 27]

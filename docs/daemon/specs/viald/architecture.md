@@ -28,7 +28,7 @@ hidloom-hidd
    ▼
 viald
    │
-   ├─ config/default/vial.json を返す
+   ├─ config/defaults/vial.json を返す
    ├─ Vial keycode ↔ internal action を変換
    └─ /tmp/ctrl_events.sock
           ▼
@@ -52,11 +52,11 @@ Vial GUI の通常検出は、上流 `vial-gui` の `util.py` にある
 `VIAL_SERIAL_NUMBER_MAGIC = "vial:f64c2b3c"` と Raw HID
 `usage_page=0xFF60`, `usage=0x61` に依存する。serialはmagicのsubstring包含で判定されるため、
 development profileは固定値、public formal profileは`vial:f64c2b3c:hidloom`を使う。いずれも
-node名へ置換せず、`config/public-usb-identity.json`のcontractで検査する。
+node名へ置換せず、`config/policies/public-usb-identity.json`のcontractで検査する。
 
 一方、Vial GUI の device list 表示は `vial_device.py` の `title()` で
 `manufacturer_string` と `product_string` を連結して作られる。複数台接続時に
-見分けられるよう、`setup_usb_gadget.sh` は `config/default/config.json` の
+見分けられるよう、`setup_usb_gadget.sh` は `config/defaults/config.json` の
 `__HOSTNAME__` を `uname -n` に展開し、USB manufacturer / product string に
 node 名を入れる。Linux HID gadget の Raw HID interface は個別の
 function-level string を持てないため、Vial 上では
@@ -89,7 +89,7 @@ journalctl -u viald -u logicd-companion -u hidloom-logicd-core -u ledd -u hidloo
 hardware なしで回せる入力検証の回帰テストは次でまとめて実行する。
 
 ```bash
-python3 tests/test_validation_suite.py
+python3 development/tests/test_validation_suite.py
 ```
 
 ### `hidloom-hidd`
@@ -236,7 +236,7 @@ def render_frame(self, pixels: list[list[int]]) -> None:
 
 ## VialRGB について
 
-`config/default/vial.json` の `"lighting": "vialrgb"` は維持する。
+`config/defaults/vial.json` の `"lighting": "vialrgb"` は維持する。
 
 理由:
 

@@ -26,4 +26,4 @@ IPv6/VPN/proxy対応時は実際のclient addressと許可範囲を明確にし�
 ## 根拠・関連仕様
 
 - [docs/policy/decisions-spec.md](../decisions-spec.md)
-- [daemon/http/httpd.py](../../../daemon/http/httpd.py)
+- [src/daemon/http/httpd.py](../../../src/daemon/http/httpd.py)

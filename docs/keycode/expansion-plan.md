@@ -30,7 +30,7 @@
 ### Command / Application 系 follow-up
 
 2026-06-07 の Basic HID runtime slice で、Keyboard Page 内の command usage は
-`config/default/keycodes.json` / Vial codec / HTTP keycode payload / runtime report に追加済み。
+`config/defaults/keycodes.json` / Vial codec / HTTP keycode payload / runtime report に追加済み。
 `KC_SYSTEM_REQUEST` は単独 usage と host 入力欄目視確認まで対応済み。
 `<keyboard-host>` から `KC_HELP` / `KC_SYSTEM_REQUEST` を単独送信した smoke では、入力欄へ可視文字は出ず、
 marker text と `Ctrl+Enter` は正常に届いた。host OS の SysRq modifier 組み合わせ動作は
@@ -78,32 +78,32 @@ Linux uinput fallback は host layout / keycode が曖昧なため `linux=null` 
 ### 1. keycode定義
 
 ```text
-config/default/keycodes.json
+config/defaults/keycodes.json
 ```
 
 ### 2. Vial codec
 
 ```text
-daemon/viald/keycode_codec.py
+src/daemon/viald/keycode_codec.py
 ```
 
 ### 3. HTTP validation
 
 ```text
-daemon/http/keymap_actions.py
+src/daemon/http/keymap_actions.py
 ```
 
 ### 4. shared action definitions
 
 ```text
-daemon/logicd/shared_action_defs.py
+src/daemon/logicd/shared_action_defs.py
 ```
 
 ### 5. regression tests
 
 ```text
-tests/test_vial_keycode_codec.py
-tests/test_shared_action_defs.py
+development/tests/test_vial_keycode_codec.py
+development/tests/test_shared_action_defs.py
 ```
 
 ## 今後の方針
@@ -124,7 +124,7 @@ regression tests
 可能なら将来的には:
 
 ```text
-config/default/keycodes.json
+config/defaults/keycodes.json
         ↓
 auto-generated metadata
 ```

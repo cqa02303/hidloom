@@ -26,5 +26,5 @@ private repositoryのvisibility変更やbinaryだけの公開を採らない。e
 ## 根拠・関連仕様
 
 - [docs/ops/public-documentation-boundary.md](../../ops/public-documentation-boundary.md)
-- [config/public-export.json](../../../config/public-export.json)
+- [config/policies/public-export.json](../../../config/policies/public-export.json)
 - [docs/ops/buildroot-fast-boot-experiment.md](../../ops/buildroot-fast-boot-experiment.md)

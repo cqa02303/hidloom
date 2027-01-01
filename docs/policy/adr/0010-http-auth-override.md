@@ -26,4 +26,4 @@ HTTP UIから初期configを直接更新せず、password変更は専用override
 ## 根拠・関連仕様
 
 - [docs/policy/decisions-spec.md](../decisions-spec.md)
-- [daemon/http/auth_tls.py](../../../daemon/http/auth_tls.py)
+- [src/daemon/http/auth_tls.py](../../../src/daemon/http/auth_tls.py)

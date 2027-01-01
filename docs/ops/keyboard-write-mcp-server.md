@@ -1,6 +1,6 @@
 # Keyboard write MCP server
 
-`tools/mcp/keyboard_write/server.py`は、read-onlyの`keyboard` MCPを変更せずに併用する
+`development/tools/mcp/keyboard_write/server.py`は、read-onlyの`keyboard` MCPを変更せずに併用する
 guarded stdio companionです。network listener、任意command、任意file write、service restart、
 Bluetooth操作、reboot / shutdownは提供しません。
 
@@ -32,17 +32,17 @@ keymap変更は、full SHA、coordinator/owner世代、revisionを条件とす�
 ## Host検証
 
 ```bash
-python3 tests/test_mcp_keyboard_write_server.py
-python3 tests/test_mcp_native_owner.py
+python3 development/tests/test_mcp_keyboard_write_server.py
+python3 development/tests/test_mcp_native_owner.py
 python3 -m py_compile \
-  tools/mcp/keyboard_write/server.py \
-  tests/test_mcp_keyboard_write_server.py
+  development/tools/mcp/keyboard_write/server.py \
+  development/tests/test_mcp_keyboard_write_server.py
 ```
 
 CLIでread-only statusだけを見る例:
 
 ```bash
-PYTHONPATH=. python3 tools/mcp/keyboard_write/server.py --tool get_control_status
+PYTHONPATH=. python3 development/tools/mcp/keyboard_write/server.py --tool get_control_status
 ```
 
 ## SSH stdio profile
@@ -53,7 +53,7 @@ fileで配置し、必要なCodex profileからだけ起動します。IP、SSH 
 埋め込みません。
 
 `PYTHONPATH=/usr/lib/hidloom:.`はpackage側のread-only MCPと
-`daemon/http/keymap_actions.py`を明示的に解決するために必須です。versioned release単体に
+`src/daemon/http/keymap_actions.py`を明示的に解決するために必須です。versioned release単体に
 これらのpackage payloadを重複copyしません。
 
 ```toml
@@ -63,7 +63,7 @@ args = [
   "-o", "BatchMode=yes",
   "-o", "ConnectTimeout=5",
   "keyboard.example",
-  "cd /srv/hidloom-mcp/current && exec env PYTHONPATH=/usr/lib/hidloom:. python3 tools/mcp/keyboard_write/server.py --stdio",
+  "cd /srv/hidloom-mcp/current && exec env PYTHONPATH=/usr/lib/hidloom:. python3 development/tools/mcp/keyboard_write/server.py --stdio",
 ]
 startup_timeout_sec = 15
 tool_timeout_sec = 60

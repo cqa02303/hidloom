@@ -39,8 +39,8 @@
       "license_file": "LICENSE",
       "review": "complete",
       "paths": [
-        "hardware/case/CQA02303v5_BottomCase.f3d",
-        "hardware/case/CQA02303v5_Plate.f3d"
+        "hardware/enclosure/CQA02303v5_BottomCase.f3d",
+        "hardware/enclosure/CQA02303v5_Plate.f3d"
       ],
       "evidence": {
         "type": "git-first-add",
@@ -55,17 +55,17 @@
       "license_file": "LICENSE",
       "review": "complete",
       "paths": [
-        "daemon/http/static/android-chrome-192x192.png",
-        "daemon/http/static/android-chrome-512x512.png",
-        "daemon/http/static/apple-touch-icon.png",
-        "daemon/http/static/favicon-32x32.png",
-        "daemon/http/static/favicon.ico",
-        "daemon/http/static/hidloom-mark.svg"
+        "src/daemon/http/static/android-chrome-192x192.png",
+        "src/daemon/http/static/android-chrome-512x512.png",
+        "src/daemon/http/static/apple-touch-icon.png",
+        "src/daemon/http/static/favicon-32x32.png",
+        "src/daemon/http/static/favicon.ico",
+        "src/daemon/http/static/hidloom-mark.svg"
       ],
       "evidence": {
         "type": "reproducible-generator",
-        "generator": "tools/generate_hidloom_icons.py",
-        "test": "tests/test_hidloom_icon_assets.py"
+        "generator": "development/tools/generate_hidloom_icons.py",
+        "test": "development/tests/test_hidloom_icon_assets.py"
       }
     },
     {
@@ -157,20 +157,20 @@
       "license_file": "LICENSE",
       "review": "complete",
       "paths": [
-        "hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb",
-        "hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pro",
-        "hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch",
-        "hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch",
-        "hardware/kicad/cqa02303v5rpi-01/led.kicad_sch",
-        "hardware/kicad/cqa02303v5rpi-01/mouse_sch.kicad_sch",
-        "hardware/kicad/cqa02303v5rpi-01/other.kicad_sch",
-        "hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb",
-        "hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pro",
-        "hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch",
-        "hardware/kicad/cqa02303v5rpi/keymap.kicad_sch",
-        "hardware/kicad/cqa02303v5rpi/led.kicad_sch",
-        "hardware/kicad/cqa02303v5rpi/mouse_sch.kicad_sch",
-        "hardware/kicad/cqa02303v5rpi/other.kicad_sch"
+        "hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb",
+        "hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pro",
+        "hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch",
+        "hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch",
+        "hardware/pcb/cqa02303v5rpi-01/led.kicad_sch",
+        "hardware/pcb/cqa02303v5rpi-01/mouse_sch.kicad_sch",
+        "hardware/pcb/cqa02303v5rpi-01/other.kicad_sch",
+        "hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb",
+        "hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pro",
+        "hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch",
+        "hardware/pcb/cqa02303v5rpi/keymap.kicad_sch",
+        "hardware/pcb/cqa02303v5rpi/led.kicad_sch",
+        "hardware/pcb/cqa02303v5rpi/mouse_sch.kicad_sch",
+        "hardware/pcb/cqa02303v5rpi/other.kicad_sch"
       ],
       "evidence": {
         "type": "git-first-add",
@@ -194,13 +194,13 @@
       "license_file": "LICENSE",
       "review": "complete",
       "paths": [
-        "hardware/kicad/cqa02303v5rpi/cqa02303v5rpi-pcb-fabrication-layers.pdf",
-        "hardware/kicad/cqa02303v5rpi/cqa02303v5rpi-schematic.pdf"
+        "hardware/pcb/cqa02303v5rpi/cqa02303v5rpi-pcb-fabrication-layers.pdf",
+        "hardware/pcb/cqa02303v5rpi/cqa02303v5rpi-schematic.pdf"
       ],
       "evidence": {
         "type": "reproducible-generator",
-        "generator": "tools/export_hardware_pdfs.py",
-        "test": "tests/test_hardware_pdf_exports.py"
+        "generator": "development/tools/export_hardware_pdfs.py",
+        "test": "development/tests/test_hardware_pdf_exports.py"
       },
       "upstream_material": {
         "description": "KiCad generated review output from the project-authored editable hardware design.",

@@ -43,8 +43,9 @@
 | [ADR-0027](0027-native-input-wait-and-early-start.md) | 入力のイベント待機と early 起動の並列化 | 採用済み |
 | [ADR-0028](0028-matrix-idle-probe.md) | 共有10線の待機時に5パターンで接点を検出する | オプションとして採用。既定は無効 |
 | [ADR-0029](0029-public-metadata-directory.md) | 公開ソースの生成物12件を `metadata/` にまとめる | 採用済み |
-| [ADR-0030](0030-repository-root-layout.md) | リポジトリ直下を用途別に整理する | 採用済み |
+| [ADR-0030](0030-repository-root-layout.md) | リポジトリ直下を用途別に整理する | 置換済み（[ADR-0032](0032-repository-five-groups.md)） |
 | [ADR-0031](0031-early-boot-update.md) | 更新前に有効だった早期起動を新版の検証合格後に戻す | 採用済み |
+| [ADR-0032](0032-repository-five-groups.md) | リポジトリ直下を5つの用途に分ける | 採用済み |
 
 採用済みは設計判断の状態であり、全profileへの実装・配布・実機検証完了を意味しない。
 0022/0023は既に理由・代替案・再検討条件を持つため、既存pathを正本として登録した。
@@ -95,4 +96,5 @@
 - [0029-public-metadata-directory.md](0029-public-metadata-directory.md)
 - [0030-repository-root-layout.md](0030-repository-root-layout.md)
 - [0031-early-boot-update.md](0031-early-boot-update.md)
+- [0032-repository-five-groups.md](0032-repository-five-groups.md)
 - [template.md](template.md)

@@ -1,7 +1,7 @@
 # Release packaging runbook
 
 この文書は、x86_64 cross-build hostで作ったpackageをRaspberry Pi実機へ入れる時の運用手順です。
-各 script の細かい option は [tools/package/README.md](../../tools/package/README.md)、
+各 script の細かい option は [development/packaging/README.md](../../development/packaging/README.md)、
 再現可能なcross buildは[public source rebuild runbook](public-source-rebuild-runbook.md)を参照します。
 
 ## 目的
@@ -55,8 +55,8 @@ make package
 生成物:
 
 ```text
-build/packages/hidloom-<git_sha>-aarch64.tar.zst
-build/packages/hidloom-<git_sha>-aarch64.tar.zst.sha256
+development/build/packages/hidloom-<git_sha>-aarch64.tar.zst
+development/build/packages/hidloom-<git_sha>-aarch64.tar.zst.sha256
 ```
 
 bundle には git `HEAD` の repository snapshot、ARM64 Rust daemon、
@@ -73,8 +73,8 @@ make deb-package
 生成物:
 
 ```text
-build/packages/hidloom_0.0.<git_rev_count>+git<git_sha>_arm64.deb
-build/packages/hidloom_0.0.<git_rev_count>+git<git_sha>_arm64.deb.sha256
+development/build/packages/hidloom_0.0.<git_rev_count>+git<git_sha>_arm64.deb
+development/build/packages/hidloom_0.0.<git_rev_count>+git<git_sha>_arm64.deb.sha256
 ```
 
 split package の標準成果物:
@@ -88,8 +88,8 @@ make DEVICE_PROFILE=touch-waveshare-8.8 profile-deb-package
 生成物:
 
 ```text
-build/packages/hidloom-core_0.0.<git_rev_count>+git<git_sha>_arm64.deb
-build/packages/hidloom-profile-<profile>_0.0.<git_rev_count>+git<git_sha>_arm64.deb
+development/build/packages/hidloom-core_0.0.<git_rev_count>+git<git_sha>_arm64.deb
+development/build/packages/hidloom-profile-<profile>_0.0.<git_rev_count>+git<git_sha>_arm64.deb
 ```
 
 version は `0.0.<git_rev_count>+git<git_sha>` を使います。
@@ -104,7 +104,7 @@ absolute path ではなく basename を記録する portable sha256 形式にし
 LED 実出力が必要な fresh setup では `setup_fresh_rpi.sh` の pip install で扱います。
 package `postinst` は `/mnt/p3` と `/mnt/p3/script` を作成し、欠けている default script を
 `/usr/lib/hidloom/config/default/script` から初期コピーします。既存runtime scriptは原則保持し、
-`config/default/script-migrations.json`に完全一致する既知の旧defaultだけを隣接backup後に移行します。
+`config/defaults/script-migrations.json`に完全一致する既知の旧defaultだけを隣接backup後に移行します。
 利用者編集またはsymlinkは自動置換しません。
 
 ## GitHub Releases で配布する時の考え方
@@ -141,24 +141,24 @@ make release-candidate-check
 core/profile split package 候補:
 
 ```bash
-tools/package/release_candidate_check.sh --split-profile touch-waveshare-8.8
+development/packaging/release_candidate_check.sh --split-profile touch-waveshare-8.8
 ```
 
 Raspberry Pi 4 touch-panel向けは、clean public sourceでprofileを指定してbuildし、対応source、
 SBOM、quickstart、release notes、portable checksumを専用directoryへまとめます。
 
 ```bash
-tools/public_build_rehearsal.sh --package --profile touch-waveshare-8.8
-tools/package/build_touch_panel_release.sh
-python3 tools/package/build_profile_release_bundle.py verify \
-  build/touch-panel-release
+development/tools/public_build_rehearsal.sh --package --profile touch-waveshare-8.8
+development/packaging/build_touch_panel_release.sh
+python3 development/packaging/build_profile_release_bundle.py verify \
+  development/build/touch-panel-release
 ```
 
 この時点ではtag作成もuploadも行いません。実機smoke後の内部候補は次を通します。
 
 ```bash
-python3 tools/package/build_profile_release_bundle.py verify \
-  build/touch-panel-release --require-channel-ready internal-rc
+python3 development/packaging/build_profile_release_bundle.py verify \
+  development/build/touch-panel-release --require-channel-ready internal-rc
 ```
 
 このgateはpublic build provenance、Raspberry Pi 4実機のdevice名、touch-ready時間を要求しますが、
@@ -176,9 +176,9 @@ plan v3はprivateの `source_commit` とpackage versionを来歴として保持�
 全assetと `RELEASE_MANIFEST.json` / `SHA256SUMS` のdigestもplanと確認句へ固定する。
 
 ```bash
-python3 tools/package/publish_public_release_bundle.py \
-  --bundle build/zero2w-keyboard-release \
-  --output-plan build/artifacts/public-release-publish-plan.json
+python3 development/packaging/publish_public_release_bundle.py \
+  --bundle development/build/zero2w-keyboard-release \
+  --output-plan development/artifacts/public-release-publish-plan.json
 ```
 
 `stable-public ready=true`、keyboardとtouchのhardware smoke `pass`、final public source build、
@@ -187,11 +187,11 @@ exact確認句付きでdraft prereleaseを作成する。legacy `publish_github_
 package用であり、統合bundleには使わない。
 
 ```bash
-python3 tools/package/publish_public_release_bundle.py \
-  --bundle build/zero2w-keyboard-release \
+python3 development/packaging/publish_public_release_bundle.py \
+  --bundle development/build/zero2w-keyboard-release \
   --require-ready
-python3 tools/package/publish_public_release_bundle.py \
-  --bundle build/zero2w-keyboard-release \
+python3 development/packaging/publish_public_release_bundle.py \
+  --bundle development/build/zero2w-keyboard-release \
   --execute \
   --confirm '<直前のplanが返したconfirmation全体>'
 ```
@@ -206,7 +206,7 @@ local `--bundle` 検証は既存bundle v5を維持し、remote target未照合�
 公開済みまたはdraftをread-onlyで再確認する入口:
 
 ```bash
-python3 tools/package/verify_github_public_release_bundle.py \
+python3 development/packaging/verify_github_public_release_bundle.py \
   --tag v0.1.0 \
   --repository cqa02303/hidloom
 ```
@@ -216,7 +216,7 @@ python3 tools/package/verify_github_public_release_bundle.py \
 
 `make release-candidate-check` は upload を行わず、clean worktree、validation suite、
 `.deb` build、package metadata / contents、sha256、退避済み checkout path 混入なしを確認し、
-`build/packages/release-note-v<version>.md` に release note draft を出します。
+`development/build/packages/release-note-v<version>.md` に release note draft を出します。
 `--split-profile` では core package と matching profile package を同時に build/check し、
 profile package が同じ version の core package に依存することも確認します。
 
@@ -224,19 +224,19 @@ profile package が同じ version の core package に依存することも確�
 
 ```bash
 git status --short
-python3 tests/test_validation_suite.py
+python3 development/tests/test_validation_suite.py
 make deb-package
-python3 tests/test_release_bundle_tools.py
-python3 tests/test_docs_links.py
+python3 development/tests/test_release_bundle_tools.py
+python3 development/tests/test_docs_links.py
 git diff --check
 ```
 
 生成された `.deb` について次を確認します。
 
 ```bash
-dpkg-deb --info build/packages/hidloom_0.0.<git_rev_count>+git<git_sha>_arm64.deb
-dpkg-deb --contents build/packages/hidloom_0.0.<git_rev_count>+git<git_sha>_arm64.deb
-sha256sum -c build/packages/hidloom_0.0.<git_rev_count>+git<git_sha>_arm64.deb.sha256
+dpkg-deb --info development/build/packages/hidloom_0.0.<git_rev_count>+git<git_sha>_arm64.deb
+dpkg-deb --contents development/build/packages/hidloom_0.0.<git_rev_count>+git<git_sha>_arm64.deb
+sha256sum -c development/build/packages/hidloom_0.0.<git_rev_count>+git<git_sha>_arm64.deb.sha256
 ```
 
 contents check では最低限、次を見ます。
@@ -260,7 +260,7 @@ troubleshooting は `SEE ALSO` の GitHub docs URL へ流し、package build 時
 manifest の git sha を URL へ埋め込みます。
 
 ```bash
-dpkg-deb --contents build/packages/hidloom_0.0.<git_rev_count>+git<git_sha>_arm64.deb | grep -E '/home/(pi|operator)/hidloom' && exit 1 || true
+dpkg-deb --contents development/build/packages/hidloom_0.0.<git_rev_count>+git<git_sha>_arm64.deb | grep -E '/home/(pi|operator)/hidloom' && exit 1 || true
 ```
 
 実際の file content に対する grep は、package を一時展開して実行経路に効く script / unit だけ確認します。
@@ -269,7 +269,7 @@ payload 全体 grep は使いません。
 
 ```bash
 tmpdir=$(mktemp -d)
-dpkg-deb -x build/packages/hidloom_0.0.<git_rev_count>+git<git_sha>_arm64.deb "$tmpdir"
+dpkg-deb -x development/build/packages/hidloom_0.0.<git_rev_count>+git<git_sha>_arm64.deb "$tmpdir"
 find \
   "$tmpdir/usr/lib/hidloom/config/default/script" \
   "$tmpdir/usr/lib/hidloom/system/systemd" \
@@ -302,7 +302,7 @@ make release-prerelease-publish
 ```
 
 tag は既定で Debian version と同じ `v0.0.<git_rev_count>+git<git_sha>` にします。
-`tools/package/publish_github_prerelease.sh --tag TAG --execute` を使えば明示 tag も指定できます。
+`development/packaging/publish_github_prerelease.sh --tag TAG --execute` を使えば明示 tag も指定できます。
 `release-prerelease-publish` は clean worktree、candidate gate、`.deb` / `.sha256` /
 release note draft の存在を確認してから、tag 作成、`git push origin <tag>`、
 `gh release create --prerelease` を実行します。公開後は同じ helper 内で
@@ -345,7 +345,7 @@ make release-deb-install RELEASE_TAG=v0.0.<git_rev_count>+git<git_sha> DEVICE=01
 make release-deb-install RELEASE_TAG=v0.0.<git_rev_count>+git<git_sha> DEVICE=02
 ```
 
-この入口は `tools/package/install_github_release_deb.sh` を呼び、GitHub Release の
+この入口は `development/packaging/install_github_release_deb.sh` を呼び、GitHub Release の
 `hidloom-core`、`hidloom-profile-keyboard-ver1`、`SHA256SUMS`をdownloadし、checksum、
 package名、arm64 architecture、version、exact dependencyを検証してからremoteへcopyします。
 `release-deb-download` は実機を変更しません。`release-deb-dry-run` は remote へ copy して
@@ -369,7 +369,7 @@ make release-deb-deploy-dry-run RELEASE_TAG=v0.0.<git_rev_count>+git<git_sha> DE
 make release-deb-deploy-dry-run RELEASE_TAG=v0.0.<git_rev_count>+git<git_sha> DEVICE=02
 ```
 
-`release-deb-deploy-dry-run` は `tools/package/deploy_github_release_deb.sh` を呼び、
+`release-deb-deploy-dry-run` は `development/packaging/deploy_github_release_deb.sh` を呼び、
 release asset の download / checksum verify、remote `apt-get -s install`、unit switch dry-run
 までを実行します。package DB、systemd unit、service state は変更しません。
 
@@ -390,7 +390,7 @@ make release-deb-deploy RELEASE_TAG=v0.0.<git_rev_count>+git<git_sha> DEVICE=02
 unit移行で一律のdaemon再起動は行いません。touch/keyboardそれぞれのservice policyをprofile適用に任せます。
 `--defer-profile-apply` はsplit `--install` 専用で、単独installerの既定動作は維持します。
 smoke を省く必要がある場合だけ、script を直接
-`tools/package/deploy_github_release_deb.sh --tag TAG --device 02 --install --no-smoke`
+`development/packaging/deploy_github_release_deb.sh --tag TAG --device 02 --install --no-smoke`
 で呼びます。
 
 `--no-smoke` でもprofile-aware verifyは省きません。APT失敗ならunit移行以降、unit移行失敗ならprofile適用以降、
@@ -401,7 +401,7 @@ Pi Zero 2 Wのactualでは、dry-run合格後にscriptを直接呼び、read-onl
 APT直前へ組み込みます。
 
 ```bash
-tools/package/deploy_github_release_deb.sh \
+development/packaging/deploy_github_release_deb.sh \
   --tag TAG \
   --host <device> \
   --install \
@@ -480,18 +480,18 @@ package helper は、次の責務に分けています。手順を変える時�
 
 | script / target | 責務 | 実機変更 |
 |---|---|---|
-| `tools/package/build_release_bundle.sh` / `make package` | git `HEAD` snapshot と ARM64 binary から release bundle を作る | なし |
-| `tools/package/build_zero2w_keyboard_release.sh` | clean public sourceのkeyboard split package、M6 image、対応source/compliance、quickstartを一つの公開候補directoryへまとめる | tag、upload、実機変更なし |
-| `tools/package/publish_public_release_bundle.py` | 統合bundleの全asset planを作り、全gateと確認句が揃った時だけdraft prereleaseを作成する | `--execute`時だけGitHub draft/tagを作成 |
-| `tools/package/verify_github_public_release_bundle.py` | GitHub Release全assetをdownloadし、checksumと対応source内verifierを再実行する | なし |
-| `tools/package/build_deb_package.sh` / `make deb-package` | release bundle から legacy single Debian package payload と maintainer script を作る | なし |
-| `tools/package/build_deb_package.sh --package-id hidloom-core` / `make core-deb-package` | split core package を作る | なし |
-| `tools/package/build_device_profile_deb.sh` / `make profile-deb-package` | split device profile package を作る | なし |
-| `tools/package/deploy_deb_package.sh` | `.deb` を実機へ copy し、標準 Make target では `apt-get -s install` または `apt-get install` を実行する。script 直呼びでは `--apt` なしの `dpkg` check/install も可能 | `--install` の時だけ package DB を変更 |
-| `tools/package/deploy_deb_unit_switch.sh` | remote に unit switch helper を送り、package unit への切り替えを実行する | non-dry-run で `/etc` unit を退避、systemd reload、必要なら restart |
-| `tools/package/deploy_deb_verify.sh` | split core/profileのinstalled state、arm64、同一version、manifest、systemd state、smokeを確認する | `--smoke` の時だけlive smokeを実行し、終了時にoutput targetを`auto`へ戻す |
-| `tools/package/deploy_release_bundle.sh` | 互換 mode の release bundle copy / apply を remote 実行する | non-dry-run で checkout、`/opt`、または rehearsal root を更新 |
-| `tools/package/deploy_release_rollback.sh` | `/opt/hidloom/current` release root を戻す | non-dry-run で symlink、unit、必要なら service state を変更 |
+| `development/packaging/build_release_bundle.sh` / `make package` | git `HEAD` snapshot と ARM64 binary から release bundle を作る | なし |
+| `development/packaging/build_zero2w_keyboard_release.sh` | clean public sourceのkeyboard split package、M6 image、対応source/compliance、quickstartを一つの公開候補directoryへまとめる | tag、upload、実機変更なし |
+| `development/packaging/publish_public_release_bundle.py` | 統合bundleの全asset planを作り、全gateと確認句が揃った時だけdraft prereleaseを作成する | `--execute`時だけGitHub draft/tagを作成 |
+| `development/packaging/verify_github_public_release_bundle.py` | GitHub Release全assetをdownloadし、checksumと対応source内verifierを再実行する | なし |
+| `development/packaging/build_deb_package.sh` / `make deb-package` | release bundle から legacy single Debian package payload と maintainer script を作る | なし |
+| `development/packaging/build_deb_package.sh --package-id hidloom-core` / `make core-deb-package` | split core package を作る | なし |
+| `development/packaging/build_device_profile_deb.sh` / `make profile-deb-package` | split device profile package を作る | なし |
+| `development/packaging/deploy_deb_package.sh` | `.deb` を実機へ copy し、標準 Make target では `apt-get -s install` または `apt-get install` を実行する。script 直呼びでは `--apt` なしの `dpkg` check/install も可能 | `--install` の時だけ package DB を変更 |
+| `development/packaging/deploy_deb_unit_switch.sh` | remote に unit switch helper を送り、package unit への切り替えを実行する | non-dry-run で `/etc` unit を退避、systemd reload、必要なら restart |
+| `development/packaging/deploy_deb_verify.sh` | split core/profileのinstalled state、arm64、同一version、manifest、systemd state、smokeを確認する | `--smoke` の時だけlive smokeを実行し、終了時にoutput targetを`auto`へ戻す |
+| `development/packaging/deploy_release_bundle.sh` | 互換 mode の release bundle copy / apply を remote 実行する | non-dry-run で checkout、`/opt`、または rehearsal root を更新 |
+| `development/packaging/deploy_release_rollback.sh` | `/opt/hidloom/current` release root を戻す | non-dry-run で symlink、unit、必要なら service state を変更 |
 
 host 側 build script は実機を変更しません。実機を変更する境界は `deploy_*` script です。
 dry-run は「変更しないで観測する」ための入口で、install / switch / restart / smoke は明示 option にします。
@@ -522,7 +522,7 @@ profile apply、unit switch、smoke verify まで通す流れです。
 新旧判定に使わず、copy/install前にDebian versionが単調増加していることを確認します。
 
 ```bash
-candidate=$(dpkg-deb -f build/packages/hidloom-core_<version>_arm64.deb Version)
+candidate=$(dpkg-deb -f development/build/packages/hidloom-core_<version>_arm64.deb Version)
 installed=$(ssh <device> "dpkg-query -W -f='\${Version}' hidloom-core 2>/dev/null || true")
 test -z "$installed" || dpkg --compare-versions "$candidate" gt "$installed"
 ```
@@ -533,8 +533,8 @@ core/profileを再生成します。その後の`apt-get -s install`でも両pac
 ```bash
 make core-deb-package
 make keyboard-ver1-profile-deb
-scp build/packages/hidloom-core_<version>_arm64.deb \
-  build/packages/hidloom-profile-keyboard-ver1_<version>_arm64.deb \
+scp development/build/packages/hidloom-core_<version>_arm64.deb \
+  development/build/packages/hidloom-profile-keyboard-ver1_<version>_arm64.deb \
   <device>:/tmp/
 ssh <device> 'sudo apt-get install -y \
   /tmp/hidloom-core_<version>_arm64.deb \
@@ -578,7 +578,7 @@ make deb-package-install-02
 
 標準 Make target は `--apt` を付けて実行するため、fresh OS で package Depends が不足している場合も
 `apt-get` が依存関係込みで解決します。`dpkg` だけの low-level check が必要な時は
-`tools/package/deploy_deb_package.sh --device 02 --dry-run` のように script を直接呼びます。
+`development/packaging/deploy_deb_package.sh --device 02 --dry-run` のように script を直接呼びます。
 
 install 後、過去の rehearsal で `/etc/systemd/system` に unit が残っている場合、
 package unit より `/etc` unit が優先されます。`shadowed-by-etc` が出た場合は unit switch を通します。
@@ -673,7 +673,7 @@ make package-rollback-02
 特定 release へ戻す場合は script を直接使います。
 
 ```bash
-tools/package/deploy_release_rollback.sh --device 02 --release hidloom-dadefd2-aarch64 --dry-run
+development/packaging/deploy_release_rollback.sh --device 02 --release hidloom-dadefd2-aarch64 --dry-run
 ```
 
 `.deb` install 後に `/etc` unit switch を戻す必要がある場合は、
@@ -685,10 +685,10 @@ tools/package/deploy_release_rollback.sh --device 02 --release hidloom-dadefd2-a
 
 package 変更後は、少なくとも次を確認します。
 
-- `bash -n tools/package/*.sh`
-- `python3 tests/test_release_bundle_tools.py`
-- `python3 tests/test_docs_reorg.py`
-- `python3 tests/test_docs_links.py`
+- `bash -n development/packaging/*.sh`
+- `python3 development/tests/test_release_bundle_tools.py`
+- `python3 development/tests/test_docs_reorg.py`
+- `python3 development/tests/test_docs_links.py`
 - `git diff --check`
 
 実機では次を見ます。

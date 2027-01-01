@@ -411,7 +411,7 @@ M0 は OLED を小さな運用 feedback に使う。
 - `exit` 検出: shell の文字列として検出するのではなく、PTY child exit / EOF を source of truth にする実装詳細。
 - logging: PTY payload log は default off。デバッグ opt-in の設定名と保存先は未確定。
 - OLED status layout: 時計下行を優先するが、実機表示で収まらない場合の fallback 行を実装時に確認する。
-- uinput 移管: `sessiond` に寄せる場合、既存 `daemon/logicd/uinput.py` との段階的移行順。
+- uinput 移管: `sessiond` に寄せる場合、既存 `src/daemon/logicd/uinput.py` との段階的移行順。
 - Windows Terminal 前提: cmd / PowerShell / Windows Terminal pane による ANSI 挙動差をどこまでサポートするか。
 - real-device test: 小さい `echo ok` / `exit` から始め、次に bash 操作と bash `exit` mode return を確認する。
 - lightweight scope: M0 は小さい軽作業用に限定する。どこまでの command を「軽作業」とみなすかは smoke 後に調整する。

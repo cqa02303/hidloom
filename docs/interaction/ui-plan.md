@@ -9,7 +9,7 @@
 現在の interaction 設定は:
 
 ```text
-config/default/config.json
+config/defaults/config.json
 ```
 
 を直接編集している。
@@ -27,7 +27,7 @@ config/default/config.json
 既に runtime 側には:
 
 ```text
-daemon/logicd/interaction_config.py
+src/daemon/logicd/interaction_config.py
 ```
 
 の validation が存在する。
@@ -111,7 +111,7 @@ validation failure:
 使用:
 
 ```text
-daemon/logicd/interaction_config.py
+src/daemon/logicd/interaction_config.py
 ```
 
 validation policy:
@@ -130,7 +130,7 @@ systemctl reload logicd-companion
 ```
 
 touch-panel legacy profileではactiveな`logicd.service`へfallbackする。HTTP APIと
-`tools/interaction_physical_runtime.py`はactive unitを判定してreloadする。または:
+`development/tools/interaction_physical_runtime.py`はactive unitを判定してreloadする。または:
 
 ```text
 ctrl socket reload command

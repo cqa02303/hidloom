@@ -6,7 +6,7 @@ HIDloomの開発、公開source同期、実機release candidate、正式binary�
 分離するための昇格方針です。pid.codes割当は`stable-public`だけを停止し、private開発、
 `source-public`、`internal-rc`を停止しません。
 
-正規の機械可読契約は[`config/release-channels.json`](../../config/release-channels.json)です。
+正規の機械可読契約は[`config/policies/release-channels.json`](../../config/policies/release-channels.json)です。
 
 ## Channels
 
@@ -24,8 +24,8 @@ HIDloomの開発、公開source同期、実機release candidate、正式binary�
 PID待ちを例外扱いせず、source公開channelの通常状態として検証します。
 
 ```bash
-python3 tools/public_release_readiness.py . --channel source-public
-python3 tools/public_sync_plan.py build/public-export --channel source-public
+python3 development/tools/public_release_readiness.py . --channel source-public
+python3 development/tools/public_sync_plan.py development/build/public-export --channel source-public
 ```
 
 `source-public`はrepository source、documentation、license、SBOM、privacy、reference、manifestを
@@ -37,18 +37,18 @@ python3 tools/public_sync_plan.py build/public-export --channel source-public
 実機smokeを一つのimmutable candidateへ固定します。
 
 ```bash
-python3 tools/public_release_readiness.py . \
+python3 development/tools/public_release_readiness.py . \
   --channel internal-rc \
-  --compliance-bundle build/artifacts/hidloom-buildroot-m6-compliance.tar.zst
+  --compliance-bundle development/artifacts/hidloom-buildroot-m6-compliance.tar.zst
 
-tools/package/build_zero2w_keyboard_release.sh \
+development/packaging/build_zero2w_keyboard_release.sh \
   --channel internal-rc \
-  --output build/release-candidates/<version>-<source-sha> \
+  --output development/build/release-candidates/<version>-<source-sha> \
   --hardware-smoke-status pass \
   --usable-keyboard-seconds <seconds>
 
-python3 tools/public_release_bundle.py \
-  --verify build/release-candidates/<version>-<source-sha> \
+python3 development/tools/public_release_bundle.py \
+  --verify development/build/release-candidates/<version>-<source-sha> \
   --require-channel-ready internal-rc
 ```
 
@@ -62,12 +62,12 @@ pid.codes承認時に開発headを無条件でrelease対象にしません。直
 選び、そのcandidate sourceへ正式USB identityだけを適用して再buildします。
 
 ```bash
-tools/package/build_zero2w_keyboard_release.sh \
+development/packaging/build_zero2w_keyboard_release.sh \
   --channel stable-public \
-  --output build/stable-public/<version>
+  --output development/build/stable-public/<version>
 
-python3 tools/public_release_bundle.py \
-  --verify build/stable-public/<version> \
+python3 development/tools/public_release_bundle.py \
+  --verify development/build/stable-public/<version> \
   --require-channel-ready stable-public
 ```
 

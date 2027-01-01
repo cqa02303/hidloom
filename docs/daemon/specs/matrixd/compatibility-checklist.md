@@ -21,7 +21,7 @@
 - [ ] CPU 負荷を上げた状態でも missed input がない。
 - [ ] service restart 後に scan が再開する。
 - [ ] high-brightness LED effect 中の idle key event count を確認した。
-- [ ] `daemon/matrixd/matrixd` を x86_64 local build artifact で上書きしていない。
+- [ ] `src/daemon/matrixd/matrixd` を x86_64 local build artifact で上書きしていない。
 
 ## Native / Rewrite
 

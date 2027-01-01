@@ -24,7 +24,7 @@ LOWを検出すると次の待機を挟まず通常走査を行う。簡易走�
 
 ### 端末ごとの永続設定
 
-通常起動はパッケージ付属の `config/default/matrixd.json` を基に
+通常起動はパッケージ付属の `config/defaults/matrixd.json` を基に
 `scan.idle_probe_five` だけを `true` にした設定を `/etc/hidloom/matrixd-scan5.json` に置く。
 `matrixd.service` の端末別設定で `ExecStart=` を空にしてから、パッケージの実行ファイルと上記ファイルを指定する。
 `/run` の一時設定は撤去し、元のサービスの優先度とイベント出力先を維持する。

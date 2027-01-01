@@ -14,8 +14,8 @@ regression runbook として扱う。
 2026-06-21 時点で確認済み:
 
 - `<keyboard-host>` に Rust toolchain を導入済み。
-- `tools/hidloom_hidd/build.sh` により ARM64 `bin/hidloom-hidd` を build 済み。
-- temp endpoint を使う `tests/test_hidloom_hidd_tool.py` は実機上で通過済み。
+- `src/native/hidloom_hidd/build.sh` により ARM64 `development/artifacts/bin/hidloom-hidd` を build 済み。
+- temp endpoint を使う `development/tests/test_hidloom_hidd_tool.py` は実機上で通過済み。
 - `hidloom-hidd.service` は default USB HID owner として enabled / active。
   Python `usbd.service` は通常 inactive で、rollback / A/B 診断用に残す。
 - `/tmp/usbd_hid_reports.sock`、`/dev/hidg0`、`/dev/hidg1`、`/dev/hidg2` の smoke は通過済み。
@@ -54,15 +54,15 @@ systemctl is-active hidloom-usb-gadget.service hidloom-hidd.service hidloom-logi
 systemctl is-active usbd.service || true
 systemctl is-enabled hidloom-hidd.service hidloom-logicd-core.service || true
 ls -l /dev/hidg0 /dev/hidg1 /dev/hidg2
-test -x bin/hidloom-hidd
-python3 tests/test_hidloom_hidd_tool.py
+test -x development/artifacts/bin/hidloom-hidd
+python3 development/tests/test_hidloom_hidd_tool.py
 ```
 
 rollback rehearsal:
 
 ```bash
-python3 tools/logicd_core_owner_recovery.py --apply
-python3 tools/logicd_core_native_owner_restore.py --apply
+python3 development/tools/logicd_core_owner_recovery.py --apply
+python3 development/tools/logicd_core_native_owner_restore.py --apply
 systemctl is-active hidloom-hidd.service hidloom-logicd-core.service logicd-companion.service matrixd.service
 systemctl is-active usbd.service || true
 ```
@@ -86,15 +86,15 @@ systemctl is-active usbd.service || true
 実行:
 
 ```bash
-cargo fmt --manifest-path tools/hidloom_hidd/Cargo.toml -- --check
-make -C tools/hidloom_hidd clean all
-python3 tests/test_hidloom_hidd_tool.py
-python3 tests/test_usbd_hid_report_broker.py
-python3 tests/test_logicd_usbd_report_broker_backend.py
-python3 tests/test_install_account_portability.py
-python3 tests/test_power_shed_boot.py
-python3 tests/test_docs_links.py
-python3 tests/test_docs_reorg.py
+cargo fmt --manifest-path src/native/hidloom_hidd/Cargo.toml -- --check
+make -C src/native/hidloom_hidd clean all
+python3 development/tests/test_hidloom_hidd_tool.py
+python3 development/tests/test_usbd_hid_report_broker.py
+python3 development/tests/test_logicd_usbd_report_broker_backend.py
+python3 development/tests/test_install_account_portability.py
+python3 development/tests/test_power_shed_boot.py
+python3 development/tests/test_docs_links.py
+python3 development/tests/test_docs_reorg.py
 ```
 
 追加したい regression:
@@ -128,7 +128,7 @@ USBD_HID_REPORT_SOCKET="$tmp/usbd_hid_reports.sock" \
 USBD_HID_REPORT_PATH="$tmp/hidg0" \
 USBD_US_SUB_HID_REPORT_PATH="$tmp/hidg2" \
 HIDD_STATUS_PATH="$tmp/hidd-status.json" \
-tools/hidloom_hidd/target/release/hidloom-hidd --frames 4
+src/native/hidloom_hidd/target/release/hidloom-hidd --frames 4
 ```
 
 確認項目:
@@ -192,7 +192,7 @@ tools/hidloom_hidd/target/release/hidloom-hidd --frames 4
 - host 側の入力結果。
 - `/run/hidloom/hidd-status.json` counter。
 - `journalctl -u hidloom-hidd -u hidloom-outputd -u hidloom-logicd-core -u logicd-companion -u matrixd -u hidloom-usb-gadget`。
-- 必要なら `tools/boot_marker_baseline.py` と `tools/perf_baseline.py`。
+- 必要なら `development/tools/boot_marker_baseline.py` と `development/tools/perf_baseline.py`。
 
 合格条件:
 
@@ -275,7 +275,7 @@ tools/hidloom_hidd/target/release/hidloom-hidd --frames 4
 
 優先候補:
 
-- `tests/test_hidloom_hidd_tool.py` に invalid frame matrix を追加する。
+- `development/tests/test_hidloom_hidd_tool.py` に invalid frame matrix を追加する。
 - mouse coalesce の timestamp-free deterministic test を追加する。
 - endpoint reopen / write error を mock endpoint で再現する unit test を追加する。
 - status write failure test を追加する。

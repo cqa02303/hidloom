@@ -25,7 +25,7 @@ OLED / LED feedback、generic editor、Vial keycode assignment、実機での dr
 - `DRAG_LOCK`: `KC_BTN1` の mouse button hold に限定した preset。
 
 first slice では `logicd.key_lock.parse_key_lock_action()` で上記の action 名を parse します。
-HTTP remap candidate や Vial custom keycode に出す前に、`config/default/keycodes.json` と `daemon/viald/keycode_codec.py` の名前を最終決定します。
+HTTP remap candidate や Vial custom keycode に出す前に、`config/defaults/keycodes.json` と `src/daemon/viald/keycode_codec.py` の名前を最終決定します。
 
 ## Scope
 

@@ -16,8 +16,8 @@
 ## Current baseline
 
 - `.vil` import では `settings.vial_macro_buffer` と展開済み `macros` を両方保持する方針がある。
-- `daemon/http/vil_macro_import.py` は Vial macro buffer decode / config update / VIAL macro expansion を扱う。
-- `daemon/http/vil_apply.py` は `.vil` import 時の remap / interaction settings / macro buffer 適用を扱う。
+- `src/daemon/http/vil_macro_import.py` は Vial macro buffer decode / config update / VIAL macro expansion を扱う。
+- `src/daemon/http/vil_apply.py` は `.vil` import 時の remap / interaction settings / macro buffer 適用を扱う。
 - `logicd` の runtime macro runner は key action dispatch へつながる。
 
 ## Data owners
@@ -128,7 +128,7 @@ Vial / `.vil`:
 
 ## 2026-06-10 boundary groundwork
 
-`daemon/logicd/macro_integration.py` の `vial_macro_boundary()` で、Vial raw macro buffer と
+`src/daemon/logicd/macro_integration.py` の `vial_macro_boundary()` で、Vial raw macro buffer と
 expanded local macro の owner 境界を read-only metadata として固定した。
 
 完了した範囲:

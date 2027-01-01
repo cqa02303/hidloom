@@ -17,8 +17,8 @@
 
 ## 所有するリソース
 
-- 実装: `tools/hidloom_uidd/`
-- systemd: `system/systemd/hidloom-uidd.service`
+- 実装: `src/native/hidloom_uidd/`
+- systemd: `config/systemd/hidloom-uidd.service`
 - 関連仕様: [../../../architecture/native-output-routing-uidd-design.md](../../../architecture/native-output-routing-uidd-design.md)
 - 入力: `/tmp/uidd_reports.sock`
 - 出力: `/dev/uinput`

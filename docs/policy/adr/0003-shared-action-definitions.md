@@ -26,5 +26,5 @@ runtimeで動くactionをHTTPが拒否したり、Vialとの入出力で失っ�
 ## 根拠・関連仕様
 
 - [docs/architecture/single-source-architecture.md](../../architecture/single-source-architecture.md)
-- [daemon/logicd/shared_action_defs.py](../../../daemon/logicd/shared_action_defs.py)
+- [src/daemon/logicd/shared_action_defs.py](../../../src/daemon/logicd/shared_action_defs.py)
 - [docs/keycode/action-routing-matrix.md](../../keycode/action-routing-matrix.md)

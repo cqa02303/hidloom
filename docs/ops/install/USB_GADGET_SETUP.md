@@ -5,33 +5,33 @@ HIDloomをRaspberry Pi Zero 2 W上のUSB HID composite gadgetとして動かす�
 
 ## Development USB identity
 
-現在の`config/default/config.json`にある`0x1d6b:0x0105`は、既存実機との互換確認と開発rehearsalだけに使う暫定値です。
+現在の`config/defaults/config.json`にある`0x1d6b:0x0105`は、既存実機との互換確認と開発rehearsalだけに使う暫定値です。
 `0x1d6b`はLinux FoundationのVIDであり、HIDloomの公開製品IDとして割り当てられたものではありません。
 
 公開Releaseではこの組み合わせを正式IDとして使用しません。pid.codesの`0x1209`配下でPIDを取得し、public profile、
 USB descriptor test、Windows driver、Vial identityを同時に更新するまで、release readinessの
 `pid_codes_migration_required`を解除しないでください。
 
-申請候補は`0x1209:0x484C`です。`config/public-usb-identity.json`では`candidate-unassigned`として管理し、
+申請候補は`0x1209:0x484C`です。`config/policies/public-usb-identity.json`では`candidate-unassigned`として管理し、
 pid.codesでmergeされるまでruntime descriptorへ設定しません。申請直前に公式repositoryを再取得して候補pathが
 未使用であることを確認し、申請draftを生成します。`site` / `source`として記載するpublic repositoryの
 initial sourceとPublic CIがGitHub上で参照できる状態になってから申請PRを提出します。
 
 ```bash
 git clone --depth=1 https://github.com/pidcodes/pidcodes.github.com.git /tmp/pid-codes
-python3 tools/pid_codes_application.py \
+python3 development/tools/pid_codes_application.py \
   --upstream-checkout /tmp/pid-codes \
   --output /tmp/hidloom-pid-codes-application
 ```
 
 `--output`は`--upstream-checkout`なしでは実行できません。canonical originへ作用するGit URL rewriteがなく、checkoutに未commit/untracked差分がなく、
 `HEAD`がcanonical originの`origin/HEAD`およびonline remote `HEAD`と一致し、commit・確認日・候補/owner pathの結果が
-`config/public-usb-identity.json`のavailability evidenceと完全一致する場合だけ申請draftを生成します。
+`config/policies/public-usb-identity.json`のavailability evidenceと完全一致する場合だけ申請draftを生成します。
 生成物は提出前review用であり、runtimeへ候補VID/PIDを適用しません。
 
 ## Identity profiles
 
-`config/public-usb-identity.json`は現在のruntimeと公開版を別profileとして管理します。
+`config/policies/public-usb-identity.json`は現在のruntimeと公開版を別profileとして管理します。
 
 | Profile | Purpose | Current activation |
 |---|---|---|
@@ -46,7 +46,7 @@ python3 tools/pid_codes_application.py \
 次のcommandは両profileと現行config/Vial定義の一致を検査し、公開profileのplanだけを表示します。
 
 ```bash
-python3 tools/public_usb_identity.py
+python3 development/tools/public_usb_identity.py
 ```
 
 `--output`はruntimeへ適用せず、USB device JSON、Vial identity、`usb-identity.env`をrepository外へ生成するだけです。
@@ -70,15 +70,15 @@ rollbackはfileを削除して両serviceを再起動します。USBとBLEの片�
 
 | Path | Purpose |
 |---|---|
-| `config/public-usb-identity.json` | private互換/public正式profile、Vial identity、pid.codes割当状態 |
-| `config/default/config.json` | development VID/PID、descriptor string、HID country code、optional interface設定 |
-| `tools/public_usb_identity.py` | profile完全性検査と割当guard付きbundle生成 |
+| `config/policies/public-usb-identity.json` | private互換/public正式profile、Vial identity、pid.codes割当状態 |
+| `config/defaults/config.json` | development VID/PID、descriptor string、HID country code、optional interface設定 |
+| `development/tools/public_usb_identity.py` | profile完全性検査と割当guard付きbundle生成 |
 | `/etc/hidloom/usb-identity.env` | USB gadgetとBLE PnP IDが共有するprofile環境file |
 | `setup_usb_gadget.sh` | shell/native backendを選ぶrepository root wrapper |
-| `system/install/hidloom_usb_gadget_start.sh` | systemd専用のearly gadget adopt / normal create判定と、stop後の検証済みearly marker cleanup |
-| `system/install/setup_usb_gadget.sh` | configfsを構築するportable shell backend |
-| `bin/hidloom-usb-gadget-fast` | package/install時にbuildされる高速native backend |
-| `system/systemd/hidloom-usb-gadget.service` | boot時のgadget owner |
+| `development/install/hidloom_usb_gadget_start.sh` | systemd専用のearly gadget adopt / normal create判定と、stop後の検証済みearly marker cleanup |
+| `development/install/setup_usb_gadget.sh` | configfsを構築するportable shell backend |
+| `development/artifacts/bin/hidloom-usb-gadget-fast` | package/install時にbuildされる高速native backend |
+| `config/systemd/hidloom-usb-gadget.service` | boot時のgadget owner |
 
 descriptor値をこの文書へ複製して変更せず、上記sourceと対応する回帰testを同じ変更で更新します。
 
@@ -114,7 +114,7 @@ sudo ./setup_usb_gadget.sh
 ```
 
 `HIDLOOM_USB_GADGET_SETUP_BACKEND=native`を指定した場合、wrapperは実行可能な
-`bin/hidloom-usb-gadget-fast`がなければfail closedします。
+`development/artifacts/bin/hidloom-usb-gadget-fast`がなければfail closedします。
 
 Raspberry Pi OS early-initramfs実験では、systemd専用wrapperだけが
 `/run/hidloom-early/gadget-bound.json`と既存configfs gadgetを検査します。accepted manifest、
@@ -125,8 +125,8 @@ fresh createまたはUDCが既に空のservice restart residueだけ既存backen
 ## Verification
 
 ```bash
-python3 tests/test_usb_gadget_descriptor.py
-python3 tests/test_usb_gadget_fast_helper.py
+python3 development/tests/test_usb_gadget_descriptor.py
+python3 development/tests/test_usb_gadget_fast_helper.py
 systemctl is-active hidloom-usb-gadget.service hidloom-hidd.service
 ```
 

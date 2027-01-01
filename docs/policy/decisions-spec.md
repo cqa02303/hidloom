@@ -126,21 +126,21 @@ ADRとリンク先の現行仕様で確認し、この文書の旧logicd/OutputR
 
 ## Configuration File Placement
 
-- `config/default/` 直下には実行時に必要な設定ファイルを置く。
-- KiCad 解析結果、生成物、確認用レポートなどは `config/default/` 直下へ戻さない。
-- 解析・生成で使う中間ファイルや出力は `build/generated/` 側へ移す。
+- `config/defaults/` 直下には実行時に必要な設定ファイルを置く。
+- KiCad 解析結果、生成物、確認用レポートなどは `config/defaults/` 直下へ戻さない。
+- 解析・生成で使う中間ファイルや出力は `development/build/generated/` 側へ移す。
 - 利用・生成する script は、新しい配置に合わせて参照先を更新する。
 
 ## 2026-05-23 HTTP Settings / Basic Auth 決定事項
 
 - HTTP UI に Settings タブを追加し、Basic 認証 password を変更できるようにする。
-- `config/default/config.json` は初期値として読み、HTTP UI から直接更新しない。
-- `config/default/config.json` の `settings.http_basic_auth.password` は `__HOSTNAME__` を許可し、
+- `config/defaults/config.json` は初期値として読み、HTTP UI から直接更新しない。
+- `config/defaults/config.json` の `settings.http_basic_auth.password` は `__HOSTNAME__` を許可し、
   fresh install の初期 password は node 名 (`hostname` の出力) とする。
   これにより、固定の `admin/admin` を既定にしない。
 - password 変更値は専用 override ファイルへ保存する。
   - 実機既定: `/mnt/p3/http_basic_auth.json`
-  - 開発環境既定: `config/default/http_basic_auth.local.json`
+  - 開発環境既定: `config/defaults/http_basic_auth.local.json`
   - `HTTPD_BASIC_AUTH_FILE` で明示指定できる。
 - 保存形式は平文 `password` ではなく、salt 付き PBKDF2-SHA256 の `password_hash` とする。
 - 専用 override ファイルは `0600` で作成し、ログには password 本体を出さない。
@@ -165,17 +165,17 @@ ADRとリンク先の現行仕様で確認し、この文書の旧logicd/OutputR
 
 ## 2026-05-24 Vial / KiCad 生成決定事項
 
-- `build/generators/mkvial.py` は KiCad PCB 座標を正にして KLE を変形するのではなく、
-  `config/default/keyboard-layout.json` の KLE slot を正として先に読み、
+- `development/generators/mkvial.py` は KiCad PCB 座標を正にして KLE を変形するのではなく、
+  `config/defaults/keyboard-layout.json` の KLE slot を正として先に読み、
   KiCad 解析から得た switch point を KLE slot 順へ割り当てる。
 - KiCad から判断できない例外は script 内の個別条件ではなく、
-  `config/default/vial-layout-overrides.json` に `exclude_sources` / `slot_overrides` /
+  `config/defaults/vial-layout-overrides.json` に `exclude_sources` / `slot_overrides` /
   `virtual_slots` として明示する。
 - encoder pulse は Vial の通常キー slot から除外し、Vial encoder 表示用の `e` slot は
   `virtual_slots` として扱う。
 - HTTP の KLE preview は encoder `e` marker を通常キーラベルで潰さず、
   `encoder_actions` metadata から現在レイヤの encoder action 表示を載せる。
-- 生成後は `build/generated/vial_generation_report.txt` の未割当欄を確認する。
+- 生成後は `development/build/generated/vial_generation_report.txt` の未割当欄を確認する。
 
 ## Wishlist へ移したもの
 
@@ -194,12 +194,12 @@ ADRとリンク先の現行仕様で確認し、この文書の旧logicd/OutputR
 
 - shell script 実行は `KC_SH0` から `KC_SH10` の custom keycode として扱う。
 - Vial Macro / `SCRIPT(...)` とは別物として扱う。
-- runtime script directory は `/mnt/p3/script` を優先し、初期テンプレートは `config/default/script` に置く。
+- runtime script directory は `/mnt/p3/script` を優先し、初期テンプレートは `config/defaults/script` に置く。
 
 ### Runtime keymap
 
 - runtime keymap は `/mnt/p3/keymap.json` を優先する。
-- 初期 keymap は `config/default/keymap.json` とする。
+- 初期 keymap は `config/defaults/keymap.json` とする。
 - HTTP / Vial からの remap は logicd に集約し、runtime keymap と表示状態を同じ source から更新する。
 
 ### Documentation

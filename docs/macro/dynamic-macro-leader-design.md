@@ -172,7 +172,7 @@ LED:
 
 ## 2026-06-10 runtime groundwork
 
-`daemon/logicd/dynamic_macro_leader.py` を追加し、Dynamic Macro / Leader の no-device
+`src/daemon/logicd/dynamic_macro_leader.py` を追加し、Dynamic Macro / Leader の no-device
 runtime groundwork を固定した。これは live InteractionEngine へ HID report を送らず、
 `dynamic_macro.runtime.v1` / `leader.runtime.v1` の read-only state と plan を返す。
 

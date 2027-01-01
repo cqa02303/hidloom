@@ -26,4 +26,4 @@ BlueZ/host更新時は、接続成功とnotify準備完了の両方、recovery�
 ## 根拠・関連仕様
 
 - [docs/policy/decisions-spec.md](../decisions-spec.md)
-- [daemon/btd/README.md](../../../daemon/btd/README.md)
+- [src/daemon/btd/README.md](../../../src/daemon/btd/README.md)

@@ -4,14 +4,14 @@
 
 この文書は QMK Unicode / Send String 相当を高度化する前の安全設計です。
 2026-06-01 時点では実行 runner へは進まず、host layout / IME / OS mode / macro runner との境界、初期対応 syntax、誤入力時の中断条件、テスト範囲を固定します。
-first slice として `daemon/logicd/text_send_safety.py` と `GET /api/interaction/text-send-safety` に read-only safety metadata と named text content validation を追加済みです。
+first slice として `src/daemon/logicd/text_send_safety.py` と `GET /api/interaction/text-send-safety` に read-only safety metadata と named text content validation を追加済みです。
 2026-06-03 の次段では、同 payload を `text_send.safety.v2` へ更新し、explicit host profile gate、real-send gate、HTTP warning scope、Interaction summary の preview/no-op 表示を追加しました。
 続く cancel path first slice として `TextSendRuntimeState`、ctrl `TEXT_SEND_CANCEL`、output switch / config reload / daemon shutdown からの cancel hook を追加しました。さらに active cancel / emergency release では `release_all()` と keyboard `null_report` を通し、runtime state に `zero_report_sent` を記録します。runner timeout contract として `deadline_at` / `runner_timeout` cancel も固定済みです。
 Action-level preflight として `POST /api/interaction/text-send-safety/plan` を追加し、任意の action から `text_send.real_send_plan.v1` を read-only に返します。Runner 実装前の dry-run として `text_send.tap_dry_run.v1` を追加し、`GET /api/interaction/text-send-safety` の capability metadata と plan 内の preview の両方で `linux_ctrl_shift_u` と `windows_ime_hex_f5` の keyboard tap sequence を read-only に preview します。dry-run は HID report を送信しません。
 2026-06-03 の touch flick first-send では、`windows_ime_hex_f5` を `logicd_keyboard_tap_runner` の最小実送信 sequence として使い、`U+3042` を `KC_3` `KC_0` `KC_4` `KC_2` `KC_F5` `KC_ENTER` に展開できることを確認しました。実 host 入力では即時連打だと最初の `３` だけが入る場合があり、0.180 秒の key tap 間隔を入れた sequence で `あ` 入力を確認しました。末尾の `KC_ENTER` は IME code conversion の確定用で、アプリ側への送信は別 action の `C(KC_ENTER)` などで扱います。
-2026-06-10 に最小実行 runner として `daemon/logicd/text_send_runner.py` を追加しました。runner は `text_send.real_send_plan.v1` が `real_send_allowed=true` を返す action だけを対象にし、shell / system / connectivity / power action は実行しません。送信は既存の `dispatch_action_event` を使った keyboard tap のみで、`TextSendRuntimeState` の busy guard、timeout、cancel state を共有します。touch flick の text dispatch は、runner が許可する `U+XXXX` / `TEXT(name)` / `SEND_STRING(name)` をこの runner へ流し、許可されない Unicode action は従来の `romaji_us_ime` composition fallback に留めます。host OS への実入力 smoke は未実施です。
+2026-06-10 に最小実行 runner として `src/daemon/logicd/text_send_runner.py` を追加しました。runner は `text_send.real_send_plan.v1` が `real_send_allowed=true` を返す action だけを対象にし、shell / system / connectivity / power action は実行しません。送信は既存の `dispatch_action_event` を使った keyboard tap のみで、`TextSendRuntimeState` の busy guard、timeout、cancel state を共有します。touch flick の text dispatch は、runner が許可する `U+XXXX` / `TEXT(name)` / `SEND_STRING(name)` をこの runner へ流し、許可されない Unicode action は従来の `romaji_us_ime` composition fallback に留めます。host OS への実入力 smoke は未実施です。
 2026-06-12 に `/api/status.text_send` を追加し、`GET /api/interaction/text-send-safety` の詳細 payload から unicode mode、explicit host profile、runner ready、named text validation count、blocking reasons を運用確認向けに要約できるようにしました。実入力 smoke 前に mode 未設定、runner 未接続、host profile 未設定を status panel で切り分けます。
-2026-06-13 に `script/text_send_smoke_sequence.py` を追加しました。これは `U+3042` と `TEXT(kana_a)` を
+2026-06-13 に `src/scripts/text_send_smoke_sequence.py` を追加しました。これは `U+3042` と `TEXT(kana_a)` を
 同じ `text_send.real_send_plan.v1` gate で確認し、dry-run では `KC_3` `KC_0` `KC_4` `KC_2`
 `KC_F5` `KC_ENTER` の sequence だけを表示します。実送信は `--send --confirm SEND_TEXT_SMOKE_TO_FOCUSED_HOST`
 を明示した時だけ行い、デフォルトの出力先は Windows JIS / US split の通常文字経路に合わせて
@@ -28,11 +28,11 @@ Action-level preflight として `POST /api/interaction/text-send-safety/plan` �
 
 ## Current baseline
 
-- `daemon/logicd/macro.py` には local `U+XXXX` style action の処理がある。
+- `src/daemon/logicd/macro.py` には local `U+XXXX` style action の処理がある。
 - 通常 key action / modifier wrapper / macro dispatch は既存 output path を使う。
 - host layout / IME state は現時点では自動検出しない。
 - `.vil` macro buffer import/export は runtime text send の source of truth ではない。
-- `daemon/logicd/text_send_safety.py` は `U+XXXX` / `SEND_STRING(name)` / `TEXT(name)` / `UC_MODE(mode)` を分類し、`daemon/logicd/text_send_runner.py` が許可済み action だけを keyboard tap sequence として実行する。
+- `src/daemon/logicd/text_send_safety.py` は `U+XXXX` / `SEND_STRING(name)` / `TEXT(name)` / `UC_MODE(mode)` を分類し、`src/daemon/logicd/text_send_runner.py` が許可済み action だけを keyboard tap sequence として実行する。
 - `GET /api/interaction/text-send-safety` は `mode=none`、explicit host profile、real-send gate、named storage、content validation、cancel trigger、HTTP warning を read-only に返す。
 - `POST /api/interaction/text-send-safety/plan` は `{ "action": "TEXT(name)" }` から action-level preflight plan を返す。HTTP route 自体は実送信しない。
 - `text_send.tap_dry_run.v1` は実 runner 実装前の keyboard tap preview だけを返す。`sends_hid_reports=false`。
@@ -43,7 +43,7 @@ Action-level preflight として `POST /api/interaction/text-send-safety/plan` �
 - logicd の output switch、SIGHUP config reload、daemon shutdown は text send cancel hook を呼ぶ。
 - active text send cancel と `emergency_release` は `release_all()` 後に keyboard `null_report` を送る。送信済み status は `zero_report_sent=true` として返す。
 - `runner_timeout` は `cancel_if_timed_out(now)` で active runner を clear し、同じ zero report path に入る。
-- 2026-06-01 に `<keyboard-host>` / Windows 11 / Microsoft IME で、既存 local `U+XXXX` path の実入力 smoke を確認済み。`tools/matrix_action_runtime.py` で一時 remap した `7,0` から `hex -> F5 -> Enter` の IME code conversion path を通し、`あいうえお、。ーがぱぁゃア日本語` が入力できた。
+- 2026-06-01 に `<keyboard-host>` / Windows 11 / Microsoft IME で、既存 local `U+XXXX` path の実入力 smoke を確認済み。`development/tools/matrix_action_runtime.py` で一時 remap した `7,0` から `hex -> F5 -> Enter` の IME code conversion path を通し、`あいうえお、。ーがぱぁゃア日本語` が入力できた。
 
 ## Candidate actions / syntax
 
@@ -242,7 +242,7 @@ LED:
 
 ## QMK Unicode Map Groundwork
 
-2026-06-10 の remote-only slice で `daemon/logicd/qmk_unicode.py` を追加した。
+2026-06-10 の remote-only slice で `src/daemon/logicd/qmk_unicode.py` を追加した。
 この helper は `UC(c)` / `UM(name)` / `UP(name,next)` / `UC_*` mode action を
 `qmk_unicode.action_plan.v1` として read-only に分類する。`settings.unicode.map`
 または `settings.unicode_map` の named codepoint を `qmk_unicode.map.v1` として
@@ -280,7 +280,7 @@ runner 実装へ進む場合は以下を追加する。
 - [x] `text_send.tap_dry_run.v1` fixes the first read-only tap-sequence preview before the real runner.
 - [x] `qmk_unicode.map.v1` validates QMK Unicode named map entries without sending HID reports.
 - [x] `qmk_unicode.action_plan.v1` classifies `UC(c)`, `UM(name)`, `UP(name,next)`, and `UC_*` as read-only action plans.
-- [x] `script/text_send_smoke_sequence.py` validates `U+3042` and `TEXT(kana_a)` smoke sequences with dry-run default and an explicit real-send confirmation phrase.
+- [x] `src/scripts/text_send_smoke_sequence.py` validates `U+3042` and `TEXT(kana_a)` smoke sequences with dry-run default and an explicit real-send confirmation phrase.
 
 ## Implementation gate
 
@@ -302,7 +302,7 @@ runner 実装へ進む場合は以下を追加する。
 
 完了した範囲:
 
-- `daemon/logicd/text_send_runner.py` は `text_send.real_send_plan.v1` を実行前 gate として使う。
+- `src/daemon/logicd/text_send_runner.py` は `text_send.real_send_plan.v1` を実行前 gate として使う。
 - `real_send_allowed=false` の action は keyboard report を出さず blocked を返す。
 - `TEXT(name)` / `SEND_STRING(name)` は named entry validation、explicit host profile、Unicode mode、runner connection が揃う時だけ実行する。
 - `windows_ime_hex_f5` と `linux_ctrl_shift_u` の dry-run tap sequence を、既存 `dispatch_action_event` の press / release へ変換する。
@@ -321,15 +321,15 @@ runner 実装へ進む場合は以下を追加する。
 確認だけ行う dry-run:
 
 ```bash
-python3 script/text_send_smoke_sequence.py
-python3 script/text_send_smoke_sequence.py --action TEXT(kana_a)
+python3 src/scripts/text_send_smoke_sequence.py
+python3 src/scripts/text_send_smoke_sequence.py --action TEXT(kana_a)
 ```
 
 実機へ送る場合は、host 側で安全なテキスト入力欄へ focus してから以下を使う。
 
 ```bash
-python3 script/text_send_smoke_sequence.py --send --confirm SEND_TEXT_SMOKE_TO_FOCUSED_HOST
-python3 script/text_send_smoke_sequence.py --action TEXT(kana_a) --send --confirm SEND_TEXT_SMOKE_TO_FOCUSED_HOST
+python3 src/scripts/text_send_smoke_sequence.py --send --confirm SEND_TEXT_SMOKE_TO_FOCUSED_HOST
+python3 src/scripts/text_send_smoke_sequence.py --action TEXT(kana_a) --send --confirm SEND_TEXT_SMOKE_TO_FOCUSED_HOST
 ```
 
 この helper は config を永続変更しません。引数 `--settings` を指定しない場合は、bounded smoke 用の

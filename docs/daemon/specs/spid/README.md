@@ -15,7 +15,7 @@
 
 ## 所有するリソース
 
-- 実装: `daemon/spid/`
+- 実装: `src/daemon/spid/`
 - sensor plan: [mouse-sensor-plan.md](mouse-sensor-plan.md)
 - 入力: SPI sensor read
 - 出力: motion / direction event、diagnostic log

@@ -1,10 +1,10 @@
 {
   "schema": "hidloom.third-party-inventory.v2",
   "generated_from": [
-    "tools/*/Cargo.lock",
-    "system/install/setup_fresh_rpi.sh",
+    "src/native/*/Cargo.lock",
+    "development/install/setup_fresh_rpi.sh",
     ".github/workflows/public-ci.yml",
-    "config/github-actions-lock.json",
+    "config/policies/github-actions-lock.json",
     "docs/ops/buildroot-m6-legal-summary.json"
   ],
   "components": [
@@ -413,7 +413,7 @@
       "name": "build-essential",
       "version": "distribution-selected",
       "license": "REVIEW_REQUIRED",
-      "source": "system/install/setup_fresh_rpi.sh",
+      "source": "development/install/setup_fresh_rpi.sh",
       "review": "not-redistributed",
       "distribution_scope": "external-install-dependency"
     },
@@ -422,7 +422,7 @@
       "name": "cargo",
       "version": "distribution-selected",
       "license": "REVIEW_REQUIRED",
-      "source": "system/install/setup_fresh_rpi.sh",
+      "source": "development/install/setup_fresh_rpi.sh",
       "review": "not-redistributed",
       "distribution_scope": "external-install-dependency"
     },
@@ -431,7 +431,7 @@
       "name": "fbterm",
       "version": "distribution-selected",
       "license": "REVIEW_REQUIRED",
-      "source": "system/install/setup_fresh_rpi.sh",
+      "source": "development/install/setup_fresh_rpi.sh",
       "review": "not-redistributed",
       "distribution_scope": "external-install-dependency"
     },
@@ -440,7 +440,7 @@
       "name": "fonts-dejavu-mono",
       "version": "distribution-selected",
       "license": "REVIEW_REQUIRED",
-      "source": "system/install/setup_fresh_rpi.sh",
+      "source": "development/install/setup_fresh_rpi.sh",
       "review": "not-redistributed",
       "distribution_scope": "external-install-dependency"
     },
@@ -449,7 +449,7 @@
       "name": "fonts-noto-cjk",
       "version": "distribution-selected",
       "license": "REVIEW_REQUIRED",
-      "source": "system/install/setup_fresh_rpi.sh",
+      "source": "development/install/setup_fresh_rpi.sh",
       "review": "not-redistributed",
       "distribution_scope": "external-install-dependency"
     },
@@ -458,7 +458,7 @@
       "name": "git",
       "version": "distribution-selected",
       "license": "REVIEW_REQUIRED",
-      "source": "system/install/setup_fresh_rpi.sh",
+      "source": "development/install/setup_fresh_rpi.sh",
       "review": "not-redistributed",
       "distribution_scope": "external-install-dependency"
     },
@@ -467,7 +467,7 @@
       "name": "i2c-tools",
       "version": "distribution-selected",
       "license": "REVIEW_REQUIRED",
-      "source": "system/install/setup_fresh_rpi.sh",
+      "source": "development/install/setup_fresh_rpi.sh",
       "review": "not-redistributed",
       "distribution_scope": "external-install-dependency"
     },
@@ -476,7 +476,7 @@
       "name": "jq",
       "version": "distribution-selected",
       "license": "REVIEW_REQUIRED",
-      "source": "system/install/setup_fresh_rpi.sh",
+      "source": "development/install/setup_fresh_rpi.sh",
       "review": "not-redistributed",
       "distribution_scope": "external-install-dependency"
     },
@@ -485,7 +485,7 @@
       "name": "python3",
       "version": "distribution-selected",
       "license": "REVIEW_REQUIRED",
-      "source": "system/install/setup_fresh_rpi.sh",
+      "source": "development/install/setup_fresh_rpi.sh",
       "review": "not-redistributed",
       "distribution_scope": "external-install-dependency"
     },
@@ -494,7 +494,7 @@
       "name": "python3-aiohttp",
       "version": "distribution-selected",
       "license": "REVIEW_REQUIRED",
-      "source": "system/install/setup_fresh_rpi.sh",
+      "source": "development/install/setup_fresh_rpi.sh",
       "review": "not-redistributed",
       "distribution_scope": "external-install-dependency"
     },
@@ -503,7 +503,7 @@
       "name": "python3-dbus-next",
       "version": "distribution-selected",
       "license": "REVIEW_REQUIRED",
-      "source": "system/install/setup_fresh_rpi.sh",
+      "source": "development/install/setup_fresh_rpi.sh",
       "review": "not-redistributed",
       "distribution_scope": "external-install-dependency"
     },
@@ -512,7 +512,7 @@
       "name": "python3-dev",
       "version": "distribution-selected",
       "license": "REVIEW_REQUIRED",
-      "source": "system/install/setup_fresh_rpi.sh",
+      "source": "development/install/setup_fresh_rpi.sh",
       "review": "not-redistributed",
       "distribution_scope": "external-install-dependency"
     },
@@ -521,7 +521,7 @@
       "name": "python3-numpy",
       "version": "distribution-selected",
       "license": "REVIEW_REQUIRED",
-      "source": "system/install/setup_fresh_rpi.sh",
+      "source": "development/install/setup_fresh_rpi.sh",
       "review": "not-redistributed",
       "distribution_scope": "external-install-dependency"
     },
@@ -530,7 +530,7 @@
       "name": "python3-opencv",
       "version": "distribution-selected",
       "license": "REVIEW_REQUIRED",
-      "source": "system/install/setup_fresh_rpi.sh",
+      "source": "development/install/setup_fresh_rpi.sh",
       "review": "not-redistributed",
       "distribution_scope": "external-install-dependency"
     },
@@ -539,7 +539,7 @@
       "name": "python3-pil",
       "version": "distribution-selected",
       "license": "REVIEW_REQUIRED",
-      "source": "system/install/setup_fresh_rpi.sh",
+      "source": "development/install/setup_fresh_rpi.sh",
       "review": "not-redistributed",
       "distribution_scope": "external-install-dependency"
     },
@@ -548,7 +548,7 @@
       "name": "python3-pip",
       "version": "distribution-selected",
       "license": "REVIEW_REQUIRED",
-      "source": "system/install/setup_fresh_rpi.sh",
+      "source": "development/install/setup_fresh_rpi.sh",
       "review": "not-redistributed",
       "distribution_scope": "external-install-dependency"
     },
@@ -557,7 +557,7 @@
       "name": "python3-venv",
       "version": "distribution-selected",
       "license": "REVIEW_REQUIRED",
-      "source": "system/install/setup_fresh_rpi.sh",
+      "source": "development/install/setup_fresh_rpi.sh",
       "review": "not-redistributed",
       "distribution_scope": "external-install-dependency"
     },
@@ -566,7 +566,7 @@
       "name": "rfkill",
       "version": "distribution-selected",
       "license": "REVIEW_REQUIRED",
-      "source": "system/install/setup_fresh_rpi.sh",
+      "source": "development/install/setup_fresh_rpi.sh",
       "review": "not-redistributed",
       "distribution_scope": "external-install-dependency"
     },
@@ -575,7 +575,7 @@
       "name": "rustc",
       "version": "distribution-selected",
       "license": "REVIEW_REQUIRED",
-      "source": "system/install/setup_fresh_rpi.sh",
+      "source": "development/install/setup_fresh_rpi.sh",
       "review": "not-redistributed",
       "distribution_scope": "external-install-dependency"
     },
@@ -584,7 +584,7 @@
       "name": "socat",
       "version": "distribution-selected",
       "license": "REVIEW_REQUIRED",
-      "source": "system/install/setup_fresh_rpi.sh",
+      "source": "development/install/setup_fresh_rpi.sh",
       "review": "not-redistributed",
       "distribution_scope": "external-install-dependency"
     },
@@ -593,7 +593,7 @@
       "name": "wireless-tools",
       "version": "distribution-selected",
       "license": "REVIEW_REQUIRED",
-      "source": "system/install/setup_fresh_rpi.sh",
+      "source": "development/install/setup_fresh_rpi.sh",
       "review": "not-redistributed",
       "distribution_scope": "external-install-dependency"
     },
@@ -622,7 +622,7 @@
       "name": "luma.oled",
       "version": "unpinned",
       "license": "REVIEW_REQUIRED",
-      "source": "system/install/setup_fresh_rpi.sh",
+      "source": "development/install/setup_fresh_rpi.sh",
       "review": "not-redistributed",
       "distribution_scope": "external-install-dependency"
     },
@@ -631,7 +631,7 @@
       "name": "rpi_ws281x",
       "version": "unpinned",
       "license": "REVIEW_REQUIRED",
-      "source": "system/install/setup_fresh_rpi.sh",
+      "source": "development/install/setup_fresh_rpi.sh",
       "review": "not-redistributed",
       "distribution_scope": "external-install-dependency"
     }

@@ -58,12 +58,12 @@
 ```text
 /mnt/p3/presets/led/semantic_roles/<name>.json
 /mnt/p3/presets/led/effects/<name>.json
-config/default/presets/led/semantic_roles/<name>.json
-config/default/presets/led/effects/<name>.json
+config/defaults/presets/led/semantic_roles/<name>.json
+config/defaults/presets/led/effects/<name>.json
 ```
 
 - `/mnt/p3` は user preset。
-- `config/default/` は sample / factory default。
+- `config/defaults/` は sample / factory default。
 - file name は `[A-Za-z0-9_.-]{1,64}` に限定する。
 
 ## Import policy
