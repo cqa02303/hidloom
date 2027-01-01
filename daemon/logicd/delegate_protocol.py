@@ -204,6 +204,10 @@ class DelegateSession:
                    "next_tick_ms": round(next_due * 1000) if next_due is not None else None,
                    "companion_error": self.background_error}
             self.last_event, self.last_ack = event_id, ack
+            # Delegated keys bypass the native matrix tap stream. Mirror its
+            # press-only lighting once per accepted event, never on ACK replay.
+            if message["t"] == "delegate_event" and message["is_press"]:
+                ctx.push_ledd_key_event(row, col, True)
             return ack
 
     async def handle_client(self, reader, writer):

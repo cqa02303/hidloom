@@ -44,6 +44,10 @@ event順序、入力source、押下時actionとlayer snapshotを運び、compani
 不正なsourceや同一batch内の所有権衝突、古いACKは一部だけ適用せず拒否する。companion待ちの未解決pressは有限queueで待たせ、
 既にnativeで解決したkeyのrelease、control処理、guarded tapの解放期限は進める。layer/tapの既定時間は変えない。
 
+通常の打鍵は matrix tap 経由、委譲した打鍵は companion が受理した `delegate_event` 経由で、
+押下ごとに1回だけ `ledd` に行と列を通知する。解放、タイマー、接続終了、同じイベントの再送では再点灯しない。
+[LED の役割とエフェクト](../../../lighting/led-semantic-roles.md)に従い、点灯の可否は `ledd` が決める。
+
 明示的な入力sessionはcontrol streamの `source_open` → `source_event` / `source_ping` → `source_close` を使う。
 source識別子はownerが発行するopaque値（nativeでは正整数、Pythonでは文字列）で、clientから他sourceを指定できない。
 既定leaseは30秒。EOF・lease切れでは該当sourceの寄与だけを解除し、同座標の他sourceやphysical入力を保持する。

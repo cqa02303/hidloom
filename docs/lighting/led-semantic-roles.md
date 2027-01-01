@@ -164,6 +164,19 @@ LED Effect では `modifier` role を reactive / splash trigger に含めるか�
 設定ファイルでは `semantic_roles.reactive.modifier_triggers_effects` を正式なフラグとして扱い、
 `true` の時は `reactive.exclude_roles` に `modifier` が残っていても modifier を反応対象にする。
 
+### Multisplash（モード40）
+
+通常キーは押した位置から波を出し、約1秒で消灯します。
+Ctrl、Shift、Alt、GUI などの修飾キーと、JIS 切替キーの英数・ひらがなは、
+押したキーの LED だけが点灯し、押下から約2.5秒で消灯します。
+同じキーを押し直すと、そのキーの点灯時間だけがリセットされます。
+通常キーの波と複数のキーのフェードは同時に表示できます。
+
+モード40では、`KC_LANG2` と `KC_LANG1` を直接割り当てたキーも、
+標準配列の `LT(1,KC_LANG2)` と `LT(2,KC_LANG1)` も修飾キーと同じ点灯設定に従います。
+`modifier_triggers_effects` が無効なら、どちらも打鍵では点灯しません。
+JIS 切替キーの短押しと長押しの判定、ロックやレイヤーの状態表示は変わりません。
+
 ## 実装状況
 
 - `daemon/ledd/semantic_roles.py` を追加し、role 推定、config 正規化、reactive 除外判定を実装済み。

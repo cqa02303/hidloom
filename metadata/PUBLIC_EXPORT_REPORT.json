@@ -4,11 +4,11 @@
     "schema": "hidloom.source-provenance.v1",
     "mode": "clean-head",
     "publishable": true,
-    "base_commit": "733a40aa85884bd40e48ad57aaba80c047ce866c",
-    "base_tree": "fc89c6a5dfebcadbe93b585711b6dbc3472e5ec0",
-    "base_revision_count": 2157,
+    "base_commit": "f17e88ab829d2748669438402e0b803ae6dc4386",
+    "base_tree": "55de5cbb2a7ce2d7c18b5e141de86c97c64d0fb8",
+    "base_revision_count": 2161,
     "selected_path_count": 1351,
-    "selected_snapshot_sha256": "20c1d45aced4bfb4dca8663ee444a95de6a1960d9aa64d9364a131f03fa11a2b"
+    "selected_snapshot_sha256": "5c374b398430ad9396e487c1103c6e7bf8fa193ad7de9ec095535f3f8c9a08ef"
   },
   "public_repository": "hidloom",
   "initial_version": "0.1.0",

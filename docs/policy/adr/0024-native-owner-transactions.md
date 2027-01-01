@@ -34,6 +34,16 @@ native/Python、MCP、HTTPの実socket結合と、timer・競合・ACK損失・s
 
 delegate待機やbuffer上限が通常打鍵・timer精度を損なう実測が得られた場合、またはprofileのowner構成やkeymap互換性を変える場合に境界を再検討する。単なる遅延回避のために有効なkeymapを拒否したり、guardを迂回したりしない。
 
+## 委譲時の LED 通知（2027-01-01 決定・記録、採用済み）
+
+委譲キーの LED 通知は既存の delegate v2 で重複を除いた後に companion から送る。
+委譲時には native core が matrix tap を送らず、短押しや長押しの判定結果から通知すると
+点灯が遅れたり、複数の出力で重複したりするためである。両方の経路に同じ打鍵を流す場合は再検討する。
+
+Raspberry Pi OS と Buildroot M6 では同じ companion と `ledd` を使う。M6 も次回ビルドでこの変更を含める。
+既存の通知と描画ループを利用し、Python コードと点灯中のキーごとの時刻だけが増える。
+起動手順、依存パッケージ、ネットワークの公開範囲は変わらない。M6 の容量差と起動時間は未測定である。
+
 ## 根拠・関連仕様
 
 - [native delegate実装](../../../tools/hidloom_logicd_core/src/delegate.rs)・[owner操作](../../../tools/hidloom_logicd_core/src/owner_protocol.rs)・[Python delegate](../../../daemon/logicd/delegate_protocol.py)
