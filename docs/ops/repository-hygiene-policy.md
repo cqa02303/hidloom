@@ -16,7 +16,7 @@ text contentと実行modeもGit clone前後で変質しないcanonical形式へ�
 - `build/artifacts/`にあるlocal Buildroot outputやrelease candidateは追跡せず、必要な配布物はGitHub Releaseへ置く。
 - 空directory維持用の`.gitkeep`は追跡せず、必要なdirectoryはconsumerが実行時に作成する。
 - `docs/archive/`は整理済みのprivate履歴資料として保持するが、public exportからは除外する。
-- `case/*.f3d`と`kicad/**/*.kicad_pcb`は大容量でも編集可能なhardware sourceとして明示許可する。
+- `hardware/case/*.f3d`と`hardware/kicad/**/*.kicad_pcb`は大容量でも編集可能なhardware sourceとして明示許可する。
 - `.f3d`、`.ico`、`.png`だけをbinary形式として明示し、それ以外はUTF-8 textとして検査する。
 - 空fileはPython package markerの`daemon/i2cd/__init__.py`と`daemon/logicd/__init__.py`だけを許可する。
 
@@ -117,12 +117,12 @@ fixtureはtracked debris、symlink、backup、nested environment fileを自動�
 
 ## 2026-07-14 baseline cleanup
 
-- exact duplicateを含む`kicad/OLD/` 15 filesを削除した。
+- exact duplicateを含む`hardware/kicad/OLD/` 15 filesを削除した。
 - `codex_tasks/done/`の実機preflight結果2 filesを削除し、sample schemaだけを残した。
 - 参照されない`config/default/config.json.bak2`を削除した。
-- `kicad/OLD/**`はsource treeから消えたため、public exportの個別除外も削除した。
+- `hardware/kicad/OLD/**`はsource treeから消えたため、public exportの個別除外も削除した。
 - `build/artifacts/`、`demo/assets/`、`codex_tasks/{inbox,running,done,failed}/`の6個の`.gitkeep`を削除した。
-  build/demo/mailbox helperが必要なdirectoryを作り、Gitはruntime output全体をignoreする。
+  build/tools/demo/mailbox helperが必要なdirectoryを作り、Gitはruntime output全体をignoreする。
 - tracked text 23 filesの末尾空白またはfinal LF欠落を正規化し、KiCad generatorも同じcanonical出力へ修正した。
 - source領域に残っていたPython/pytest cache 10 directoryを限定cleanupし、Buildroot/Rust outputとvenvを保持した。
 - project名のKiCad CSV BOM / Fabrication Toolkit JSON 4件と、親READMEで代替できるproject内README 2件を削除した。

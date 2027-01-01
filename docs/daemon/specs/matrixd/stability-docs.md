@@ -21,7 +21,7 @@ LED multi splash 中に、触れていない Space bar が短時間 press / rele
 | 7 | [real-device-stability-checklist.md](real-device-stability-checklist.md) | 実機が使える時の確認手順 |
 | 8 | [../daemon/matrixd/README.md](../../../../daemon/matrixd/README.md) | `matrixd` の通常README。設定項目、debounce mode、systemd rollback 手順 |
 | 9 | [../daemon/logicd/README.md](../../../../daemon/logicd/README.md) | `logicd` の通常README。matrix input priority と飢餓回避方針 |
-| 10 | [ops/test-script-inventory.md](../../../ops/test-script-inventory.md) | `script/test_matrixd_*` と `script/test_logicd_matrix_*` の棚卸しとローカル確認セット |
+| 10 | [ops/test-script-inventory.md](../../../ops/test-script-inventory.md) | `tests/test_matrixd_*` と `tests/test_logicd_matrix_*` の棚卸しとローカル確認セット |
 
 ## source of truth
 
@@ -57,13 +57,13 @@ LED multi splash 中に、触れていない Space bar が短時間 press / rele
 ### テスト
 
 - [ops/test-script-inventory.md](../../../ops/test-script-inventory.md)
-- `script/test_matrixd_debounce.py`
-- `script/test_matrixd_build.py`
-- `script/test_matrixd_scan_optimization.py`
-- `script/test_logicd_matrix_input_priority.py`
-- `script/test_logicd_matrix_event_processing_boundary.py`
-- `script/test_logicd_output_router_boundary.py`
-- `script/test_logicd_resolved_action_heavy_boundary.py`
+- `tests/test_matrixd_debounce.py`
+- `tests/test_matrixd_build.py`
+- `tests/test_matrixd_scan_optimization.py`
+- `tests/test_logicd_matrix_input_priority.py`
+- `tests/test_logicd_matrix_event_processing_boundary.py`
+- `tests/test_logicd_output_router_boundary.py`
+- `tests/test_logicd_resolved_action_heavy_boundary.py`
 
 ### TODO / 優先度
 
@@ -112,11 +112,11 @@ LED multi splash 中に、触れていない Space bar が短時間 press / rele
 実機なしで確認できる主なテスト:
 
 ```bash
-python3 script/test_matrixd_debounce.py
-python3 script/test_matrixd_build.py
-python3 script/test_matrixd_scan_optimization.py
-python3 script/test_logicd_matrix_input_priority.py
-python3 script/test_logicd_matrix_event_processing_boundary.py
-python3 script/test_logicd_output_router_boundary.py
-python3 script/test_logicd_resolved_action_heavy_boundary.py
+python3 tests/test_matrixd_debounce.py
+python3 tests/test_matrixd_build.py
+python3 tests/test_matrixd_scan_optimization.py
+python3 tests/test_logicd_matrix_input_priority.py
+python3 tests/test_logicd_matrix_event_processing_boundary.py
+python3 tests/test_logicd_output_router_boundary.py
+python3 tests/test_logicd_resolved_action_heavy_boundary.py
 ```

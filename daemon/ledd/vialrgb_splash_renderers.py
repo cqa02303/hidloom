@@ -8,7 +8,7 @@ import threading
 import time
 
 from .strip import Color
-from vialrgb_effects import VIALRGB_SOLID_SPLASH_MODES
+from daemon.shared.vialrgb_effects import VIALRGB_SOLID_SPLASH_MODES
 
 
 class VialRgbSplashRenderersMixin:

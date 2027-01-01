@@ -54,8 +54,8 @@ Rust unit test、logicd-core socket fixture、instrumented matrixdと仮Unix soc
 
 ## 根拠・関連仕様
 
-- [matrixd実装](../../../daemon/matrixd/matrixd.c)・[matrixd reconnect mock](../../../script/test_matrixd_reconnect.py)
-- [logicd-core実装](../../../tools/hidloom_logicd_core/src/main.rs)・[delegate transaction](../../../tools/hidloom_logicd_core/src/delegate.rs)・[core socket fixture](../../../script/test_logicd_core_rs_tool.py)
+- [matrixd実装](../../../daemon/matrixd/matrixd.c)・[matrixd reconnect mock](../../../tests/test_matrixd_reconnect.py)
+- [logicd-core実装](../../../tools/hidloom_logicd_core/src/main.rs)・[delegate transaction](../../../tools/hidloom_logicd_core/src/delegate.rs)・[core socket fixture](../../../tests/test_logicd_core_rs_tool.py)
 - [matrixd運用条件](../../daemon/specs/matrixd/runtime-priority-ideal.md)・[logicd-core仕様](../../daemon/specs/logicd-core-rs/README.md)
 - [M6 defconfig](../../../build/buildroot/hidloom-external/configs/hidloom_m6_defconfig)・[matrixd Buildroot package](../../../build/buildroot/hidloom-external/package/hidloom-matrixd/hidloom-matrixd.mk)
 - [M6 native build](../../../tools/buildroot_m4_native_build.sh)・[M6 staging](../../../build/buildroot/hidloom-external/board/hidloom/post-build-m6.sh)・[M6 runtime smoke](../../../tools/buildroot_m6_runtime_smoke.py)

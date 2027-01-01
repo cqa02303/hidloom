@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import argparse
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 import hashlib
 import json
@@ -19,6 +21,7 @@ from typing import Any
 
 
 SCHEMA = "hidloom.rpi-os-early-boot-package.v1"
+UPDATE_SCHEMA = "hidloom.early-boot-update.v1"
 STATE_SCHEMA = "hidloom.rpi-os-early-boot-control-state.v1"
 RECEIPT_SCHEMA = "hidloom.rpi-os-early-tryboot-install.v1"
 DEFAULT_ARTIFACT_ROOT = Path("/usr/lib/hidloom-early-boot/artifact")
@@ -50,6 +53,8 @@ class Paths:
     backup_root: Path = DEFAULT_BACKUP_ROOT
     model_path: Path = DEFAULT_MODEL_PATH
     kernel_release_path: Path = DEFAULT_KERNEL_RELEASE_PATH
+    update_root: Path = Path("/run/hidloom-early-update")
+    boot_id_path: Path = Path("/proc/sys/kernel/random/boot_id")
 
 
 def canonical_bytes(value: Any) -> bytes:
@@ -519,6 +524,18 @@ def command_enable(paths: Paths, confirm_source: str) -> dict[str, Any]:
 
 def command_disable(paths: Paths, reason: str) -> dict[str, Any]:
     require_root()
+    with update_lock(paths):
+        # A deployment may retire the old package state or have none yet.
+        # Keep the operator's veto with the pending update in either case.
+        pending = paths.update_root / "pending.json"
+        if pending.exists():
+            saved = read_json(pending, "pending update")
+            saved["restore_cancelled"] = True
+            atomic_write(pending, canonical_bytes(saved), 0o600)
+        return disable_locked(paths, reason)
+
+
+def disable_locked(paths: Paths, reason: str) -> dict[str, Any]:
     manifest = load_manifest(paths)
     state = load_state(paths)
     if state is None:
@@ -618,6 +635,221 @@ def command_kernel_guard(paths: Paths, new_release: str) -> dict[str, Any]:
     }
 
 
+def verify_update_packages(manifest: dict[str, Any]) -> None:
+    packages = ("hidloom-core", "hidloom-profile-keyboard-ver1", "hidloom-early-boot")
+    rows = subprocess.check_output(
+        ["dpkg-query", "-W", "-f=${Package} ${db:Status-Status} ${Architecture} ${Version}\\n", *packages],
+        text=True,
+    ).splitlines()
+    versions = set()
+    for row in rows:
+        name, status, arch, version = row.split()
+        if name not in packages or status != "installed" or arch != "arm64":
+            raise ControlError("expected installed arm64 core, profile and early-boot")
+        versions.add(version)
+    if len(rows) != len(packages) or {row.split()[0] for row in rows} != set(packages) or len(versions) != 1:
+        raise ControlError("early-boot, profile and core versions must match")
+    if read_json(Path("/mnt/p3/device_profile.json"), "active profile").get("id") != manifest["profile"]:
+        raise ControlError("active profile mismatch")
+    bundle = read_json(Path("/var/lib/hidloom/package-manifest.json"), "core manifest")
+    sha = bundle.get("git_sha")
+    if (not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{7,40}", sha)
+            or not manifest["source"].startswith(sha) or not next(iter(versions)).endswith(f"+git{sha}")
+            or bundle.get("dirty_worktree_ignored") is not False):
+        raise ControlError("installed core does not match the pinned clean source")
+
+
+def verify_update_health() -> None:
+    if subprocess.check_output(["dpkg", "--audit"]).strip():
+        raise ControlError("dpkg audit failed")
+    if subprocess.check_output(["systemctl", "--failed", "--no-legend", "--plain", "--no-pager"]).strip():
+        raise ControlError("failed systemd units")
+    native = ("matrixd", "hidloom-hidd", "hidloom-logicd-core", "hidloom-outputd", "hidloom-uidd")
+    services = (*native, "logicd-companion", "i2cd", "ledd", "httpd", "viald", "btd")
+    states = subprocess.check_output(["systemctl", "is-active", *services], text=True)
+    if states.splitlines() != ["active"] * len(services):
+        raise ControlError("keyboard service inactive")
+    for name in native:
+        pid = int(subprocess.check_output(["systemctl", "show", "-p", "MainPID", "--value", name]))
+        binary = "daemon/matrixd/matrixd" if name == "matrixd" else f"bin/{name}"
+        live = Path(f"/proc/{pid}/exe")
+        installed = Path("/usr/lib/hidloom") / binary
+        if not live.samefile(installed) and sha256_file(live) != sha256_file(installed):
+            raise ControlError(f"stale running executable: {name}")
+        status = read_json(Path("/run/hidloom") / f"{name.removeprefix('hidloom-')}-status.json", name)
+        # uidd v1 does not publish a PID. Check its live owner above and its sink here.
+        reported_pid = status.get("pid", pid if name == "hidloom-uidd" else None)
+        if status.get("process") is not True or reported_pid != pid:
+            raise ControlError(f"stale runtime status: {name}")
+        if name == "matrixd" and (status["gpio_ready"] is not True or status["logic_socket"]["connected"] is not True):
+            raise ControlError("matrix input is not ready")
+        if name == "hidloom-hidd" and status["socket"]["listening"] is not True:
+            raise ControlError("HID broker socket is not ready")
+        if name == "hidloom-uidd" and (status["socket"]["listening"] is not True or status["uinput"]["open"] is not True):
+            raise ControlError("uinput sink is not ready")
+        if name == "hidloom-logicd-core" and status["output_enabled"] is not True:
+            raise ControlError("keyboard output is disabled")
+    verify_update_api()
+
+
+def verify_update_api() -> None:
+    import base64
+    import http.client
+    import netrc
+    import socket
+    import ssl
+
+    # Never use a default entry from a shared credentials file.
+    creds = Path("/root/.netrc")
+    auth = None
+    if creds.exists():
+        info = creds.lstat()
+        if not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o077:
+            raise ControlError("unsafe local credentials file")
+        try:
+            auth = netrc.netrc(str(creds)).hosts.get("127.0.0.1")
+        except (netrc.NetrcParseError, ValueError):
+            raise ControlError("invalid local credentials file") from None
+    user, _, password = auth or ("admin", "", socket.gethostname())
+    token = base64.b64encode(f"{user}:{password}".encode()).decode("ascii")
+    context = ssl.create_default_context(cafile="/mnt/p3/httpd.crt")
+    conn = http.client.HTTPSConnection("127.0.0.1", context=context, timeout=8)
+    try:
+        conn.request("GET", "/api/status", headers={"Authorization": f"Basic {token}"})
+        response = conn.getresponse()
+        if response.status != 200:
+            raise ControlError(f"local HTTPS status returned HTTP {response.status}")
+        if json.loads(response.read(1024 * 1024))["hid_broker"]["broker_ready"] is not True:
+            raise ControlError("local HTTPS HID status is not ready")
+    except (http.client.HTTPException, KeyError, TypeError, ValueError) as exc:
+        raise ControlError("local HTTPS status request failed") from exc
+    finally:
+        conn.close()
+
+
+def verify_update_placement(paths: Paths, manifest: dict[str, Any]) -> None:
+    # verify --live checks the package and normal boot files. Also check what
+    # the firmware will actually load, before allowing config.txt to change.
+    for record in manifest["boot_files"]:
+        verify_record(paths.boot_root / record["path"], record, "installed early boot file")
+    accepted = manifest["accepted_manifest"]
+    verify_record(paths.accepted_root / accepted["path"], accepted, "installed accepted manifest")
+
+
+def restore_after_update(paths: Paths, source: str) -> dict[str, Any]:
+    try:
+        result = command_enable(paths, source)
+        if (result["mode"] != "enabled" or result["state_status"] != "enabled"
+                or not result["kernel_match"] or result["source"] != source
+                or result["one_shot_requested"] or result["reboot_requested"]):
+            raise ControlError("early boot restoration did not persist")
+        command_verify(paths, live=True)
+        return result
+    except Exception:
+        # Includes a failure after config publication but before the state write.
+        # disable only restores a pinned config; it refuses unrelated changes.
+        if state_path(paths).exists():
+            disable_locked(paths, "update-restore-failed")
+        raise
+
+
+@contextmanager
+def update_lock(paths: Paths) -> Iterator[None]:
+    import fcntl
+
+    # /run survives removal of the old package and retirement of its state,
+    # but never carries an activation request across boots.
+    root = paths.update_root
+    root.mkdir(mode=0o700, exist_ok=True)
+    info = root.lstat()
+    if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.geteuid() or info.st_mode & 0o077:
+        raise ControlError("unsafe update directory")
+    with (root / "lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield
+
+
+def command_update(paths: Paths, action: str, target: str) -> dict[str, Any]:
+    require_root()
+    if not re.fullmatch(r"[0-9a-f]{40}", target):
+        raise ControlError("update requires the full target Git SHA")
+    with update_lock(paths):
+        return update_locked(paths, action, target)
+
+
+def update_locked(paths: Paths, action: str, target: str) -> dict[str, Any]:
+    pending = paths.update_root / "pending.json"
+    boot = read_identity(paths.boot_id_path, "boot ID")
+    if action == "prepare-update":
+        if pending.exists():
+            raise ControlError("unfinished early boot update; complete or cancel it first")
+    else:
+        saved = read_json(pending, "pending update")
+        if (saved.get("schema") != UPDATE_SCHEMA or saved.get("target") != target
+                or saved.get("boot_id") != boot or saved.get("previous_mode") not in ("enabled", "disabled")):
+            raise ControlError("unmatched early boot update")
+        if action == "cancel-update":
+            pending.unlink()
+            return {"status": "cancelled", "target": target}
+
+    manifest = load_manifest(paths)
+    verify_identity(paths, manifest)
+    verify_update_packages(manifest)
+    status = command_status(paths)
+    if (status["status"] != "pass" or not status["kernel_match"]
+            or status["one_shot_requested"] or status["reboot_requested"]):
+        raise ControlError("unsafe or one-shot boot state")
+    identity = {
+        "schema": UPDATE_SCHEMA, "target": target, "boot_id": boot,
+        "kernel_release": manifest["kernel_release"], "profile": manifest["profile"],
+        "normal_inputs": manifest["normal_boot_inputs"],
+    }
+    if action == "prepare-update":
+        mode = status["mode"]
+        if mode == "enabled":
+            state = load_state(paths)
+            if (not state or state["status"] != "enabled" or
+                    any(state[k] != manifest[k] for k in ("source", "kernel_release", "placement_sha256"))):
+                raise ControlError("enabled control state does not match the installed package")
+        elif status["state_status"] not in ("disabled", "package-installed-disabled", "rolled-back"):
+            raise ControlError("inconsistent disabled state")
+        command_verify(paths, live=True)
+        saved = dict(identity, previous_mode=mode, previous_source=manifest["source"], status="preparing")
+        atomic_write(pending, canonical_bytes(saved), 0o600)
+        if mode == "enabled":
+            status = disable_locked(paths, "prepare-update")
+        if status["mode"] != "disabled":
+            raise ControlError("unable to establish normal boot before update")
+        saved["state_sha256"] = sha256_file(state_path(paths)) if status["state_present"] else None
+        saved["status"] = "prepared"
+        atomic_write(pending, canonical_bytes(saved), 0o600)
+        return {"status": "prepared", "previous_mode": mode, "target": target}
+
+    if (action != "complete-update" or saved.get("status") != "prepared"
+            or any(saved.get(k) != v for k, v in identity.items())):
+        raise ControlError("update identity or normal fallback changed")
+    if manifest["source"] != target or status["mode"] != "disabled":
+        raise ControlError("expected disabled target placement")
+    command_verify(paths, live=True)
+    verify_update_placement(paths, manifest)
+    verify_update_health()
+    # Some deployments already move the old controller state out of the way.
+    # Otherwise archive only the exact disabled state observed at preparation.
+    if state_path(paths).exists():
+        if sha256_file(state_path(paths)) != saved["state_sha256"]:
+            raise ControlError("controller state changed since preparation")
+        paths.backup_root.mkdir(parents=True, exist_ok=True)
+        archive = Path(tempfile.mkdtemp(prefix="previous-", dir=paths.backup_root))
+        state_path(paths).rename(archive / STATE_NAME)
+        status = command_status(paths)
+    # Consume before activation. A failed activation must not be replayed.
+    pending.unlink()
+    restore = saved["previous_mode"] == "enabled" and saved.get("restore_cancelled", False) is False
+    if restore:
+        status = restore_after_update(paths, target)
+    return dict(status, previous_mode=saved["previous_mode"], restored=restore, live_verified=True)
+
+
 def add_paths(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--artifact-root", type=Path, default=DEFAULT_ARTIFACT_ROOT)
     parser.add_argument("--boot-root", type=Path, default=DEFAULT_BOOT_ROOT)
@@ -645,6 +877,10 @@ def parser() -> argparse.ArgumentParser:
         command.add_argument("--confirm-source", required=True)
         if name == "try-once":
             command.add_argument("--reboot", action="store_true")
+    for name in ("prepare-update", "complete-update", "cancel-update"):
+        command = commands.add_parser(name, help="phase of the verified early boot update")
+        add_paths(command)
+        command.add_argument("--confirm-source", required=True)
     disable = commands.add_parser("disable")
     add_paths(disable)
     disable.add_argument("--reason", default="operator")
@@ -683,6 +919,8 @@ def main() -> int:
                 result = command_enable(paths, args.confirm_source)
             elif args.command == "try-once":
                 result = command_try_once(paths, args.confirm_source, args.reboot)
+            elif args.command in ("prepare-update", "complete-update", "cancel-update"):
+                result = command_update(paths, args.command, args.confirm_source)
             elif args.command == "disable":
                 result = command_disable(paths, args.reason)
             elif args.command == "rollback":

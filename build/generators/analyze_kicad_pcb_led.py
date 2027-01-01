@@ -17,7 +17,7 @@ LED1..LEDn の座標を先頭から対応付ける。PCB にない補助 LED ent
 Usage:
   python build/generators/analyze_kicad_pcb_led.py [PCB_FILE] [LEDD_JSON]
   デフォルト:
-    PCB_FILE  : kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb
+    PCB_FILE  : hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb
     LEDD_JSON : config/default/ledd.json
 """
 
@@ -162,7 +162,7 @@ def main() -> None:
     repo_root = os.path.dirname(os.path.dirname(script_dir))
 
     pcb_file = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
-        repo_root, "kicad", "cqa02303v5rpi", "cqa02303v5rpi.kicad_pcb"
+        repo_root, "hardware", "kicad", "cqa02303v5rpi", "cqa02303v5rpi.kicad_pcb"
     )
     ledd_json = sys.argv[2] if len(sys.argv) > 2 else os.path.join(
         repo_root, "config", "default", "ledd.json"

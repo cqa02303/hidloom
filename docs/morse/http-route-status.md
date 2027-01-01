@@ -42,9 +42,9 @@ register_morse_feedback_route(app, _send_ctrl_command)
 
 関連する回帰testとhelper:
 
-- `script/test_morse_inspector.py`
-- `script/test_morse_feedback_api.py`
-- `script/test_morse_browser_smoke_tool.py`
+- `tests/test_morse_inspector.py`
+- `tests/test_morse_feedback_api.py`
+- `tests/test_morse_browser_smoke_tool.py`
 - `tools/morse_browser_smoke.py`
 
 ## 運用境界

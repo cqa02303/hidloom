@@ -46,7 +46,7 @@ PULL_REQUEST_PHRASES = (
     "No credentials, private addresses",
     "No generated release images",
     "third-party material",
-    "`SECURITY.md`",
+    "`.github/SECURITY.md`",
 )
 
 

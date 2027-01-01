@@ -21,8 +21,8 @@ from ledd.semantic_roles import (  # noqa: E402
     infer_role_from_keycode,
     normalize_led_semantic_role_config,
 )
-from vil_layout import load_keymap_layers  # noqa: E402
-from hidloom_paths import default_config_dir, default_config_file  # noqa: E402
+from daemon.shared.vil_layout import load_keymap_layers  # noqa: E402
+from daemon.shared.hidloom_paths import default_config_dir, default_config_file  # noqa: E402
 
 CONF_DIR = default_config_dir(_REPO_ROOT)
 KEYMAP_JSON = default_config_file("keymap.json", _REPO_ROOT)

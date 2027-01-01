@@ -24,7 +24,7 @@ import sys
 from typing import Any, Dict, List, Optional, Tuple
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
-from hidloom_paths import default_config_file
+from daemon.shared.hidloom_paths import default_config_file
 
 # ---------------------------------------------------------------------------
 # Paths

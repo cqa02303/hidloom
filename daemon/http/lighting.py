@@ -9,7 +9,7 @@ _REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from vialrgb_effects import VIALRGB_ALLOWED_MODES, VIALRGB_EFFECTS, VIALRGB_PREVIEW_GROUPS, clamp_vialrgb_value_for_mode  # noqa: E402
+from daemon.shared.vialrgb_effects import VIALRGB_ALLOWED_MODES, VIALRGB_EFFECTS, VIALRGB_PREVIEW_GROUPS, clamp_vialrgb_value_for_mode  # noqa: E402
 
 VIALRGB_VALUE_FIELDS = ("speed", "h", "s", "v")
 

@@ -18,9 +18,9 @@
 - `MIN_INTERVAL_US` による busy loop 保護
 - 負値設定の丸め
 - `send()` 成功後にだけ debounce state を commit
-- `script/test_matrixd_debounce.py`
-- `script/test_matrixd_build.py`
-- `script/test_matrixd_scan_optimization.py`
+- `tests/test_matrixd_debounce.py`
+- `tests/test_matrixd_build.py`
+- `tests/test_matrixd_scan_optimization.py`
 
 ## 2026-06-02 自動実機 smoke
 
@@ -33,9 +33,9 @@
 - `matrixd` / `logicd` / `ledd` / `httpd` / `viald` / `usbd` / `btd` / `i2cd` は active。
 - `/tmp/matrix_events.sock` / `/tmp/ctrl_events.sock` / `/tmp/ledd_events.sock` / `/tmp/viald_events.sock` が存在。
 - `systemctl show matrixd` は `Nice=-20`, `CPUSchedulingPolicy=fifo`, `CPUSchedulingPriority=99`。
-- Pi 上で `script/test_matrixd_debounce.py`, `script/test_matrixd_build.py`, `script/test_matrixd_scan_optimization.py`,
-  `script/test_logicd_matrix_input_priority.py`, `script/test_logicd_matrix_event_processing_boundary.py`,
-  `script/test_logicd_output_router_boundary.py`, `script/test_logicd_resolved_action_heavy_boundary.py` が通過。
+- Pi 上で `tests/test_matrixd_debounce.py`, `tests/test_matrixd_build.py`, `tests/test_matrixd_scan_optimization.py`,
+  `tests/test_logicd_matrix_input_priority.py`, `tests/test_logicd_matrix_event_processing_boundary.py`,
+  `tests/test_logicd_output_router_boundary.py`, `tests/test_logicd_resolved_action_heavy_boundary.py` が通過。
 - `config/default/matrixd.json` に `debounce_mode=time`, `debounce_ms=5`, `post_row_settle_us=2` を設定し、
   `matrixd` journal で `デバウンス方式: time (debounce_ms=5)` と `logicd に接続しました` を確認。
 - Multisplash 低輝度 (`mode=40`, `v=64`) と通常輝度 (`mode=40`, `v=180`) を `save=false` で各 15 秒流し、
@@ -94,12 +94,12 @@
 - `/dev/hidg0` / `/dev/hidg1` と `/tmp/matrix_events.sock` / `/tmp/ctrl_events.sock` /
   `/tmp/ledd_events.sock` / `/tmp/key_events.sock` / `/tmp/btd_events.sock` が存在。
 - `/api/status` は `hid.connected=true`, `wifi.connected=true`, `output.display_label=AUTO USB`。
-- Pi 上で `script/test_matrixd_debounce.py`, `script/test_matrixd_build.py`,
-  `script/test_matrixd_scan_optimization.py`, `script/test_logicd_matrix_input_priority.py`,
-  `script/test_logicd_matrix_event_processing_boundary.py`, `script/test_logicd_output_router_boundary.py`,
-  `script/test_logicd_resolved_action_heavy_boundary.py` が通過。
-- Pi 上で `script/test_i2cd_oled_icons.py`, `script/test_i2cd_connectivity.py`,
-  `script/test_i2cd_output_mode_label.py` が通過。
+- Pi 上で `tests/test_matrixd_debounce.py`, `tests/test_matrixd_build.py`,
+  `tests/test_matrixd_scan_optimization.py`, `tests/test_logicd_matrix_input_priority.py`,
+  `tests/test_logicd_matrix_event_processing_boundary.py`, `tests/test_logicd_output_router_boundary.py`,
+  `tests/test_logicd_resolved_action_heavy_boundary.py` が通過。
+- Pi 上で `tests/test_i2cd_oled_icons.py`, `tests/test_i2cd_connectivity.py`,
+  `tests/test_i2cd_output_mode_label.py` が通過。
 - `tools/matrixd_stability_smoke.py --duration 60 --value 180 --output /tmp/hidloom-smoke/matrixd-nonvisual-v180-request-2026-06-03.md`
   は fail。
   - request は `v=180` だが、effective LED state は `mode=40`, `speed=128`, `h=80`, `s=255`, `v=160`。
@@ -230,9 +230,9 @@ journalctl -u matrixd -u hidloom-logicd-core -u logicd-companion -u hidloom-hidd
 Pi 上で実行する。
 
 ```bash
-python3 script/test_matrixd_debounce.py
-python3 script/test_matrixd_build.py
-python3 script/test_matrixd_scan_optimization.py
+python3 tests/test_matrixd_debounce.py
+python3 tests/test_matrixd_build.py
+python3 tests/test_matrixd_scan_optimization.py
 ```
 
 期待:

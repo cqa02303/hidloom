@@ -9,7 +9,7 @@ from typing import Any
 
 from .vialrgb_renderers import VialRgbRenderersMixin
 from .strip import Color, all_off
-from vialrgb_effects import (
+from daemon.shared.vialrgb_effects import (
     VIALRGB_ALLOWED_MODES,
     VIALRGB_RENDER_GROUPS,
 )

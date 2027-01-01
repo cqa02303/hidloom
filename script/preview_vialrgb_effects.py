@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from vialrgb_effects import VIALRGB_PREVIEW_EFFECTS, VIALRGB_PREVIEW_GROUPS  # noqa: E402
+from daemon.shared.vialrgb_effects import VIALRGB_PREVIEW_EFFECTS, VIALRGB_PREVIEW_GROUPS  # noqa: E402
 
 REPORT_SIZE = 32
 

@@ -16,14 +16,14 @@ for binary in hidloom-hidd hidloom-logicd-core hidloom-outputd hidloom-uidd; do
 done
 
 rm -rf "$HIDLOOM_DIR"
-install -d "$HIDLOOM_DIR/daemon" "$HIDLOOM_DIR/config"
+install -d "$HIDLOOM_DIR/daemon/shared" "$HIDLOOM_DIR/config"
 for module in logicd viald i2cd ledd usbd; do
     cp -a "$ROOT/daemon/$module" "$HIDLOOM_DIR/daemon/"
 done
 install -m 0644 "$ROOT/daemon/oled_text.py" "$HIDLOOM_DIR/daemon/oled_text.py"
 cp -a "$ROOT/config/." "$HIDLOOM_DIR/config/"
-install -m 0644 "$ROOT/hidloom_paths.py" "$HIDLOOM_DIR/hidloom_paths.py"
-install -m 0644 "$ROOT/vialrgb_effects.py" "$HIDLOOM_DIR/vialrgb_effects.py"
+install -m 0644 "$ROOT/daemon/shared/hidloom_paths.py" "$HIDLOOM_DIR/daemon/shared/hidloom_paths.py"
+install -m 0644 "$ROOT/daemon/shared/vialrgb_effects.py" "$HIDLOOM_DIR/daemon/shared/vialrgb_effects.py"
 find "$HIDLOOM_DIR" -type d -name __pycache__ -prune -exec rm -rf {} +
 find "$HIDLOOM_DIR" -type f \( -name '*.pyc' -o -name '*.pyo' \) -delete
 chmod 0440 "$TARGET_DIR/etc/sudoers.d/pi"

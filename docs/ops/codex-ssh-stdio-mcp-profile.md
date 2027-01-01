@@ -15,7 +15,7 @@ read-only 診断を使えるようにすることです。
 
 - SSH alias `<keyboard-host>` が local SSH config または local DNS で解決できる。
 - remote checkout は `/home/USERNAME/hidloom`。
-- remote user は `dev/mcp/keyboard/server.py --stdio` を実行できる。
+- remote user は `tools/mcp/keyboard/server.py --stdio` を実行できる。
 - 実機側に Codex CLI を入れる必要はない。Codex CLI は desktop / local 側だけでよい。
 - SSH key、IP address、token、password、`.env` の値は docs に書かない。
 
@@ -26,14 +26,14 @@ Codex MCP に登録する前に、local shell から SSH 越しに server が起
 
 ```bash
 ssh -o BatchMode=yes -o ConnectTimeout=5 <keyboard-host> \
-  'cd /home/USERNAME/hidloom && python3 dev/mcp/keyboard/server.py --tool get_status'
+  'cd /home/USERNAME/hidloom && python3 tools/mcp/keyboard/server.py --tool get_status'
 ```
 
 実機側の runtime readiness も見たい場合:
 
 ```bash
 ssh -o BatchMode=yes -o ConnectTimeout=5 <keyboard-host> \
-  'cd /home/USERNAME/hidloom && python3 dev/mcp/keyboard/server.py --tool get_development_snapshot --include-http-status --max-files 4 --max-changes 2'
+  'cd /home/USERNAME/hidloom && python3 tools/mcp/keyboard/server.py --tool get_development_snapshot --include-http-status --max-files 4 --max-changes 2'
 ```
 
 ## Profile 設定例
@@ -49,7 +49,7 @@ args = [
   "-o", "BatchMode=yes",
   "-o", "ConnectTimeout=5",
   "<keyboard-host>",
-  "cd /home/USERNAME/hidloom && exec python3 dev/mcp/keyboard/server.py --stdio",
+  "cd /home/USERNAME/hidloom && exec python3 tools/mcp/keyboard/server.py --stdio",
 ]
 startup_timeout_sec = 15
 tool_timeout_sec = 60
@@ -86,7 +86,7 @@ profile 分離のほうが失敗時の noise が少なくなります。
 | --- | --- |
 | Codex 起動時に MCP server が timeout する | `ssh -o BatchMode=yes -o ConnectTimeout=5 <keyboard-host> true` が通るか確認する |
 | `<keyboard-host>` alias が名前解決できない | local `.env` の `HIDLOOM_DEVICE_01_SSH_TARGET` / `HIDLOOM_SSH_TARGET` や SSH config の numeric target で `get_real_device_access_summary` を先に実行する。docs には実 IP を書かず、alias は convenience name として扱う |
-| server 起動直後に終了する | remote checkout path と `python3 dev/mcp/keyboard/server.py --tool get_status` を確認する |
+| server 起動直後に終了する | remote checkout path と `python3 tools/mcp/keyboard/server.py --tool get_status` を確認する |
 | 実機 runtime JSON が読めない | `check_runtime_access` で `/mnt/p3/keymap.json` の権限を見る |
 | dirty checkout が気になる | `get_repo_dirty_summary` と `get_selective_sync_plan` を先に見る |
 

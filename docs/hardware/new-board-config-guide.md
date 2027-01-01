@@ -12,7 +12,7 @@
 
 - `config/boards/<board-version>/board.json` と `conf/` 6 ファイルがそろっている。
 - `matrixd.json`、`keymap.json`、`keyboard-layout.json`、`vial.json`、`ledd.json`、`i2cd.json` の座標体系が同じ matrix row / col を参照している。
-- `script/apply_board_profile.py --list` と `script/test_board_profiles.py` が、新しい profile の存在と必須ファイルを検査できる。
+- `script/apply_board_profile.py --list` と `tests/test_board_profiles.py` が、新しい profile の存在と必須ファイルを検査できる。
 - docs から、新しい profile の目的、適用条件、実機待ち項目へ辿れる。
 
 実機なしの段階では、次を完了条件にしません。
@@ -246,11 +246,11 @@ sudo python3 script/apply_board_profile.py <board-version> \
 
 ```sh
 python3 script/apply_board_profile.py --list
-python3 script/test_board_profiles.py
-python3 script/test_docs_links.py
+python3 tests/test_board_profiles.py
+python3 tests/test_docs_links.py
 ```
 
-新しい static test を追加する場合は、`script/test_board_profiles.py` へ profile の必須ファイル、manifest、
+新しい static test を追加する場合は、`tests/test_board_profiles.py` へ profile の必須ファイル、manifest、
 代表 keymap action を足します。
 profile ごとの詳細な座標検査が増える場合は、別 test に分けても構いません。
 

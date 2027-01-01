@@ -33,7 +33,7 @@ PRESERVED_PREFIXES = {
     ("codex_tasks", "inbox"),
     ("codex_tasks", "running"),
     ("demo", "assets"),
-    ("windows-driver", "package"),
+    ("system/windows", "package"),
 }
 DISPOSABLE_DIRECTORY_NAMES = {
     ".hypothesis",

@@ -134,7 +134,7 @@ OLED:
 
 Docs:
 
-- `FRESH_INSTALL.md` または運用 docs に、永続 off の解除手順を書く。
+- `docs/ops/install/FRESH_INSTALL.md` または運用 docs に、永続 off の解除手順を書く。
 - `TODO_PRIORITY.md` には設計完了条件だけを残す。
 
 ## failsafe

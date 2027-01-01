@@ -73,7 +73,7 @@ ledd
 関連:
 
 - [`docs/daemon/specs/ledd/direct-frame-socket-plan.md`](../../docs/daemon/specs/ledd/direct-frame-socket-plan.md)
-- [`demo/README.md`](../../demo/README.md)
+- [`tools/demo/README.md`](../../tools/demo/README.md)
 - [`daemon/ledd/README.md`](../ledd/README.md)
 
 ## 対応済みコマンド
@@ -137,51 +137,51 @@ ledd
 Vial protocol smoke test:
 
 ```bash
-python3 script/test_vial_protocol.py
+python3 tests/test_vial_protocol.py
 ```
 
 VialRGB protocol test:
 
 ```bash
-python3 script/test_vialrgb_protocol.py
+python3 tests/test_vialrgb_protocol.py
 ```
 
 `ledd` 側の VialRGB mode 処理を hardware なしで確認する場合:
 
 ```bash
-python3 script/test_vialrgb_ledd.py
+python3 tests/test_vialrgb_ledd.py
 ```
 
 Vial keycode codec:
 
 ```bash
-python3 script/test_vial_keycode_codec.py
+python3 tests/test_vial_keycode_codec.py
 ```
 
 protocol dispatcher local test:
 
 ```bash
-python3 script/test_vial_protocol_local.py
+python3 tests/test_vial_protocol_local.py
 ```
 
 実サービスの Matrix Test 経路:
 
 ```bash
-sudo python3 script/test_vial_matrix_state_runtime.py
+sudo python3 tests/test_vial_matrix_state_runtime.py
 ```
 
 実サービスの unlock 経路:
 
 ```bash
-sudo python3 script/test_vial_unlock_runtime.py
+sudo python3 tests/test_vial_unlock_runtime.py
 ```
 
 Host 側 Raw HID 往復確認:
 
 ```bash
-python script/test_vial_raw_hid_host.py
+python tests/test_vial_raw_hid_host.py
 ```
 
 ## 注意
 
-`script/test_viald_echo.py` は Stage 1 の echo 実装時に使った履歴用 smoke test です。現在の通常確認では Vial protocol tests を使います。
+`tests/test_viald_echo.py` は Stage 1 の echo 実装時に使った履歴用 smoke test です。現在の通常確認では Vial protocol tests を使います。

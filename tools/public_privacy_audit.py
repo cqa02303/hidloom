@@ -35,7 +35,7 @@ PRIVATE_KEY_FIXTURE_PATHS = {
     "metadata/PUBLIC_EXPORT_REPORT.json",
     "metadata/PUBLIC_EXPORT_REPORT.md",
     "config/public-export-deny-patterns.json",
-    "script/test_public_privacy_audit.py",
+    "tests/test_public_privacy_audit.py",
 }
 
 

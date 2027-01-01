@@ -72,14 +72,14 @@ btd 側の追加済み:
 - `daemon/btd/README.md`
 - `docs/daemon/specs/btd/socket-protocol.md`
 - `script/send_btd_report.py`
-- `script/test_btd_socket_boundary.py`
-- `script/test_btd_protocol.py`
-- `script/test_btd_backend.py`
-- `script/test_btd_bluez_backend.py`
-- `script/test_btd_backend_selection.py`
-- `script/test_btd_gatt_adapter.py`
-- `script/test_btd_gatt_app.py`
-- `script/test_btd_gatt_hid.py`
+- `tests/test_btd_socket_boundary.py`
+- `tests/test_btd_protocol.py`
+- `tests/test_btd_backend.py`
+- `tests/test_btd_bluez_backend.py`
+- `tests/test_btd_backend_selection.py`
+- `tests/test_btd_gatt_adapter.py`
+- `tests/test_btd_gatt_app.py`
+- `tests/test_btd_gatt_hid.py`
 - `tools/btd_bluez_pairing_window.py`
 - `tools/bt_reconnect_watch.py`
 
@@ -92,8 +92,8 @@ logicd 側の追加済み:
 - `LOGICD_OUTPUTS=bt`
 - `LOGICD_OUTPUTS=gadget,uinput,bt,debug` fan-out
 - `LOGICD_OUTPUTS=auto` 初期構成と、`LOGICD_OUTPUTS=bt` / fan-out 実機構成
-- `tests/test_btd_sender.py`
-- `tests/test_output_router.py`
+- `tests/unit/test_btd_sender.py`
+- `tests/unit/test_output_router.py`
 
 残タスク:
 
@@ -315,14 +315,14 @@ async def send_mouse_report(report: MouseReport) -> None
 確認コマンド:
 
 ```bash
-python3 script/test_btd_protocol.py
-python3 script/test_btd_backend.py
-python3 script/test_btd_bluez_backend.py
-python3 script/test_btd_backend_selection.py
-python3 script/test_btd_socket_boundary.py
-python3 script/test_btd_gatt_adapter.py
-python3 script/test_btd_gatt_app.py
-python3 script/test_btd_gatt_hid.py
+python3 tests/test_btd_protocol.py
+python3 tests/test_btd_backend.py
+python3 tests/test_btd_bluez_backend.py
+python3 tests/test_btd_backend_selection.py
+python3 tests/test_btd_socket_boundary.py
+python3 tests/test_btd_gatt_adapter.py
+python3 tests/test_btd_gatt_app.py
+python3 tests/test_btd_gatt_hid.py
 ```
 
 ### Phase 2: 実機状態確認
@@ -357,7 +357,7 @@ python3 script/send_btd_report.py 0000040000000000
 - `logicd.btd_sender.BtdReportSender`
 - `LOGICD_OUTPUTS=bt`
 - btd socket unavailable 時の drop policy
-- `tests/test_btd_sender.py`
+- `tests/unit/test_btd_sender.py`
 
 確認コマンド:
 

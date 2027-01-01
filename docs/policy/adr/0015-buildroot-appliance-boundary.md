@@ -27,4 +27,4 @@ usable keyboard/input-to-HIDで優位性と維持費を評価する。systemd-an
 
 - [docs/ops/buildroot-fast-boot-experiment.md](../../ops/buildroot-fast-boot-experiment.md)
 - [build/buildroot/README.md](../../../build/buildroot/README.md)
-- [INSTALL.md](../../../INSTALL.md)
+- [docs/ops/install/INSTALL.md](../../ops/install/INSTALL.md)

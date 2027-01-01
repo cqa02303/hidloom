@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from hidloom_paths import default_config_dir, runtime_dir as default_runtime_dir  # noqa: E402
+from daemon.shared.hidloom_paths import default_config_dir, runtime_dir as default_runtime_dir  # noqa: E402
 
 PROFILE_ALIASES = {
     "auto": "auto",

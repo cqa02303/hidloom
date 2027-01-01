@@ -2,20 +2,15 @@
   "schema": "hidloom.public-documentation-audit.v2",
   "ready": true,
   "summary": {
-    "files_scanned": 282,
-    "public_docs": 229,
-    "reachable_public_docs": 229,
+    "files_scanned": 286,
+    "public_docs": 241,
+    "reachable_public_docs": 241,
     "omitted_private_links": 124,
     "removed_private_navigation_lines": 85,
     "broken_links": 0,
     "orphaned_documents": 0
   },
   "omitted_private_links": [
-    {
-      "path": "FRESH_INSTALL.md",
-      "line": 212,
-      "target_type": "file"
-    },
     {
       "path": "daemon/i2cd/README.md",
       "line": 363,
@@ -323,22 +318,17 @@
     },
     {
       "path": "docs/ops/README.md",
-      "line": 37,
-      "target_type": "file"
-    },
-    {
-      "path": "docs/ops/README.md",
       "line": 38,
       "target_type": "file"
     },
     {
       "path": "docs/ops/README.md",
-      "line": 40,
+      "line": 39,
       "target_type": "file"
     },
     {
       "path": "docs/ops/README.md",
-      "line": 43,
+      "line": 41,
       "target_type": "file"
     },
     {
@@ -348,7 +338,7 @@
     },
     {
       "path": "docs/ops/README.md",
-      "line": 50,
+      "line": 45,
       "target_type": "file"
     },
     {
@@ -363,17 +353,17 @@
     },
     {
       "path": "docs/ops/README.md",
-      "line": 57,
+      "line": 53,
       "target_type": "file"
     },
     {
       "path": "docs/ops/README.md",
-      "line": 61,
+      "line": 58,
       "target_type": "file"
     },
     {
       "path": "docs/ops/README.md",
-      "line": 63,
+      "line": 62,
       "target_type": "file"
     },
     {
@@ -388,7 +378,7 @@
     },
     {
       "path": "docs/ops/README.md",
-      "line": 70,
+      "line": 66,
       "target_type": "file"
     },
     {
@@ -398,12 +388,17 @@
     },
     {
       "path": "docs/ops/README.md",
-      "line": 76,
+      "line": 72,
       "target_type": "file"
     },
     {
       "path": "docs/ops/README.md",
-      "line": 78,
+      "line": 77,
+      "target_type": "file"
+    },
+    {
+      "path": "docs/ops/README.md",
+      "line": 79,
       "target_type": "file"
     },
     {
@@ -434,6 +429,11 @@
     {
       "path": "docs/ops/hidloom-hidd-deep-test-plan.md",
       "line": 10,
+      "target_type": "file"
+    },
+    {
+      "path": "docs/ops/install/FRESH_INSTALL.md",
+      "line": 212,
       "target_type": "file"
     },
     {
@@ -528,7 +528,7 @@
     },
     {
       "path": "docs/ops/rpi-os-early-initramfs-experiment.md",
-      "line": 621,
+      "line": 665,
       "target_type": "file"
     },
     {
@@ -779,19 +779,15 @@
     },
     {
       "path": "docs/ops/README.md",
-      "line": 37
-    },
-    {
-      "path": "docs/ops/README.md",
       "line": 38
     },
     {
       "path": "docs/ops/README.md",
-      "line": 40
+      "line": 39
     },
     {
       "path": "docs/ops/README.md",
-      "line": 43
+      "line": 41
     },
     {
       "path": "docs/ops/README.md",
@@ -799,7 +795,7 @@
     },
     {
       "path": "docs/ops/README.md",
-      "line": 50
+      "line": 45
     },
     {
       "path": "docs/ops/README.md",
@@ -811,15 +807,15 @@
     },
     {
       "path": "docs/ops/README.md",
-      "line": 57
+      "line": 53
     },
     {
       "path": "docs/ops/README.md",
-      "line": 61
+      "line": 58
     },
     {
       "path": "docs/ops/README.md",
-      "line": 63
+      "line": 62
     },
     {
       "path": "docs/ops/README.md",
@@ -831,7 +827,7 @@
     },
     {
       "path": "docs/ops/README.md",
-      "line": 70
+      "line": 66
     },
     {
       "path": "docs/ops/README.md",
@@ -839,11 +835,15 @@
     },
     {
       "path": "docs/ops/README.md",
-      "line": 76
+      "line": 72
     },
     {
       "path": "docs/ops/README.md",
-      "line": 78
+      "line": 77
+    },
+    {
+      "path": "docs/ops/README.md",
+      "line": 79
     },
     {
       "path": "docs/ops/buildroot-fast-boot-experiment.md",

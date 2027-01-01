@@ -38,7 +38,7 @@ jobs:
             cargo fetch --locked --manifest-path "$manifest"
           done
       - name: Required public pull request gate
-        run: python3 script/public_pr_gate.py
+        run: python3 tests/public_pr_gate.py
       - name: Diff hygiene
         run: git diff --check
 
@@ -95,13 +95,13 @@ jobs:
             cargo fetch --locked --manifest-path "$manifest"
           done
       - name: Public bootstrap archive regression
-        run: python3 script/test_remote_fresh_install_tool.py
+        run: python3 tests/test_remote_fresh_install_tool.py
       - name: Tracked source syntax
-        run: python3 script/test_source_syntax_hygiene.py
+        run: python3 tests/test_source_syntax_hygiene.py
       - name: Tracked development residue
-        run: python3 script/test_development_residue_hygiene.py
+        run: python3 tests/test_development_residue_hygiene.py
       - name: Full regression suite
-        run: python3 script/test_validation_suite.py
+        run: python3 tests/test_validation_suite.py
       - name: Locked Rust checks
         run: |
           for manifest in tools/*/Cargo.toml; do

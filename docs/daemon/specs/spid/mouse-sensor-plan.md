@@ -41,7 +41,7 @@ SPID_BACKEND=none
 | `PAW3805EK` backend | 実装済み。CS0 試験機で ID 読みと motion report 生成まで確認済み |
 | `logicd.spid_motion` | 実装済み |
 | `logicd.spid_direction` | mapper / key tap dispatch 実装済み |
-| `script/test_spid_suite.py` | 実装済み |
+| `tests/test_spid_suite.py` | 実装済み |
 
 ## 対応センサ
 
@@ -328,13 +328,13 @@ OutputRouter / Bluetooth mouse report への統合は実装済みです。PAW380
 ## 実機不要テスト
 
 ```bash
-python3 script/test_spid_suite.py
+python3 tests/test_spid_suite.py
 ```
 
 開発用一括テストにも `test_spid_suite.py` を含めます。
 
 ```bash
-python3 script/test_development_suite.py
+python3 tests/test_development_suite.py
 ```
 
 ## 注意

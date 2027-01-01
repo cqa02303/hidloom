@@ -12,7 +12,7 @@
 同じ試験で再送せず、boot ID、再起動ジョブ、通常設定、制御状態を照合します。起動要求が成立せず
 通常起動のままなら、その試験の状態ディレクトリで `disable` を確認します。別の試験では
 [one-shot 手順](rpi-os-early-initramfs-experiment.md) に従い、監視を新規に開始してから
-`/usr/sbin/reboot '0 tryboot'` と引数を1個にします。`script/test_rpi_os_early_boot_control.py` で引数と実行回数を検査します。
+`/usr/sbin/reboot '0 tryboot'` と引数を1個にします。`tests/test_rpi_os_early_boot_control.py` で引数と実行回数を検査します。
 
 ## 記録テンプレート
 
@@ -39,9 +39,9 @@
 
 - symptom: Buildroot compliance fixture generation reaches `zstd`, then fails with `Permission denied` for a temporary `.tar` even though the destination directory is writable.
 - likely cause: `normalized_tar()` kept a `NamedTemporaryFile` handle open while invoking `zstd` with that file's path. POSIX permits the second process to reopen the active file, but Windows file sharing rejects it.
-- detect: run `script/test_buildroot_compliance_bundle.py` or `script/test_public_release_readiness.py` on Windows with the canonical PyYAML and zstd dependencies. Distinguish an earlier `PyYAML is required` environment failure from the characteristic `zstd: ...tmp*.tar: Permission denied` sharing failure.
+- detect: run `tests/test_buildroot_compliance_bundle.py` or `tests/test_public_release_readiness.py` on Windows with the canonical PyYAML and zstd dependencies. Distinguish an earlier `PyYAML is required` environment failure from the characteristic `zstd: ...tmp*.tar: Permission denied` sharing failure.
 - recovery: preserve the failed output and rerun after creating the tar at a path inside a temporary directory, closing `tarfile` completely, and only then invoking `zstd`. Do not weaken bundle determinism, checksum, compliance, or tamper gates.
-- regression check: require `script/test_buildroot_compliance_bundle.py` and `script/test_public_release_readiness.py` to pass on the Windows execution host, and retain the public Linux full regression / locked Rust / diff hygiene gate for the exported source.
+- regression check: require `tests/test_buildroot_compliance_bundle.py` and `tests/test_public_release_readiness.py` to pass on the Windows execution host, and retain the public Linux full regression / locked Rust / diff hygiene gate for the exported source.
 - evidence: 2026-08-09のWindows final closeoutでcanonical dependency PATHを設定後に再現した。temporary tar lifecycle修正後、deterministic compliance bundle / tamper gateはWindowsでpassし、archive formatとcompression argumentsは変更していない。
 
 ## Windows decodes KiCad CLI progress with the legacy console code page
@@ -56,28 +56,28 @@
 ## Public name audit rejects exact KiCad hardware export filenames
 
 - symptom: a clean source-public export passes privacy/readiness locally, but public `validate` stops in `test_hidloom_name_audit.py` after adding generated hardware review PDFs.
-- likely cause: the immutable KiCad project identity was allowed inside `kicad/**`, while the generator and regression test referenced the same exact output filenames outside that directory and matched the retired software-name rule.
-- detect: run `tools/hidloom_name_audit.py` on the private source as a focused pre-sync check and inspect findings outside `kicad/**`; do not weaken the generic retired-name patterns.
+- likely cause: the immutable KiCad project identity was allowed inside `hardware/kicad/**`, while the generator and regression test referenced the same exact output filenames outside that directory and matched the retired software-name rule.
+- detect: run `tools/hidloom_name_audit.py` on the private source as a focused pre-sync check and inspect findings outside `hardware/kicad/**`; do not weaken the generic retired-name patterns.
 - recovery: allow only the three canonical hardware export filenames used by the generator, test, and provenance record. Keep arbitrary names with the same prefix blocked.
-- regression check: `script/test_hidloom_name_audit.py` accepts the three exact export names and rejects a nearby unreviewed PDF name.
+- regression check: `tests/test_hidloom_name_audit.py` accepts the three exact export names and rejects a nearby unreviewed PDF name.
 - evidence: public branch `sync/v0.1.0-68b856b67487` run `31393396336` failed at the required name audit before PR creation; the local focused reproduction returned the same six generator/test findings. Follow-up run `31393998832` passed that audit, then exposed untriaged public-export warnings for the exact `.gitignore` exception and this failure prose; the ignore path is now explicitly classified and the prose no longer repeats the literal.
 
 ## New public helper is missing from the tools inventory
 
 - symptom: required public `validate` passes, but manual `extended` reaches the full regression suite and `test_tools_readme.py` rejects a newly added `tools/*.py` helper.
 - likely cause: focused validation covered the helper itself, source syntax, public export, and repository hygiene, but omitted the repository's manual-helper documentation inventory gate.
-- detect: whenever a non-private Python helper is added below `tools/`, run `script/test_tools_readme.py` before public sync in addition to the helper's own regression test.
+- detect: whenever a non-private Python helper is added below `tools/`, run `tests/test_tools_readme.py` before public sync in addition to the helper's own regression test.
 - recovery: add the helper name and its operator-facing boundary to `tools/README.md`; do not weaken the inventory scan or exclude a public helper.
-- regression check: `script/test_tools_readme.py` must discover every public `tools/**/*.py` file recursively and find either its relative path or basename in the README.
+- regression check: `tests/test_tools_readme.py` must discover every public `tools/**/*.py` file recursively and find either its relative path or basename in the README.
 - evidence: PR #25 manual Public CI run `31395381884` passed `validate` in 2m47s, then `extended` failed after 19m25s because `export_hardware_pdfs.py` had no tools inventory entry.
 
 ## New regression test leaves test inventory counts stale
 
 - symptom: public `extended` passes the new helper's own regression and tools inventory, then `test_test_inventory_doc.py` rejects the documented test-file or canonical-suite count.
-- likely cause: a new `script/test_*.py` file and canonical suite entry were added without running the inventory-document gate in the same focused validation set.
-- detect: after adding or removing any regression file or canonical suite entry, run `script/test_test_inventory_doc.py` before public sync.
+- likely cause: a new `tests/test_*.py` file and canonical suite entry were added without running the inventory-document gate in the same focused validation set.
+- detect: after adding or removing any regression file or canonical suite entry, run `tests/test_test_inventory_doc.py` before public sync.
 - recovery: update both discovered counts and add an operator-readable inventory entry for the new test. Do not loosen count equality or omit the test from the canonical suite merely to satisfy the document.
-- regression check: `script/test_test_inventory_doc.py` derives both counts from source, validates suite reachability, and requires every otherwise orphaned test to be documented.
+- regression check: `tests/test_test_inventory_doc.py` derives both counts from source, validates suite reachability, and requires every otherwise orphaned test to be documented.
 - evidence: PR #26 manual Public CI run `31398433514` passed the new hardware PDF test and tools inventory, then failed at `test_test_inventory_doc.py` after about 20 minutes; the extended job limit remained 45 minutes, so this was not a timeout.
 
 ## Bounded Windows watcher appears stalled after the new boot is reachable
@@ -95,7 +95,7 @@
 - likely cause: private evidence is copied into a document selected for clean public export, or a public regression source embeds the exact private hostname it expects to find in a private document. Text replacement is not a substitute for keeping private machine identity out of reviewed public source.
 - detect: inspect the block findings from `PUBLIC_EXPORT_REPORT.json`, then distinguish public operational prose from excluded private evidence. Preserve boot/run identifiers and technical behavior while checking whether the machine name adds any reproducibility value.
 - recovery: replace host identity in public prose with a role such as `Windows host` or `cross-build host`. When a public test must validate private-only text, construct the fixture literal from split fragments so the scanner still rejects accidental plain-text copies elsewhere. Do not weaken the deny pattern or add a block-level allowlist.
-- regression check: run `script/test_public_export.py`, the focused document test, and `script/test_validation_suite.py`; all must pass with `private_machine_hostname` findings 0 in the export report.
+- regression check: run `tests/test_public_export.py`, the focused document test, and `tests/test_validation_suite.py`; all must pass with `private_machine_hostname` findings 0 in the export report.
 - evidence: 2026-08-08、E5/E6 evidence追加後に公開運用文書7件とprivate TODO検証test 4件のblockを検出し、役割名への一般化とtest literal分割後にcanonical validationをpassした。device/runtimeは変更していない。
 
 ## Windows watcher runner passes USB observation but fails its post-watch health expression
@@ -140,7 +140,7 @@
 - likely cause: helperが各sampleをremote `/tmp/hidloom-remote-boot-baseline-*`へ保存し、全sample終了後に一度だけlocalへcopyしていた。次のrebootで前sampleのremote `/tmp` artifactが消える。
 - detect: `--samples N --reboot-before-sample`後、localの`*-systemd-analyze.txt`数とsummary row数がNか確認する。reboot seriesのexit 0だけで複数sample採取成功と判断しない。
 - recovery: 各remote sampleのcollect直後、次のrebootを要求する前にlocal outputへcopyする修正版helperでseries全体を取り直す。最後の1 sampleだけを複数回baselineとして流用しない。
-- regression check: `script/test_remote_boot_baseline_collect_tool.py`は3回のevent順を`collect, copy`の3組に固定する。実機では3 sample fileとsummary 3 rowを確認する。
+- regression check: `tests/test_remote_boot_baseline_collect_tool.py`は3回のevent順を`collect, copy`の3組に固定する。実機では3 sample fileとsummary 3 rowを確認する。
 - evidence: 2026-08-05 `<keyboard-host>` early-initramfs E0初回seriesでsample 03だけが残った。helper修正後に同じ3 rebootを取り直し、`keyboard_ready=13.690 / 14.681 / 15.076s`の3 rowを回収した。boot/package設定は変更していない。
 
 ## Early gadget is unbound again at normal systemd handoff
@@ -158,7 +158,7 @@
 - likely cause: kernelをbasenameだけで扱い、入力pathを検証時に再openし、出力directoryを逐次作成していた。`config.txt`のfirmware境界と通常boot pathも明示gateに含めていなかった。
 - detect: nonexistent kernel、長いinitramfs名、gzip展開後のkernel release不一致、検証中のinput swap、`/boot`直下output、active `include`をnegative fixtureへ入れる。stage後は独立`verify`を実行する。
 - recovery: boot領域へ配置せずstageを破棄する。exact kernel fileとE1 image/accepted manifestをmemory snapshotへ固定し、alternate basename、98文字以内、atomic directory rename、mode固定、通常boot input hashを含むplacement manifestで再生成する。
-- regression check: `script/test_rpi_os_early_tryboot_tool.py`でexact gzip/raw kernel linkage、TOCTOU耐性、2 build byte再現、stage verify、path/line/include/default-kernel/boot-root/tamper拒否を固定する。`autoboot.txt`、secure-boot path、通常boot hashは実機配置直前にも再確認する。
+- regression check: `tests/test_rpi_os_early_tryboot_tool.py`でexact gzip/raw kernel linkage、TOCTOU耐性、2 build byte再現、stage verify、path/line/include/default-kernel/boot-root/tamper拒否を固定する。`autoboot.txt`、secure-boot path、通常boot hashは実機配置直前にも再確認する。
 - evidence: 2026-08-05 E2 independent source auditでmissing kernel名が受理され、143-byte `initramfs` directiveが生成されることを再現した。修正gateがpassするまでdisabled配置も行わなかった。
 
 ## Placement preflight treats pseudo-file `st_size=0` as empty content
@@ -167,7 +167,7 @@
 - likely cause: 通常file向けreaderが`stat.st_size` bytesだけを読み、その後に1 byteでも取得できるとgrowthとして拒否していた。procfs/sysfs/device-treeのpseudo-fileは内容を持っていても`st_size=0`を返す場合がある。
 - detect: target上で`stat -c '%F %s %a %u' /proc/sys/kernel/osrelease /sys/firmware/devicetree/base/model`と実際のread結果を比較する。regular-file fixtureだけでproduction preflight合格と判断しない。
 - recovery: boot領域へ書く前に停止する。stage/boot artifactはsize固定readerのまま維持し、model/kernel releaseだけをmax+1までEOF readするbounded pseudo-file readerで二回読み、owner、write bitなし、inode不変、byte一致を確認する。
-- regression check: `script/test_rpi_os_early_tryboot_place_tool.py`で実`/proc/sys/kernel/osrelease`の`st_size=0`成功、bounded超過拒否、fixtureのmodel/release mode 0444を固定する。実機ではplacement `preflight`を`install-disabled`直前に同じ引数で実行する。
+- regression check: `tests/test_rpi_os_early_tryboot_place_tool.py`で実`/proc/sys/kernel/osrelease`の`st_size=0`成功、bounded超過拒否、fixtureのmodel/release mode 0444を固定する。実機ではplacement `preflight`を`install-disabled`直前に同じ引数で実行する。
 - evidence: 2026-08-05 independent E2 auditで`/proc/sys/kernel/osrelease`がsize 0でもkernel releaseを返すことを確認した。`<keyboard-host>`のmodelはroot:root 0444、kernel releaseはroot:root 0444 / size 0で、修正helperのread-only確認をpassした。boot領域へは未配置。
 
 ## Device placement repeats host deep verify and is OOM-killed
@@ -176,7 +176,7 @@
 - likely cause: device helperがstage全体をmemory snapshotとtemporary copyへ複製したうえ、hostと同じE1 deep verifyでinitramfsを展開し、compressed / decompressed payloadを複数同時保持した。
 - detect: hostで`rpi_os_early_tryboot.py verify`がpassしたstageに対し、device `preflight`中のRSS/swapとOOM logを確認する。placement outputやbackup directoryがないこと、通常boot hashが不変なことも確認する。
 - recovery: reboot後に通常healthとboot hashを確認する。host deep verifyの`placement_sha256`を明示pinし、deviceではcanonical manifest、全file inventory/owner/mode/size/SHA、live normal inputをbounded streamingで照合する。E1やkernelをdeviceで展開しない。
-- regression check: `script/test_rpi_os_early_tryboot_place_tool.py`でhost deep verifierと`Path.read_bytes`を失敗化してもpreflightがpassすること、誤ったpinとaccepted baseに一致しないnormal initramfsを拒否すること、成功/拒否後にretained FDが残らないことを固定する。
+- regression check: `tests/test_rpi_os_early_tryboot_place_tool.py`でhost deep verifierと`Path.read_bytes`を失敗化してもpreflightがpassすること、誤ったpinとaccepted baseに一致しないnormal initramfsを拒否すること、成功/拒否後にretained FDが残らないことを固定する。
 - evidence: 2026-08-05 `<keyboard-host>`（RAM 415 MiB、swap 414 MiB）でdeep stage verification中のpreflightが2回OOM-killされた。いずれもplacement前で、通常bootから復旧し既定boot fileは不変だった。
 
 ## Accepted early image pins the wrong normal initramfs basename
@@ -185,7 +185,7 @@
 - likely cause: builderへ渡したbyte-identical input copyのbasenameがlive boot fileと異なる。accepted manifestはbase payloadのhashだけでなくbasenameも固定し、placement helperはstageが実際のnormal boot inputへ結び付くことを要求する。
 - detect: build前にinput pathのbasenameをdevice `config.txt`が参照するnormal initramfs名と照合する。stage後はaccepted manifestの`base.name`とplacement引数`--normal-initramfs-name`を比較し、deviceでは必ず`preflight`を`install-disabled`より先に同じ引数とplacement pinで実行する。内容一致だけで合格にしない。
 - recovery: 拒否されたstageを配置せず保持し、live normal initramfsのbyte-identical copyを同じbasenameで用意してimageを2回再生成する。deep verifyとbyte一致を再実行し、installed package/profileに対してnormal gadgetを再capture、accepted manifestとtryboot stageを再生成してからdevice preflightをやり直す。
-- regression check: `script/test_rpi_os_early_tryboot_place_tool.py`はaccepted baseとlive normal fileを同一size / 同一SHA-256にしたままbasenameだけ変え、exact errorで拒否し、boot payload / backup / accepted outputを作らないことを固定する。
+- regression check: `tests/test_rpi_os_early_tryboot_place_tool.py`はaccepted baseとlive normal fileを同一size / 同一SHA-256にしたままbasenameだけ変え、exact errorで拒否し、boot payload / backup / accepted outputを作らないことを固定する。
 - evidence: 2026-08-07 source `3e7ab2b10`の最初のE3候補はinput copy `base-initramfs8`をmanifestへ固定したため、`<keyboard-host>`のnormal名`initramfs8`に対するpreflightが配置前に拒否した。`repro-v2-input/initramfs8`から再生成したimage SHA-256 `255f294ae7eb79858406eec35c4297856650c697084cccc78aa0067ea461c47c`は2回byte一致、deep verify、capture、stage、device `preflight` / `install-disabled` / `verify-installed`をpassした。既定bootは変更していない。
 
 ## APT parent thrashes memory after package transaction completes
@@ -213,7 +213,7 @@
 - likely cause: generated operator wrapperをWindows PowerShell 5.1のparser/cmdlet差分に対して検証しておらず、PowerShellの変数名がcase-insensitiveであることと、`[Parameter(Mandatory)]`がempty collection/stringを追加attributeなしでは拒否する境界をfixture化していなかった。Codex sandboxのPnP権限はnative管理者PowerShellと同一ではない。
 - detect: generated wrapperをWindows PowerShell 5.1 parserへ通し、helper SHA-256照合方法がそのhostで利用可能か確認する。native管理者PowerShellからfresh prefixの5秒gateを実行し、literal `WATCHER_READY`、baseline/final 3 selector ready、exit 21 / `initial_disconnect_not_observed`、`target_operation_before_ready_zero=true`が揃うまでtargetをrebootしない。
 - recovery: parser/binding/PnP error時はone-shotを消費せず停止し、新しいimmutable bundleと`OutputPrefix`を使う。colon直前は`${Mode}`、hashは`.NET` SHA-256 fallback、VID/PID parameterは`$ProductId`、empty listを受けるparameterは`AllowEmptyCollection` / `AllowEmptyString`を明示する。PnP観測はsandbox経由でなくnative管理者PowerShellから行う。
-- regression check: `script/test_windows_usb_enumeration_watch_tool.py`でcase-insensitive `$Pid` parameterを拒否し、全empty `ArrayList` / event record / Markdown line pathのAllow属性を固定する。operator wrapperはPowerShell 5.1 parse、`Get-FileHash`なしのhash照合、既存evidence非上書きを確認し、実hostの5秒runtime gateを必須にする。
+- regression check: `tests/test_windows_usb_enumeration_watch_tool.py`でcase-insensitive `$Pid` parameterを拒否し、全empty `ArrayList` / event record / Markdown line pathのAllow属性を固定する。operator wrapperはPowerShell 5.1 parse、`Get-FileHash`なしのhash照合、既存evidence非上書きを確認し、実hostの5秒runtime gateを必須にする。
 - evidence: 2026-08-06のE2準備では上記4種類のlauncher/helper errorとsandbox PnP拒否を順に検出した。すべて`WATCHER_READY`前で、`reboot '0 tryboot'`は一度も実行していない。修正版をnative管理者PowerShellで通した後だけone-shotを1回実行し、one-shot / fallback watcherはともにexit 0となった。
 
 ## Windows watcher reuses a fixed output prefix
@@ -222,7 +222,7 @@
 - likely cause: launcherが定数`OutputPrefix`を持ち、前回のreport directoryが残ったまま再利用した。watcherの非上書き動作は意図どおりだが、衝突を起動前に検出しないと観測後にしか失敗が分からない。
 - detect: arm前に`$RunId=[DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ')`からprefixを作り、`Test-Path -LiteralPath (Join-Path $OutputDirectory $OutputPrefix)`がfalseであることを必須にする。固定prefixのCMDを再実行しない。
 - recovery: 旧reportを削除も上書きもせず保存する。fresh unique prefixでwatcherをarmし、literal `WATCHER_READY`後に通常rebootをちょうど1回実行してfallback証跡を取り直す。
-- regression check: `script/test_windows_usb_enumeration_watch_tool.py`でreport bundleの非上書きを維持し、operator手順ではdynamic RunIdと起動前`Test-Path`を必須にする。実hostでexit 0、`reason=pass`、全6 check trueを確認する。
+- regression check: `tests/test_windows_usb_enumeration_watch_tool.py`でreport bundleの非上書きを維持し、operator手順ではdynamic RunIdと起動前`Test-Path`を必須にする。実hostでexit 0、`reason=pass`、全6 check trueを確認する。
 - evidence: 2026-08-08のE3通常fallbackで、deviceはboot ID `0d059889-6b87-447b-870c-2497bf89cab5`の正常bootへ復帰したが、固定prefix `e3-normal-fallback-20260807T125000Z`の衝突によりwatcherがexit 70となった。このreportは正常fallback gateの証跡に使わない。
 
 ## Package verifier reads root-only E4 evidence without privilege
@@ -231,7 +231,7 @@
 - likely cause: E4証跡は改ざん防止のためroot:root `0600`で正しく保護されているが、verifierのembedded Pythonだけを非特権userで起動していた。
 - detect: `sudo -n stat -c '%U:%G %a %n' /run/hidloom-early/e4-handoff.*.json`とverifierのstderrを照合する。modeを緩めず、同じJSONを`sudo -n python3`で解析できることを切り分ける。
 - recovery: evidenceをchmod/copy/置換せず、runtime status検査のembedded Pythonを`sudo -n python3`で起動する修正版verifierをexactな同一bootで再実行する。
-- regression check: `script/test_release_bundle_tools.py`で`sudo -n python3 - '$PROFILE' ... /run/hidloom-early 10`の呼出しを固定し、`python3 script/test_release_bundle_tools.py`をpassさせる。実機ではroot:root `0600`のE4証跡を保ったまま`deploy_deb_verify.sh`をpassさせる。
+- regression check: `tests/test_release_bundle_tools.py`で`sudo -n python3 - '$PROFILE' ... /run/hidloom-early 10`の呼出しを固定し、`python3 tests/test_release_bundle_tools.py`をpassさせる。実機ではroot:root `0600`のE4証跡を保ったまま`deploy_deb_verify.sh`をpassさせる。
 - evidence: 2026-08-07のE3 one-shot boot ID `296462dd-672e-4e6b-8eb6-6b8b3305ddb5`で検出した。E4自体は`status=prepared` / `status=complete`、release `result=ok` / `released=true`、error counter 0であり、読取権限だけを修正した。
 
 ## Windows collector uploads UTF-8 helper through the active ANSI codepage
@@ -240,7 +240,7 @@
 - likely cause: `subprocess.run(..., text=True)`へencodingを明示せず、SSH stdinへ送るhelper textがWindowsの既定codepageでencodeされた。helperには日本語journal patternが含まれるため、remote PythonのUTF-8 source parserで壊れる。
 - detect: Windows hostからcollectorを実行した後、remoteで`python3 /tmp/hidloom-boot_marker_baseline.py`またはcollector stderrの`Non-UTF-8 code`を見る。localでは`Path('tools/boot_marker_baseline.py').read_bytes().decode('utf-8')`が通ることを確認する。
 - recovery: targetをrebootしない。collectorをUTF-8 stdin明示版へ更新し、remote helperを上書きして同じbootからbaselineを取り直す。すでにremote採取が完了しlocal copyだけ失敗した場合は、Windows OpenSSHの同じSSH contextで`scp -r`してartifactを回収する。
-- regression check: `script/test_remote_boot_baseline_collect_tool.py`で`run_with_input`が`設定読み込み完了`をUTF-8 byte列としてstdinへ渡すことを固定する。Windows実行ではcollectorのhelper upload後にremote `python3`がsource parseできることを確認する。
+- regression check: `tests/test_remote_boot_baseline_collect_tool.py`で`run_with_input`が`設定読み込み完了`をUTF-8 byte列としてstdinへ渡すことを固定する。Windows実行ではcollectorのhelper upload後にremote `python3`がsource parseできることを確認する。
 - evidence: 2026-08-08 Windows host final fallback boot `c44838d2-a104-43f5-bcd6-d813f3adceff`のbaseline回収で検出した。`run_with_input(..., encoding="utf-8")`へ修正後、同一bootのbaselineを採取できた。WSL `bash | tar` copyはhost alias解決差で失敗したため、artifactはWindows OpenSSH `scp -r`で回収した。
 
 ## Windows Git Bash tar copy cannot use relative backslash paths
@@ -249,7 +249,7 @@
 - likely cause: collectorはcopy pipeをGit Bashの`bash -o pipefail -c 'ssh ... | tar -C ...'`で実行するが、Windows relative pathやbackslashをそのまま`tar -C`へ渡していた。Git Bash側の`tar`はその文字列をPOSIX pathとして解釈するため、local Windows上の出力directoryを見つけられない。
 - detect: rebootとremote sample採取は完了しているのに、local copy段階の`tar -C build\artifacts\...`だけが失敗することをcollector stderrで見る。targetのboot ID、UDC、failed unitを確認し、device側failureではなくhost copy failureとして分ける。
 - recovery: rebootを再送しない。remote staging dirが残っている場合はWindows OpenSSH `scp -r`等でpartial evidenceを回収し、fresh output dir / remote dirでseriesを取り直す。collectorはWindows時に`Path.resolve().as_posix()`を通したabsolute POSIX pathを`tar -C`へ渡す。
-- regression check: `script/test_remote_boot_baseline_collect_tool.py`で`bash_local_path(Path("build/artifacts/example"))`がWindowsではbackslashなし、drive letter後が`:/`のresolved pathになることを固定する。Linux/macOSではrelative POSIX pathを維持する。
+- regression check: `tests/test_remote_boot_baseline_collect_tool.py`で`bash_local_path(Path("build/artifacts/example"))`がWindowsではbackslashなし、drive letter後が`:/`のresolved pathになることを固定する。Linux/macOSではrelative POSIX pathを維持する。
 - evidence: 2026-08-08のE5 first attemptで1 sample採取後にcopyだけ失敗し、boot ID `d1ad9a16-8314-4b28-a40e-291981c411d0`のdevice healthはUDC `configured`、failed unit 0だった。partial evidenceは`build/artifacts/<keyboard-host>-rpi-os-early-e5-controlled-reboot-20260808T071514Z/partial-first-copy/`へ退避し、修正後にfresh 10 sample series `build/artifacts/<keyboard-host>-rpi-os-early-e5-controlled-reboot-20260808T071706Z/`を採取した。
 
 ## E5 Windows watcher runner can be duplicated or misread child process state
@@ -263,7 +263,7 @@
 
 ## Early handoff fixture samples a child before PID publication or exec completes
 
-- symptom: `script/test_rpi_os_early_input_handoff_tool.py`が稀にempty PIDの`ValueError`、または`executable inode mismatch`で失敗し、再実行すると通過地点が変わる。
+- symptom: `tests/test_rpi_os_early_input_handoff_tool.py`が稀にempty PIDの`ValueError`、または`executable inode mismatch`で失敗し、再実行すると通過地点が変わる。
 - likely cause: fixture reaperはbackground childをforkした直後にPID fileを作る。observerがfileの存在だけを条件に読むと、PID text書込み前のempty file、またはchildがcopied daemon binaryへexecする前の`/bin/sh` inodeを採取できる。
 - detect: failureが`int(child_pid_file.read_text(...))`のempty textか、期待inodeと一時的なshell inodeの不一致かを見る。製品ツールのhandoff evidence失敗と分ける。
 - recovery: PID file内容がpositive integerになり、同じPIDの`/proc/<pid>/exe`がexpected copied binaryへ解決するまでbounded pollしてからstarttime / inodeを記録する。
@@ -276,7 +276,7 @@
 - likely cause: the wrapper passes the overridden output directory but omits `--buildroot "$BUILDROOT"`; the legal-info helper therefore resolves its own default relative to the clean public checkout rather than using the source tree already prepared by the wrapper.
 - detect: invoke the wrapper with `BUILDROOT_DIR` outside the source checkout and compare the missing path in stderr with the supplied checkout. Inspect the wrapper command for an explicit `--buildroot "$BUILDROOT"` argument.
 - recovery: run `buildroot_legal_info.py --buildroot <prepared-checkout> --output <output> --execute`, or use the corrected wrapper. Do not copy legal evidence from another Buildroot revision.
-- regression check: `script/test_buildroot_fast_boot_assets.py` requires the explicit forwarding argument; run `sh -n tools/buildroot_m6_build.sh` and the focused asset test before the next full M6 build.
+- regression check: `tests/test_buildroot_fast_boot_assets.py` requires the explicit forwarding argument; run `sh -n tools/buildroot_m6_build.sh` and the focused asset test before the next full M6 build.
 - evidence: 2026-07-21 internal RC `a0f283708fd5` first reproduced the missing clean-clone-local checkout. The direct helper generated and verified the exact legal-info payload and compliance archive; the wrapper was then corrected without changing the runtime image payload.
 
 ## Exact package rollback repack cannot enter a root-only backup directory
@@ -301,9 +301,9 @@
 
 - symptom: canonical validation stops in `test_public_release_readiness.py`, `test_test_inventory_doc.py`, or `test_docs_reorg.py` after a new public JavaScript asset, test, or feature document is added.
 - likely cause: security terminology in a reviewed UI file is still handled by the catch-all `credential_classification_required` rule, or the canonical test/document category counts were not updated with the new tracked file.
-- detect: run `script/test_public_export.py`, `script/test_public_release_readiness.py`, `script/test_test_inventory_doc.py`, and `script/test_docs_reorg.py` before the full canonical suite. Review exact warning paths; never broadly allow the credential catch-all.
+- detect: run `tests/test_public_export.py`, `tests/test_public_release_readiness.py`, `tests/test_test_inventory_doc.py`, and `tests/test_docs_reorg.py` before the full canonical suite. Review exact warning paths; never broadly allow the credential catch-all.
 - recovery: add only the reviewed implementation path to the existing narrow security-keyword classification, add the new test to a canonical suite or inventory, and update the mechanically checked category count. Keep concrete secret patterns as blockers.
-- regression check: focused tests above must pass; clean public export must report blocker 0, unexpected required 0, and only explicitly allowed pending dispositions before rerunning `script/test_validation_suite.py`.
+- regression check: focused tests above must pass; clean public export must report blocker 0, unexpected required 0, and only explicitly allowed pending dispositions before rerunning `tests/test_validation_suite.py`.
 - evidence: 2026-07-20 HTTP i18n added reviewed password-setting UI strings, one new test, and two feature documents. The gates detected all three missing classifications/inventories; after bounded updates the canonical 226-entrypoint suite passed in 449.1 seconds.
 
 ## LED startup breathing color storm
@@ -321,7 +321,7 @@
 - likely cause: package payload に `hidloom-notify`、`hidloom-key`、`hidloom-keytext`、`hidloom-oled`、`hidloom-ctrl` など helper command が含まれていない、または `/usr/bin` entrypointがなく`PATH`から解決できない。
 - detect: `logicd-companion` log の `exit_code=127`、direct script 実行時のcommand not found、`dpkg-deb -c`で`/usr/lib/hidloom/bin/<helper>`と対応する`/usr/bin/<helper>` symlinkの両方を確認する。
 - recovery: helper本体をpackage payloadへ含め、`/usr/bin`から`/usr/lib/hidloom/bin`へのpackage-owned symlinkを作る。checkout固有の`PATH`追加で隠さない。
-- regression check: `script/test_release_bundle_tools.py`と`tools/package/release_candidate_check.sh`で5 commandのtarget/symlink一致を検査し、実機ではdirect scriptと`tools/matrix_action_runtime.py KC_SH3 --row 9 --col 1`の両方でexit 0、OLED / notify side effectを確認する。
+- regression check: `tests/test_release_bundle_tools.py`と`tools/package/release_candidate_check.sh`で5 commandのtarget/symlink一致を検査し、実機ではdirect scriptと`tools/matrix_action_runtime.py KC_SH3 --row 9 --col 1`の両方でexit 0、OLED / notify side effectを確認する。
 - evidence: 2026-07-04 に `0.0.1766+git47a23ec` でhelper payload追加後、direct scriptとruntime matrix pathが復旧。2026-07-14にsplit core packageへ5個の`/usr/bin` entrypointとpackage fixture回帰を追加した。
 
 ## Package upgrade preserves obsolete KC_SH defaults
@@ -330,7 +330,7 @@
 - likely cause: package postinstが欠けたscriptだけをseedし、既存runtime scriptを由来や内容に関係なく永久保持する。hard rename前の未編集defaultと利用者編集を区別できず、安全側の保持が名称移行を取りこぼす。
 - detect: package defaultとruntimeのSHA-256を比較し、retired helper / environment / temporary-path prefixと`/mnt/demo`参照の有無、`journalctl -u logicd-companion`のscript stderr / exit codeを見る。既知の旧defaultは`config/default/script-migrations.json`のhashで判定し、package helperの存在だけで合格にしない。
 - recovery: 全runtime scriptを一括上書きしない。`config/default/script-migrations.json`へ既知の旧default SHA-256だけを登録し、`script/migrate_runtime_scripts.py`で隣接backup後に現行defaultへ置換する。未知hash、利用者編集、symlinkは保持する。
-- regression check: `script/test_runtime_script_migration.py`でlegacy/current/custom/symlink/dry-run/backup/idempotenceを固定し、package fixtureでpostinst配線を確認する。実機ではmigration dry-runの対象数、SH3 matrix route exit 0、SH2開始/停止とLED state復元、最終output `auto`を確認する。
+- regression check: `tests/test_runtime_script_migration.py`でlegacy/current/custom/symlink/dry-run/backup/idempotenceを固定し、package fixtureでpostinst配線を確認する。実機ではmigration dry-runの対象数、SH3 matrix route exit 0、SH2開始/停止とLED state復元、最終output `auto`を確認する。
 - evidence: 2026-07-18、`<keyboard-host>`のSH1/2/3/4/7/8/10が既知のhard-cut前hashと一致した。package `0.0.1984+git90b26500`で7本だけをbackup付き移行し、SH3 alert、SH2 procedural direct-frame fallback、標準live smoke、最終healthをpassした。
 
 ## Pre-HIDloom split packages leave overlapping units and a retired kiosk autostart
@@ -348,7 +348,7 @@
 - likely cause: keycode追加とdefault script追加の完全性を同じ回帰で検査せず、用途未決定の番号を「未割当file」ではなく「file欠落」で表現している。
 - detect: `config/default/keycodes.json`の`KC_SH0`から`KC_SH10`と`config/default/script/KC_SH*.sh`の集合を比較する。実機では`find /mnt/p3/script -maxdepth 1 -name 'KC_SH*.sh'`が11本であること、HTTP/runtime inventoryの全entryが`exists=true`であることを見る。
 - recovery: 用途未決定番号には明示的なsafe no-op defaultを置く。package postinstのruntime migrationで欠落fileだけをseedし、既存custom scriptは上書きしない。
-- regression check: `script/test_http_script_store.py`でdefault file集合を0から10の11本に固定し、`script/test_runtime_script_migration.py`でmissing defaultのseedとdry-run非変更を確認する。package候補では11本のmode 755 payloadを確認する。
+- regression check: `tests/test_http_script_store.py`でdefault file集合を0から10の11本に固定し、`tests/test_runtime_script_migration.py`でmissing defaultのseedとdry-run非変更を確認する。package候補では11本のmode 755 payloadを確認する。
 - evidence: 2026-07-18にSH5/6/9欠落を検出し、package `0.0.1987+gitd2dc1037`でsafe no-opをseedした。matrix action routeで3本ともexit 0、i2cd script-exit受信を確認した。
 
 ## KC_SH2 video cold start appears to fall back or stop
@@ -366,7 +366,7 @@
 - likely cause: 実機OLED rendererの利用fontがASCII glyphだけを持つ一方、scriptの`hidloom-notify` messageにマルチバイト文字を渡している。shell、IPC、journalがUTF-8を保持できてもOLED表示能力とは別である。
 - detect: OLEDへ到達する`notify alert` / `notify warning`と直接`hidloom-notify` messageを抽出し、固定文字列を`str.isascii()`で検査する。SSID、hostname、設定名などの動的文字列も確認し、実機ではi2cd journalの受信messageとOLED表示を照合する。
 - recovery: OLED向け固定messageを短いASCII表現へ変更する。動的messageはproducer側でASCII化し、最終的にi2cd受信境界でも非対応文字を`?`へ置換する。既知の未編集runtime script hashをmigration manifestへ追加してbackup付きで更新し、未知の利用者編集は上書きしない。
-- regression check: `script/test_oled_alert_ascii.py`で全default SH scriptのnotify行、Python alert固定文字列、logicd送信ガード、i2cd最終ガードを固定する。package payload、runtime migration、i2cd置換warning、script side effect、最終healthも確認する。
+- regression check: `tests/test_oled_alert_ascii.py`で全default SH scriptのnotify行、Python alert固定文字列、logicd送信ガード、i2cd最終ガードを固定する。package payload、runtime migration、i2cd置換warning、script side effect、最終healthも確認する。
 - evidence: 2026-07-18、まずSH2の6 messageをASCII化したpackage `0.0.1992+git0a92ea2c`を`<keyboard-host>`へ導入し、開始/停止表示とLED復元をpassした。その後の全経路監査でSH1/4/8/10の固定日本語、SH3の動的SSID/hostname、logicdの動的alertを検出した。二重guardを含む`0.0.1994+gite469cecc`を導入し、意図的な`OLED 日本語`がi2cdで`OLED ???`へ置換されること、SH3とSH1のmatrix route、最終healthをpassした。
 
 ## KC_SH background process watcher self-matches
@@ -424,9 +424,9 @@
 
 - symptom: clean M6でLT delegated action、Vial、OLED/I2C、LEDがまとめて動作せず、native matrix/HIDだけが部分的に動く。
 - detect: targetで`PYTHONPATH=/usr/share/hidloom:/usr/share/hidloom/daemon python3 -c 'import hidloom_paths, logicd.logicd, viald.viald, i2cd.i2cd, ledd.ledd'`を実行し、`ModuleNotFoundError: hidloom_paths`を確認する。
-- cause: software namespaceのhard cut時に、Buildroot M6 stagingがcanonical `hidloom_paths.py`をrootfsへコピーしていなかった。
+- cause: software namespaceのhard cut時に、Buildroot M6 stagingがcanonical `daemon/shared/hidloom_paths.py`をrootfsへコピーしていなかった。
 - recovery: `post-build-m6.sh`でcanonical path moduleをstageし、clean imageを再生成する。旧imageへの手動追記はしない。
-- regression check: artifact verifierで`/usr/share/hidloom/hidloom_paths.py`を必須化し、ARM target Pythonでdaemon importをpassさせる。
+- regression check: artifact verifierで`/usr/share/hidloom/daemon/shared/hidloom_paths.py`を必須化し、ARM target Pythonでdaemon importをpassさせる。
 - evidence: 2026-07-13、x86_64 host clean M6でcanonical `/usr/share/hidloom` payload、ARM imports、runtime smokeをpass。
 
 ## Buildroot companion exits when transitive Python package is omitted
@@ -442,7 +442,7 @@
 
 - symptom: full validation中、release fallback testだけが`injected_keys=1`を一度観測するが、単独再実行ではpassする。
 - likely cause: broker release frame受信直後に非同期更新されるstatus fileを読み、release前のvalid JSON snapshotを取得する競合。
-- detect: `script/test_logicd_core_rs_tool.py`のfallback testが失敗し、直後の単独実行はpassする。
+- detect: `tests/test_logicd_core_rs_tool.py`のfallback testが失敗し、直後の単独実行はpassする。
 - recovery: 同期応答を返すlogicd-core control socketの`status` requestで状態を取得する。
 - regression check: fixture parity testを3回連続実行し、全回で`injected_keys=0` / `pressed_keys=0`を確認する。
 - evidence: 2026-07-13、初回validationで1回再現、control statusへ変更後3回連続pass。
@@ -450,7 +450,7 @@
 ## KiCad generator silently reuses stale matrix analysis
 
 - symptom: `build/generators/mkvial.py`が成功するがmatrix generatorはsource missingを表示し、既存`build/generated/keymap_matrix_analysis.json`を再利用する。
-- likely cause: KiCad projectをsubdirectoryへ移した後も`analyze_kicad_matrix.py`が旧`kicad/keymap.kicad_sch`を参照し、missing inputをexit 0で終了する。呼び出し側もdependency失敗を無視する。
+- likely cause: KiCad projectをsubdirectoryへ移した後も`analyze_kicad_matrix.py`が旧`hardware/kicad/keymap.kicad_sch`を参照し、missing inputをexit 0で終了する。呼び出し側もdependency失敗を無視する。
 - detect: clean public exportで`python3 build/generators/mkvial.py`を実行し、`スキーマファイルが見つかりません`の後もVial生成が続くことを確認する。
 - recovery: [generated artifact README](../../build/generated/README.md)記載のcanonical schematicを入力にし、sourceまたはdependency script欠落時はnon-zeroで停止する。tracked生成物はcanonical inputから再生成する。
 - regression check: `make generated-artifact-check`で一時treeのmatrix / PCB / Vial生成物がtracked内容へbyte一致し、schematicを除いたfixtureが失敗することを確認する。
@@ -462,25 +462,25 @@
 - detect: `tools/public_export.py`が`private_machine_hostname` / `private_personal_username` blockerを内容のlineまたはpathのline `0`として報告する。
 - likely cause: 実機証跡のmachine名を再現可能なrole名と分離せず、active public sourceへ直接書いている。Unicodeのword boundaryだけでは日本語へ隣接するASCII hostnameを見逃す。
 - recovery: public対象は`x86_64 build host` / `Windows test host` / `operator`等のrole名へ置換し、private実機証跡はexport対象外へ置く。tool/test/Make targetにmachine名が入っている場合は互換aliasを残さずhard renameする。
-- regression check: `script/test_public_export.py`の日本語隣接fixtureで両identityのcontent/pathをblockし、実clean exportの同findingが0件であることを確認する。
+- regression check: `tests/test_public_export.py`の日本語隣接fixtureで両identityのcontent/pathをblockし、実clean exportの同findingが0件であることを確認する。
 - evidence: 2026-07-14、clean exportでmachine固有名62件と個人username 62件を検出し、公開対象を0件へ移行した。
 
 ## Clean export passes audit but shipped regression fails in a public clone
 
-- symptom: clean export/readinessはpassするが、別Git cloneの`script/test_validation_suite.py`が除外済みarchive/status、`<keyboard-ip>`、`<keyboard-host>`、または欠落した説明fileで失敗する。
+- symptom: clean export/readinessはpassするが、別Git cloneの`tests/test_validation_suite.py`が除外済みarchive/status、`<keyboard-ip>`、`<keyboard-host>`、または欠落した説明fileで失敗する。
 - detect: clean exportを一時Git repositoryへcommitして別directoryへcloneし、export treeを手修正せずfull validation suiteを実行する。
 - likely cause: testがprivate-only文書を必須入力にする、sanitization対象文字列をparser/display幅fixtureへ使う、QR英数字modeのfixtureを非対応文字を含むplaceholderへ変換する、または実装とtestが参照するtracked説明fileをpublic allowlistへ含めていない。
 - recovery: private-only断言だけをsource modeでskipしpublic code/docs断言は維持する。意味を持つfixtureは架空のportable値へ変更し、必要な説明fileは生成binaryを含めない明示allowlistへ追加する。
-- regression check: standalone public cloneで`python3 script/test_validation_suite.py`と`python3 script/test_remote_fresh_install_tool.py`を完走し、privacy/reference/documentation auditもblocker 0を確認する。`script/test_public_export.py`はQR test vectorが文書用予約IPのままexportされ、`HTTPS://<keyboard-ip>`へ変わらないことを固定する。`script/test_public_ci_workflow.py`で公開CIにも同じfull suiteが残ることを検査する。
+- regression check: standalone public cloneで`python3 tests/test_validation_suite.py`と`python3 tests/test_remote_fresh_install_tool.py`を完走し、privacy/reference/documentation auditもblocker 0を確認する。`tests/test_public_export.py`はQR test vectorが文書用予約IPのままexportされ、`HTTPS://<keyboard-ip>`へ変わらないことを固定する。`tests/test_public_ci_workflow.py`で公開CIにも同じfull suiteが残ることを検査する。
 - evidence: 2026-07-14、archive依存3 code tests、private/public混在docs tests、Morse archive link、IP/hostname fixture、`bin/README.md`欠落を修正し、1164-source-file exportのfull suiteがpassした。2026-07-21、public main extended CIでQR test vectorの実LAN IPが`<keyboard-ip>`へ変換され英数字encoderに拒否されたため、`192.0.2.1`へ置換してexport不変guardを追加した。
 
 ## Public CI weights every pull request as a release build
 
 - symptom: documentationや小さな修正を含む全PRでcanonical full suite、cross-build準備、全Rust testが走り、必須checkのfeedbackとActions消費がrelease相当になる。
-- detect: `.github/workflows/public-ci.yml`のrequired context `validate`が`script/test_validation_suite.py`、`rustup target add`、`cargo test`を直接実行しているか確認する。
+- detect: `.github/workflows/public-ci.yml`のrequired context `validate`が`tests/test_validation_suite.py`、`rustup target add`、`cargo test`を直接実行しているか確認する。
 - likely cause: 個別test列挙のdriftを防ぐためfull suiteへ一本化した際、PR merge gateとmain/release confidence gateの目的を分離しなかった。
-- recovery: `validate`は`script/public_pr_gate.py`でpublic export、privacy/license/reference/hygieneと主要runtime smokeだけを実行する。canonical full suite、cross target、locked Rust testsは`extended`へ移し、main push、manual dispatch、Release publishに限定する。Buildroot imageと実機はrelease gateから移さない。
-- regression check: `script/test_public_ci_workflow.py`がrequired contextを`validate`だけに固定し、PR test集合がcanonical suiteのsubsetであること、full suite/Rustが`extended`にだけ存在すること、runner/timeout/action lockを検査する。standalone public cloneでは両入口をlocal実行できることも確認する。
+- recovery: `validate`は`tests/public_pr_gate.py`でpublic export、privacy/license/reference/hygieneと主要runtime smokeだけを実行する。canonical full suite、cross target、locked Rust testsは`extended`へ移し、main push、manual dispatch、Release publishに限定する。Buildroot imageと実機はrelease gateから移さない。
+- regression check: `tests/test_public_ci_workflow.py`がrequired contextを`validate`だけに固定し、PR test集合がcanonical suiteのsubsetであること、full suite/Rustが`extended`にだけ存在すること、runner/timeout/action lockを検査する。standalone public cloneでは両入口をlocal実行できることも確認する。
 - evidence: 2026-07-14に個別列挙driftをfull suite一本化で解消した。2026-07-18に必須PR gateとextended gateを分離し、同じcanonical suiteをmain/release側に維持した。
 
 ## GitHub Actions stops before a runner starts
@@ -498,16 +498,16 @@
 - detect: failed jobにcheckout、apt、Python選択のsuccess logがあり、`test_public_export.py`まで進んでいることを確認する。fresh `CARGO_HOME`で`cargo metadata --locked --offline`を再現し、crate metadata未取得ならbilling failureと分離する。
 - likely cause: PR gateからcompile/testを外す際、license/supply-chain inventoryがoffline Cargo metadataを必要とすることまで見落として`cargo fetch --locked`を削除した。開発hostのwarm Cargo cacheが欠落を隠した。
 - recovery: required jobでlockfile hashをkeyにCargo registry/git cacheを復元し、全`tools/*/Cargo.toml`へ`cargo fetch --locked`を実行してからbounded gateを起動する。cross target導入と`cargo test`は`extended`に残す。
-- regression check: `script/test_public_ci_workflow.py`がrequired job内のlocked fetchとPR gateより前の順序を固定し、`cargo test`/`rustup`がrequired jobへ戻らないことも検査する。fresh Cargo home相当のpublic Actions runをpassさせる。
+- regression check: `tests/test_public_ci_workflow.py`がrequired job内のlocked fetchとPR gateより前の順序を固定し、`cargo test`/`rustup`がrequired jobへ戻らないことも検査する。fresh Cargo home相当のpublic Actions runをpassさせる。
 - evidence: 2026-07-18、public PR #11のpush run `29636330472`とpull-request run `29636344604`は双方ともrunner開始後に同じmissing Cargo metadata経路で失敗した。billing annotationはなく、source側のCI準備欠陥と判定した。
 
 ## Mutable GitHub Action reference bypasses dependency review
 
 - symptom: workflowが`actions/checkout@v6`等のmutable tagを参照し、同じsource revisionでも後日のCI実行内容が変わり得る。
-- detect: `script/test_github_workflow_security.py`がfull-length SHA、version comment、`config/github-actions-lock.json`との一致、runner、timeout、checkout credential無効化を検査する。
+- detect: `tests/test_github_workflow_security.py`がfull-length SHA、version comment、`config/github-actions-lock.json`との一致、runner、timeout、checkout credential無効化を検査する。
 - likely cause: Marketplace例をそのまま貼る、Dependabot候補のworkflowだけを更新する、またはprivate workflowをpublic CIと別policyで管理する。
 - recovery: 公式release tagのcommitとlicenseを確認し、全workflow参照とaction lockを同時更新する。公開CIで使うactionはthird-party inventoryとSBOMも再生成する。
-- regression check: private treeとstandalone public cloneで`script/test_github_workflow_security.py`、`script/test_third_party_inventory.py`、`script/test_public_release_readiness.py`を実行し、mutable action fixtureがreadinessで拒否されることを確認する。
+- regression check: private treeとstandalone public cloneで`tests/test_github_workflow_security.py`、`tests/test_third_party_inventory.py`、`tests/test_public_release_readiness.py`を実行し、mutable action fixtureがreadinessで拒否されることを確認する。
 - evidence: 2026-07-14、4 workflows / 5 jobs / 8 action usesをUbuntu 24.04、timeout付き、3 reviewed action SHAsへ固定し、公開SBOMへ2 CI action dependenciesを追加した。2026-07-15、private Dependabot PR #50 / #51がworkflowだけを`actions/checkout` 7.0.0 / `actions/cache` 6.1.0へ更新して同じgateで停止したため、公式tag SHA確認後にworkflow、lock、inventory、SBOM contract、policy fixtureをcommit `84173f90283b`で単一更新した。private run `29457857985`、`29457857977`、`29457857993`はsuccessし、重複PRはcloseされた。
 
 ## GitHub artifact upload drops public dotfiles and executable modes
@@ -516,7 +516,7 @@
 - detect: directoryを`actions/upload-artifact`へ直接渡しているか確認する。既定ではdotfileが除外され、archive upload後のfile modeは保持されない。
 - likely cause: local clean export directoryが完全なため、artifact actionによる再包装時のhidden-fileとpermission semanticsを検査していない。
 - recovery: `tools/public_source_archive.py`で`PUBLIC_EXPORT_MANIFEST.json`掲載fileとmanifest自身だけを決定的`tar.zst`へ格納し、通常fileを`0644`/`0755`へ正規化して、そのarchiveとSHA reportをuploadする。
-- regression check: `script/test_public_source_archive.py`でhost mode差をまたぐbyte再現性、`.github`、0755 executable、0644 regular file、symlink、manifest外file除外、欠落listed file拒否を確認する。
+- regression check: `tests/test_public_source_archive.py`でhost mode差をまたぐbyte再現性、`.github`、0755 executable、0644 regular file、symlink、manifest外file除外、欠落listed file拒否を確認する。
 - evidence: 2026-07-14、public export artifact workflowのraw directory uploadをportable source archiveへ置換した。
 
 ## Tracked shell entrypoint loses its executable mode
@@ -525,16 +525,16 @@
 - detect: workspace permissionではなく`git ls-files --stage`または`PUBLIC_EXPORT_MANIFEST.json`のmodeを正本にし、tracked `*.sh`が実行bitを持つか`tools/repository_hygiene.py`で確認する。
 - likely cause: script追加時にcontentだけをstageしたか、install helperの`chmod +x`がsource側のmode欠落を隠している。
 - recovery: direct/manual entrypointのGit modeを`100755`へ修正する。Python moduleのようにinterpreterを明示して呼ぶfileへ一律に実行bitを付けない。
-- regression check: `script/test_repository_hygiene.py`でGit indexとraw public manifestの非実行shellを拒否し、非実行のPython moduleは許可する。
+- regression check: `tests/test_repository_hygiene.py`でGit indexとraw public manifestの非実行shellを拒否し、非実行のPython moduleは許可する。
 - evidence: 2026-07-14、tracked `*.sh` 51本を監査し、manual fallback `KC_SH7.sh`とUSB gadget build wrapperの2本だけが`100644`だった。両方を`100755`へ修正し、schema v4 policyへ固定した。
 
 ## New public helper is omitted from the tools index
 
 - symptom: canonical validationが`missing tools/README.md entry`で停止する。
-- detect: 新しい`tools/*.py`を追加した状態で`python3 script/test_tools_readme.py`を実行する。
+- detect: 新しい`tools/*.py`を追加した状態で`python3 tests/test_tools_readme.py`を実行する。
 - likely cause: helper実装と公開・運用文書は更新したが、`tools/README.md`の全tool indexを更新していない。
 - recovery: `tools/README.md`の該当分類へhelper名を追加し、個別test後にcanonical full suiteを最初から再実行する。
-- regression check: `script/test_tools_readme.py`がtracked top-level toolを列挙し、未掲載名を拒否する。
+- regression check: `tests/test_tools_readme.py`がtracked top-level toolを列挙し、未掲載名を拒否する。
 - evidence: 2026-07-14、`public_source_archive.py`の一覧漏れをprivate full suiteで検出し補完した。
 
 ## Public publication tools create their own unlisted bytecode
@@ -552,7 +552,7 @@
 - likely cause: private repositoryではtrackedだが`.gitignore`対象のlockfileがあり、planだけが`git add -A`、実行helperは`git add -f -A`を使っている。
 - detect: clean exportを新規Git repositoryへ置き、plan表示のstage commandを実行してmanifest pathと`git ls-files`を比較する。
 - recovery: manifest境界を検査済みのclean exportだけを対象に`git add -f -A`でstageし、manifest掲載fileとmanifest自身以外がindexへ入っていないことを再確認する。
-- regression check: `script/test_public_release_readiness.py`でplan commandが`git add -f -A`を使い、`git add -A`へ戻っていないことを固定する。standalone clone rehearsalでもmanifest path集合とtracked path集合を完全一致させる。
+- regression check: `tests/test_public_release_readiness.py`でplan commandが`git add -f -A`を使い、`git add -A`へ戻っていないことを固定する。standalone clone rehearsalでもmanifest path集合とtracked path集合を完全一致させる。
 - evidence: 2026-07-14、repository policy milestoneのfresh public repository rehearsal準備中に、2つのtracked Cargo lockfileが通常addでは欠落する経路を検出した。
 
 ## Seeded GitHub repository prevents a clean public initial history
@@ -561,7 +561,7 @@
 - likely cause: 通常syncのdraft PRにbase branchが必要な条件と、初回public historyをclean exportから始める条件を同じ手順へ混在させた。
 - detect: `tools/public_repository_create.py plan`が`private=false`、`auto_init=false`でlicense/gitignore templateを含まず、merge commitも無効にすることを確認し、作成auditとinitial push前の`git ls-remote --heads --tags <remote>`がbranch/tag 0を示すことを検査する。
 - recovery: repositoryを完全に空で作り直すか、既に公開利用されている場合は履歴を改変せず通常PRでclean exportへ移行する。force pushや既存ref自動削除は行わない。
-- regression check: `script/test_public_repository_create.py`でowner不一致、既存repository、private/seeded repository、誤確認をfake GitHub API上で拒否し、`script/test_public_repository_bootstrap.py`で空bare remoteへのmanifest限定`main`だけが成功することを確認する。
+- regression check: `tests/test_public_repository_create.py`でowner不一致、既存repository、private/seeded repository、誤確認をfake GitHub API上で拒否し、`tests/test_public_repository_bootstrap.py`で空bare remoteへのmanifest限定`main`だけが成功することを確認する。
 - evidence: 2026-07-14、Phase 6 TODOとpublic sync credential runbookの初期化手順が矛盾していることを横断監査で検出した。
 
 ## Public root guide is a stale development completion report
@@ -570,41 +570,41 @@
 - likely cause: 初期bring-up時の作業結果を入口文書として残し、実装のnative backend化、optional interface追加、public VID/PID policyへ追従させていない。
 - detect: root guideが参照するpathの存在を確認し、descriptor source、`/dev/hidg0`/`hidg1`/optional `hidg2`/`hidg4`、pid.codes移行blockerと比較する。
 - recovery: 完成報告を現行referenceへ置換し、暫定VID/PIDを開発rehearsal専用と明記する。値の正はconfig/scriptへ戻し、存在しないhelper手順を削除する。
-- regression check: `script/test_usb_gadget_descriptor.py`でguide title、暫定ID警告、pid.codes blocker、canonical source、全interface、stale path不在を実descriptorと同時に検査する。
+- regression check: `tests/test_usb_gadget_descriptor.py`でguide title、暫定ID警告、pid.codes blocker、canonical source、全interface、stale path不在を実descriptorと同時に検査する。
 - evidence: 2026-07-14、public completion TODOの証跡監査でroot USB guideの削除済み2 pathと古い2-interface説明を検出した。
 
 ## Public operations guide drifts from the installed runtime contract
 
 - symptom: public root文書がcheckout内でのRaspberry Pi native build、削除済みpath、旧`logicd.service`、存在しないhelper、またはrequiredでないHID endpointを通常手順として案内する。ad-hoc testがlive keymapを書き換えて復旧しないこともある。
 - likely cause: bring-up時の完了報告と一時smokeを公開入口へ残し、split package、native core/companion、package-owned command、required/optional HID endpointへ追従させていない。
-- detect: clean exportへ旧service/path/HID commandの横断`rg`を実行し、`script/test_fresh_install_docs.py`、isolated socket fixtureの`script/test_keymap_cli_helpers.py`、package extraction fixtureを実行する。
+- detect: clean exportへ旧service/path/HID commandの横断`rg`を実行し、`tests/test_fresh_install_docs.py`、isolated socket fixtureの`tests/test_keymap_cli_helpers.py`、package extraction fixtureを実行する。
 - recovery: fresh OSは`setup_fresh_rpi.sh --prepare-only`までに限定し、x86_64 hostでcore/profileをcross-buildして同一versionを同じapt transactionでinstallする。文書は`hidloom-logicd-core` + `logicd-companion`とrequired `hidg0`/`hidg1`、optional `hidg2`/`hidg4`へ揃え、復旧しないlive wrapperは削除する。
-- regression check: `script/test_fresh_install_docs.py`、`script/test_daemon_readme_diagrams.py`、`script/test_keymap_cli_helpers.py`、`script/test_release_bundle_tools.py`、clean exportのcanonical validationをpassさせる。
+- regression check: `tests/test_fresh_install_docs.py`、`tests/test_daemon_readme_diagrams.py`、`tests/test_keymap_cli_helpers.py`、`tests/test_release_bundle_tools.py`、clean exportのcanonical validationをpassさせる。
 - evidence: 2026-07-14、root install/release/keymap文書4件と関連active運用文書を現行contractへ移行し、危険なroot test wrapper 2件を削除。1173-file clean exportでblocker 0、旧標準operational reference 0を確認した。
 
 ## Read-only MCP preflight requires a disabled legacy owner
 
 - symptom: 標準`keyboard-ver1` profileでnative ownerがすべてactiveでも、MCP `run_preflight`の`services_ok`がfalseになり、案内された復旧手順がRaspberry Pi上のcheckout buildや無効な`logicd.service`再起動を要求する。
 - likely cause: MCP service allowlistとsync safety planがnative core移行前の`hidd` alias、`logicd.service`、target-side buildを標準契約として保持している。
-- detect: `config/device-profiles/keyboard-ver1.json`のenable/disable一覧と`dev/mcp/keyboard/server.py`の`DEFAULT_SERVICES`、`get_sync_safety_plan`を比較し、disabled unitや`remote_rebuild_commands`が標準結果へ残っていないか確認する。
+- detect: `config/device-profiles/keyboard-ver1.json`のenable/disable一覧と`tools/mcp/keyboard/server.py`の`DEFAULT_SERVICES`、`get_sync_safety_plan`を比較し、disabled unitや`remote_rebuild_commands`が標準結果へ残っていないか確認する。
 - recovery: default allowlistを`hidloom-hidd`、`hidloom-uidd`、`hidloom-outputd`、`hidloom-logicd-core`、`logicd-companion`へhard cutする。旧`logicd`/`usbd`/`spid`は明示診断時だけ許可し、更新案内はx86 cross-buildした同一versionのcore/profile split packageへ戻す。
-- regression check: `script/test_mcp_keyboard_server.py`でlegacy ownerがdefaultから除外され、native unit metadataとsafe environment、package-first commands、Raspberry Pi build案内不在を確認する。`script/test_codex_task_mailbox.py`でmanual/task/result sampleも同じservice列へ固定する。
+- regression check: `tests/test_mcp_keyboard_server.py`でlegacy ownerがdefaultから除外され、native unit metadataとsafe environment、package-first commands、Raspberry Pi build案内不在を確認する。`tests/test_codex_task_mailbox.py`でmanual/task/result sampleも同じservice列へ固定する。
 - evidence: 2026-07-14、公開対象MCP server/READMEとprivate mailbox sampleを現行native ownerへ更新し、両testをcanonical public validation suiteへ追加した。
 
 ## Public sanitizer mutates executable MCP target fixtures
 
 - symptom: private treeのMCP testはpassするが、clean public exportをcommitしたstandalone cloneではSSH確認commandの期待値が`ssh-keygen -F <keyboard-ip>`とquoted placeholderへ分岐して失敗する。公開MCP既定targetも複数の同一placeholderへ変換される。
 - likely cause: executable source/testへprivate username、RFC1918 address、内部hostname、個人home pathを直接埋め、公開時text replacementにruntime semanticsまで依存している。
-- detect: clean exportを別Git repositoryへcommit/cloneし、`python3 script/test_mcp_keyboard_server.py`を実行する。private/public双方のtest sourceを比較し、target fixtureや既定tupleがsanitizationで変わっていないか確認する。
+- detect: clean exportを別Git repositoryへcommit/cloneし、`python3 tests/test_mcp_keyboard_server.py`を実行する。private/public双方のtest sourceを比較し、target fixtureや既定tupleがsanitizationで変わっていないか確認する。
 - recovery: runtime既定値を`keyboard.example`と`/srv/hidloom`へ移し、numeric IPが必要なtest fixtureはRFC 5737 TEST-NET addressを使う。SSH userと実checkout pathはhost configまたは実行時引数で解決し、実DHCP addressや個人homeはsourceへ固定しない。
-- regression check: `script/test_mcp_keyboard_server.py`をcanonical suiteへ含め、private treeとmanifest限定standalone public cloneの両方で実行する。test内のportable target/default assertionも固定する。
+- regression check: `tests/test_mcp_keyboard_server.py`をcanonical suiteへ含め、private treeとmanifest限定standalone public cloneの両方で実行する。test内のportable target/default assertionも固定する。
 - evidence: 2026-07-14、初回standalone public clone validationで新規canonical MCP testが失敗して検出。portable defaults/fixtureへ変更後、manifest限定cloneのcanonical 206件と追加MCP/mailbox testをpassした。
 
 ## Config save reloads an inactive legacy logicd unit
 
 - symptom: HTTPでinteraction、settings、VIL macroを保存すると内容は書けるが502になり、native ownerのruntimeへ反映されない。status UIもdisabledな`logicd.service`のenvironmentを表示する。
 - likely cause: native owner移行後もHTTP helperと物理test helperが`systemctl reload logicd`を固定実行し、status APIも同unitだけを照会している。標準keyboard profileではactive ownerが`logicd-companion` + `hidloom-logicd-core`である。
-- detect: `systemctl is-active logicd-companion logicd`とHTTP保存responseの`reload.unit`を比較し、`script/test_http_interaction_api.py`、`script/test_http_system_status.py`、`script/test_interaction_physical_runtime.py`を実行する。
+- detect: `systemctl is-active logicd-companion logicd`とHTTP保存responseの`reload.unit`を比較し、`tests/test_http_interaction_api.py`、`tests/test_http_system_status.py`、`tests/test_interaction_physical_runtime.py`を実行する。
 - recovery: activeな`logicd-companion`を優先してSIGHUP reloadし、companionがinactiveでlegacy `logicd`がactiveなtouch-panel profileだけfallbackする。どちらもactiveでなければ別unitへ黙って送らず明示errorにする。status environmentも同じ選択順にする。
 - regression check: native fixtureはcompanionの`is-active`とreloadだけ、legacy fixtureはcompanion inactive確認後に`logicd` reload、両方inactive fixtureはerrorになる。実機反映時はresponseの`unit`、service journal、保存後actionを確認する。
 - evidence: 2026-07-14、HTTP reload helper、status environment、interaction physical helperをactive-unit選択へ統一し、local fixtureをpassした。
@@ -660,16 +660,16 @@
 - likely cause: `docs/`全体を公開候補にしてprivate文書を個別除外しているため、新規または分類漏れ文書が通常のMarkdownとして選択される。
 - detect: clean exportのMarkdown filenameを走査し、`*-handoff.md`、`*-next-start.md`、`*-(progress|status|audit)-YYYY-MM-DD.md`、内部workflow/layout inventoryが0件であることを確認する。
 - recovery: 恒久仕様・再現runbookはsession非依存の文面とtimeless filenameへ整理する。一時引継ぎと個別証跡はprivate-onlyとして`config/public-export.json`へ追加し、公開入口の文中linkは自己完結する説明へ置換する。
-- regression check: `private_documentation_path` scanner、`script/test_public_documentation_audit.py`、`script/test_public_export.py`がselected transient documentを拒否し、公開README/indexのplaceholderとbroken linkを0件に保つ。
+- regression check: `private_documentation_path` scanner、`tests/test_public_documentation_audit.py`、`tests/test_public_export.py`がselected transient documentを拒否し、公開README/indexのplaceholderとbroken linkを0件に保つ。
 - evidence: 2026-07-14、既存public exportの引継ぎ・次回作業・完了済み進捗/監査8文書を追加除外し、Windows研究資料のmachine-specific instance suffixとagent session表現を一般化した。clean snapshot exportは1164 source files、237 Markdown、private link 126件、private navigation 83行、broken link 0、blocker 0だった。
 
 ## Public regression test still requires a private-only document
 
 - symptom: private canonical suiteとpublic export fixtureはpassするが、manifest限定standalone public cloneのfull suiteがprivate-only文書の`FileNotFoundError`で停止する。
 - likely cause: test本体は公開対象でも、固定的な文書辞書へprivate運用文書を無条件登録し、export後の欠落を通常source欠落と区別していない。
-- detect: clean exportをmanifest限定Git repositoryへcommit/cloneし、`python3 script/test_validation_suite.py`を実行する。個別には`python3 script/test_fresh_install_docs.py`で再現する。
+- detect: clean exportをmanifest限定Git repositoryへcommit/cloneし、`python3 tests/test_validation_suite.py`を実行する。個別には`python3 tests/test_fresh_install_docs.py`で再現する。
 - recovery: public契約の文書だけを常時検査し、private workspace markerが存在する時だけprivate-only文書を追加検査する。公開側で存在しない文書をdummy作成したりexportへ戻したりしない。
-- regression check: `script/test_public_export.py`のexported checksへ該当testを含め、private treeとstandalone public cloneの両方で同じtestをpassさせる。
+- regression check: `tests/test_public_export.py`のexported checksへ該当testを含め、private treeとstandalone public cloneの両方で同じtestをpassさせる。
 - evidence: 2026-07-14、`real-device-next-start.md`と日付付きdaemon coverage auditをprivate-onlyへ移した直後の1176-path public cloneで2件を検出した。前者は`docs/CURRENT_STATUS.md`をprivate workspace markerとして条件化し、後者は現行spec directory/mappingを正本としてaudit存在時だけhistorical照合するよう修正した。
 
 ## Unassigned pid.codes candidate is treated as an allocated runtime ID
@@ -678,7 +678,7 @@
 - likely cause: 候補選定、stale/dirty checkoutやURL rewriteされたremoteでの空き確認、pull request merge、runtime移行を一つの「PID決定」として扱い、外部割当状態と確認元refをmetadataへ持たない。
 - detect: 申請前は`config/public-usb-identity.json`の`status`と適用guardを確認し、最新の公式pid.codes checkoutに候補directoryがないことを`tools/pid_codes_application.py --upstream-checkout`で再確認する。merge後はfresh公式cloneに対して`tools/pid_codes_allocation.py --upstream-checkout`を実行し、PR URL/head、required checks、`HEAD=origin/HEAD=online remote HEAD`、掲載2 files、merge commit到達性が揃うまで停止する。
 - recovery: 候補は`candidate-unassigned`へ戻し、現在の開発identityを維持する。cleanなfresh cloneで再確認してavailability evidenceを更新し、public source URLが参照可能になってから申請する。公式merge後もallocation helperのread-only planと完全一致確認句を経てformal profile readinessだけを更新し、active runtime、descriptor、Windows driverは別の実機migrationまで変更しない。
-- regression check: `script/test_pid_codes_application.py`が申請前のcanonical repository/license、checkout最新性、記録証跡、既存candidate、`activation_allowed=false`を固定する。`script/test_pid_codes_allocation.py`がopen PR、head/check欠落、掲載内容drift、merge commit非到達、確認句欠落を拒否し、成功fixtureでもactive runtimeを変更しない。public readinessはidentity/version/copyright/PID metadata driftを拒否する。
+- regression check: `tests/test_pid_codes_application.py`が申請前のcanonical repository/license、checkout最新性、記録証跡、既存candidate、`activation_allowed=false`を固定する。`tests/test_pid_codes_allocation.py`がopen PR、head/check欠落、掲載内容drift、merge commit非到達、確認句欠落を拒否し、成功fixtureでもactive runtimeを変更しない。public readinessはidentity/version/copyright/PID metadata driftを拒否する。
 - evidence: 2026-07-14、公式pid.codes `HEAD`=`origin/HEAD`=online remote `HEAD`、ref=`refs/remotes/origin/master`、commit `a454efc3291bba72162ac3878cdda0942dd8efa7`で`1209/484C`と`org/cqa02303/`が未使用であることを再確認した。同時にpublic repository URLは404で未作成と確認したため、申請bundleは生成検証までとしPR提出はinitial public source後に順序化した。2026-07-15にもfresh公式checkoutで同commit、両path未使用、申請用2 filesの再生成を確認した。
 
 ## Unlocked build hides a missing public Cargo lockfile
@@ -687,7 +687,7 @@
 - likely cause: 実行binary crateの`Cargo.lock`を一律ignoreし、回帰suite内のunlocked `cargo build`が欠けたlockfileを生成してから後段の`cargo test --locked`を実行している。後段は生成済みfileを使うため、公開Gitに含まれないことを検出できない。
 - detect: build前のclean checkoutで全`tools/*/Cargo.toml`にtracked sibling `Cargo.lock`があること、`git ls-files -ci --exclude-standard`が空であること、production build/test/fetch commandが同じ行で`--locked`を指定することを確認する。
 - recovery: executable crateのlockfileを全て追跡し、`.gitignore`のlockfile例外を削除する。Makefile、通常cross-build、Buildroot native build、CIを`--locked`へ統一し、fresh public cloneではunlocked buildより先にmetadata/fetch gateを実行する。
-- regression check: `tools/repository_hygiene.py`がtracked-ignoreとCargo manifestのcompanion lock欠落を拒否し、`script/test_rust_lockfile_policy.py`が全crateのroot packageとactive build surfaceを横断検査する。standalone public cloneでは最初のRust commandから`cargo fetch/test --locked`を使う。
+- regression check: `tools/repository_hygiene.py`がtracked-ignoreとCargo manifestのcompanion lock欠落を拒否し、`tests/test_rust_lockfile_policy.py`が全crateのroot packageとactive build surfaceを横断検査する。standalone public cloneでは最初のRust commandから`cargo fetch/test --locked`を使う。
 - evidence: 2026-07-14、`hidloom-outputd`と`hidloom-uidd`のlockfileがworkspaceには生成済みだがGit/public manifestには無い状態を検出した。既存rehearsalは先行non-locked buildによりこの欠落を隠していた。
 
 ## Raw legal-info blockers are mistaken for unresolved binary release blockers
@@ -703,7 +703,7 @@
 
 - symptom: standalone public cloneで4 crateを共有`CARGO_TARGET_DIR`へtestした直後にcanonical suiteを実行すると、Rust buildは成功するが`tools/<crate>/target/release`の固定binaryを起動できず`FileNotFoundError`になる。
 - likely cause: operator shellの`CARGO_TARGET_DIR`をsuite childへ継承し、Cargoだけが共有directoryへ出力する一方、既存fixtureはrepository-local `target/release`をcontractとしている。
-- detect: `CARGO_TARGET_DIR=/tmp/shared-target python3 script/test_validation_suite.py`または`run_suite`経由のRust fixtureを実行し、shared target使用後にlocal binary pathが欠けないか確認する。
+- detect: `CARGO_TARGET_DIR=/tmp/shared-target python3 tests/test_validation_suite.py`または`run_suite`経由のRust fixtureを実行し、shared target使用後にlocal binary pathが欠けないか確認する。
 - recovery: standaloneの明示Cargo testには共有targetを使ってよいが、canonical child test環境から`CARGO_TARGET_DIR`だけを除去する。他のPATHやcache設定は維持し、Raspberry Pi実機へbuildを移さない。
 - regression check: `suite_runner.test_environment`へsentinelを渡し、PATH保持と`CARGO_TARGET_DIR`除去をvalidation suite起動時にassertする。外側へshared targetを設定した状態でpath固定Rust fixtureをpassさせる。
 - evidence: 2026-07-14、manifest限定1183-path cloneのlocked Rust 4 crate後にcanonical suiteが`hidloom-logicd-core`で再現した。suite environmentを隔離後、同じ外側overrideを設定したfixture parityがpassし、shared target directoryが生成されないことを確認した。
@@ -730,7 +730,7 @@
 
 - symptom: 個別testとprivate cloneはpassするが、深いdirectoryに作ったstandalone public cloneだけが`OSError: AF_UNIX path too long`で停止する。
 - likely cause: fixture socketをcheckout配下または長い`TMPDIR`配下の`TemporaryDirectory`へ作り、Linuxのfilesystem Unix socket path上限107 bytesを超える。source/runtimeのsocket protocol failureではない。
-- detect: checkoutと`TMPDIR`を合わせて100 bytes前後まで深くし、`script/test_keymap_cli_helpers.py`を実行する。失敗時は`server.bind()`へ渡したpathをbyte長で確認する。
+- detect: checkoutと`TMPDIR`を合わせて100 bytes前後まで深くし、`tests/test_keymap_cli_helpers.py`を実行する。失敗時は`server.bind()`へ渡したpathをbyte長で確認する。
 - recovery: 大容量のtest workspaceは指定`TMPDIR`へ維持し、filesystem socketだけをmode 0700の短い`/tmp/hl-s-*` directoryへ分離する。固定共有socket名や既存socketの削除で回避しない。
 - regression check: test自身が108 bytesを超えるsynthetic `TMPDIR`を設定し、shared `temporary_unix_socket_path()`でget/set/errorの3 routeを完走する。standalone public cloneのcanonical suiteも同じ深いvalidation rootでpassさせる。
 - evidence: 2026-07-14、content hygiene検証用public cloneでcanonical 322件中`test_keymap_cli_helpers.py`が再現した。短いprivate cloneではpassしていたためpath長へ切り分け、socket専用temporary pathとdeep-`TMPDIR`回帰を追加した。
@@ -742,7 +742,7 @@
 - detect: Git indexまたは`PUBLIC_EXPORT_MANIFEST.json`を正本に`tools/source_syntax_hygiene.py`を実行し、形式別件数とparser availabilityを確認する。
 - recovery: malformed sourceを各形式のparserが受理する内容へ修正し、必要なPyYAML、Node、shell parserをhost/CIへ導入する。未検査directoryの追加やparser不在時のskipで回避しない。
 - regression check: Python、JSON、TOML、YAML、shell、JavaScript、SVGの各malformed fixtureを拒否し、manifest限定exportでも同じtestをpassさせ、`__pycache__`を生成しないことを確認する。
-- evidence: 2026-07-14、全1238 tracked filesを棚卸しして606 Python、69 JSON、5 TOML、8 YAML、71 shell、20 JavaScript、2 SVGがpassした。従来のpublic CI commandが`hidloom_paths.py daemon script tools`だけを対象としていたため、inventory-based gateへ置換した。
+- evidence: 2026-07-14、全1238 tracked filesを棚卸しして606 Python、69 JSON、5 TOML、8 YAML、71 shell、20 JavaScript、2 SVGがpassした。従来のpublic CI commandが`daemon/shared/hidloom_paths.py daemon script tools`だけを対象としていたため、inventory-based gateへ置換した。
 
 ## Public-selected changes bypass the private export workflow
 
@@ -750,7 +750,7 @@
 - likely cause: workflow `paths`をexport tool本体と一部config/testだけへ列挙し、`config/public-export.json`のinclude prefixes/filesと独立に保守する。
 - detect: Git indexの全tracked pathへpublic export selectionを適用し、選択された各pathがworkflowのroot fileまたはprefix patternに一致するか検査する。
 - recovery: root file、`.github/**`、全public include prefixをworkflow triggerへ含め、個別tool名の追加追従に依存しないsupersetへする。
-- regression check: `script/test_public_community_health.py`で現行selected pathの未被覆を0件にし、root-only `*`がnested pathを誤って覆うと判定しないfixtureを維持する。PR templateとissue formの欠落・内容劣化もreadinessで拒否する。
+- regression check: `tests/test_public_community_health.py`で現行selected pathの未被覆を0件にし、root-only `*`がnested pathを誤って覆うと判定しないfixtureを維持する。PR templateとissue formの欠落・内容劣化もreadinessで拒否する。
 - evidence: 2026-07-14、従来filterが通常のroot文書、daemon、Buildroot、hardware sourceを覆っていないことを検出した。最初のprefix統合も個別includeの`bin/` 2 filesを漏らしたためfixtureで検出し、18個のroot/prefix patternへ統合した。
 
 ## Unclassified tracked paths disappear from or block the public export
@@ -759,7 +759,7 @@
 - likely cause: tracked pathを追加した同じ変更で、`config/public-export.json`の明示include / exact private-only excludeを更新していない。旧実装はallowlistに一致したpathだけをcopyし、includeにもexcludeにも一致しないtracked pathを暗黙に無視していた。manifest生成もdestinationの全fileを正本にすると、予定外の生成物を正当化してしまう。
 - detect: `config/public-export.json` schema v2とGit indexを`tools/public_export.py`で照合し、`source_selection.unclassified_paths`、private-only件数、generated output exact setを確認する。
 - recovery: 公開すべきpathはincludeへ追加し、内部運用pathは具体的な`exclude_globs`へ分類する。project-local Codex担当設定は`.codex/config.toml`だけをexact private-onlyとし、将来の未審査fileまで隠す`.codex/**`は使わない。生成物はcanonical 12 files以外を削除し、generatorの出力境界を修正する。広いroot除外やmanifestへの予定外file追加で通さない。
-- regression check: `script/test_public_export.py`で`.codex/config.toml`のexact private-only分類、未分類tracked fixture、missing include、unsafe path、generated set drift、unexpected destination file/空directoryを検査する。`script/test_public_release_readiness.py`はmanifest整合を維持したreport件数改ざんも`source_selection_ready=false`で拒否する。private treeとstandalone public cloneの全tracked pathをpublic / private-only / canonical generatedのいずれか1つへ完全分類する。
+- regression check: `tests/test_public_export.py`で`.codex/config.toml`のexact private-only分類、未分類tracked fixture、missing include、unsafe path、generated set drift、unexpected destination file/空directoryを検査する。`tests/test_public_release_readiness.py`はmanifest整合を維持したreport件数改ざんも`source_selection_ready=false`で拒否する。private treeとstandalone public cloneの全tracked pathをpublic / private-only / canonical generatedのいずれか1つへ完全分類する。
 - evidence: 2026-07-14、1247 tracked pathsのうち67件が非公開だったが、private workflow 3件、Copilot instruction、`AGENTS.md`の5件はallowlist外という理由だけで暗黙除外されていた。exact private-onlyへ分類し、export前後のfile set gateを追加した。2026-08-27、project-local `.codex/config.toml`追加後のprivate clean HEAD `57ecd30277f6`で正規exportが`unclassified-tracked-path:.codex/config.toml`を検出して安全停止した。修正前の公開対象比較は既存failure文書1件だけだったが、exact excludeと回帰assert自体がexport toolingの機能改善となるため、ユーザー基準に従って修正後sourceを`source-public`同期対象とした。
 
 ## Retired-name audit scans private-only project instructions
@@ -795,7 +795,7 @@
 - likely cause: outer processだけが`sys.dont_write_bytecode`を設定し、`suite_runner`から起動する各Python childのbytecode生成をoperator環境の暗黙値へ任せている。さらに`python -m py_compile`は明示的なbytecode生成commandなので`PYTHONDONTWRITEBYTECODE=1`でもcacheを書く。clean Git statusはignored cacheを検出しない。
 - detect: bytecode抑止環境変数なしでclean snapshotのcanonical suiteを実行し、workspace debris testのfindingとsuite後のrepository内`__pycache__`を確認する。
 - recovery: outer suiteはlocal import前に`sys.dont_write_bytecode = True`を設定し、共通child environmentへ`PYTHONDONTWRITEBYTECODE=1`を強制する。手動syntax確認はinventory-based source syntax gateを使い、`py_compile`が必要なら`PYTHONPYCACHEPREFIX`をrepository外へ向ける。既存cacheは限定helperの`--clean`で除去し、`git clean`を通常復旧にしない。
-- regression check: suite起動時に外部値`PYTHONDONTWRITEBYTECODE=0`を`1`へ上書きし、PATH保持、`CARGO_TARGET_DIR`除去と併せてassertする。canonical前半からworkspace debris gateまでと、suite後のreadiness/cache 0を確認し、手動確認後も`script/test_workspace_debris_hygiene.py`を通す。
+- regression check: suite起動時に外部値`PYTHONDONTWRITEBYTECODE=0`を`1`へ上書きし、PATH保持、`CARGO_TARGET_DIR`除去と併せてassertする。canonical前半からworkspace debris gateまでと、suite後のreadiness/cache 0を確認し、手動確認後も`tests/test_workspace_debris_hygiene.py`を通す。
 - evidence: 2026-07-14、outer import由来のpublic cache 1件と別clean snapshotのchild import cacheを修正した。同日のdocumentation audit最終確認では手動`py_compile`がmain checkoutの`script/`と`tools/`へ2 cache directoryを作ることを検出し、限定cleanup後にbuild/venv/operator state不変、finding 0へ復旧した。
 
 ## Repository policy apply cannot safely repair audit-only fields
@@ -849,7 +849,7 @@
 - likely cause: development hostにはcross-build targetが導入済みだが、fresh GitHub-hosted runnerの初期toolchainへ同targetがあると仮定し、Public CIが明示的にinstallしていない。
 - detect: failed Actions logで`rustup target list --installed`相当のhost-check出力を確認し、workflow内の`rustup target add aarch64-unknown-linux-musl`がcanonical suiteより前に一度だけ実行されるか検査する。
 - recovery: Public CIへcross-build targetの明示導入stepを追加して再実行する。host-checkをskipしたり、test期待値をmissing許容へ弱めたり、開発hostだけの状態でpass扱いにしない。
-- regression check: `script/test_public_ci_workflow.py`でtarget導入commandの一意性とcanonical suiteより前の順序を固定し、standalone public branchの`Public CI / validate`をpassさせる。
+- regression check: `tests/test_public_ci_workflow.py`でtarget導入commandの一意性とcanonical suiteより前の順序を固定し、standalone public branchの`Public CI / validate`をpassさせる。
 - evidence: 2026-07-15、public初回commit `f2b99c4b3be50ba40b6acac52b6062e2d356115b`のActions run `29389956649`で再現した。runnerは`rustup`、`cargo`、`rust-lld`を持っていたがtargetだけがなく、canonical suite 218 entrypoint中のhost-checkで停止した。
 
 ## OLED layout regression depends on the CI runner hostname
@@ -867,7 +867,7 @@
 - likely cause: `.tar.zst`の中央byteを反転するだけでは、zstd versionや圧縮layoutによってtar padding等の意味を持たない領域に当たり、展開・payload checksum検査をすべて通る場合がある。byte差分とsemantic corruptionを同一視している。
 - detect: tampered commandのreturn codeとstdout/stderrをassertionへ含め、同じfixtureを複数runner/eventで実行する。archive先頭magicと検証対象payloadのどちらを壊したかを区別する。
 - recovery: invalid archive経路のfixtureはzstd magic headerを決定的に破壊し、verifierが展開前に必ず拒否する入力にする。semantic payload改ざんは展開directory内の収録fileを変更して再packする別fixtureで検査する。
-- regression check: `script/test_public_release_readiness.py`がheader破損bundleをexit 2、issue `compliance-bundle-verification-failed`で拒否し、失敗時はchild stdout/stderrを表示する。push/pull_request双方のPublic CIでcanonical suiteをpassさせる。
+- regression check: `tests/test_public_release_readiness.py`がheader破損bundleをexit 2、issue `compliance-bundle-verification-failed`で拒否し、失敗時はchild stdout/stderrを表示する。push/pull_request双方のPublic CIでcanonical suiteをpassさせる。
 - evidence: 2026-07-15、public draft PR #3のrun `29394739762`で中央byte反転がexit 2にならず再現した。同じcommitのpush run `29393880518`では同fixtureがpassしており、publication sourceではなくtamper生成の非決定性と切り分けた。
 
 ## Pre-policy GitHub defaults abort repository audit
@@ -881,7 +881,7 @@
 
 ## Public bootstrap regression misclassifies linked Git worktrees
 
-- symptom: `script/test_public_repository_bootstrap.py`をlinked worktreeで実行すると、private sourceからclean exportを作らずworktree rootをpublic exportとしてbootstrap planへ渡し、`PUBLIC_EXPORT_REPORT.json`欠落等で停止する。
+- symptom: `tests/test_public_repository_bootstrap.py`をlinked worktreeで実行すると、private sourceからclean exportを作らずworktree rootをpublic exportとしてbootstrap planへ渡し、`PUBLIC_EXPORT_REPORT.json`欠落等で停止する。
 - likely cause: private checkout判定が`(ROOT / ".git").is_dir()`だけを使う。通常cloneでは`.git` directoryだが、`git worktree add`先では`.git`はgitdirを示すfileである。
 - detect: linked worktree rootの`.git` typeを確認し、bootstrap testが一時exportを生成したかを確認する。public exportには`.git`自体が存在してはならない。
 - recovery: source checkout判定を`.git`のfile/directoryに依存しないexistence判定へ変更する。public export側の`.git`拒否contractは緩和しない。
@@ -930,7 +930,7 @@
 - likely cause: pid.codes申請metadata、現行runtime identity、将来のpublic identityを同じ設定objectで管理し、割当状態、生成可否、USB/`btd`へのenvironment配布を別々の手順に任せている。
 - detect: `python3 tools/public_usb_identity.py`でprofile、現行`config/default/config.json`、3つのVial定義、BLE PnP source、2つのsystemd consumer、assignment evidenceを一括検査する。`candidate-unassigned`中の`public_formal --output`が非zeroになることも確認する。
 - recovery: runtimeは`development_compatibility`へ戻し、public profileを`blocked-until-pid-codes-merge`、release許可false、allocation evidence nullへ戻す。`/etc/hidloom/usb-identity.env`を削除してUSB gadgetと`btd`を再起動し、片側だけへdescriptorを手作業適用しない。
-- regression check: `script/test_public_usb_identity.py`が互換値drift、公開manufacturer/product/serial/Vial name/UID drift、BLE default drift、共有EnvironmentFile欠落、割当前生成、source tree内出力、unsafe overwriteを拒否し、割当済みfixtureだけで決定的`usb-identity.env` bundleを生成する。
+- regression check: `tests/test_public_usb_identity.py`が互換値drift、公開manufacturer/product/serial/Vial name/UID drift、BLE default drift、共有EnvironmentFile欠落、割当前生成、source tree内出力、unsafe overwriteを拒否し、割当済みfixtureだけで決定的`usb-identity.env` bundleを生成する。
 - evidence: 2026-07-14、schema v2でprivate互換とpublic正式profileを分離した。2026-07-15、schema v5でBLE PnP IDを同じVID/PIDへ接続し、USB gadgetと`btd`が固定pathの同一environment fileを読む契約を追加した。
 
 ## Selectable unfinished backend survives publication audit
@@ -939,7 +939,7 @@
 - likely cause: interface設計用のstubと実装済みbackendを同じselectorへ登録し、選択肢の存在を将来計画として残したまま公開準備を進める。
 - detect: CLI `choices`、backend factory、enumを実装classと照合し、`tools/development_residue_hygiene.py`でproductionの`NotImplemented` class/raiseを検査する。READMEが実装済み経路だけを案内することも確認する。
 - recovery: 公開時点で動かない選択肢、stub class、専用例外を削除し、実装済み経路だけへhard cutする。将来候補はruntime selectorではなく設計文書のunsupported境界に置く。
-- regression check: `script/test_spid_backend.py`でADNS-3530をunknownとして拒否し、`script/test_btd_backend_selection.py`と`script/test_btd_bluez_backend.py`でBLE以外のtransport surfaceがないことを固定する。
+- regression check: `tests/test_spid_backend.py`でADNS-3530をunknownとして拒否し、`tests/test_btd_backend_selection.py`と`tests/test_btd_bluez_backend.py`でBLE以外のtransport surfaceがないことを固定する。
 - evidence: 2026-07-15、未実装ADNS-3530 backendとBlueZ classic/auto transport surfaceを削除し、PAW3805EKとBLE HOGPだけを現行実装として残した。
 
 ## Public specification retains private completion history
@@ -948,14 +948,14 @@
 - likely cause: private側の作業台帳を公開対象のdesign/keycode文書として流用し、完了時にcontractだけへ圧縮していない。
 - detect: selected public Markdownからprivate-only pathとarchive linkを走査し、design backlog、unsupported一覧、status文書が現行sourceだけで意味を持つか確認する。standalone cloneで対応するdocumentation testを実行する。
 - recovery: 完了履歴を削除して現行decision、supported/unsupported境界、検証入口だけを残す。実装済みTODO文書はstatus/referenceへ改名し、private archiveへのlinkを公開側へ戻さない。
-- regression check: `script/test_current_todo_completion.py`、`script/test_unimplemented_keycodes_doc.py`、`script/test_morse_documentation.py`、`script/test_public_documentation_audit.py`をprivate treeとpublic cloneの両方でpassさせる。
+- regression check: `tests/test_current_todo_completion.py`、`tests/test_unimplemented_keycodes_doc.py`、`tests/test_morse_documentation.py`、`tests/test_public_documentation_audit.py`をprivate treeとpublic cloneの両方でpassさせる。
 - evidence: 2026-07-15、design backlogとkeycode文書を自己完結する現行contractへ圧縮し、Morse HTTP route TODOを実装済みstatusへ移した。
 
 ## Public documentation has no route from the repository README
 
 - symptom: public exportのbroken linkは0件だが、仕様templateやnested runbookへREADME/indexから辿れず、公開利用者には存在しない文書と同じ状態になる。
 - likely cause: link targetの存在だけを検査し、公開rootからのgraph reachabilityを確認していない。カテゴリ直下の一覧testもnested directoryや先頭underscoreの文書を覆わない。
-- detect: `PUBLIC_DOCUMENTATION_AUDIT.json.summary.orphaned_documents`を確認し、`python3 script/test_public_documentation_audit.py`でroot `README.md`から全`docs/**/*.md`への到達性を再計算する。
+- detect: `PUBLIC_DOCUMENTATION_AUDIT.json.summary.orphaned_documents`を確認し、`python3 tests/test_public_documentation_audit.py`でroot `README.md`から全`docs/**/*.md`への到達性を再計算する。
 - recovery: 文書を正しいカテゴリindexからlinkするか、不要・内部運用文書なら削除または明示private-onlyへ分類する。code fence内の例示linkや生成reportの手書き変更で到達済みにしない。
 - regression check: directory linkを配下`README.md`へ解決し、fenced-code内だけに現れるlinkをnavigationとして数えず、孤立fixtureを`public_documentation_orphan`で拒否する。readinessはmanifest hashを更新した偽のorphan countも実treeとの再計算差分で拒否する。
 - evidence: 2026-07-14、公開対象Markdown graphで187件を監査し、`docs/daemon/specs/_template.md`と`docs/ops/kc-sh/README.md`の2件だけが孤立していた。各正本indexへ導線を追加し、documentation audit schema v2へ到達数と孤立pathを固定した。
@@ -966,12 +966,12 @@
 - likely cause: branch protectionのcontextへworkflow表示名とjob IDを連結した`Public CI / validate`を設定した。GitHubのcheck run名はjob ID由来の`validate`なので一致しない。
 - detect: branch protection APIの`required_status_checks.contexts`、commit check-runs APIの`name`、`gh pr checks --required`を比較する。combined statusがpendingかつstatus 0件でもcheck-runsに`validate` successがあれば名称不一致を疑う。
 - recovery: required contextを実check run名`validate`へ修正してpolicyを再適用する。status checkを無効化したりadmin bypassでmergeしたりしない。
-- regression check: `script/test_public_repository_policy.py`で期待contextを`validate`へ固定し、`script/test_public_ci_workflow.py`で同名job IDがworkflowに存在することを検査する。
+- regression check: `tests/test_public_repository_policy.py`で期待contextを`validate`へ固定し、`tests/test_public_ci_workflow.py`で同名job IDがworkflowに存在することを検査する。
 - evidence: 2026-07-15、PR #8のhead `0372d1570a1e0c2032862876eaa9feb96fd854e4`には`validate` successが2件あったが、適用済みpolicyは`Public CI / validate`を要求してPRを`BLOCKED`にした。
 
 ## Nonblocking logicd-core control response is truncated
 
-- symptom: GitHub Actionsの`Public CI`が`Full regression suite`で停止し、`script/test_logicd_core_rs_tool.py`のcontrol socketがJSON途中までを受信した後、改行を待ってtimeoutする。同じruntime sourceでもprocess schedulingによりpassする場合がある。
+- symptom: GitHub Actionsの`Public CI`が`Full regression suite`で停止し、`tests/test_logicd_core_rs_tool.py`のcontrol socketがJSON途中までを受信した後、改行を待ってtimeoutする。同じruntime sourceでもprocess schedulingによりpassする場合がある。
 - likely cause: accepted control streamをnonblockingにしたまま`writeln!`で大きなstatus JSONを一度だけ書き、partial writeまたは`WouldBlock`を無視していた。clientが同時に読み進めない環境では応答後半が永久に失われる。
 - detect: control timeoutへ受信済みbyteを含め、hexを復号してJSON prefixがあり末尾改行がないことを確認する。process exitやRust panicがなく、受信長が完全なstatus responseより短ければtimeout延長ではなくserver write pathを疑う。
 - recovery: responseをclient別queueへ積み、nonblocking writeのpartial byte数だけqueueを進める。`WouldBlock`では保持して次のpollで再送し、read half-close後もpending responseをflushしてからclientを除去する。mutation commandを無条件retryしない。
@@ -984,7 +984,7 @@
 - likely cause: legacy single package用の「`.deb` 1個 + `.deb.sha256` 1個」契約を、split packageとBuildroot imageをまとめるpublic Releaseでも使い続けている。
 - detect: Release asset一覧に`hidloom-core_*_arm64.deb`、`hidloom-profile-<profile>_*_arm64.deb`、`SHA256SUMS`がある状態で`tools/package/install_github_release_deb.sh --tag <tag>`を実行し、asset数だけで拒否されるか確認する。
 - recovery: profileを明示してcore/profileだけを選択し、`SHA256SUMS`、package名、arm64 architecture、同一version、profileのexact core dependencyを検証する。remoteでは2個を同じapt/dpkg transactionへ渡し、install後に`hidloom-profile <profile> --apply --backup --restart`を実行する。legacy releaseだけを単一package fallbackへ残す。
-- regression check: `script/test_release_bundle_tools.py`でfake GitHub Releaseと実Debian fixtureを作り、2 assetのdownload/checksum/metadata、同一apt transaction、profile適用を確認する。`script/test_public_release_bundle.py`でRelease notesがRaspberry Pi OS packageとBuildroot M6 imageの両方を案内することも固定する。
+- regression check: `tests/test_release_bundle_tools.py`でfake GitHub Releaseと実Debian fixtureを作り、2 assetのdownload/checksum/metadata、同一apt transaction、profile適用を確認する。`tests/test_public_release_bundle.py`でRelease notesがRaspberry Pi OS packageとBuildroot M6 imageの両方を案内することも固定する。
 - evidence: 2026-07-16、`keyboard-ver1`のcore/profile fixtureでdownload-onlyとremote install commandをpassした。GitHub Release、Raspberry Pi、Buildroot runtimeは変更していない。
 
 ## Bot-created sync PR requires first-time contributor approval
@@ -1011,7 +1011,7 @@
 - likely cause: upstream validatorの`requirements.txt`を導入していないhost Pythonで直接実行した。front matter、owner、PID競合、licenseの不合格ではない。
 - detect: tracebackが`import frontmatter`で停止し、validator自身のerror一覧や`No errors found!`が出ていないことを確認する。生成前のfresh clone `HEAD=origin/HEAD=online remote HEAD`と候補path未使用も別に確認する。
 - recovery: disposable cloneと一時venvを使い、`python3 -m venv <temporary-venv>`、`pip install -r requirements.txt`、`python -m test.validate_pids`の順で再実行する。生成物が新規fileだけの場合、通常の`git diff`は未追跡fileを表示せずpatchを空にするため、対象2 pathsだけに`git add -N`を行ってからpatchを取得する。system Pythonへinstallせず、upstreamへのcommit / pushやruntime VID/PID適用は行わない。
-- regression check: HIDloom側の`script/test_pid_codes_application.py`と`script/test_public_usb_identity.py`に加え、生成した2 filesをdisposable upstream cloneへ置いた公式validatorと`git diff --check`をpassさせる。`git add -N`後のpatchが空でないこと、変更fileが2件、insertionsが15だけであることも確認する。
+- regression check: HIDloom側の`tests/test_pid_codes_application.py`と`tests/test_public_usb_identity.py`に加え、生成した2 filesをdisposable upstream cloneへ置いた公式validatorと`git diff --check`をpassさせる。`git add -N`後のpatchが空でないこと、変更fileが2件、insertionsが15だけであることも確認する。
 - evidence: 2026-07-16、公式commit `a454efc3291bba72162ac3878cdda0942dd8efa7`で初回実行は`frontmatter`不足により終了した。隔離venvへ`python-frontmatter==1.3.0`と`PyYAML==6.0.3`を導入した再実行は`No errors found!`、2 files / 15 insertionsのpatchは725 bytes / SHA-256 `76f255e3280497461eb0b0fbec260f35b5029447263a1c646c40888d892bc6c0`だった。
 
 ## pid.codes owner directory text trips the retired-name audit
@@ -1020,7 +1020,7 @@
 - likely cause: pid.codes directoryを末尾slashなしで記録し、repository owner文字列を含む旧software path検出へ一致させた。候補競合、license、runtime identity、hardware名の不一致ではない。
 - detect: `tools/hidloom_name_audit.py`のfindingを列挙し、該当行が公式directoryを示すか、retired software command / package / socketを示すかを区別する。GitHub Actionsでは`Public CI / validate`の`Full regression suite` logを確認する。
 - recovery: 公式directoryを`1209/484C/`と`org/cqa02303/`のようにslash終端で記録する。retired-name patternやactive source audit対象を緩めず、owner aliasや互換software名を追加しない。
-- regression check: `script/test_hidloom_name_audit.py`、`script/test_current_status_doc.py`、docs gate、隔離snapshotの`script/test_validation_suite.py`をpassさせる。public exportでも同じactive source auditを維持する。
+- regression check: `tests/test_hidloom_name_audit.py`、`tests/test_current_status_doc.py`、docs gate、隔離snapshotの`tests/test_validation_suite.py`をpassさせる。public exportでも同じactive source auditを維持する。
 - evidence: 2026-07-16、private commit `cf89c4e37405`のPublic CI run `29490175164`はstatus文書1行だけを検出して停止した。slash終端へ正規化後、focused auditとCI同等full validation suiteはpassした。
 
 ## Split package dry-run misses a hard-cut file owner
@@ -1075,7 +1075,7 @@
 - cause: Buildroot generic gettyのportが既定`console`のままで、Raspberry Pi post-buildがHDMI用`tty1` gettyも追加していた。kernel cmdlineは`console=tty1`なので`/dev/console`と`/dev/tty1`は同じterminalを指し、2個のBusyBox gettyがusername/passwordを競合してreadした。prompt前typeaheadは最初の候補だったが、重複gettyで説明できる。
 - detect: 最終rootfsの`/etc/inittab`からcommentでない`/sbin/getty`行を列挙する。M6は`tty1::respawn:/sbin/getty ... tty1 ...`の1行だけが正常。`console::...getty`と`tty1::...getty`の2行があるimageは不合格とする。credential hash、wheel/sudoers、uinput `p` / `i` / Enterも別gateで確認する。
 - recovery: `hidloom_m6_defconfig`で`BR2_TARGET_GENERIC_GETTY_PORT="tty1"`を固定し、M6 post-buildで過去のactive getty行を除去してcanonical `tty1` 1行を再生成する。これによりclean buildだけでなく、旧target treeを使う増分buildもsingle gettyへ収束させる。重複gettyを含む`b757ff4a0e6f`以前のM6 candidateは使用せず、single-getty verifierをpassした再生成imageへ書き換える。
-- regression check: `tools/buildroot_m6_verify.py`でactive gettyが`tty1` 1個だけか強制する。`script/test_hidloom_outputd_tool.py`と`tools/buildroot_m6_runtime_smoke.py`でnative/ARMの`USB -> uinput -> pi/Enter -> USB`往復とrelease frameをpassさせる。実機ではpromptが1組だけであること、`pi` / `pi`、`sudo -v`、`sudo id -u=0`、OLED Pi/USB復帰を確認する。
+- regression check: `tools/buildroot_m6_verify.py`でactive gettyが`tty1` 1個だけか強制する。`tests/test_hidloom_outputd_tool.py`と`tools/buildroot_m6_runtime_smoke.py`でnative/ARMの`USB -> uinput -> pi/Enter -> USB`往復とrelease frameをpassさせる。実機ではpromptが1組だけであること、`pi` / `pi`、`sudo -v`、`sudo id -u=0`、OLED Pi/USB復帰を確認する。
 - evidence: 2026-07-16のsource `8b9cad2eb781`および`b757ff4a0e6f` imageの最終rootfsにactive gettyが`console` / `tty1`の2行あることを確認した。同imageのcredential hashは`pi`と一致し、隔離ARM BusyBox loginは認証後まで到達、native/ARM uinput往復はLinux key 25 / 23 / 28のpress/releaseをpassしたため、入力データではなくterminal owner競合と特定した。
 - fixed candidate: source `f4a5690b06f0`から再生成したimage SHA-256 `5ec1342a0d5d6e8705419998f4298a8782fe2dcf713955f864fe053c14ea17ff`は、旧target treeを使った増分buildでもfinal rootfsをcanonical `tty1` getty 1行へ収束させた。artifact/import、credential/sudo、JIS/US split、native/ARM uinput往復、companion、provenance、source/binary readinessはpassし、実機のprompt/login/sudo/USB復帰は翌日確認待ちである。
 
@@ -1085,7 +1085,7 @@
 - likely cause: `hidloom-hidd`はUSB gadget bind後にendpointをopenするが、最初のinput frameより前にnull keyboard reportを送っていなかった。hostが同一identityの一時的なpressed stateを保持した場合、次の通常reportまたは再enumerationまで解除が保証されない。過去M4のReport ID `0x01`誤解釈なら再接続後も恒常的に再発するため、今回の一過性症状とは区別する。
 - detect: exact imageのgadget scriptでmain `hidg0`がReport ID `0x01`付き9-byte descriptor、US sub `hidg2`がReport IDなし8-byte descriptorであることを先に確認する。正常な修正版では`/run/hidloom/hidd-status.json`の`counters.startup_release_reports`が`2`になる。mainがReport IDなし8 byteなら旧M4型descriptor mismatch、descriptor正常でcounterが0ならstartup release不足として扱う。
 - recovery: 現行imageではUSBを再接続してmodifierを解除する。恒久対応imageでは`hidloom-hidd`起動時にmainへ`01` + 8 zero bytes、US subへ8 zero bytesをinput処理前に送り、endpoint未準備時は成功まで再試行する。
-- regression check: `script/test_hidloom_hidd_tool.py`でendpoint別startup reportを確認し、ARMv7 binaryを`tools/buildroot_m6_runtime_smoke.py`のQEMU smokeで実行する。`tools/buildroot_m6_verify.py`はmain 9-byte/Report ID `0x01`、sub 8-byte/no Report ID、startup-release対応binaryを必須化する。実機はキーに触れずcold boot/USB接続を3回行い、Ctrl非activeを確認する。
+- regression check: `tests/test_hidloom_hidd_tool.py`でendpoint別startup reportを確認し、ARMv7 binaryを`tools/buildroot_m6_runtime_smoke.py`のQEMU smokeで実行する。`tools/buildroot_m6_verify.py`はmain 9-byte/Report ID `0x01`、sub 8-byte/no Report ID、startup-release対応binaryを必須化する。実機はキーに触れずcold boot/USB接続を3回行い、Ctrl非activeを確認する。
 - evidence: 2026-07-16、single-getty f4 imageで1回観測した。exact imageのdescriptorとARM binary hashはsource buildと一致し、旧M1 descriptor混入は否定した。native、遅延endpoint fixture、ARM startup null-report回帰、canonical full validation suiteは追加後にpassした。source `4f3c40736a79`からclean cross-buildしたstartup-release image SHA-256 `ab8523d47002e8c8999c7153dcfcf920f7ce9a069110c1a163806634b09af4f0`もdescriptor gate、ARM startup release、split route、uinput往復、provenance、source/binary readinessをpassした。後続remote hardeningではendpoint準備前にqueueしたCtrl inputよりzero reportが先行すること、final rootfsのARM binary/scriptがtargetとbyte一致すること、rootfs SHA-256 `f603f43292f4e90fc035e2b98f743cb15e386586435a869462d12b59b54abdf3`がraw image第2partitionへ同一payloadとして埋め込まれていること、破損fixtureが不一致になることもpassし、物理cold boot 3回だけが確認待ちである。
 
 ## OLED pixel click remains in drag-paint state
@@ -1094,7 +1094,7 @@
 - likely cause: 通常描画でも`renderOledPixelGrid()`が全cellを置換し、`pointerdown`対象DOMをevent sequence途中で削除していた。browserがそのpointerの`pointerup`をwindowへ届けない場合、`painting=true`が残り、後続`pointerover`をdragと誤認する。
 - detect: click/release後、mouse buttonを押さずに別pixelへ移動して変化するか確認する。開発側では通常描画pathにgrid全体の再生成がないこと、`pointerover.buttons`とpaint button maskを照合することを確認する。
 - recovery: 現行UIではgrid外をclickするかpageを再読込してstale painting stateを解除する。恒久修正版では通常描画をcell単位更新へ変更し、pointerup/cancel、window blur、document非表示で状態を解除する。
-- regression check: `python3 script/test_oled_pointer_editing.py`のNode VMで`buttons=0`のpointeroverが描画0回かつpainting解除、左/右button dragだけが各1回描画になることを確認する。`script/test_oled_customization.py`でbutton guard、capture-phase release、cell単位更新を固定し、実browserで左/右click、drag、grid外releaseを確認する。
+- regression check: `python3 tests/test_oled_pointer_editing.py`のNode VMで`buttons=0`のpointeroverが描画0回かつpainting解除、左/右button dragだけが各1回描画になることを確認する。`tests/test_oled_customization.py`でbutton guard、capture-phase release、cell単位更新を固定し、実browserで左/右click、drag、grid外releaseを確認する。
 - evidence: 2026-07-17、`<keyboard-host>`のpackage `0.0.1965+git4e2096c1`で利用者が再現した。source調査で通常click直後のgrid全置換とrelease guard不足を確認し、修正後のNode VM、JavaScript構文、HTTP UI/OLED customization回帰はpassした。source `121d7d6b`のpackage `0.0.1967+git121d7d6b`へ更新後、標準live smoke、service/API、配信中JS guard、runtime保持をpassし、利用者の実browserでも意図しない連続描画の解消、icon編集、保存、再起動後保持を確認した。
 
 ## Promoted OLED daemon icons exceed the fixed row gap
@@ -1103,7 +1103,7 @@
 - likely cause: 旧iconは有効pixelが最大6行で固定`row_gap=7`に収まっていたが、新iconは7行を使う。bitmap schemaの8x8制約や横幅では検出できず、2段目が1段目または次のReady項目へ重なる。
 - detect: `_draw_daemon_status_row`を実bitmapで描画し、各active rectangle下端が返却した消費領域内か確認する。bitmap validationだけで合格にしない。
 - recovery: iconの最下段を削って見た目を変えず、各daemon rowのtrimmed vertical bounds最大高に1px gapを加えて次行位置と返却高を計算する。
-- regression check: `script/test_i2cd_output_mode_label.py`で実iconから期待row heightを算出し、badge下端が次項目開始位置より前か確認する。`script/test_i2cd_oled_icons.py`、customization、Buildroot asset gateも通す。
+- regression check: `tests/test_i2cd_output_mode_label.py`で実iconから期待row heightを算出し、badge下端が次項目開始位置より前か確認する。`tests/test_i2cd_oled_icons.py`、customization、Buildroot asset gateも通す。
 - evidence: 2026-07-17、`<keyboard-host>`の保存icon 17件をsource既定へ昇格した際に検出した。11件の変更を維持したままdynamic row heightへ変更し、全17 iconのruntime一致とReady既定順不変、関連OLED回帰をpassした。
 
 ## Public package rebuild leaves checksum sidecars as a dirty worktree
@@ -1130,7 +1130,7 @@
 - likely cause: docs testがfilesystem上の全`.md`を再帰走査し、`.gitignore`で明示したgenerated build directoryをsource docsと区別していない。Release assetとして単独配置したquickstartのlink基準はrepository root文書と異なる。
 - detect: finding pathが`build/<generated-output>/`か、`git check-ignore`対象か確認する。trackedな`docs/`のbroken linkと同列に修正しない。
 - recovery: generated release directoryを削除せず、docs scannerをroot `.gitignore`のdirect `build/<name>/`境界へ合わせる。tracked/untrackedでignoreされていない新規docsは引き続き走査する。
-- regression check: `build/touch-panel-release/QUICKSTART.md`が存在する状態で`python3 script/test_docs_links.py`をpassさせ、clean snapshotのpublic documentation auditでも新しい導入ページがreachableか確認する。
+- regression check: `build/touch-panel-release/QUICKSTART.md`が存在する状態で`python3 tests/test_docs_links.py`をpassさせ、clean snapshotのpublic documentation auditでも新しい導入ページがreachableか確認する。
 - evidence: 2026-07-19、検証済みpreview directory生成後に4件のfalse positiveを検出した。scannerを`.gitignore`由来のgenerated build directory除外へ変更し、previewを保持した状態のrepository link testとclean public documentation auditをpassした。
 
 ## Profile restart returns before control sockets are ready
@@ -1139,25 +1139,25 @@
 - likely cause: `systemctl restart`はserviceのactive到達で戻るが、Python companionとoutput daemonがUnix socketをbindする処理はその後に完了する。package不良、profile copy失敗、永続設定破損ではない。
 - detect: package/profile applyのexit codeを分けて記録し、`systemctl is-active logicd-companion hidloom-outputd`と`test -S /tmp/ctrl_events.sock` / `test -S /tmp/hidloom_output_ctrl.sock`を確認する。socket未生成だけなら起動競合として扱い、直ちにpackage rollbackしない。
 - recovery: 両socketがsocket nodeとして現れるまで最大15秒pollし、その後`hidloom-ctrl output auto`を再実行して`/run/hidloom/outputd-status.json`の`target=auto`を確認する。timeout時はservice journal、failed units、profile markerを採取してからrollbackを判断する。
-- regression check: `keyboard-ver1.services.ready_sockets`に両pathを保持し、`script/test_apply_device_profile.py`で実Unix socketの即時pass、missing socket timeout、dry-runの`wait-socket`表示を確認する。実機package更新後はprofile applyの直後に追加sleepなしで`hidloom-ctrl output auto`が成功することを確認する。
+- regression check: `keyboard-ver1.services.ready_sockets`に両pathを保持し、`tests/test_apply_device_profile.py`で実Unix socketの即時pass、missing socket timeout、dry-runの`wait-socket`表示を確認する。実機package更新後はprofile applyの直後に追加sleepなしで`hidloom-ctrl output auto`が成功することを確認する。
 - evidence: 2026-07-17、`<keyboard-host>`を`0.0.1973+git757d0871`へ更新した際に1回再現した。package installとprofile file反映は成功し、socket生成後の再実行、主要service、HID/native smoke、HTTPS status、output `auto`はすべてpassした。
 
 ## Adding a test leaves the exact inventory counts stale
 
-- symptom: Public CIのfull regressionが終盤の`script/test_test_inventory_doc.py`だけで停止し、`script/test_*.py`本数またはcanonical entrypoint数のassertionが失敗する。同じsourceのrepository hygieneとpublic export artifact checkはpassする。
-- likely cause: 新しい`script/test_*.py`を追加してcanonical suiteへ登録した際、`docs/ops/test-script-inventory.md`先頭の棚卸し数値を同じcommitで更新していない。機能test、export、workflow runnerの失敗ではない。
-- detect: `find script -maxdepth 1 -name 'test_*.py'`相当の実数と`script/test_validation_suite.py`のliteral `TESTS`件数を文書の数値と比較し、`python3 script/test_test_inventory_doc.py`をlocalで再現する。log中の意図したnegative-path warningは末尾のtracebackと区別する。
+- symptom: Public CIのfull regressionが終盤の`tests/test_test_inventory_doc.py`だけで停止し、`tests/test_*.py`本数またはcanonical entrypoint数のassertionが失敗する。同じsourceのrepository hygieneとpublic export artifact checkはpassする。
+- likely cause: 新しい`tests/test_*.py`を追加してcanonical suiteへ登録した際、`docs/ops/test-script-inventory.md`先頭の棚卸し数値を同じcommitで更新していない。機能test、export、workflow runnerの失敗ではない。
+- detect: `find script -maxdepth 1 -name 'test_*.py'`相当の実数と`tests/test_validation_suite.py`のliteral `TESTS`件数を文書の数値と比較し、`python3 tests/test_test_inventory_doc.py`をlocalで再現する。log中の意図したnegative-path warningは末尾のtracebackと区別する。
 - recovery: 棚卸し文書の2数値を現行実数へ更新し、inventory test、docs link/current status、clean snapshotのcanonical suiteを順に通す。testやworkflowを無効化してgreenにしない。
-- regression check: 新しいtest fileまたはsuite entrypointを追加するcommitでは`script/test_test_inventory_doc.py`をfocused gateに含める。public sync前はprivate Public CI、public export artifact check、repository hygieneの全結果を確認する。
+- regression check: 新しいtest fileまたはsuite entrypointを追加するcommitでは`tests/test_test_inventory_doc.py`をfocused gateに含める。public sync前はprivate Public CI、public export artifact check、repository hygieneの全結果を確認する。
 - evidence: 2026-07-17、source `b429bf30`、`4b95957f`、`7ebbf19d`、`2291056f`のPublic CI 4 runがすべて332対333 testsの同一assertionで失敗した。isolated clean snapshotで332→333、219→220へ更新するとinventory gateはpassした。
 
 ## OLED layout fixture keeps an obsolete absolute coordinate
 
-- symptom: test inventory修正後のcanonical full regressionが`script/test_i2cd_direct_frame_fps.py`で停止し、Ready画面のdaemon区切り線を旧座標`33/34`に要求する。
+- symptom: test inventory修正後のcanonical full regressionが`tests/test_i2cd_direct_frame_fps.py`で停止し、Ready画面のdaemon区切り線を旧座標`33/34`に要求する。
 - likely cause: 保存iconの既定昇格に合わせてdaemon rowを実bitmap高から算出する可変高さへ変更したが、FPS fixtureだけが区切り線とoutput badgeの絶対座標を固定していた。実描画は新しいicon高に合わせて後続項目を下へ移動しており、重なりやFPS欠落ではない。
-- detect: `python3 script/test_i2cd_direct_frame_fps.py`で再現し、FakeDrawのline、badge rectangle、Layer text位置を列挙する。区切り線がdaemon bitmapの算出高直後にあり、output badgeとLayerがその下ならstale fixtureとして扱う。
+- detect: `python3 tests/test_i2cd_direct_frame_fps.py`で再現し、FakeDrawのline、badge rectangle、Layer text位置を列挙する。区切り線がdaemon bitmapの算出高直後にあり、output badgeとLayerがその下ならstale fixtureとして扱う。
 - recovery: 特定icon版だけのpixel座標へ置換せず、`_daemon_status_icon_rows()`と各iconのvertical boundsから期待消費高を算出し、区切り線、output badge、Layerの相対順序を検証する。
-- regression check: `script/test_i2cd_direct_frame_fps.py`、`script/test_i2cd_output_mode_label.py`、`script/test_oled_customization.py`とcanonical suiteをpassさせる。icon既定値やReady行高を変える時は絶対座標fixtureを追加しない。
+- regression check: `tests/test_i2cd_direct_frame_fps.py`、`tests/test_i2cd_output_mode_label.py`、`tests/test_oled_customization.py`とcanonical suiteをpassさせる。icon既定値やReady行高を変える時は絶対座標fixtureを追加しない。
 - evidence: 2026-07-17、inventory件数修正後のprivate full regressionで検出した。実描画のdaemon区切り線は`35/36`、output badgeはその下、Layerはさらに下であり、可変高から期待位置を導くfixtureへ修正した。
 
 ## Native output target changes but OLED or HTTP keeps the previous mode
@@ -1166,7 +1166,7 @@
 - cause: i2cdとHTTP statusがlogicdからの単発mode通知またはcontrol responseだけを保持していた。`hidloom-ctrl output auto`はnative outputd control socketを直接更新するため、logicd側stateへ新しいmode eventが戻らず、実出力と表示stateが分離した。
 - detect: `/run/hidloom/outputd-status.json`の`target`とframe counters、`journalctl -b -u i2cd.service`の最終`HIDモード変更`、authenticated `/api/status`の`output.runtime_mode` / `output.display_label`を比較する。outputdがauto/USBなのにi2cdまたはHTTPがuinputなら本patternであり、USB route failureやicon bitmap誤編集とは区別する。
 - recovery: 修正版i2cdでrecent outputd statusをcanonical stateとして同期し、status unavailable時だけlogicd通知へfallbackする。HTTP statusもschema/process/targetを検証したnative outputd statusからruntime modeとtargetを解決し、不正またはunavailable時だけlogicd値へfallbackする。
-- regression check: `script/test_i2cd_connectivity.py`でauto/USB/uinput/BT mapping、stale/invalid status fallback、明示uinput優先、configを検証し、`script/test_http_system_status.py`でnative autoがstale uinputを`AUTO USB`へ上書きすることとwrong-schema/process false fallbackを検証する。実機ではoutputd auto/USB counters、OLEDとHTTPの`auto USB Wi-Fi`、uinput切替後`Pi Wi-Fi`、auto復帰後`auto USB Wi-Fi`を確認する。
+- regression check: `tests/test_i2cd_connectivity.py`でauto/USB/uinput/BT mapping、stale/invalid status fallback、明示uinput優先、configを検証し、`tests/test_http_system_status.py`でnative autoがstale uinputを`AUTO USB`へ上書きすることとwrong-schema/process false fallbackを検証する。実機ではoutputd auto/USB counters、OLEDとHTTPの`auto USB Wi-Fi`、uinput切替後`Pi Wi-Fi`、auto復帰後`auto USB Wi-Fi`を確認する。
 - evidence: 2026-07-18、`<keyboard-host>` package `0.0.1974+git19c13255`でOLEDに再現した。outputdは`target=auto`、USB 726 frames、uinput/BT 0、error 0だったが、i2cd journal最終modeは`uinput`だった。i2cd修正版package `0.0.1980+git043975fc`では`auto -> uinput -> auto`のoutputd/i2cd同期をpassしたが、同時採取した`/api/status`が`runtime_mode=uinput` / `display_label=AUTO Pi`を返したためHTTP側の同型不具合も検出した。HTTP追補package `0.0.1981+git08f842d4`ではAPI `AUTO USB -> Pi -> AUTO USB`、outputd `auto -> uinput -> auto`、i2cd `uinput -> auto:gadget`を同時にpassし、最終output `auto`へ復旧した。利用者も実OLEDでauto/USB表示とuinput/Pi表示の往復を確認した。
 
 ## Stale Buildroot output is mistaken for a current M6 release image
@@ -1184,7 +1184,7 @@
 - cause: M6 post-buildは`logicd viald i2cd ledd usbd`の各subdirectoryをtargetへcopyしていたが、複数daemonがimportするroot-level `daemon/oled_text.py`をcopyしていなかった。ASCII OLED alert機能追加時に従来OS packageだけが更新され、Buildroot staging contractが追随していなかった。
 - detect: freshまたはincremental M6 build後に`tools/buildroot_m6_import_smoke.py --output <output>`を必ず実行し、targetの`usr/share/hidloom/daemon/oled_text.py`もartifact verifierで要求する。image生成成功だけで合格にしない。
 - recovery: M6 post-buildでshared helperを`0644`として明示installし、同じsourceでrootfsとimageを再生成する。失敗したimageを公開assetへ流用せず、artifact/import/runtime smokeとall-mode provenanceを取り直す。
-- regression check: `script/test_buildroot_fast_boot_assets.py`でpost-build copy文とverifier必須pathを固定し、`script/test_oled_alert_ascii.py`、M6 artifact verifier、ARM import/runtime smokeを通す。従来OSへshared daemon moduleを追加した変更ではBuildroot搭載判断も同時に更新する。
+- regression check: `tests/test_buildroot_fast_boot_assets.py`でpost-build copy文とverifier必須pathを固定し、`tests/test_oled_alert_ascii.py`、M6 artifact verifier、ARM import/runtime smokeを通す。従来OSへshared daemon moduleを追加した変更ではBuildroot搭載判断も同時に更新する。
 - evidence: 2026-07-19、public main `ca62870882e4` / source `001a0d2e5dcb`のfresh cross-buildがimage生成後に本症状で停止した。修正を含むclean preview commit `faec035aa5ef`では21 required files、ARM import、startup release、split route、uinput login、companion runtime、all-mode provenanceをpassし、image SHA-256は`d115ea45e206fee1c1f166ad6919edabd8fb2bb9117d24ad5e788ce3116b988a`となった。
 
 ## Legacy package publisher uploads only part of a unified public release
@@ -1193,7 +1193,7 @@
 - likely cause: 既存`publish_github_prerelease.sh`はlegacy single/split package配布用で、最新`.deb`を選びtagを作る。統合bundleのmanifestとasset集合を読まずに同じhelperを流用すると、一部だけが公式配布物に見えるReleaseを作る。またpublisher planやverification JSONを未ignoreの`build/`直下へ置くと、dirty-source previewへoperator絶対pathごと混入し得る。
 - detect: 公開前planのasset集合と`SHA256SUMS`掲載fileを完全一致で比較し、M6 zstd image、両profile、source、compliance、provenance、SBOM、Release manifestが全てあることを確認する。GitHub公開後は全assetを別directoryへdownloadし、対応source内verifierを実行する。public export前には生成planがsource selectionへ入っていないことも確認する。
 - recovery: 不完全なReleaseはstableへ昇格せず、draftなら削除する。正式identityと実機smokeを記録したfinal clean public bundleを再生成し、`publish_public_release_bundle.py`のdry-run、確認句付きdraft作成、`verify_github_public_release_bundle.py`を順に通す。planとverification evidenceは`build/artifacts/`へ置き、`build/*-release-publish-plan.json`と`build/*-release-verification.json`をsourceから除外する。
-- regression check: `script/test_public_release_bundle.py`でblocked previewのdry-run成功、keyboard passでもtouch pendingなら`--require-ready`/`--execute`拒否、fake GitHub全asset download、checksum、対応source extraction、両hardware gate付きdeep verifyを固定する。`script/test_release_bundle_tools.py`で生成plan/evidenceのignoreを固定し、legacy publisherを統合runbookの入口として記載しない。
+- regression check: `tests/test_public_release_bundle.py`でblocked previewのdry-run成功、keyboard passでもtouch pendingなら`--require-ready`/`--execute`拒否、fake GitHub全asset download、checksum、対応source extraction、両hardware gate付きdeep verifyを固定する。`tests/test_release_bundle_tools.py`で生成plan/evidenceのignoreを固定し、legacy publisherを統合runbookの入口として記載しない。
 - evidence: 2026-07-19、統合preview `0.1.0-distribution-preview`のplanは22 assets / 1,413,888,808 bytesを列挙した。PID未割当、keyboard smoke未記録、touch smoke未記録、source/HEAD不一致、dirty private worktree、private originの6 blockerを検出してdraft作成を拒否し、GitHub側を変更しなかった。続くclean-snapshot回帰は`build/zero2w-keyboard-release-publish-plan.json`とverification JSONのoperator絶対path混入を検出し、artifact領域への移動とignore追加後に再実行した。
 
 ## Early-boot service keeps `/tmp` busy during shutdown
@@ -1220,7 +1220,7 @@
 - likely cause: source公開、内部binary candidate、正式turnkey binary公開を一つの`publication.ready`へ束ね、PID割当を全工程の共通blockerとして扱った。外部review待ちと内部品質gateの寿命が異なることを契約化していなかった。
 - detect: `config/release-channels.json`の三段階、manifestの`release_channels.selected` / `selected_ready`、source commit、最後の`internal-rc ready=true`候補を確認する。PID未割当だけを理由に`source-public`または`internal-rc`が失敗した場合は再発である。
 - recovery: private開発と監査済みsource同期を再開し、exact source/build provenance/hardware smokeを持つimmutableな内部RCをマイルストーンごとに作る。PID承認時は開発headではなく最新の認定済みRCを選び、正式identity差分を適用して再buildする。
-- regression check: `script/test_public_release_readiness.py`でPID未割当の`source-public`成功、`script/test_public_release_bundle.py`でprovenanceと実機smoke済み`internal-rc`成功、publisherによる内部RC拒否、`stable-public`のPID要求を固定する。
+- regression check: `tests/test_public_release_readiness.py`でPID未割当の`source-public`成功、`tests/test_public_release_bundle.py`でprovenanceと実機smoke済み`internal-rc`成功、publisherによる内部RC拒否、`stable-public`のPID要求を固定する。
 - evidence: 2026-07-21、pid.codes PR #1246はCI成功・review待ちで、upstreamには56件のopen PRと番号上54件の先行PRがあった。外部待ちを全release blockerにすると継続開発の検証負債が増えるため、PIDを`stable-public`だけのgateへ変更した。
 
 ## Initramfs `/run` move invalidates early pathname sockets
@@ -1247,7 +1247,7 @@
 - cause: USB gadgetとhiddだけがprepareを強依存し、独立enableされたoutputd/core/matrixdは既存chainへの`Wants=`または`Requires=`しか持たなかった。prepare evidenceがないfinalizeは`not-applicable`になるため、二重ownerを後段で検出・停止できない。
 - detect: 各systemd unitの`Requires=`と`After=`を静的確認し、release candidateからいずれかのprepare依存を除いた負例が拒否されることを確認する。prepare失敗後に通常ownerが起動する構成はfail-closed違反とする。
 - recovery: verified UDC unbindを維持したまま通常ownerを開始せず、次回の通常bootへ戻す。outputd/core/matrixdをprepareへ直接`Requires=`かつ`After=`し、markerなし通常bootはprepareの`not-applicable`成功を経由して従来どおり起動する。
-- regression check: `script/test_rpi_os_early_input_handoff_tool.py`でsource unit contractを固定し、`script/test_release_bundle_tools.py`で実unit相当fixture、packaged unit、3つのmissing-`Requires`負例を検証する。`release_candidate_check.sh`も各unitの両行をexact matchで必須にする。
+- regression check: `tests/test_rpi_os_early_input_handoff_tool.py`でsource unit contractを固定し、`tests/test_release_bundle_tools.py`で実unit相当fixture、packaged unit、3つのmissing-`Requires`負例を検証する。`release_candidate_check.sh`も各unitの両行をexact matchで必須にする。
 - evidence: 2026-08-07、E4最終依存監査でprepare失敗時のtransitive chainを追跡して検出した。通常native chainの全独立enable unitへ強依存を追加し、重点testを再実行した。
 
 ## Early output release overtakes queued nonzero reports
@@ -1306,7 +1306,7 @@
 - cause: fixtureは`#!/usr/bin/env python3`と`chmod(0755)`だけでfake `gh`を作っていた。POSIXでは直接実行できるが、Windowsはshebangとexecute bitをprocess launcherとして扱わない。
 - detect: testの期待keyだけでなくstdoutのerror schemaと`error`文字列を確認する。fake CLIの最初のAPI recordが生成されず`WinError 193`ならproduction API parsingではなくfixture launcherの問題である。
 - recovery: POSIXでは従来のshebang fixtureを使い、Windowsでは同じPython fixtureを`gh.py`へ置いて`gh.cmd` wrapperから現在のPython interpreterで起動する。production `--gh`処理やGitHub API contractは変更しない。
-- regression check: `script/test_public_repository_create.py`と`script/test_public_repository_policy.py`をWindowsとPOSIXの両方で直接実行し、create/auditとpolicy audit/applyのfake API recordsを確認する。public export testのdirect-import checkも通す。
+- regression check: `tests/test_public_repository_create.py`と`tests/test_public_repository_policy.py`をWindowsとPOSIXの両方で直接実行し、create/auditとpolicy audit/applyのfake API recordsを確認する。public export testのdirect-import checkも通す。
 - evidence: 2026-08-09 Windows execution hostでmode/privacy gate修正後に初めて最終direct testまで進み、create testとpolicy testの同型failureを順に検出した。platform別launcherだけを修正し、fake API payloadとproduction toolは不変にした。
 
 ## Cargo metadata UTF-8 is decoded with the Windows locale
@@ -1315,7 +1315,7 @@
 - cause: `cargo metadata --format-version 1`のUTF-8 stdout/stderrを`subprocess.run(..., text=True)`で読み、encodingを指定していなかった。Windowsの既定cp932がUTF-8のrepository pathやmetadataをdecodeできず、本来のCargo exitとstderrを隠した。
 - detect: generatorを単独実行してreader threadの最初のdecode errorを確認する。Cargo commandのexitやJSON schemaだけを追わず、`subprocess.run`のencodingとhost localeを確認する。UTF-8明示後に現れるoffline cache不足などは別の実エラーとして扱う。
 - recovery: Cargo subprocessへ`encoding="utf-8"`を明示する。decode errorを`errors=replace`で隠さず、invalid UTF-8はfailさせる。offline cache不足ならtracked lockfileに従って`cargo fetch --locked`を事前実行し、inventory生成自体の`--offline`は維持する。
-- regression check: `script/test_third_party_inventory.py`でgeneratorを実行し、56 components、review-required 0、tracked JSON/Markdown byte一致をWindowsとPOSIXで確認する。full public export内の同testも通す。
+- regression check: `tests/test_third_party_inventory.py`でgeneratorを実行し、56 components、review-required 0、tracked JSON/Markdown byte一致をWindowsとPOSIXで確認する。full public export内の同testも通す。
 - evidence: 2026-08-09 Windows execution hostのpublic export exported-checkで検出し、generator単独実行でcp932 decode errorを再現した。UTF-8明示後に本来の`serde_json` offline cache不足を確認し、`cargo fetch --locked`後に同じCargo.lock入力を読める状態へ復旧した。
 
 ## Windows newline translation changes generated inventory bytes
@@ -1324,7 +1324,7 @@
 - cause: `Path.write_text()`の既定`newline=None`がWindows上でLFをCRLFへ変換した。release/compliance inventoryはhostに依存しないbyte identityを要求するため、意味が同じでも不合格になる。
 - detect: generated/tracked fileのbinary hash、CRLF count、`git diff --no-index`警告を比較する。JSON object差分がなく全行終端だけ異なる場合はschemaやdependency更新として扱わない。
 - recovery: generated JSONとMarkdownの`write_text`へ`newline="\n"`を明示する。tracked outputをWindows形式へ更新して差分を正当化しない。
-- regression check: `script/test_third_party_inventory.py`でgenerated JSON/Markdownとtracked filesを`read_bytes()`比較し、Windows/POSIX両方で56 components、review-required 0を確認する。
+- regression check: `tests/test_third_party_inventory.py`でgenerated JSON/Markdownとtracked filesを`read_bytes()`比較し、Windows/POSIX両方で56 components、review-required 0を確認する。
 - evidence: 2026-08-09、UTF-8 decodeとCargo cache復旧後のWindows生成物でcontent diff 0 / CRLFのみを検出した。LF固定後にtracked inventoryとのbyte identityを再検証した。
 
 ## Windows validation host has no zstd CLI
@@ -1342,7 +1342,7 @@
 - cause: Windows Pythonの`Path`が生成したdrive letter付きbackslash absolute pathをWSLまたはGit Bashへそのままargvで渡した。bashはbackslashをescapeとして解釈し、Windows pathをPOSIX filesystem pathへ自動変換できない。続くshebang scriptの直接実行もWindows process launcherでは成立しない。
 - detect: failing argvと`cwd`を記録し、同じbashでrepository rootから`bash -n system/install/setup_fresh_rpi.sh`と`bash setup_fresh_rpi.sh --help`を比較する。relative invocationがpassする場合はscript syntaxやmissing fileではなくhost path境界として扱う。
 - recovery: bashをrepository rootの`cwd`で起動し、repository相対のforward-slash pathを渡す。Windowsだけhelp surfaceも`bash <script> --help`で起動し、POSIXではscriptを直接起動してexecutable contractの検査を維持する。
-- regression check: `script/test_fresh_install_docs.py`をWindowsとPOSIXで直接実行し、syntax、help、`--prepare-only` contractを確認する。full public exportのexported-checkでも同testを通す。
+- regression check: `tests/test_fresh_install_docs.py`をWindowsとPOSIXで直接実行し、syntax、help、`--prepare-only` contractを確認する。full public exportのexported-checkでも同testを通す。
 - evidence: 2026-08-09 Windows execution hostのdirty public exportで、先行するmode、repository、inventory、archive、community-health検査を通過後に本failureを検出した。relative bash invocationへ変更し、単体testとfull exportを再実行した。
 
 ## Windows public text replacement converts shell scripts to CRLF
@@ -1351,16 +1351,16 @@
 - cause: exporterがprivacy/name置換対象を`read_text()`で読み、`write_text()`の既定`newline=None`で再保存した。呼び出す公開audit generatorも同じ既定を使っていた。Windowsでは正規化済み`\n`がCRLFへ変換され、repositoryの`.gitattributes` `eol=lf` contractをexport directory内で破った。
 - detect: sourceとexport先のbyte列についてCRLF countを比較し、置換対象だけが変化しているか確認する。bash syntax failureの`$'{\r''`をscript内容の構文変更として修正しない。
 - recovery: exporterと公開audit generatorが生成または置換するUTF-8 textは`newline="\n"`で保存する。既存export directoryは上書き昇格せずfresh directoryへ再生成し、全`.sh`とmanifest掲載textのCRLF 0を確認する。
-- regression check: `script/test_public_export.py`でexportされた全`.sh`にCRLFがないことをbyte検査し、export先のfresh-install、SBOM再生成byte一致、repository hygiene、source archive testを通す。WindowsとPOSIXの両hostで同じLF contractを維持する。
+- regression check: `tests/test_public_export.py`でexportされた全`.sh`にCRLFがないことをbyte検査し、export先のfresh-install、SBOM再生成byte一致、repository hygiene、source archive testを通す。WindowsとPOSIXの両hostで同じLF contractを維持する。
 - evidence: 2026-08-09 Windows execution hostでnative absolute path問題の修正後、export先`system/install/setup_fresh_rpi.sh`のline 29にCRLFを検出した。source text正規化後も`PUBLIC_ASSET_PROVENANCE.*`、`PUBLIC_PRIVACY_AUDIT.*`、`PUBLIC_REFERENCE_AUDIT.*`、`SBOM.cdx.json`の7 fileがraw manifest hygieneで拒否されたため、全公開text writerをLF固定してfresh exportで再検証した。
 
 ## KiCad generators produce host-dependent line endings
 
-- symptom: exported sourceの`script/test_kicad_generation.py`が、再生成した`build/generated/keymap_matrix_analysis.json`とtracked fileのbyte不一致で停止する。JSONをparseした内容とgenerator exitは正常である。
+- symptom: exported sourceの`tests/test_kicad_generation.py`が、再生成した`build/generated/keymap_matrix_analysis.json`とtracked fileのbyte不一致で停止する。JSONをparseした内容とgenerator exitは正常である。
 - cause: KiCad解析、report、Vial JSONのgeneratorがtext modeの既定newlineで出力していた。POSIXで作られたtracked LF bytesに対し、Windows再生成はCRLFとなり、source artifactのbyte再現性を満たさない。
 - detect: regenerated/tracked outputのSHA-256、CRLF count、parsed JSONまたはline単位diffを比較する。semantic diff 0かつCRLFだけが増えた場合はKiCad inputやassignment変更として扱わない。
 - recovery: KiCad-derived JSON/report writerを`newline="\n"`へ固定する。tracked outputをWindows形式へ更新せず、一時fixtureで再生成して全6 outputのbyte一致を確認する。
-- regression check: `python3 script/test_kicad_generation.py`をWindowsとPOSIXで実行し、matrix JSON/report、PCB JSON/report、Vial JSON/reportのexact byte一致とcanonical input欠落時のfail-closedを確認する。full public exportでも同testを実行する。
+- regression check: `python3 tests/test_kicad_generation.py`をWindowsとPOSIXで実行し、matrix JSON/report、PCB JSON/report、Vial JSON/reportのexact byte一致とcanonical input欠落時のfail-closedを確認する。full public exportでも同testを実行する。
 - evidence: 2026-08-09 Windows execution hostのfull dirty public exportで、fresh-install検査を通過後に最初のmatrix JSONで検出した。KiCad系text writerをLF固定し、単体とfresh exportを再実行した。
 
 ## Git UTF-8 output is decoded with the Windows locale
@@ -1369,7 +1369,7 @@
 - cause: Git for WindowsのUTF-8 stdoutを`subprocess.check_output(..., text=True)`で読み、encodingを明示していなかった。Windows既定cp932がUTF-8 byte列を途中で誤decodeした。
 - detect: tracebackの最初のdecode error、失敗したGit command、checkout absolute pathを確認する。repository findingやmanifest不整合より前に落ちる場合はGit出力encoding境界として扱う。
 - recovery: Gitのtext stdoutを`encoding="utf-8"`かつstrict error handlingで読む。pathをASCII directoryへ移して回避した結果だけを合格証跡にせず、元のnon-ASCII pathでtoolを再実行する。
-- regression check: `script/test_repository_hygiene.py`のGit fixture自体をnon-ASCII parent directoryへ置き、current checkout、Git fixture、manifest fixtureをWindowsとPOSIXでpassさせる。full public exportのexported-checkでも同testを通す。
+- regression check: `tests/test_repository_hygiene.py`のGit fixture自体をnon-ASCII parent directoryへ置き、current checkout、Git fixture、manifest fixtureをWindowsとPOSIXでpassさせる。full public exportのexported-checkでも同testを通す。
 - evidence: 2026-08-09 Windows execution hostのpublic export後半でrepository hygiene testが停止し、private treeでtoolを直接実行して日本語checkout pathのcp932 decode errorを特定した。UTF-8明示後に同じpathで再検証した。
 
 ## Repository hygiene scans smudged Windows line endings as artifact bytes
@@ -1387,7 +1387,7 @@
 - cause: hostにはWSLまたはGit Bashの`bash`はあるが`sh.exe` aliasがなく、toolはWindows absolute pathをbashへ渡していた。parserのUTF-8 stderrもWindows既定localeでdecodeしていた。NodeとPyYAMLがprocess PATH/PYTHONPATHにない場合もfail-closedのmissing parserになる。
 - detect: `Get-Command bash,sh,node`、PyYAML import、failing parser argv、最初のdecode tracebackを確認する。repository rootから`bash -n relative/path.sh`がpassするならsource syntaxではなくlauncher境界である。
 - recovery: Windowsでは`sh` parser不在時だけ`bash`へfallbackし、shell sourceはrepository相対pathで渡す。parser出力はUTF-8 strictで読む。Node/PyYAMLはsystem-wide設定を変えず、検証processのPATH/PYTHONPATHへpinned runtimeを追加する。
-- regression check: `script/test_source_syntax_hygiene.py`をnon-ASCII checkout pathのWindowsとPOSIXで実行し、Python/JSON/TOML/YAML/shell/JavaScript/SVGのvalid/invalid fixtureを確認する。parserを除いたPATHではmissing parserを維持し、full public exportのexported-checkも通す。
+- regression check: `tests/test_source_syntax_hygiene.py`をnon-ASCII checkout pathのWindowsとPOSIXで実行し、Python/JSON/TOML/YAML/shell/JavaScript/SVGのvalid/invalid fixtureを確認する。parserを除いたPATHではmissing parserを維持し、full public exportのexported-checkも通す。
 - evidence: 2026-08-09 Windows execution hostのfull public exportでrepository hygiene通過後に検出した。`sh`不在、13 shell absolute-path exit 127、Node不在、parser output cp932 decodeを分離し、process-local runtimeで再検証した。
 
 ## POSIX deploy integration is launched as a Win32 executable
@@ -1396,7 +1396,7 @@
 - cause: POSIX shebangとexecute bitを持つproduction shell scriptをWindows `CreateProcess`へ直接渡した。deploy integrationはPOSIX executable、PATH、rsync/ssh shim semanticsも検査するため、Win32 launcherだけ置換しても同じcontractにはならない。
 - detect: tracebackのCreateProcess対象、script shebang、実行予定fixtureのPOSIX依存を確認する。script内容のsyntax failureやgenerated binary cleanup failureと区別する。
 - recovery: Windowsではgenerated-binary cleanupの実動作とdeploy script静的契約を実行し、POSIX deploy integrationはLinux clean snapshotへ委ねる。副作用のないexported `--help` shell checkだけはWindowsで明示`bash`経由にする。production scriptへ`.cmd` wrapperを追加しない。
-- regression check: Windows full public exportをpassさせた上で、Linuxで`script/test_generated_binary_hygiene.py`を実行してfake rsync/ssh、retired cleanup、canonical binary集合、argument boundaryを完走する。exported shell helperのhelp surfaceも両hostで確認する。
+- regression check: Windows full public exportをpassさせた上で、Linuxで`tests/test_generated_binary_hygiene.py`を実行してfake rsync/ssh、retired cleanup、canonical binary集合、argument boundaryを完走する。exported shell helperのhelp surfaceも両hostで確認する。
 - evidence: 2026-08-09 Windows execution hostのfull public exportでsource syntax hygiene通過後に`deploy_rpi_rust.sh`のWinError 193を検出した。platform boundaryを明示し、POSIX integrationをLinux focused validationへ残した。
 
 ## POSIX dotenv permission fixture cannot model mode 0600 on Windows
@@ -1404,8 +1404,8 @@
 - symptom: Windowsのlocal-environment hygiene testで`.env`へ`chmod(0600)`してもcanonical fixtureが`insecure_environment_mode`で拒否される。続くatomic rewriteではPOSIX ownership/fsync semanticsも同じ形では検証できない。
 - cause: Windows filesystemとPython `st_mode`はPOSIX owner/group/other permissionを表現せず、通常fileを`0666`相当として返す。production toolの`.env` mode gateをWindows test都合で緩めると秘密fileのfail-closed contractを壊す。
 - detect: fixture `stat.S_IMODE`、host OS、tool findingを確認する。assignment parseやvalue redaction failureではなく、canonical fixtureの最初のmode checkだけで止まることを確認する。
-- recovery: production mode/ownership/atomic rewrite gateは不変にする。Windowsではmode gate対象外の`.env.example` fixtureでparse、retired key、value非露出を検査し、`0600`、atomic replace、symlink、collision、duplicateを含む完全integrationはLinux clean snapshotで実行する。
-- regression check: Windows full public exportでredaction/parse subsetをpassし、Linuxで`script/test_local_environment_hygiene.py`を完走してmode保持、確認句、backupなし、race拒否を確認する。WindowsのsubsetをPOSIX mode passの代用にしない。
+- recovery: production mode/ownership/atomic rewrite gateは不変にする。Windowsではmode gate対象外の`config/.env.example` fixtureでparse、retired key、value非露出を検査し、`0600`、atomic replace、symlink、collision、duplicateを含む完全integrationはLinux clean snapshotで実行する。
+- regression check: Windows full public exportでredaction/parse subsetをpassし、Linuxで`tests/test_local_environment_hygiene.py`を完走してmode保持、確認句、backupなし、race拒否を確認する。WindowsのsubsetをPOSIX mode passの代用にしない。
 - evidence: 2026-08-09 Windows execution hostのfull public exportでgenerated-binary境界通過後にcanonical `.env` fixtureが非zeroとなり、NTFS mode表現差を検出した。production gateを維持してplatform別test boundaryを明示した。
 
 ## Host-observed license collector assumes a Debian host
@@ -1414,7 +1414,7 @@
 - cause: evidence schemaは`host-observed-only`なのに、host identityとDebian package観測をLinux/Debian固定path・commandとして実装していた。componentが未観測である状態とcollector自体の故障を区別していなかった。
 - detect: tracebackがhost OS読取または`dpkg-query`探索で止まるか、inventory component parsing後のschema failureかを分ける。対象hostにcommandがない場合はpackageをmissingと推測せず`observed=false`とする。
 - recovery: `/etc/os-release`がないhostはPython `platform`情報を同じ3 fieldへ記録する。`dpkg-query`がないhostでは全Debian entryを名前付き`observed=false`で保持し、PyPI観測と総component数を継続する。Linuxでは従来どおりcopyright fileを採取する。
-- regression check: WindowsとLinuxで`script/test_license_evidence_tools.py`を実行し、schema、host field、Debian 21/Python 2のtotalを固定する。Linux focused validationでは実`dpkg-query`観測も維持し、Windowsのunobserved結果をLinux evidenceの代用にしない。
+- regression check: WindowsとLinuxで`tests/test_license_evidence_tools.py`を実行し、schema、host field、Debian 21/Python 2のtotalを固定する。Linux focused validationでは実`dpkg-query`観測も維持し、Windowsのunobserved結果をLinux evidenceの代用にしない。
 - evidence: 2026-08-09 Windows execution hostのfull public exportでlocal environment hygiene通過後に検出した。host fallbackとcommand availabilityを明示し、LF固定evidenceを再生成した。
 
 ## Public extended CI exposes late cross-host prerequisites in the full suite
@@ -1436,7 +1436,7 @@
 
 ## PID fixture command wrappers are bypassed on Windows
 
-- symptom: `script/test_pid_codes_application.py`と`script/test_pid_codes_allocation.py`がWindowsだけchild `CalledProcessError`で停止する。fixture repositoryとrecorded payloadは正しいが、申請preflightはremote HEAD照合、allocation guardはPR merge確認の最初の実行でnonzeroになる。
+- symptom: `tests/test_pid_codes_application.py`と`tests/test_pid_codes_allocation.py`がWindowsだけchild `CalledProcessError`で停止する。fixture repositoryとrecorded payloadは正しいが、申請preflightはremote HEAD照合、allocation guardはPR merge確認の最初の実行でnonzeroになる。
 - cause: testは拡張子なしPOSIX shell wrapperを`chmod(0755)`し、PATHをliteral `:`で連結していた。Windowsではexecute bit/shebangをprocess launcherとして扱わず、PATH separatorも`;`のためfake `git` / `gh`を選択できない。fixtureはinstalled real CLIへ漏れ、未mergeの実PR状態などfixture外の結果を読んだ。
 - detect: child stderrだけでなく、wrapper invocation record、`os.pathsep`、wrapper suffix/shebang、実行hostを確認する。同じfixtureがPOSIXでpassしWindowsでremote query境界から失敗し、live PRがfixtureの`MERGED`と異なる場合はproduction allocation判定ではなくcommand injection境界を疑う。
 - recovery: PID toolへargv prefixとして明示できる`--git-command` / `--gh-command`を追加し、testはcurrent Python interpreterとportable fake Python scriptを直接渡す。PATH、PATHEXT、shell associationへ依存せず、通常実行のdefault `git` / `gh`とfail-closed判定は変更しない。
@@ -1445,7 +1445,7 @@
 
 ## POSIX output mode assertion is applied to a Windows profile fixture
 
-- symptom: `script/test_public_usb_identity.py`は生成JSON/envの内容を全てpassした後、`PROFILE_PLAN.json`のmodeが期待`0644`ではなく`0666`として見えるためWindowsだけ停止する。
+- symptom: `tests/test_public_usb_identity.py`は生成JSON/envの内容を全てpassした後、`PROFILE_PLAN.json`のmodeが期待`0644`ではなく`0666`として見えるためWindowsだけ停止する。
 - cause: production helperは各outputへ`chmod(0644)`しているが、Windows/NTFSの`st_mode`はPOSIX owner/group/other permissionを表現せず通常fileを`0666`相当として返す。内容、regular-file境界、symlink拒否の欠陥ではない。
 - detect: 全生成fileのcontent assertion、`path.is_file()`、`path.is_symlink()`、host OS、`stat().st_mode`を分ける。POSIXでだけ`0644`となりWindowsで一様に`0666`ならmode driftとしてoutputを書き換えない。
 - recovery: regular fileかつnon-symlinkのassertionは全hostで維持し、exact `0644` assertionはmodeを表現できるPOSIX hostで維持する。production chmod、force overwrite、unexpected file、symlink fail-closed処理は緩めない。

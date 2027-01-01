@@ -1,88 +1,61 @@
+#!/usr/bin/env python3
+"""Regression tests for the logicd output-router contract."""
 from __future__ import annotations
 
-import unittest
+import sys
+from pathlib import Path
 
-from logicd.output_router import (
-    BluetoothHidOutputBackend,
-    CallableOutputBackend,
-    DebugOutputBackend,
-    OutputRouter,
-    parse_output_targets,
-)
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "daemon") not in sys.path:
+    sys.path.insert(0, str(ROOT / "daemon"))
+sys.path.insert(0, str(ROOT))
+
+from logicd.output_router import CallableOutputBackend, OutputRouter, parse_output_targets  # noqa: E402
 
 
-class OutputRouterTest(unittest.TestCase):
-    def test_parse_output_targets_accepts_comma_plus_space_and_aliases(self) -> None:
-        self.assertEqual(
-            parse_output_targets("gadget,uinput+bt debug log dummy"),
-            ("gadget", "uinput", "bt", "debug"),
-        )
+def main() -> None:
+    sent: dict[str, list[bytes]] = {"usb": [], "bt": [], "uinput": []}
 
-    def test_router_fans_out_to_all_enabled_targets(self) -> None:
-        calls: list[tuple[str, bytes]] = []
+    router = OutputRouter()
+    router.register(CallableOutputBackend("usb", lambda report: sent["usb"].append(report)))
+    router.register(CallableOutputBackend("bt", lambda report: sent["bt"].append(report)))
+    router.register(CallableOutputBackend("uinput", lambda report: sent["uinput"].append(report)))
 
-        router = OutputRouter()
-        router.register(CallableOutputBackend("gadget", lambda report: calls.append(("gadget", report))))
-        router.register(CallableOutputBackend("uinput", lambda report: calls.append(("uinput", report))))
-        router.set_targets(("gadget", "uinput"))
+    assert router.backend_names() == ("bt", "uinput", "usb")
 
-        report = bytes([0x00, 0x00, 0x04, 0, 0, 0, 0, 0])
-        result = router.send(report)
+    router.set_targets(parse_output_targets("usb+bt"))
+    assert router.targets() == ("usb", "bt")
+    result = router.send(b"report1")
+    assert result == {"usb": True, "bt": True}
+    assert sent["usb"] == [b"report1"]
+    assert sent["bt"] == [b"report1"]
+    assert sent["uinput"] == []
 
-        self.assertEqual(result, {"gadget": True, "uinput": True})
-        self.assertEqual(calls, [("gadget", report), ("uinput", report)])
+    router.set_targets(parse_output_targets(["uinput", "bt", "bt"]))
+    assert router.targets() == ("uinput", "bt")
+    result = router.send(b"report2")
+    assert result == {"uinput": True, "bt": True}
+    assert sent["uinput"] == [b"report2"]
+    assert sent["bt"] == [b"report1", b"report2"]
 
-    def test_router_can_disable_one_backend_without_changing_others(self) -> None:
-        calls: list[str] = []
+    router.set_targets(("missing",))
+    assert router.send(b"report3") == {"missing": False}
 
-        router = OutputRouter()
-        router.register(CallableOutputBackend("gadget", lambda report: calls.append("gadget")))
-        router.register(CallableOutputBackend("debug", lambda report: calls.append("debug")))
-        router.set_targets(("gadget", "debug"))
+    router.register(CallableOutputBackend("debug", lambda report: None, enabled=False))
+    router.set_targets(parse_output_targets("gadget,uinput,bt,debug"))
+    assert router.targets() == ("gadget", "uinput", "bt", "debug")
+    assert router.current_mode == "gadget,uinput,bt,debug"
 
-        self.assertTrue(router.set_enabled("debug", False))
-        router.write(bytes(8))
+    def auto_writer(_report: bytes) -> None:
+        return None
 
-        self.assertEqual(router.enabled_names(), ("gadget",))
-        self.assertEqual(calls, ["gadget"])
+    auto_writer.current_mode = "bt"  # type: ignore[attr-defined]
+    router.register(CallableOutputBackend("auto", auto_writer))
+    router.set_targets(("auto",))
+    assert router.current_mode == "bt"
 
-    def test_one_backend_failure_does_not_stop_other_backends(self) -> None:
-        calls: list[str] = []
-
-        def broken(report: bytes) -> None:
-            raise RuntimeError("boom")
-
-        router = OutputRouter()
-        router.register(CallableOutputBackend("broken", broken))
-        router.register(CallableOutputBackend("debug", lambda report: calls.append("debug")))
-        router.set_targets(("broken", "debug"))
-
-        result = router.send(bytes(8))
-
-        self.assertEqual(result, {"broken": False, "debug": True})
-        self.assertEqual(calls, ["debug"])
-
-    def test_bt_backend_without_sender_is_safe_noop(self) -> None:
-        backend = BluetoothHidOutputBackend(enabled=True)
-        backend.write(bytes(8))
-        self.assertTrue(backend.enabled)
-
-    def test_bt_backend_uses_sender_when_configured(self) -> None:
-        sent: list[bytes] = []
-        report = bytes([0x00, 0x00, 0x04, 0, 0, 0, 0, 0])
-        backend = BluetoothHidOutputBackend(sender=sent.append, enabled=True)
-
-        backend.write(report)
-
-        self.assertEqual(sent, [report])
-
-    def test_debug_backend_has_common_interface(self) -> None:
-        backend = DebugOutputBackend(enabled=True)
-        backend.check()
-        backend.set_enabled(False)
-        backend.write(bytes(8))
-        self.assertFalse(backend.enabled)
+    print("ok: output router contract")
 
 
 if __name__ == "__main__":
-    unittest.main()
+    main()

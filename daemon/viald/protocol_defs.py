@@ -6,7 +6,7 @@ import logging
 import os
 from pathlib import Path
 
-from hidloom_paths import default_config_file, runtime_file
+from daemon.shared.hidloom_paths import default_config_file, runtime_file
 
 REPORT_SIZE = 32
 log = logging.getLogger(__name__)

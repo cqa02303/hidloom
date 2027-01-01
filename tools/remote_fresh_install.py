@@ -36,7 +36,10 @@ EXCLUDE_DIRS = {
 EXCLUDE_PREFIXES = (
     "build/artifacts/",
     "demo/assets/",
-    "windows-driver/package/",
+    "system/windows/package/",
+    # Old local outputs can remain in a checkout after updating its layout.
+    "windows-driver/",
+    "kicad/",
 )
 
 EXCLUDE_GLOBS = (

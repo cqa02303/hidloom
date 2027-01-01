@@ -29,6 +29,7 @@
 
 文書一覧:
 
+- [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md)
 - [codex-ssh-stdio-mcp-profile.md](codex-ssh-stdio-mcp-profile.md)
 - [release-packaging-runbook.md](release-packaging-runbook.md)
 - [release-channel-policy.md](release-channel-policy.md)
@@ -54,3 +55,9 @@
 - [script-safety-metadata.md](script-safety-metadata.md)
 - [test-script-inventory.md](test-script-inventory.md)
 - [windows-ime-custom-hid-real-device-runbook.md](windows-ime-custom-hid-real-device-runbook.md)
+
+## 導入手順
+
+- [OSとパッケージの選択](install/INSTALL.md)
+- [Raspberry Pi OSの初回セットアップ](install/FRESH_INSTALL.md)
+- [USBガジェットの設定](install/USB_GADGET_SETUP.md)

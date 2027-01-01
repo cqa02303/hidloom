@@ -375,7 +375,7 @@ class KiCadMatrixAnalyzer:
 def main():
     repo_root = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", ".."))
     schema_file = os.path.normpath(
-        os.path.join(repo_root, "kicad", "cqa02303v5rpi", "keymap.kicad_sch")
+        os.path.join(repo_root, "hardware", "kicad", "cqa02303v5rpi", "keymap.kicad_sch")
     )
     if not os.path.exists(schema_file):
         raise FileNotFoundError(f"KiCad schematic source not found: {schema_file}")

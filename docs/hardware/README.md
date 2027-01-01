@@ -14,6 +14,8 @@ board profile、配線、matrix 座標、touch-panel layout note を置きます
 
 文書一覧:
 
+- [ACCURATE_SWITCH_MATRIX_TABLE.md](ACCURATE_SWITCH_MATRIX_TABLE.md)
+- [WIRING_ANALYSIS.md](WIRING_ANALYSIS.md)
 - [board-profiles.md](board-profiles.md)
 - [charlieplex-specification.md](charlieplex-specification.md)
 - [complete-matrix-coordinates.md](complete-matrix-coordinates.md)

@@ -102,8 +102,8 @@ daemon/logicd/shared_action_defs.py
 ### 5. regression tests
 
 ```text
-script/test_vial_keycode_codec.py
-script/test_shared_action_defs.py
+tests/test_vial_keycode_codec.py
+tests/test_shared_action_defs.py
 ```
 
 ## 今後の方針

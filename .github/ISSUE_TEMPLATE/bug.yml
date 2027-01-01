@@ -5,7 +5,7 @@ labels: ["bug"]
 body:
   - type: markdown
     attributes:
-      value: Do not include credentials, private addresses, personal paths, or unredacted logs. Use SECURITY.md for vulnerabilities.
+      value: Do not include credentials, private addresses, personal paths, or unredacted logs. Use .github/SECURITY.md for vulnerabilities.
   - type: input
     id: version
     attributes:

@@ -3,14 +3,14 @@
 HIDloom の詳細ドキュメント置き場です。
 トップ README は概要と導入、`docs/` は現在地、仕様、設計、実機確認、調査メモを扱います。
 
-導入方式の選択は [../INSTALL.md](../INSTALL.md) を参照してください。
+導入方式の選択は [../docs/ops/install/INSTALL.md](ops/install/INSTALL.md) を参照してください。
 
 ## まず見る入口
 
 | 目的 | ファイル |
 |---|---|
 | プロジェクト概要と導入 | [../README.md](../README.md) |
-| Raspberry Pi OS package / Buildroot image の選択 | [../INSTALL.md](../INSTALL.md) |
+| Raspberry Pi OS package / Buildroot image の選択 | [../docs/ops/install/INSTALL.md](ops/install/INSTALL.md) |
 | Raspberry Pi Zero 2 W keyboard package / M6 image の導入 | [hardware/raspberry-pi-zero-2-w-keyboard-release.md](hardware/raspberry-pi-zero-2-w-keyboard-release.md) |
 | Raspberry Pi 4 touch panel package の導入 | [hardware/raspberry-pi-4-touch-panel-package.md](hardware/raspberry-pi-4-touch-panel-package.md) |
 | 現在の決定、理由、他案・関連制約 | [policy/adr/README.md](policy/adr/README.md) |

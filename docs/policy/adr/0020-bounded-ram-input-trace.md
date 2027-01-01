@@ -30,4 +30,4 @@ traceとsnapshot helperはsourceへ実装済み。mapped keycode、文字列、H
 ## 根拠・関連仕様
 
 - [docs/ops/matrixd-incident-snapshot.md](../../ops/matrixd-incident-snapshot.md)
-- [script/test_matrixd_trace.py](../../../script/test_matrixd_trace.py)
+- [tests/test_matrixd_trace.py](../../../tests/test_matrixd_trace.py)

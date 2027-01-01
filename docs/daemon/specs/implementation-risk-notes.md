@@ -149,7 +149,7 @@
 
 ## 11. Boot helper service は hot path を待たせない
 
-出典: private workspace reference *(omitted from public export)*, `script/test_power_shed_boot.py`
+出典: private workspace reference *(omitted from public export)*, `tests/test_power_shed_boot.py`
 
 - USB gadget / hidd / outputd / logicd-core-rs / matrixd を早期 hot path とし、network / Bluetooth / HTTP / Vial は late service 側へ逃がす。
 - `logicd-companion` は matrix socket owner ではなく delegation / control plane として扱う。

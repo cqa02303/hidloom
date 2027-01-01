@@ -37,6 +37,6 @@ delegate待機やbuffer上限が通常打鍵・timer精度を損なう実測が�
 ## 根拠・関連仕様
 
 - [native delegate実装](../../../tools/hidloom_logicd_core/src/delegate.rs)・[owner操作](../../../tools/hidloom_logicd_core/src/owner_protocol.rs)・[Python delegate](../../../daemon/logicd/delegate_protocol.py)
-- [keymap coordinator](../../../daemon/logicd/keymap_coordinator.py)・[source sessionと再読込時の解除](../../../daemon/logicd/input_session.py)・[MCP実装](../../../dev/mcp/keyboard_write/server.py)
-- [native owner結合回帰](../../../script/test_native_owner_protocol.py)・[ACK異常回帰](../../../script/test_keymap_coordinator.py)・[MCP CAS/tap結合回帰](../../../script/test_mcp_native_owner.py)
-- [Webからnativeへの結合回帰](../../../script/test_http_native_input_session.py)・[Python source寿命回帰](../../../script/test_control_owner_sessions.py)
+- [keymap coordinator](../../../daemon/logicd/keymap_coordinator.py)・[source sessionと再読込時の解除](../../../daemon/logicd/input_session.py)・[MCP実装](../../../tools/mcp/keyboard_write/server.py)
+- [native owner結合回帰](../../../tests/test_native_owner_protocol.py)・[ACK異常回帰](../../../tests/test_keymap_coordinator.py)・[MCP CAS/tap結合回帰](../../../tests/test_mcp_native_owner.py)
+- [Webからnativeへの結合回帰](../../../tests/test_http_native_input_session.py)・[Python source寿命回帰](../../../tests/test_control_owner_sessions.py)

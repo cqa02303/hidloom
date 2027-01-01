@@ -13,8 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED_PREFIXES = (
     "metadata/PUBLIC_",
     "docs/archive/",
-    "kicad/",
-    "windows-driver/",
+    "hardware/kicad/",
+    "system/windows/",
     "codex_tasks/done/",
 )
 EXCLUDED_PATHS = {

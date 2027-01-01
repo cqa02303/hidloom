@@ -35,7 +35,7 @@ DEFAULT_OVERLAY_PRIORITY = {
 }
 
 _BASE_DIR = Path(__file__).resolve().parents[2]
-from hidloom_paths import default_config_file, runtime_file
+from daemon.shared.hidloom_paths import default_config_file, runtime_file
 DEFAULT_KEYMAP_PATHS = (
     runtime_file("keymap.json"),
     default_config_file("keymap.json", _BASE_DIR),

@@ -21,3 +21,8 @@
 関連文書:
 
 - [ADR索引](adr/README.md): 現在の決定、短い理由、代替案、関連制約
+
+## ライセンスと著作権表示
+
+- [著作権者と貢献者の表記](legal/AUTHORS.md)
+- [第三者製部品とライセンス](legal/THIRD_PARTY_NOTICES.md)

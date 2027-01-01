@@ -134,7 +134,7 @@ complex internal action object
 
 warning は HTTP UI に表示し、import 自体は可能な限り続行する。
 
-現在 `vil_layout.parse_vil_import()` と `script/test_vil_import_warnings.py` で固定している
+現在 `vil_layout.parse_vil_import()` と `tests/test_vil_import_warnings.py` で固定している
 warning の扱い:
 
 | 状況 | 扱い |
@@ -199,7 +199,7 @@ project 専用の完全 backup / restore が必要になった場合は、`.vil`
 
 - `daemon/viald/keycode_codec.py`
 - `daemon/logicd/shared_action_defs.py`
-- `vil_layout.py`
+- `daemon/shared/vil_layout.py`
 - `daemon/http/httpd.py`
 - `docs/keycode/http-remap-keycode-ui.md`
 - [docs/macro/compatibility-plan.md](../macro/compatibility-plan.md)

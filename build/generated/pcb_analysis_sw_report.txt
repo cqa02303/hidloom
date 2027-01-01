@@ -1,6 +1,6 @@
 === PCB上SW/JOY座標レポート (右上原点 / 左右のみ反転) ===
 
-入力PCB: kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb
+入力PCB: hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb
 入力Matrix JSON: build/generated/keymap_matrix_analysis.json
 
 付与済み座標数(SW): 86

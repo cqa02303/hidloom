@@ -397,9 +397,9 @@ internal action へ変換し、打鍵時に `logicd` が `_led_state` を更新�
 
 確認:
 
-- `script/test_vial_keycode_codec.py`
-- `script/test_logicd_lighting_keys.py`
-- `script/test_lighting_key_runtime.py`
+- `tests/test_vial_keycode_codec.py`
+- `tests/test_logicd_lighting_keys.py`
+- `tests/test_lighting_key_runtime.py`
 
 ## 状態同期
 
@@ -457,7 +457,7 @@ Script editor や Interaction editor のようなテキスト / フォーム編�
 - `CMD_VIA_LIGHTING_SAVE` でも明示保存する。
 - `logicd` 起動時に保存済み Lighting 状態を読み込み、`ledd` 接続時に再送する。
 - `viald` は `VIALRGB_GET_MODE` 時に `logicd` へ現在状態を問い合わせる。
-- `script/test_vialrgb_persistence.py` で Raw HID 経由の保存・復元確認を行う。
+- `tests/test_vialrgb_persistence.py` で Raw HID 経由の保存・復元確認を行う。
 
 ## 実装ステージ
 

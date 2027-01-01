@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 from typing import Any, Mapping
 
-from hidloom_paths import default_config_file, runtime_file
+from daemon.shared.hidloom_paths import default_config_file, runtime_file
 from .connectivity import OUTPUT_MODE_ICONS
 from .status_display import DAEMON_STATUS_ICONS
 

@@ -29,7 +29,7 @@ PUBLIC_USB_BLOCKER = "public-usb-identity-not-assigned"
 REQUIRED_COMPLIANCE = (
     "LICENSE",
     "metadata/SBOM.cdx.json",
-    "THIRD_PARTY_NOTICES.md",
+    "docs/policy/legal/THIRD_PARTY_NOTICES.md",
     "metadata/PUBLIC_ASSET_PROVENANCE.json",
     "metadata/PUBLIC_ASSET_PROVENANCE.md",
     "metadata/PUBLIC_DOCUMENTATION_AUDIT.json",
@@ -1006,7 +1006,7 @@ def main() -> None:
     parser.add_argument("--compliance-bundle", type=Path)
     parser.add_argument("--build-provenance", type=Path)
     parser.add_argument("--touch-build-provenance", type=Path)
-    parser.add_argument("--guide", type=Path, default=ROOT / "INSTALL.md")
+    parser.add_argument("--guide", type=Path, default=ROOT / "docs/ops/install/INSTALL.md")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--version")
     parser.add_argument("--channel", choices=BINARY_RELEASE_CHANNELS, default=INTERNAL_RC_CHANNEL)

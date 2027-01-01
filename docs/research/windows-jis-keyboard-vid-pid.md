@@ -203,7 +203,7 @@ Generated `.reg` files contain machine-specific HID instance paths and are
 ignored. The reusable template is kept at:
 
 ```text
-windows-driver/hidloom-keyboard-layout-override-template.reg
+system/windows/hidloom-keyboard-layout-override-template.reg
 ```
 
 Use the template only as a manual experiment fallback. The preferred route is
@@ -296,7 +296,7 @@ A project INF experiment was started for the original cqa02303v5 VID/PID:
 ```text
 VID_1D6B&PID_0105
 Keyboard hardware ID: HID\VID_1D6B&PID_0105&MI_00&Col01
-INF: windows-driver/hidloom-jis-keyboard.inf
+INF: system/windows/hidloom-jis-keyboard.inf
 Installed as: oem*.inf
 ```
 

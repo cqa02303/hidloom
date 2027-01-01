@@ -94,7 +94,7 @@ archiveはM6 `legal-info`全体、HIDloom用Buildroot commit、Bootlin builder c
 2. 同じoutputで`--prepare-source --execute`を成功させる。
 3. `manifest.csv`とsource/license directoriesのchecksumを生成し、summaryの`source_audit_ready=true`を確認する。
 4. Debian/Python evidenceを実際のpackage build環境から採取する。
-5. `THIRD_PARTY_NOTICES.md`とCycloneDX SBOMを確定versionへ更新する。
+5. `docs/policy/legal/THIRD_PARTY_NOTICES.md`とCycloneDX SBOMを確定versionへ更新する。
 6. pinned Buildroot sourceとBootlin component source/licenseをrelease compliance bundleへ収録する。
 7. bundle内manifestの`binary_release_ready=true`を確認してからimageを公開する。
 8. 公開CI actionのworkflow参照、`config/github-actions-lock.json`、SBOMが同じversion/SHAであることを確認する。

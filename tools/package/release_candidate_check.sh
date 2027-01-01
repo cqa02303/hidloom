@@ -30,7 +30,7 @@ Options:
   --out-dir DIR      package output directory; default build/packages
   --note-out PATH    release note draft path; default build/packages/release-note-<version>.md
   --skip-clean       do not require a clean git worktree
-  --skip-validation  skip script/test_validation_suite.py
+  --skip-validation  skip tests/test_validation_suite.py
   --skip-build       do not run make deb-package before checking
   -h, --help         show this help
 EOF
@@ -276,7 +276,7 @@ if [ "$SKIP_CLEAN" -eq 0 ]; then
 fi
 
 if [ "$SKIP_VALIDATION" -eq 0 ]; then
-    python3 "$REPO_ROOT/script/test_validation_suite.py"
+    python3 "$REPO_ROOT/tests/test_validation_suite.py"
 fi
 
 if [ "$SKIP_BUILD" -eq 0 ]; then

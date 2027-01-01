@@ -40,7 +40,7 @@ import statistics
 from pathlib import Path
 from typing import Callable, Optional
 
-from hidloom_paths import default_config_file
+from daemon.shared.hidloom_paths import default_config_file
 from oled_text import ascii_oled_text
 
 from .ads1115 import ADS1115Reader, build_ctrl_event, normalize_stick, parse_analog_stick_config, read_stick_volts

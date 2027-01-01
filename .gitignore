@@ -1,14 +1,14 @@
 # KiCad generated/personal files (should not be tracked)
-kicad/*-backups/*
-kicad/**/*-backups/
-kicad/**/backups/
-kicad/*.history/
-kicad/**/.history
-kicad/**/.history/
-kicad/*production/*fp-info-cache
-kicad/*/*rpi*.csv
-kicad/*/*rpi*.json
-!kicad/cqa02303v5rpi/cqa02303v5rpi-hardware-pdf-exports.json
+hardware/kicad/*-backups/*
+hardware/kicad/**/*-backups/
+hardware/kicad/**/backups/
+hardware/kicad/*.history/
+hardware/kicad/**/.history
+hardware/kicad/**/.history/
+hardware/kicad/*production/*fp-info-cache
+hardware/kicad/*/*rpi*.csv
+hardware/kicad/*/*rpi*.json
+!hardware/kicad/cqa02303v5rpi/cqa02303v5rpi-hardware-pdf-exports.json
 *.kicad_prl
 _autosave-*
 ~*.lck
@@ -66,7 +66,7 @@ pip-wheel-metadata/
 .Trashes
 ehthumbs.db
 Thumbs.db
-kicad/.history_trim
+hardware/kicad/.history_trim
 
 # temporary data
 .env
@@ -89,7 +89,7 @@ build/rpi-matrixd/
 build/rpi-rust/
 build/rpi-hidloom-send/
 build/rpi-usb-gadget-fast/
-demo/assets/
+/demo/assets/
 codex_tasks/inbox/*
 !codex_tasks/inbox/*.sample
 codex_tasks/running/*
@@ -102,9 +102,24 @@ tmp/*
 .tmp-*/
 .tmp-*.zip
 windows-jis-main-us-sub*.reg
-windows-driver/package/
-windows-driver/*.log
-windows-driver/*.cer
+system/windows/package/
+system/windows/*.log
+system/windows/*.cer
+
+# Local outputs from checkouts created before the directory moves
+/windows-driver/package/
+/windows-driver/*.log
+/windows-driver/*.cer
+/kicad/*-backups/*
+/kicad/**/*-backups/
+/kicad/**/backups/
+/kicad/*.history/
+/kicad/**/.history
+/kicad/**/.history/
+/kicad/*production/*fp-info-cache
+/kicad/*/*rpi*.csv
+/kicad/*/*rpi*.json
+/kicad/.history_trim
 
 # generated packages, images, and release archives
 *.7z

@@ -1,14 +1,12 @@
 # HIDloom Public Privacy Audit
 
 - Ready: `true`
-- Files scanned: 1351
+- Files scanned: 1356
 - Media files: 32
 - Blockers: 0
 
 ## Media
 
-- `CQA02303v5.png`: png
-- `CQA02303v5_switchLayouts9x10.png`: png
 - `daemon/http/static/android-chrome-192x192.png`: png
 - `daemon/http/static/android-chrome-512x512.png`: png
 - `daemon/http/static/apple-touch-icon.png`: png
@@ -37,6 +35,8 @@
 - `docs/gallery/cqa02303v5/keyboard-pcb-with-switches-and-raspberry-pi-zero.jpeg`: jpeg
 - `docs/gallery/cqa02303v5/open-frame-keyboard-red-backlight.jpeg`: jpeg
 - `docs/gallery/cqa02303v5/prototype-keyboard-and-layout-display.jpeg`: jpeg
+- `docs/gallery/keyboard/CQA02303v5.png`: png
+- `docs/gallery/keyboard/CQA02303v5_switchLayouts9x10.png`: png
 - `docs/gallery/touchpanel/osoyoo43dsi.jpeg`: jpeg
 - `docs/gallery/touchpanel/waveshare88touch.jpeg`: jpeg
 

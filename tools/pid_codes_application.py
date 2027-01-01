@@ -98,9 +98,9 @@ def validate(root: Path) -> dict[str, Any]:
 
     if not (root / "LICENSE").is_file():
         errors.append("LICENSE is missing")
-    if not any((root / "kicad").rglob("*.kicad_sch")):
+    if not any((root / "hardware/kicad").rglob("*.kicad_sch")):
         errors.append("modifiable KiCad schematics are missing")
-    if not any((root / "kicad").rglob("*.kicad_pcb")):
+    if not any((root / "hardware/kicad").rglob("*.kicad_pcb")):
         errors.append("modifiable KiCad PCB layouts are missing")
     if errors:
         raise SystemExit("pid.codes application validation failed:\n- " + "\n- ".join(errors))

@@ -1,8 +1,8 @@
 # HIDloom Software Specification
 
 この文書は、現在の実装に合わせた HIDloom のソフトウェア仕様です。
-fresh install と運用手順の詳細は `../FRESH_INSTALL.md`、リリース前確認は
-`../RELEASE_CHECKLIST.md` を参照してください。
+fresh install と運用手順の詳細は `../docs/ops/install/FRESH_INSTALL.md`、リリース前確認は
+`../docs/ops/RELEASE_CHECKLIST.md` を参照してください。
 
 ## 1. Overview
 
@@ -319,7 +319,7 @@ sudo ./setup_fresh_rpi.sh --no-reboot
 sudo reboot
 ```
 
-詳細は `../FRESH_INSTALL.md` を参照してください。
+詳細は `../docs/ops/install/FRESH_INSTALL.md` を参照してください。
 
 ## 11. Verification
 
@@ -331,8 +331,8 @@ systemctl is-active usbd || true
 ls -l /dev/hidg0 /dev/hidg1 /dev/hidg2
 curl -k -u admin:$(hostname) https://127.0.0.1/api/status
 curl -k -u admin:$(hostname) https://127.0.0.1/api/scripts
-python3 script/test_validation_suite.py
-python3 script/test_development_suite.py
+python3 tests/test_validation_suite.py
+python3 tests/test_development_suite.py
 ```
 
-リリース前のチェック項目は `../RELEASE_CHECKLIST.md` にまとめています。
+リリース前のチェック項目は `../docs/ops/RELEASE_CHECKLIST.md` にまとめています。

@@ -235,7 +235,7 @@ def markdown(payload: dict[str, Any]) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate the HIDloom third-party dependency inventory")
     parser.add_argument("--json", type=Path, default=ROOT / "docs/ops/third-party-inventory.json")
-    parser.add_argument("--markdown", type=Path, default=ROOT / "THIRD_PARTY_NOTICES.md")
+    parser.add_argument("--markdown", type=Path, default=ROOT / "docs/policy/legal/THIRD_PARTY_NOTICES.md")
     args = parser.parse_args()
     payload = inventory()
     args.json.parent.mkdir(parents=True, exist_ok=True)

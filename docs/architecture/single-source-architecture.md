@@ -106,13 +106,13 @@ daemon/http/keymap_actions.py
 ### runtime parser tests
 
 ```text
-script/test_shared_action_defs.py
+tests/test_shared_action_defs.py
 ```
 
 ### shared regression tests
 
 ```text
-script/test_vial_keycode_codec.py
+tests/test_vial_keycode_codec.py
 ```
 
 ## 残り

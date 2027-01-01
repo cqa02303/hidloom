@@ -38,7 +38,7 @@ push-trigger effect です。初期実装では VialRGB mode `1001`
 
 ## 実装
 
-- `vialrgb_effects.py`
+- `daemon/shared/vialrgb_effects.py`
   - mode `1001`: `LED Life Game`
   - category: `experimental`
   - render group: `life_game`

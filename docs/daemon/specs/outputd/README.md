@@ -71,13 +71,13 @@ readinessの検査対象は `OUTPUTD_GADGET_UDC_PATH`、`OUTPUTD_UDC_ROOT`、`OU
 
 ## テスト観点
 
-- `script/test_hidloom_outputd_tool.py`
+- `tests/test_hidloom_outputd_tool.py`
   - `usb` target が hidd socket だけへ転送する。
   - `uinput` target が uidd socket だけへ転送する。
   - `bt` target が `btd1` frame へ変換する。
   - target switch / release_all で release frame が出る。
   - status schema と counter が更新される。
-- `script/test_native_outputd_ctrl.py`
+- `tests/test_native_outputd_ctrl.py`
   - companion の output switch が native outputd ctrl target へ変換される。
 - 実機 smoke
   - `KC_USB` 後に host USB へ出る。

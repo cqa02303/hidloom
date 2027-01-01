@@ -27,5 +27,5 @@ keyboard MCPをread-onlyに保ち、writeは別keyboard-write stdio serverへ置
 ## 根拠・関連仕様
 
 - [docs/policy/mcp-write-capable-tool-design.md](../mcp-write-capable-tool-design.md)
-- [dev/mcp/keyboard_write/README.md](../../../dev/mcp/keyboard_write/README.md)
-- [dev/mcp/keyboard/README.md](../../../dev/mcp/keyboard/README.md)
+- [tools/mcp/keyboard_write/README.md](../../../tools/mcp/keyboard_write/README.md)
+- [tools/mcp/keyboard/README.md](../../../tools/mcp/keyboard/README.md)

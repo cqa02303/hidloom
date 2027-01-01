@@ -14,7 +14,7 @@ import tempfile
 sys.dont_write_bytecode = True
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_PROJECT_DIR = ROOT / "kicad" / "cqa02303v5rpi"
+DEFAULT_PROJECT_DIR = ROOT / "hardware/kicad" / "cqa02303v5rpi"
 SCHEMA = "hidloom.hardware-pdf-exports.v1"
 SCHEMATIC_PDF = "cqa02303v5rpi-schematic.pdf"
 PCB_PDF = "cqa02303v5rpi-pcb-fabrication-layers.pdf"

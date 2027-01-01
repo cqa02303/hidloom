@@ -12,7 +12,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from hidloom_paths import default_config_file
+from daemon.shared.hidloom_paths import default_config_file
 from .keycode_codec import KeycodeCodec
 from .protocol_defs import (
     DEFAULT_TAP_DANCE_COUNT,

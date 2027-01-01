@@ -202,7 +202,7 @@ device profile は package / runtime / service policy の上位概念として�
 - `config/default` / `config/boards` / `config/default/touch-panel` から
   profile candidate を列挙する read-only helper を追加する。
 - `touch-waveshare-8.8` と `touch-osoyoo-4.3` の `profile.json` first draft を追加する。
-- `script/test_device_profile_inventory.py` で id、required files、service policy を固定する。
+- `tests/test_device_profile_inventory.py` で id、required files、service policy を固定する。
 - first slice として `config/device-profiles/*.json` と
   `script/device_profile_inventory.py` を追加済み。ここでは `/mnt/p3` や systemd へは
   まだ書き込まず、M2 の dry-run apply で変更計画を表示する。
@@ -271,7 +271,7 @@ Status: partially complete; package structure is validated, release publication 
 - Profile apply は dry-run で copy / backup / service changes をすべて表示する。
 - Non-dry-run は `/mnt/p3` の既存 runtime files を backup してから変更する。
 - Package unit shadow がある場合は検出し、意図せず古い checkout から起動しない。
-- `script/test_real_device_touch_panel_suite.py` と package smoke が通る。
+- `tests/test_real_device_touch_panel_suite.py` と package smoke が通る。
 - Release note には tested device profile を明記する。
 
 ## Current status on <keyboard-host>

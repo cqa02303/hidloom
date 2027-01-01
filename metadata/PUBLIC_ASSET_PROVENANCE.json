@@ -23,8 +23,8 @@
       "license_file": "LICENSE",
       "review": "complete",
       "paths": [
-        "CQA02303v5.png",
-        "CQA02303v5_switchLayouts9x10.png"
+        "docs/gallery/keyboard/CQA02303v5.png",
+        "docs/gallery/keyboard/CQA02303v5_switchLayouts9x10.png"
       ],
       "evidence": {
         "type": "git-first-add",
@@ -39,8 +39,8 @@
       "license_file": "LICENSE",
       "review": "complete",
       "paths": [
-        "case/CQA02303v5_BottomCase.f3d",
-        "case/CQA02303v5_Plate.f3d"
+        "hardware/case/CQA02303v5_BottomCase.f3d",
+        "hardware/case/CQA02303v5_Plate.f3d"
       ],
       "evidence": {
         "type": "git-first-add",
@@ -65,7 +65,7 @@
       "evidence": {
         "type": "reproducible-generator",
         "generator": "tools/generate_hidloom_icons.py",
-        "test": "script/test_hidloom_icon_assets.py"
+        "test": "tests/test_hidloom_icon_assets.py"
       }
     },
     {
@@ -157,20 +157,20 @@
       "license_file": "LICENSE",
       "review": "complete",
       "paths": [
-        "kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb",
-        "kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pro",
-        "kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch",
-        "kicad/cqa02303v5rpi-01/keymap.kicad_sch",
-        "kicad/cqa02303v5rpi-01/led.kicad_sch",
-        "kicad/cqa02303v5rpi-01/mouse_sch.kicad_sch",
-        "kicad/cqa02303v5rpi-01/other.kicad_sch",
-        "kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb",
-        "kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pro",
-        "kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch",
-        "kicad/cqa02303v5rpi/keymap.kicad_sch",
-        "kicad/cqa02303v5rpi/led.kicad_sch",
-        "kicad/cqa02303v5rpi/mouse_sch.kicad_sch",
-        "kicad/cqa02303v5rpi/other.kicad_sch"
+        "hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb",
+        "hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pro",
+        "hardware/kicad/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch",
+        "hardware/kicad/cqa02303v5rpi-01/keymap.kicad_sch",
+        "hardware/kicad/cqa02303v5rpi-01/led.kicad_sch",
+        "hardware/kicad/cqa02303v5rpi-01/mouse_sch.kicad_sch",
+        "hardware/kicad/cqa02303v5rpi-01/other.kicad_sch",
+        "hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb",
+        "hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_pro",
+        "hardware/kicad/cqa02303v5rpi/cqa02303v5rpi.kicad_sch",
+        "hardware/kicad/cqa02303v5rpi/keymap.kicad_sch",
+        "hardware/kicad/cqa02303v5rpi/led.kicad_sch",
+        "hardware/kicad/cqa02303v5rpi/mouse_sch.kicad_sch",
+        "hardware/kicad/cqa02303v5rpi/other.kicad_sch"
       ],
       "evidence": {
         "type": "git-first-add",
@@ -194,13 +194,13 @@
       "license_file": "LICENSE",
       "review": "complete",
       "paths": [
-        "kicad/cqa02303v5rpi/cqa02303v5rpi-pcb-fabrication-layers.pdf",
-        "kicad/cqa02303v5rpi/cqa02303v5rpi-schematic.pdf"
+        "hardware/kicad/cqa02303v5rpi/cqa02303v5rpi-pcb-fabrication-layers.pdf",
+        "hardware/kicad/cqa02303v5rpi/cqa02303v5rpi-schematic.pdf"
       ],
       "evidence": {
         "type": "reproducible-generator",
         "generator": "tools/export_hardware_pdfs.py",
-        "test": "script/test_hardware_pdf_exports.py"
+        "test": "tests/test_hardware_pdf_exports.py"
       },
       "upstream_material": {
         "description": "KiCad generated review output from the project-authored editable hardware design.",

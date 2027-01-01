@@ -89,7 +89,7 @@ journalctl -u viald -u logicd-companion -u hidloom-logicd-core -u ledd -u hidloo
 hardware なしで回せる入力検証の回帰テストは次でまとめて実行する。
 
 ```bash
-python3 script/test_validation_suite.py
+python3 tests/test_validation_suite.py
 ```
 
 ### `hidloom-hidd`

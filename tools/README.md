@@ -2,8 +2,13 @@
 
 実機操作や手動検証に使う補助ツールを置くフォルダです。
 
-`script/` は自動回帰テストや一括 suite を中心にし、`tools/` は実機の daemon socket
+`tests/` は自動回帰テストや一括 suite を提供し、`tools/` は実機の daemon socket
 へ直接イベントを流すような、運用・確認用のコマンドを置きます。
+
+## キーマップとMCP
+
+- [キーマップの取得](keymap/getkeymap.sh)と[キー割り当ての変更](keymap/setkeycode.sh)はローカルの制御ソケットを使います。
+- MCPの[診断サーバー](mcp/keyboard/README.md)は `mcp/keyboard/server.py`、[操作サーバー](mcp/keyboard_write/README.md)は `mcp/keyboard_write/server.py` です。
 
 ## Release / Buildroot audit helpers
 
@@ -143,15 +148,15 @@ release output、backup、credential、mailboxを保持する。tracked file、s
 必須field、安全な報告導線、検証・互換・実機・公開checklistを検査し、release readinessを
 community health fileの存在だけでなく内容にも連動させる。
 
-## demo/
+## tools/demo/
 
 LED video demo など、実機の出力を変える producer / preview tool を置きます。
-動画ファイルは `demo/prepare_led_video.py` で `demo/assets/` にローカル生成し、git には含めません。
+動画ファイルは `tools/demo/prepare_led_video.py` で `demo/assets/` に生成します。
 
 例:
 
 ```bash
-python3 demo/prepare_led_video.py
+python3 tools/demo/prepare_led_video.py
 python3 tools/demo/play_led_video.py --backend ledd-direct --seconds 10 --max-brightness 64
 python3 tools/demo/play_led_pattern.py --seconds 10 --max-brightness 64
 ```
@@ -164,7 +169,7 @@ python3 tools/demo/play_led_pattern.py --seconds 10 --max-brightness 64
 procedural patternを`ledd` direct-frame socketへ送ります。clean packageの`KC_SH2`
 fallbackとしても使います。
 
-### demo/led_direct_frame_metrics_watch.py
+### tools/demo/led_direct_frame_metrics_watch.py
 
 `ledd` の direct-frame metrics JSON を読み、長時間再生中の accepted / applied / ignored /
 rejected frame、bytes、last frame、error を一定間隔で表示します。
@@ -457,6 +462,7 @@ sudo python3 tools/rpi_os_early_tryboot_place.py verify-installed --help
 
 ## rpi_os_early_boot_control.py
 
+既存の E6 を更新する場合は[更新手順](../docs/ops/rpi-os-early-initramfs-experiment.md#早期起動パッケージの更新)から始める。
 E5で認定したexact source/kernel/profileのearly boot payloadをoptional Debian packageとして検証・制御する。
 package installはdisabledのままで、`enable`と`try-once`はfull source SHA確認を要求する。初回配置前に
 boot filesystem単位でpayload容量と32 MiB reserveを確認し、通常configをatomic backupする。

@@ -310,7 +310,7 @@ diagnostic only:
 - まだ USB gadget descriptor は変更しない。
 - まだ Windows receiver は実装しない。
 - 8 byte の vendor-defined report 候補を encode / decode できる。
-- `script/test_windows_ime_custom_hid.py` で action 分類、blocked reason、press/release report、checksum error を固定した。
+- `tests/test_windows_ime_custom_hid.py` で action 分類、blocked reason、press/release report、checksum error を固定した。
 
 ## 2026-06-10 remote descriptor dry-run progress
 
@@ -322,7 +322,7 @@ USB gadget の実 descriptor はまだ変更せず、`script/describe_windows_im
 - report length は 8 byte。
 - vendor-defined usage page `0xFF70`、usage `0x01`、8 byte input report、8 byte output report の descriptor 候補を出力する。
 - output report は将来の receiver/status handshake 用に予約し、first implementation は Pi -> host input report だけを前提にする。
-- `script/test_windows_ime_custom_hid_descriptor.py` で function 名、device path、report length、descriptor shell literal、input/output report count を固定した。
+- `tests/test_windows_ime_custom_hid_descriptor.py` で function 名、device path、report length、descriptor shell literal、input/output report count を固定した。
 - `setup_usb_gadget.sh` はまだ変更しない。
 
 ## 2026-06-10 USB / BT observation

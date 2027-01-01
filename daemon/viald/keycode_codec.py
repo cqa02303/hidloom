@@ -6,7 +6,7 @@ import os
 import re
 from pathlib import Path
 
-from hidloom_paths import default_config_file
+from daemon.shared.hidloom_paths import default_config_file
 from logicd.shared_action_defs import (
     parse_shared_layer_action,
     shared_vial_custom_action_map,

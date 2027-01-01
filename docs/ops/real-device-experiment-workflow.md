@@ -19,7 +19,7 @@ pull 前の preserve / cleanup 判断が大きく減ります。
    ```bash
    cd /home/USERNAME/hidloom
    git status --short --branch
-   python3 dev/mcp/keyboard/server.py --tool get_development_snapshot --max-files 40
+   python3 tools/mcp/keyboard/server.py --tool get_development_snapshot --max-files 40
    ```
 
 2. 実験で checkout を触る場合は、任意で保険の stash を作る。
@@ -59,7 +59,7 @@ pull 前の preserve / cleanup 判断が大きく減ります。
 
    ```bash
    git status --short --branch
-   python3 script/test_mcp_keyboard_server.py
+   python3 tests/test_mcp_keyboard_server.py
    git diff --check
    git commit -m "<message>"
    git push
@@ -70,7 +70,7 @@ pull 前の preserve / cleanup 判断が大きく減ります。
    ```bash
    cd /home/USERNAME/hidloom
    git pull --ff-only
-   python3 dev/mcp/keyboard/server.py --tool get_development_snapshot --max-files 40
+   python3 tools/mcp/keyboard/server.py --tool get_development_snapshot --max-files 40
    ```
 
 ## When to preserve instead

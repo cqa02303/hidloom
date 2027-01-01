@@ -31,7 +31,7 @@ native `hidloom-hidd` です。この文書は段階実装時の計画を残し�
 - `config/default/config.json`
 - `daemon/logicd/config_loader.py`
 - `README.md`
-- `USB_GADGET_SETUP.md`
+- `docs/ops/install/USB_GADGET_SETUP.md`
 
 ### 完了条件
 
@@ -77,7 +77,7 @@ native `hidloom-hidd` です。この文書は段階実装時の計画を残し�
 ### 完了条件
 
 - `viald` が `logicd` の `{"t":"G"}` を利用して現在キーマップを取得する。
-- Vial GUI の表示と `getkeymap.sh` の結果が一致する。
+- Vial GUI の表示と `tools/keymap/getkeymap.sh` の結果が一致する。
 
 ## Stage 4: Dynamic keymap SET
 

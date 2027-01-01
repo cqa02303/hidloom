@@ -566,6 +566,11 @@ tools/package/build_early_boot_deb.sh \
   --work-root /tmp/hidloom-early-boot-deb-work
 ```
 
+For an existing E6 package use [the update procedure](../../docs/ops/rpi-os-early-initramfs-experiment.md#早期起動パッケージの更新).
+Run `update_early_boot.sh prepare` before disabling the old version and `update_early_boot.sh complete` for
+the final checks. Only a previously enabled device returns to early boot, and only after all checks pass.
+The `run` form wraps a host update command with both phases. These commands never reboot the device.
+
 The package depends on the exact `hidloom-core` and profile package version. Its postinst verifies package
 content but never changes `/boot` or the default boot config. Begin with `dpkg -i`, then run
 `sudo hidloom-early-boot verify --live` and `sudo hidloom-early-boot status`. Activation requires the full source SHA. Use the Windows USB

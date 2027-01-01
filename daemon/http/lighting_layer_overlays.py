@@ -14,7 +14,7 @@ _REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from hidloom_paths import default_config_file
+from daemon.shared.hidloom_paths import default_config_file
 
 LEDD_JSON = default_config_file("ledd.json", _REPO_ROOT)
 SendCtrlCommand = Callable[[dict[str, Any]], Awaitable[Optional[dict[str, Any]]]]

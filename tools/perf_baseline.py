@@ -116,7 +116,7 @@ def collect_results(*, ps_samples: int, ps_interval: float, journal_lines: int, 
         results.append(
             run_command(
                 "validation suite",
-                ["python3", "script/test_validation_suite.py"],
+                ["python3", "tests/test_validation_suite.py"],
                 timeout=180.0,
             )
         )
@@ -179,7 +179,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--ps-samples", type=int, default=3, help="number of process snapshots")
     parser.add_argument("--ps-interval", type=float, default=2.0, help="seconds between process snapshots")
     parser.add_argument("--journal-lines", type=int, default=200, help="journal lines to collect")
-    parser.add_argument("--run-validation", action="store_true", help="include script/test_validation_suite.py")
+    parser.add_argument("--run-validation", action="store_true", help="include tests/test_validation_suite.py")
     return parser.parse_args()
 
 

@@ -16,8 +16,8 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 from daemon.logicd.runtime_json import load_json
-from hidloom_paths import default_config_dir, default_config_file, runtime_script_dir as default_runtime_script_dir
-from script_metadata import analyze_script_safety
+from daemon.shared.hidloom_paths import default_config_dir, default_config_file, runtime_script_dir as default_runtime_script_dir
+from daemon.shared.script_metadata import analyze_script_safety
 
 CONFIG_JSON = default_config_file("config.json")
 KEYCODES_JSON = default_config_file("keycodes.json")

@@ -135,7 +135,7 @@ from vil_api import (
     vil_export_response,
     vil_import_response,
 )
-from hidloom_paths import default_config_dir, default_config_file, runtime_file
+from daemon.shared.hidloom_paths import default_config_dir, default_config_file, runtime_file
 from logicd.runtime_json import mutable_path, effective_source
 
 _STATIC_DIR = _HERE / "static"

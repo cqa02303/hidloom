@@ -79,10 +79,10 @@ handle_macro_resolved_action()
 
 分割実装を行う場合、最低限以下を満たす。
 
-- `script/test_logicd_matrix_input_priority.py` が通る。
-- `script/test_logicd_matrix_event_processing_boundary.py` が通る。
-- `script/test_logicd_output_router_boundary.py` が通る。
-- `script/test_logicd_resolved_action_heavy_boundary.py` が通る。
+- `tests/test_logicd_matrix_input_priority.py` が通る。
+- `tests/test_logicd_matrix_event_processing_boundary.py` が通る。
+- `tests/test_logicd_output_router_boundary.py` が通る。
+- `tests/test_logicd_resolved_action_heavy_boundary.py` が通る。
 - 既存の layer / lighting / BT / Wi-Fi / macro 関連テストが通る。
 - `handle_resolved_action()` の外部 signature を変えない。
 - `process_matrix_event()` に BT / Wi-Fi / macro / output preparation を戻さない。

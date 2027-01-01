@@ -9,7 +9,7 @@ Raspberry Pi Zero 2 W の高速起動を試すための Buildroot 実験メモ�
 別 microSD / 別 image の A/B 実験として、USB HID keyboard と最小 daemon から段階的に測る。
 
 Raspberry Pi OS package との選択基準と利用者向け導入入口は
-[INSTALL.md](../../INSTALL.md) を参照してください。
+[docs/ops/install/INSTALL.md](install/INSTALL.md) を参照してください。
 
 ## 継続運用方針
 
@@ -558,12 +558,12 @@ x86_64 hostで再buildし、Raspberry Pi Imagerへraw `sdcard.img`を直接渡�
   （243270144 bytes、SHA-256
   `8931f0258af7afc3b7f6c149e309e708b15b95ffa11365dd9d0bd4766af479e3`）。zstd版は40785369 bytes、
   SHA-256 `d90920a86ff4bfd18f4c96bbaea3e8b0262a5ef76a9ddfbc997771363b7aafc3`。
-- 上記初版fastboot artifactは`hidloom_paths.py`とluma packages欠落が判明したため使用禁止。
+- 上記初版fastboot artifactは`daemon/shared/hidloom_paths.py`とluma packages欠落が判明したため使用禁止。
   修正版は`hidloom-buildroot-m6-fastboot-r2-20260713.img`（243270144 bytes、SHA-256
   `90ced740c83775cbd5ba84d9a1ea135a9c1942f8dd1e48f8d50ed0fb3923609d`）。zstd版は40889911 bytes、
   SHA-256 `528527ee9b971e011ee3e8d1d6cdb3b1395c3c9f4a0d84b9a48b76be0f29b3cc`。
 - 2026-07-13 milestone横断監査では、保存済みM1～M5の必須rootfs fileとext4 fsckはpassした。
-  M1～M4はPython runtimeを搭載せず、M5は旧self-contained `hidloom_paths.py`を含むため、今回のrename欠落は
+  M1～M4はPython runtimeを搭載せず、M5は旧self-contained `daemon/shared/hidloom_paths.py`を含むため、今回のrename欠落は
   clean M6だけに限定された。一方、M5で手動配置していた`luma.core`/`luma.oled`もclean M6から欠落して
   いたためexternal Buildroot package化した。M6 build完了条件へARM target上の8 module import smokeを追加した。
 - r2実機ではUSB enumerateと起動はpassしたが、JIS側key、OLED ready遷移、LED startup解除がfailした。

@@ -8,7 +8,7 @@
   },
   "published_release_tags": [],
   "summary": {
-    "files_scanned": 1319,
+    "files_scanned": 1324,
     "repository_references": 175,
     "public_repository_references": 53,
     "findings": 0,
@@ -20,36 +20,6 @@
       "line": 4,
       "slug": "cqa02303/hidloom",
       "url": "https://github.com/cqa02303/hidloom"
-    },
-    {
-      "path": "AUTHORS.md",
-      "line": 24,
-      "slug": "vial-kb/vial-qmk",
-      "url": "https://github.com/vial-kb/vial-qmk"
-    },
-    {
-      "path": "AUTHORS.md",
-      "line": 25,
-      "slug": "vial-kb/vial-gui",
-      "url": "https://github.com/vial-kb/vial-gui"
-    },
-    {
-      "path": "AUTHORS.md",
-      "line": 28,
-      "slug": "qmk/qmk_firmware",
-      "url": "https://github.com/qmk/qmk_firmware"
-    },
-    {
-      "path": "AUTHORS.md",
-      "line": 32,
-      "slug": "nickcoutsos/keypos",
-      "url": "https://github.com/nickcoutsos/keypos"
-    },
-    {
-      "path": "USB_GADGET_SETUP.md",
-      "line": 21,
-      "slug": "pidcodes/pidcodes.github.com",
-      "url": "https://github.com/pidcodes/pidcodes.github.com.git"
     },
     {
       "path": "config/buildroot-toolchain-components.json",
@@ -388,6 +358,12 @@
       "url": "https://github.com/cqa02303/hidloom"
     },
     {
+      "path": "docs/ops/install/USB_GADGET_SETUP.md",
+      "line": 21,
+      "slug": "pidcodes/pidcodes.github.com",
+      "url": "https://github.com/pidcodes/pidcodes.github.com.git"
+    },
+    {
       "path": "docs/ops/third-party-inventory.json",
       "line": 27,
       "slug": "libexpat/libexpat",
@@ -560,6 +536,30 @@
       "line": 615,
       "slug": "actions/checkout",
       "url": "https://github.com/actions/checkout"
+    },
+    {
+      "path": "docs/policy/legal/AUTHORS.md",
+      "line": 24,
+      "slug": "vial-kb/vial-qmk",
+      "url": "https://github.com/vial-kb/vial-qmk"
+    },
+    {
+      "path": "docs/policy/legal/AUTHORS.md",
+      "line": 25,
+      "slug": "vial-kb/vial-gui",
+      "url": "https://github.com/vial-kb/vial-gui"
+    },
+    {
+      "path": "docs/policy/legal/AUTHORS.md",
+      "line": 28,
+      "slug": "qmk/qmk_firmware",
+      "url": "https://github.com/qmk/qmk_firmware"
+    },
+    {
+      "path": "docs/policy/legal/AUTHORS.md",
+      "line": 32,
+      "slug": "nickcoutsos/keypos",
+      "url": "https://github.com/nickcoutsos/keypos"
     },
     {
       "path": "metadata/SBOM.cdx.json",
@@ -754,139 +754,139 @@
       "url": "https://github.com/cqa02303/hidloom.git"
     },
     {
-      "path": "script/test_fresh_install_docs.py",
+      "path": "tests/test_fresh_install_docs.py",
       "line": 172,
       "slug": "cqa02303/hidloom",
       "url": "https://github.com/cqa02303/hidloom"
     },
     {
-      "path": "script/test_fresh_install_docs.py",
+      "path": "tests/test_fresh_install_docs.py",
       "line": 187,
       "slug": "cqa02303/hidloom",
       "url": "https://github.com/cqa02303/hidloom"
     },
     {
-      "path": "script/test_http_interaction_ui_assets.py",
+      "path": "tests/test_http_interaction_ui_assets.py",
       "line": 16,
       "slug": "cqa02303/hidloom",
       "url": "https://github.com/cqa02303/hidloom"
     },
     {
-      "path": "script/test_man_pages.py",
+      "path": "tests/test_man_pages.py",
       "line": 60,
       "slug": "cqa02303/hidloom",
       "url": "https://github.com/cqa02303/hidloom"
     },
     {
-      "path": "script/test_pid_codes_allocation.py",
+      "path": "tests/test_pid_codes_allocation.py",
       "line": 17,
       "slug": "pidcodes/pidcodes.github.com",
       "url": "https://github.com/pidcodes/pidcodes.github.com"
     },
     {
-      "path": "script/test_pid_codes_allocation.py",
+      "path": "tests/test_pid_codes_allocation.py",
       "line": 165,
       "slug": "cqa02303/hidloom",
       "url": "https://github.com/cqa02303/hidloom"
     },
     {
-      "path": "script/test_pid_codes_allocation.py",
+      "path": "tests/test_pid_codes_allocation.py",
       "line": 166,
       "slug": "cqa02303/hidloom",
       "url": "https://github.com/cqa02303/hidloom"
     },
     {
-      "path": "script/test_pid_codes_allocation.py",
+      "path": "tests/test_pid_codes_allocation.py",
       "line": 187,
       "slug": "pidcodes/pidcodes.github.com",
       "url": "https://github.com/pidcodes/pidcodes.github.com.git"
     },
     {
-      "path": "script/test_pid_codes_application.py",
+      "path": "tests/test_pid_codes_application.py",
       "line": 71,
       "slug": "pidcodes/pidcodes.github.com",
       "url": "https://github.com/pidcodes/pidcodes.github.com.git"
     },
     {
-      "path": "script/test_pid_codes_application.py",
+      "path": "tests/test_pid_codes_application.py",
       "line": 219,
       "slug": "pidcodes/pidcodes.github.com",
       "url": "https://github.com/pidcodes/pidcodes.github.com.git"
     },
     {
-      "path": "script/test_pid_codes_application.py",
+      "path": "tests/test_pid_codes_application.py",
       "line": 374,
       "slug": "cqa02303/hidloom",
       "url": "https://github.com/cqa02303/hidloom"
     },
     {
-      "path": "script/test_public_export.py",
-      "line": 653,
+      "path": "tests/test_public_export.py",
+      "line": 660,
       "slug": "cqa02303/hidloom",
       "url": "github.com/cqa02303/hidloom"
     },
     {
-      "path": "script/test_public_release_bundle.py",
+      "path": "tests/test_public_release_bundle.py",
       "line": 97,
       "slug": "pidcodes/pidcodes.github.com",
       "url": "https://github.com/pidcodes/pidcodes.github.com"
     },
     {
-      "path": "script/test_public_release_bundle.py",
+      "path": "tests/test_public_release_bundle.py",
       "line": 716,
       "slug": "cqa02303/hidloom",
       "url": "https://github.com/cqa02303/hidloom.git"
     },
     {
-      "path": "script/test_public_release_bundle.py",
+      "path": "tests/test_public_release_bundle.py",
       "line": 778,
       "slug": "cqa02303/hidloom",
       "url": "https://github.com/cqa02303/hidloom.git"
     },
     {
-      "path": "script/test_public_release_mapping.py",
+      "path": "tests/test_public_release_mapping.py",
       "line": 73,
       "slug": "cqa02303/hidloom",
       "url": "https://github.com/cqa02303/hidloom.git"
     },
     {
-      "path": "script/test_public_release_mapping.py",
+      "path": "tests/test_public_release_mapping.py",
       "line": 205,
       "slug": "private/wrong",
       "url": "https://github.com/private/wrong.git"
     },
     {
-      "path": "script/test_public_release_mapping.py",
+      "path": "tests/test_public_release_mapping.py",
       "line": 296,
       "slug": "cqa02303/hidloom",
       "url": "https://github.com/cqa02303/hidloom.git"
     },
     {
-      "path": "script/test_public_repository_create.py",
+      "path": "tests/test_public_repository_create.py",
       "line": 194,
       "slug": "cqa02303/hidloom",
       "url": "https://github.com/cqa02303/hidloom"
     },
     {
-      "path": "script/test_public_repository_policy.py",
+      "path": "tests/test_public_repository_policy.py",
       "line": 180,
       "slug": "cqa02303/hidloom",
       "url": "https://github.com/cqa02303/hidloom"
     },
     {
-      "path": "script/test_public_usb_identity.py",
+      "path": "tests/test_public_usb_identity.py",
       "line": 62,
       "slug": "pidcodes/pidcodes.github.com",
       "url": "https://github.com/pidcodes/pidcodes.github.com"
     },
     {
-      "path": "script/test_public_usb_identity.py",
+      "path": "tests/test_public_usb_identity.py",
       "line": 269,
       "slug": "pidcodes/pidcodes.github.com",
       "url": "https://github.com/pidcodes/pidcodes.github.com"
     },
     {
-      "path": "script/test_release_bundle_tools.py",
+      "path": "tests/test_release_bundle_tools.py",
       "line": 1103,
       "slug": "cqa02303/hidloom",
       "url": "https://github.com/cqa02303/hidloom"
