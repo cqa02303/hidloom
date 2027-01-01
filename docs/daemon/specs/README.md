@@ -8,7 +8,7 @@ daemon の機能追加、移植、native 化で落としてはいけない条件
 
 | 場所 | 役割 |
 |---|---|
-| `daemon/<name>/README.md` | 開発者向けの入口、起動方法、ファイル構成、簡易利用説明 |
+| `src/daemon/<name>/README.md` | 開発者向けの入口、起動方法、ファイル構成、簡易利用説明 |
 | `docs/daemon/specs/<name>/README.md` | daemon の詳細動作仕様、守る条件、異常系、確認項目 |
 | `docs/daemon/specs/<name>/behavior-contract.md` | 実装を変えても維持する細かい動作条件 |
 | `docs/daemon/specs/<name>/compatibility-checklist.md` | 移植、機能追加、protocol 変更時の漏れ防止 checklist |

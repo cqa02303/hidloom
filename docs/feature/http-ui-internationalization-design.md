@@ -12,7 +12,7 @@ HIDloom HTTP UIの表示文言をbrowserの優先言語に合わせ、利用者�
 初回調査では日本語を含む文言が`index.html`に177件、JavaScript assetに約600件あります。
 文言は静的HTML、DOM生成、status更新、error、confirm、title/ARIAへ分散しているため、一括置換は行いません。
 
-`daemon/http/static/i18n.js`を追加し、次を実装しました。
+`src/daemon/http/static/i18n.js`を追加し、次を実装しました。
 
 - `?lang=ja` / `?lang=en` / `?lang=auto`を最優先する。
 - 手動選択を`localStorage`の`hidloom-ui-language`へ保存する。

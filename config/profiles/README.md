@@ -7,8 +7,8 @@
 
 ## Policy
 
-- 標準の `config/default/` は Zero / Zero 2 専用値で直接上書きしません。
-- `overrides/*.json` は、同名の `config/default/*.json` へ deep-merge する差分として扱います。
+- 標準の `config/defaults/` は Zero / Zero 2 専用値で直接上書きしません。
+- `overrides/*.json` は、同名の `config/defaults/*.json` へ deep-merge する差分として扱います。
 - `services.json` は systemd / rfkill の推奨状態を記録します。設定ファイルへ deep-merge するものではありません。
 - 実機で一時的に試した値は、安定して再現したものだけ profile に残します。
 - 低負荷 profile は入力遅延を優先し、OLED/LED/Bluetooth/analog polling を必要に応じて抑えます。
@@ -26,7 +26,7 @@
 現時点では自動適用 helper はありません。適用する場合は次の考え方で手動反映します。
 
 1. 対象 profile の `overrides/*.json` を、対応する runtime config へ deep-merge します。
-2. `/mnt/p3/` に runtime config がある実機では、`config/default/` より `/mnt/p3/` 側を優先して更新します。
+2. `/mnt/p3/` に runtime config がある実機では、`config/defaults/` より `/mnt/p3/` 側を優先して更新します。
 3. `services.json` の systemd / rfkill 状態を手動で適用します。
 4. 関連 daemon を restart し、キー入力遅延、OLED 表示、LED effect、CPU 負荷を確認します。
 

@@ -2,14 +2,14 @@
 
 更新日: 2026-05-21
 
-`tools/demo/play_led_video.py` や direct LED pattern の性能改善のため、`viald -> logicd -> ledd` の長い経路を通さず、producer から `ledd` へ 1 frame 分の LED データを直接送る内部高速 path の設計メモ。
+`development/tools/demo/play_led_video.py` や direct LED pattern の性能改善のため、`viald -> logicd -> ledd` の長い経路を通さず、producer から `ledd` へ 1 frame 分の LED データを直接送る内部高速 path の設計メモ。
 
 ## 結論
 
-`tools/demo/play_led_video.py` など内部 LED pattern 再生では、VialRGB direct 互換経路とは別に、`ledd` に近い位置へ直接接続する。
+`development/tools/demo/play_led_video.py` など内部 LED pattern 再生では、VialRGB direct 互換経路とは別に、`ledd` に近い位置へ直接接続する。
 
 ```text
-tools/demo/play_led_video.py --backend ledd-direct
+development/tools/demo/play_led_video.py --backend ledd-direct
   ↓ /tmp/ledd_direct_frame.sock
 1 packet = 1 full LED frame
   ↓
@@ -21,7 +21,7 @@ LED strip
 従来の `direct` backend は以下のように長くなりやすい。
 
 ```text
-tools/demo/play_led_video.py --backend direct
+development/tools/demo/play_led_video.py --backend direct
   ↓
 viald
   ↓
@@ -46,15 +46,15 @@ LED strip
 
 済み:
 
-- `daemon/ledd/direct_frame.py` に packet header / encode / decode / validation helper を追加
-- `tests/test_ledd_direct_frame.py` に normal / invalid packet validation test を追加
-- `daemon/ledd/direct_frame_socket.py` に `/tmp/ledd_direct_frame.sock` scaffold を追加
+- `src/daemon/ledd/direct_frame.py` に packet header / encode / decode / validation helper を追加
+- `development/tests/test_ledd_direct_frame.py` に normal / invalid packet validation test を追加
+- `src/daemon/ledd/direct_frame_socket.py` に `/tmp/ledd_direct_frame.sock` scaffold を追加
 - `ledd.py` から direct-frame receiver thread を起動するようにした
-- `tests/test_ledd_direct_frame_socket.py` に socket scaffold helper test を追加
+- `development/tests/test_ledd_direct_frame_socket.py` に socket scaffold helper test を追加
 - `AnimationManager.apply_direct_frame()` を追加し、validated frame を LED buffer へ反映するようにした
-- `tests/test_ledd_direct_frame_apply.py` に RGB / GRB / stale frame / LED count mismatch の apply test を追加
-- `tools/demo/play_led_video.py --backend ledd-direct` を追加し、1 frame = 1 `LDF1` packet で送信できるようにした
-- `tests/test_led_video_ledd_direct.py` に producer 側 packet 生成 test を追加
+- `development/tests/test_ledd_direct_frame_apply.py` に RGB / GRB / stale frame / LED count mismatch の apply test を追加
+- `development/tools/demo/play_led_video.py --backend ledd-direct` を追加し、1 frame = 1 `LDF1` packet で送信できるようにした
+- `development/tests/test_led_video_ledd_direct.py` に producer 側 packet 生成 test を追加
 
 未実装:
 
@@ -73,7 +73,7 @@ LED strip
 
 - `ledd` direct-frame socket
 - 1 packet = 1 full LED frame
-- `tools/demo/play_led_video.py --backend ledd-direct`
+- `development/tools/demo/play_led_video.py --backend ledd-direct`
 
 互換経路と高速経路は目的が異なる。
 
@@ -96,11 +96,11 @@ socket:
 `ledd` が listen し、producer が接続して frame を送る。
 受信 packet は validate され、問題なければ `AnimationManager.apply_direct_frame()` で LED buffer へ反映される。
 
-producer 側は `tools/demo/play_led_video.py --backend ledd-direct --ledd-socket /tmp/ledd_direct_frame.sock` で接続する。
+producer 側は `development/tools/demo/play_led_video.py --backend ledd-direct --ledd-socket /tmp/ledd_direct_frame.sock` で接続する。
 
 ## Packet 仕様
 
-`daemon/ledd/direct_frame.py` で固定した初期 binary packet 仕様:
+`src/daemon/ledd/direct_frame.py` で固定した初期 binary packet 仕様:
 
 ```text
 magic:      4 bytes   "LDF1"
@@ -165,7 +165,7 @@ validation 方針:
 
 ## producer 側の責務
 
-`tools/demo/play_led_video.py` など producer は 1 frame ごとに full LED payload を作って送る。
+`development/tools/demo/play_led_video.py` など producer は 1 frame ごとに full LED payload を作って送る。
 
 責務:
 
@@ -174,7 +174,7 @@ validation 方針:
 - 送信失敗時は次 frame へ進むか停止するか policy を持つ
 - FPS / dropped frame / write latency を測る
 
-現在の `tools/demo/play_led_video.py --backend ledd-direct` は以下を行う。
+現在の `development/tools/demo/play_led_video.py --backend ledd-direct` は以下を行う。
 
 - OpenCV の BGR frame を LED 物理順に sample する
 - BGR を RGB payload に変換する
@@ -201,7 +201,7 @@ LED 動画再生では、古い frame を遅れて表示するより、最新 fr
 - 既存 VialRGB direct 互換 protocol は壊さない
 - 既存 direct frame chunk は当面残す
 - 新 socket は内部高速 path として追加する
-- `tools/demo/play_led_video.py` は `direct` と `ledd-direct` の両 backend を持つ
+- `development/tools/demo/play_led_video.py` は `direct` と `ledd-direct` の両 backend を持つ
 
 ## 計測項目
 
@@ -248,7 +248,7 @@ LED 動画再生では、古い frame を遅れて表示するより、最新 fr
 - producer disconnect 時の fallback を整理
 - direct-frame active 中の effect priority をさらに整理
 
-### Phase 4: tools/demo/play_led_video.py 対応
+### Phase 4: development/tools/demo/play_led_video.py 対応
 
 済み:
 

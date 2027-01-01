@@ -10,9 +10,9 @@ runtime profile 全体の方針は [`../README.md`](../README.md) を参照し�
 
 ## Apply policy
 
-- `overrides/*.json` は `config/default/*.json` へ deep-merge する想定の差分です。
+- `overrides/*.json` は `config/defaults/*.json` へ deep-merge する想定の差分です。
 - `services.json` は systemd / rfkill の推奨状態を記録するだけです。
-- 標準の `config/default/` へは直接混ぜません。
+- 標準の `config/defaults/` へは直接混ぜません。
 
 ## Direction
 

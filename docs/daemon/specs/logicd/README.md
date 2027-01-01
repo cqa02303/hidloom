@@ -19,7 +19,7 @@
 
 ## 所有するリソース
 
-- Python 実装: `daemon/logicd/`
+- Python 実装: `src/daemon/logicd/`
 - native 計画: `docs/daemon/specs/logicd-core-rs/m0-implementation-spec.md`
 - 主な入力: matrix event stream、control socket、config / keymap JSON、host LED output、spid motion / direction
 - 主な出力: HID report broker、Bluetooth sender、LED notification、status API、script / session output

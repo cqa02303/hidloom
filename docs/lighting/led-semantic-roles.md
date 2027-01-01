@@ -16,7 +16,7 @@
 
 ## Config shape
 
-`daemon/ledd/semantic_roles.py` では次の shape を正規化します。
+`src/daemon/ledd/semantic_roles.py` では次の shape を正規化します。
 
 ```json
 {
@@ -179,7 +179,7 @@ JIS 切替キーの短押しと長押しの判定、ロックやレイヤーの�
 
 ## 実装状況
 
-- `daemon/ledd/semantic_roles.py` を追加し、role 推定、config 正規化、reactive 除外判定を実装済み。
+- `src/daemon/ledd/semantic_roles.py` を追加し、role 推定、config 正規化、reactive 除外判定を実装済み。
 - `ledd` runtime は layer 0 keymap または `keycode_by_led_key` から matrix key の keycode を引き、
   `reactive.exclude_roles` に該当する key を VialRGB reactive / splash trigger から除外する。
 - `led_overlay_state` / `state_overlay` 通知と layer active 通知を state overlay 入力として扱い、
@@ -207,10 +207,10 @@ JIS 切替キーの短押しと長押しの判定、ロックやレイヤーの�
   既定は互換性を優先して `replace`。
 - Lighting tab の `Layer overlay colors` accordion から Layer 1-7 の
   `color` / `effect_blend` / `effect_alpha` / `include_layer_changes` を編集できる。
-  保存は `GET/PUT /api/lighting/layer-overlays` で `config/default/ledd.json` の
+  保存は `GET/PUT /api/lighting/layer-overlays` で `config/defaults/ledd.json` の
   `state_overlays.layer:N` だけを atomic write し、Host lock LEDs とは別の
   `LEDD_RELOAD semantic_roles` 経路で反映する。
-- `daemon/logicd/host_led_output.py` は host keyboard LED Output Report の標準 bit を
+- `src/daemon/logicd/host_led_output.py` は host keyboard LED Output Report の標準 bit を
   `num_lock` / `caps_lock` / `scroll_lock` / `compose` / `kana` として扱う。
 - `settings.host_led_output.states` で有効にする種類だけを設定できる。
   現在の default config は通常利用する `caps_lock` / `num_lock` / `scroll_lock` を有効化し、
@@ -220,7 +220,7 @@ JIS 切替キーの短押しと長押しの判定、ロックやレイヤーの�
   遅延しうる advisory state として扱う。
 - `logicd` は `HOST_LED` ctrl message (`{"t":"HOST_LED","report":2}`) を受けると、
   設定済み state だけを `led_overlay_state` として `ledd` へ送る。
-- USB HID keyboard descriptor は LED Output Report を含み、`daemon/logicd/host_led_reader.py` が
+- USB HID keyboard descriptor は LED Output Report を含み、`src/daemon/logicd/host_led_reader.py` が
   `/dev/hidg0` から host LED report を読んで `HOST_LED` と同じ処理へ渡す。
 - `fallback_internal_toggle` は実 host report 経路がない環境でだけ使うデバッグ用 fallback。
   通常は `false` にし、key 押下だけでは host lock state を local toggle しない。
@@ -241,10 +241,10 @@ JIS 切替キーの短押しと長押しの判定、ロックやレイヤーの�
   色は state 見出し横に現在色を出し、color picker popup に既定色 sample を並べる。
 - Lighting tab の LED Effect 内に modifier key を effect trigger に含める checkbox を追加済み。
   Host lock LEDs の保存 / 再読込 button は section 上部に置く。
-- `tests/test_led_semantic_roles.py` で role 推定と config validation を検証済み。
-- `tests/test_logicd_host_led_output.py` で host LED Output Report の bit mapping と ctrl message を検証済み。
-- `tests/test_logicd_host_led_reader.py` で USB Output Report payload parsing を検証済み。
-- `tests/test_http_lighting_lock_indicators.py` で Web UI 用の永続設定 helper を検証済み。
+- `development/tests/test_led_semantic_roles.py` で role 推定と config validation を検証済み。
+- `development/tests/test_logicd_host_led_output.py` で host LED Output Report の bit mapping と ctrl message を検証済み。
+- `development/tests/test_logicd_host_led_reader.py` で USB Output Report payload parsing を検証済み。
+- `development/tests/test_http_lighting_lock_indicators.py` で Web UI 用の永続設定 helper を検証済み。
 
 ## 残課題
 

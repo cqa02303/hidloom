@@ -73,12 +73,12 @@ Space bar のような横長キーでは、`w` などの geometry だけで Vial
 
 ## 実装メモ
 
-`build/generators/generate_touch_panel_vial.py` にも同じ方針をコメントとして残しています。
+`development/generators/generate_touch_panel_vial.py` にも同じ方針をコメントとして残しています。
 `a` は legend alignment hint であり、touch-panel Space bar では Vial client が large key を隠す原因になり得るため、
 geometry と matrix coordinate に必要な属性だけを残す運用にします。
 
-2026-06-02 に `tests/test_touch_panel_profile.py` へ `layouts.keymap` の `a` 非混入チェックを追加しました。
-生成済み `config/default/touch-panel/vial.json` / `config/default/touch-panel/osoyoo-4.3/vial.json` と、
+2026-06-02 に `development/tests/test_touch_panel_profile.py` へ `layouts.keymap` の `a` 非混入チェックを追加しました。
+生成済み `config/defaults/touch-panel/vial.json` / `config/defaults/touch-panel/osoyoo-4.3/vial.json` と、
 `select_touch_panel_profile.py` が配置する runtime `/mnt/p3/vial.json` 相当の両方を静的に確認します。
 
 ## 残確認

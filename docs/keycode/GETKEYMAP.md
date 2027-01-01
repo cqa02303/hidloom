@@ -14,8 +14,8 @@ source checkout には同じ `G` request を Python 3 の Unix socket client で
 portable wrapper もあります。
 
 ```bash
-sudo ./tools/keymap/getkeymap.sh
-sudo ./tools/keymap/getkeymap.sh --pretty
+sudo ./development/tools/keymap/getkeymap.sh
+sudo ./development/tools/keymap/getkeymap.sh --pretty
 ```
 
 `--pretty` は `jq` があれば整形し、なければ raw JSON を表示します。取得処理は
@@ -61,7 +61,7 @@ sudo hidloom-ctrl keymap | jq '.layers[0]["7,0"]'
 fixture や isolated daemon を使う場合だけ socket path を変更します。
 
 ```bash
-./tools/keymap/getkeymap.sh --socket /tmp/logicd-test-ctrl.sock --pretty
+./development/tools/keymap/getkeymap.sh --socket /tmp/logicd-test-ctrl.sock --pretty
 hidloom-ctrl --socket /tmp/logicd-test-ctrl.sock keymap
 ```
 
@@ -73,8 +73,8 @@ hidloom-ctrl --socket /tmp/logicd-test-ctrl.sock keymap
 ```
 
 protocol owner は
-[`daemon/logicd/ctrl.py`](../../daemon/logicd/ctrl.py) と
-[`daemon/logicd/ctrl_keymap.py`](../../daemon/logicd/ctrl_keymap.py) です。
+[`src/daemon/logicd/ctrl.py`](../../src/daemon/logicd/ctrl.py) と
+[`src/daemon/logicd/ctrl_keymap.py`](../../src/daemon/logicd/ctrl_keymap.py) です。
 
 ## Troubleshooting
 

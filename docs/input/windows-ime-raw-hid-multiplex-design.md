@@ -58,14 +58,14 @@ byte 31     xor checksum over byte 0..30
 
 2026-06-10 first slice:
 
-- `daemon/logicd/windows_ime_raw_hid.py` で 32 byte frame encode / decode helper を追加した。
-- `tests/test_windows_ime_raw_hid.py` で magic、channel、payload、reserved zero、checksum を固定した。
+- `src/daemon/logicd/windows_ime_raw_hid.py` で 32 byte frame encode / decode helper を追加した。
+- `development/tests/test_windows_ime_raw_hid.py` で magic、channel、payload、reserved zero、checksum を固定した。
 - legacy `usbd` に default disabled の datagram socket `/tmp/usbd_windows_ime.sock` を追加した。
   `USBD_WINDOWS_IME_SOCKET_ENABLED=1` の時だけ socket を開き、受け取った 32 byte frame を
   Vial bridge と同じ `/dev/hidg1` fd owner から write lock 付きで送る。
-- `script/send_windows_ime_raw_hid_frame.py` は IME action を 32 byte Raw HID frame に包み、
+- `src/scripts/send_windows_ime_raw_hid_frame.py` は IME action を 32 byte Raw HID frame に包み、
   legacy `usbd` の local socket へ送る。
-- `script/windows_ime_raw_hid_receiver_poc.py` は Windows host 側で Raw HID interface
+- `src/scripts/windows_ime_raw_hid_receiver_poc.py` は Windows host 側で Raw HID interface
   MI_01 を開き、受け取った frame を表示するだけにする。
 - まだ logicd output router や receiver availability status には接続しない。
 - 現行既定 owner は `hidloom-hidd` なので、この PoC 経路を実運用へ進める場合は

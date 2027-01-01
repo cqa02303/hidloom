@@ -59,41 +59,41 @@ Bluetooth host
 
 btd 側の追加済み:
 
-- `daemon/btd/btd.py`
-- `daemon/btd/backend.py`
-- `daemon/btd/bluez_backend.py`
-- `daemon/btd/gatt_adapter.py`
-- `daemon/btd/gatt_app.py`
-- `daemon/btd/gatt_hid.py`
-- `daemon/btd/advertising.py`
-- `daemon/btd/pairing.py`
-- `daemon/btd/protocol.py`
-- `system/systemd/btd.service`
-- `daemon/btd/README.md`
+- `src/daemon/btd/btd.py`
+- `src/daemon/btd/backend.py`
+- `src/daemon/btd/bluez_backend.py`
+- `src/daemon/btd/gatt_adapter.py`
+- `src/daemon/btd/gatt_app.py`
+- `src/daemon/btd/gatt_hid.py`
+- `src/daemon/btd/advertising.py`
+- `src/daemon/btd/pairing.py`
+- `src/daemon/btd/protocol.py`
+- `config/systemd/btd.service`
+- `src/daemon/btd/README.md`
 - `docs/daemon/specs/btd/socket-protocol.md`
-- `script/send_btd_report.py`
-- `tests/test_btd_socket_boundary.py`
-- `tests/test_btd_protocol.py`
-- `tests/test_btd_backend.py`
-- `tests/test_btd_bluez_backend.py`
-- `tests/test_btd_backend_selection.py`
-- `tests/test_btd_gatt_adapter.py`
-- `tests/test_btd_gatt_app.py`
-- `tests/test_btd_gatt_hid.py`
-- `tools/btd_bluez_pairing_window.py`
-- `tools/bt_reconnect_watch.py`
+- `src/scripts/send_btd_report.py`
+- `development/tests/test_btd_socket_boundary.py`
+- `development/tests/test_btd_protocol.py`
+- `development/tests/test_btd_backend.py`
+- `development/tests/test_btd_bluez_backend.py`
+- `development/tests/test_btd_backend_selection.py`
+- `development/tests/test_btd_gatt_adapter.py`
+- `development/tests/test_btd_gatt_app.py`
+- `development/tests/test_btd_gatt_hid.py`
+- `development/tools/btd_bluez_pairing_window.py`
+- `development/tools/bt_reconnect_watch.py`
 
 logicd 側の追加済み:
 
-- `daemon/logicd/output_router.py`
-- `daemon/logicd/btd_sender.py`
-- `daemon/logicd/bt_manager.py`
-- `daemon/logicd/bt_passkey.py`
+- `src/daemon/logicd/output_router.py`
+- `src/daemon/logicd/btd_sender.py`
+- `src/daemon/logicd/bt_manager.py`
+- `src/daemon/logicd/bt_passkey.py`
 - `LOGICD_OUTPUTS=bt`
 - `LOGICD_OUTPUTS=gadget,uinput,bt,debug` fan-out
 - `LOGICD_OUTPUTS=auto` 初期構成と、`LOGICD_OUTPUTS=bt` / fan-out 実機構成
-- `tests/unit/test_btd_sender.py`
-- `tests/unit/test_output_router.py`
+- `development/tests/unit/test_btd_sender.py`
+- `development/tests/unit/test_output_router.py`
 
 残タスク:
 
@@ -166,7 +166,7 @@ BT HID には以下のような状態がある。
 現在:
 
 ```text
-daemon/btd/
+src/daemon/btd/
   __init__.py
   btd.py
   backend.py
@@ -227,15 +227,15 @@ btd
 例:
 
 ```bash
-LOGICD_OUTPUTS=bt,debug PYTHONPATH=daemon python3 -m logicd.logicd
-LOGICD_OUTPUTS=gadget,uinput,bt,debug PYTHONPATH=daemon python3 -m logicd.logicd
+LOGICD_OUTPUTS=bt,debug PYTHONPATH=src/daemon:src:. python3 -m logicd.logicd
+LOGICD_OUTPUTS=gadget,uinput,bt,debug PYTHONPATH=src/daemon:src:. python3 -m logicd.logicd
 ```
 
 `btd` が落ちている場合、`BtdReportSender` は report を drop する。他 backend への出力は止めない。
 
 ## BlueZ backend 境界
 
-`daemon/btd/bluez_backend.py` は BlueZ D-Bus backend として実装済みです。以下の責務を `BlueZBackend` 内に閉じ込めています。
+`src/daemon/btd/bluez_backend.py` は BlueZ D-Bus backend として実装済みです。以下の責務を `BlueZBackend` 内に閉じ込めています。
 
 ```python
 async def start() -> None
@@ -315,14 +315,14 @@ async def send_mouse_report(report: MouseReport) -> None
 確認コマンド:
 
 ```bash
-python3 tests/test_btd_protocol.py
-python3 tests/test_btd_backend.py
-python3 tests/test_btd_bluez_backend.py
-python3 tests/test_btd_backend_selection.py
-python3 tests/test_btd_socket_boundary.py
-python3 tests/test_btd_gatt_adapter.py
-python3 tests/test_btd_gatt_app.py
-python3 tests/test_btd_gatt_hid.py
+python3 development/tests/test_btd_protocol.py
+python3 development/tests/test_btd_backend.py
+python3 development/tests/test_btd_bluez_backend.py
+python3 development/tests/test_btd_backend_selection.py
+python3 development/tests/test_btd_socket_boundary.py
+python3 development/tests/test_btd_gatt_adapter.py
+python3 development/tests/test_btd_gatt_app.py
+python3 development/tests/test_btd_gatt_hid.py
 ```
 
 ### Phase 2: 実機状態確認
@@ -346,8 +346,8 @@ key action 確認:
 btd 確認:
 
 ```bash
-PYTHONPATH=daemon python3 -m btd.btd --backend logging
-python3 script/send_btd_report.py 0000040000000000
+PYTHONPATH=src/daemon:src:. python3 -m btd.btd --backend logging
+python3 src/scripts/send_btd_report.py 0000040000000000
 ```
 
 ### Phase 3: logicd -> btd report sink
@@ -357,19 +357,19 @@ python3 script/send_btd_report.py 0000040000000000
 - `logicd.btd_sender.BtdReportSender`
 - `LOGICD_OUTPUTS=bt`
 - btd socket unavailable 時の drop policy
-- `tests/unit/test_btd_sender.py`
+- `development/tests/unit/test_btd_sender.py`
 
 確認コマンド:
 
 ```bash
-python3 -m unittest tests.test_btd_sender tests.test_output_router
+PYTHONPATH=src/daemon:src:. python3 -m unittest development.tests.unit.test_btd_sender development.tests.unit.test_output_router
 ```
 
 実機での追加確認:
 
 ```bash
-PYTHONPATH=daemon python3 -m btd.btd --backend logging
-LOGICD_OUTPUTS=bt,debug PYTHONPATH=daemon python3 -m logicd.logicd
+PYTHONPATH=src/daemon:src:. python3 -m btd.btd --backend logging
+LOGICD_OUTPUTS=bt,debug PYTHONPATH=src/daemon:src:. python3 -m logicd.logicd
 ```
 
 ### Phase 4: BLE HID over GATT 調査実装

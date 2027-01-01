@@ -5,7 +5,7 @@
 この文書は、HIDloomが現在送信しないkeycode familyと、追加実装を始める前に必要な境界を示します。
 現行の対応表は[qmk-vial-keycode-support.md](qmk-vial-keycode-support.md)を正本とします。
 
-ここに名前があるだけでは、`config/default/keycodes.json`、HTTP remap、Vial codec、runtime dispatchへ
+ここに名前があるだけでは、`config/defaults/keycodes.json`、HTTP remap、Vial codec、runtime dispatchへ
 追加してはいけません。descriptor、host互換性、全解除、rollbackの受け入れ条件が揃った項目だけを
 個別に実装します。
 
@@ -79,13 +79,13 @@
 
 実装を追加する場合は、必要な層を同じ変更で同期します。
 
-- `config/default/keycodes.json`
-- `daemon/logicd/shared_action_defs.py`
-- `daemon/http/keymap_actions.py`
-- `daemon/viald/keycode_codec.py`
-- `config/default/vial.json`
-- `config/default/key_labels.json`
+- `config/defaults/keycodes.json`
+- `src/daemon/logicd/shared_action_defs.py`
+- `src/daemon/http/keymap_actions.py`
+- `src/daemon/viald/keycode_codec.py`
+- `config/defaults/vial.json`
+- `config/defaults/key_labels.json`
 - `docs/keycode/qmk-vial-keycode-support.md`
-- `tests/test_shared_action_defs.py`
-- `tests/test_http_remap_keycode_coverage.py`
-- `tests/test_vial_keycode_codec.py`
+- `development/tests/test_shared_action_defs.py`
+- `development/tests/test_http_remap_keycode_coverage.py`
+- `development/tests/test_vial_keycode_codec.py`

@@ -99,7 +99,7 @@ native 化で一番危険なのは、処理速度ではなく owner が曖昧に
 `hidd-rs` は、既存 `usbd.py` の boot-critical HID report broker 部分を native daemon として置き換える候補である。
 `hidloom-usb-gadget-fast` に吸収する案もあるが、初期段階では分離を推奨する。
 
-2026-06-19 時点で M0 は `tools/hidloom_hidd/` の `hidloom-hidd` として実装済み。
+2026-06-19 時点で M0 は `src/native/hidloom_hidd/` の `hidloom-hidd` として実装済み。
 `<keyboard-host>` で ARM64 build、既存 Python frame encoder を使った temp endpoint parity、
 systemd service 経由の `/dev/hidg0` / `/dev/hidg2` null-report smoke、validation suite 通過まで確認した。
 2026-06-20 以降は既定 owner を `hidloom-hidd.service` へ昇格し、Raw HID / Vial bridge も
@@ -215,7 +215,7 @@ Python `logicd` の全機能移植ではなく、Python control plane の前段�
 ### M0 対象
 
 - `matrixd` 互換の matrix event socket を listen する。
-- `config/default/keymap.json` または `/mnt/p3/keymap.json` から、最小 layer map を読む。
+- `config/defaults/keymap.json` または `/mnt/p3/keymap.json` から、最小 layer map を読む。
 - `KC_*` basic keyboard key、modifier、`KC_TRNS`、`KC_NONE` を処理する。
 - 必要最小限の `MO(n)` または `LT(n,kc)` は M0 から外してもよい。M1 以降で互換性を増やす。
 - 8 byte keyboard report を生成し、`hidd-rs` へ送る。
@@ -253,8 +253,8 @@ M0 core が読む JSON は最小 subset にする。
 
 | file | required fields | optional fields |
 | --- | --- | --- |
-| `/mnt/p3/keymap.json` or `config/default/keymap.json` | `_layout_def`, `layers` | `encoders`, `joysticks` ignored in M0 |
-| `config/default/config.json` | none for M0 if defaults are enough | `settings.usb_split_keyboard`, `settings.outputs` |
+| `/mnt/p3/keymap.json` or `config/defaults/keymap.json` | `_layout_def`, `layers` | `encoders`, `joysticks` ignored in M0 |
+| `config/defaults/config.json` | none for M0 if defaults are enough | `settings.usb_split_keyboard`, `settings.outputs` |
 
 M0 loader rule:
 
@@ -550,7 +550,7 @@ companion が落ちている場合は該当 action だけ degraded / no-op に�
 `hidloom-usb-gadget.service` restart 後にも同じ live smoke が通過し、endpoint reopen の remote-safe proxy として記録した。
 さらに action classification helper により default keymap は `native=100` / `delegated=29` /
 `transparent=141` / `unsupported=0` として分類し、timed / composite action は companion 委譲へ固定した。
-人間入力なしで進められる M6 材料は完了し、物理 USB cable replug も実施済み。残りは operator-only の focused host text visual soak と、再発時に `matrixd` / `logicd-core` / `hidloom-hidd` の三層 capture を取り `tools/hid_release_roll_analyzer.py` で hidd release roll 境界を確認する観測に限定する。
+人間入力なしで進められる M6 材料は完了し、物理 USB cable replug も実施済み。残りは operator-only の focused host text visual soak と、再発時に `matrixd` / `logicd-core` / `hidloom-hidd` の三層 capture を取り `development/tools/hid_release_roll_analyzer.py` で hidd release roll 境界を確認する観測に限定する。
 2026-06-21 の `<keyboard-host>` 追加実験では `hidloom-usb-gadget.service` を
 `After=tmp.mount systemd-remount-fs.service systemd-modules-load.service` へ変更した。
 `systemd-remount-fs.service` だけに寄せると `/tmp` tmpfs mount 前に broker socket が作られて隠れるため不可。
@@ -598,7 +598,7 @@ unit ordering の意図:
 
 ### 計測と合格ライン
 
-各 active-owner rehearsal では `tools/boot_marker_baseline.py` と journal marker で次を記録する。
+各 active-owner rehearsal では `development/tools/boot_marker_baseline.py` と journal marker で次を記録する。
 
 | marker | 合格ライン |
 | --- | --- |
@@ -632,7 +632,7 @@ unit ordering の意図:
 | phase | 内容 | 合格条件 |
 | --- | --- | --- |
 | M0-hidd | `hidloom-hidd` が既存 `usbd` broker frame を受けて `/dev/hidg0` / `/dev/hidg2` へ書く | 実装済み。temp endpoint parity と `<keyboard-host>` null-report smoke は通過。default owner promotion 前に boot marker / host-visible non-null smoke / USB replug / stuck-key recovery を確認する |
-| M1-core-fixture | `logicd-core-rs` が keymap fixture から basic key report を生成 | 実装済み。`tools/hidloom_logicd_core/` の replay path と `tests/test_logicd_core_rs_tool.py` で Python `HidState` / broker frame parity を確認する |
+| M1-core-fixture | `logicd-core-rs` が keymap fixture から basic key report を生成 | 実装済み。`src/native/hidloom_logicd_core/` の replay path と `development/tests/test_logicd_core_rs_tool.py` で Python `HidState` / broker frame parity を確認する |
 | M2-core-device-shadow | 実機で Python `logicd` と並走し、core は report preview だけ出す | 完了扱い。shadow service unit、recorded replay helper、broker capture helper、kind-aware preview/capture compare helper、isolated Python replay helper、default keymap parity suite、ctrl socket、`ExecStop` release guard、`jis_special_us_default` split route first slice を追加済み。`<keyboard-host>` で ARM64 build、shadow service synthetic replay、isolated Python replay comparison、latest 65 sequence parity suite (`matched=65`)、control smoke、service stop/restart stuck-key recovery が通過。unsupported action は 29 件として active owner 条件から除外する |
 | M3-core-active-basic | basic key path だけ `logicd-core-rs -> hidloom-hidd` を active にし、Python `logicd` を delayed companion 化する | 実キー押下が host へ届き、emergency release が効く。`input-to-HID ready` が Python owner より早い |
 | M4-control-bridge | Python companion が keymap reload / advanced action / status merge を core ctrl socket 経由で反映する | HTTP / Vial から basic remap が反映され、companion restart が入力 path を壊さない |
@@ -746,7 +746,7 @@ native core が失敗するとキーボード入力そのものが失われる�
 
 - systemd unit は `Environment=HIDLOOM_FAST_INPUT_CORE=1` の opt-in から始める。
 - Python `logicd` / `usbd` fallback unit を残す。
-- `tools/logicd_core_owner_recovery.py --apply --sudo` で Python `logicd` owner へ戻す。
+- `development/tools/logicd_core_owner_recovery.py --apply --sudo` で Python `logicd` owner へ戻す。
 - physical key または SSH から fallback へ戻す手順を docs に置く。
 - 初期 smoke は SSH 到達可能な `<keyboard-host>` でだけ行う。
 
@@ -767,7 +767,7 @@ systemd active と実際の socket/listen/usable keyboard は一致しない。
 対策:
 
 - `journalctl -b -o short-monotonic` の marker を主指標にする。
-- `tools/boot_marker_baseline.py` は boot-critical socket snapshot と
+- `development/tools/boot_marker_baseline.py` は boot-critical socket snapshot と
   `hidd-status.json` / `logicd-core-status.json` も含める。
 - `systemd-analyze` は背景情報に留める。
 - `input-to-HID ready` と `usable keyboard` を合格条件にする。
@@ -779,7 +779,7 @@ shadow mode で Python `logicd` と Rust core の両方へ matrix event を流�
 
 対策:
 
-- M2 では matrixd を変更せず、`tools/logicd_core_shadow_replay.py` による recorded event replay から始める。
+- M2 では matrixd を変更せず、`development/tools/logicd_core_shadow_replay.py` による recorded event replay から始める。
 - 実機 shadow が必要になった時点で、tee helper または matrixd multi-client output を追加する。
 - multi-client 化する場合も scan loop を遅延させないよう non-blocking queue にする。
 
@@ -828,7 +828,7 @@ Python は debug print や JSON dump が容易だが、native daemon は内部�
 
 - M0 から status socket/file と counters を必須にする。
 - journal marker を明示する。
-- `tools/matrixd_diagnostics_snapshot.py` か MCP read-only tools に native core summary を追加する。
+- `development/tools/matrixd_diagnostics_snapshot.py` か MCP read-only tools に native core summary を追加する。
 - panic/backtrace 前提ではなく structured error counter を置く。
 
 ### 16. release compatibility
@@ -897,7 +897,7 @@ systemd restart だけに頼ると、押下中の key が残る可能性があ�
 
 ## M0-hidd implementation checklist
 
-- `daemon/hidd-rs/` or `daemon/hidd/` の置き場を決める。
+- `src/daemon/hidd-rs/` or `src/daemon/hidd/` の置き場を決める。
 - [x] broker protocol fixture を Python `usbd` encoder から再利用する。
 - [x] Rust frame decoder を実装する。
 - [x] endpoint writer abstraction を temp file test で確認する。
@@ -912,12 +912,12 @@ systemd restart だけに頼ると、押下中の key が残る可能性があ�
   `hidd-status.json` / `logicd-core-status.json` snapshot を追加する。
 - [x] Python `logicd` owner へ戻す rollback helper を追加し、`<keyboard-host>` で
   `--apply --sudo` smoke を取る。
-- [x] host LED output report read/decode parity test を追加する。`tests/test_logicd_host_led_reader.py`
-  は Report ID 付き / なし payload の decode を固定し、`tests/test_logicd_host_led_output.py`
+- [x] host LED output report read/decode parity test を追加する。`development/tests/test_logicd_host_led_reader.py`
+  は Report ID 付き / なし payload の decode を固定し、`development/tests/test_logicd_host_led_output.py`
   は `HOST_LED` ctrl message と overlay state mapping を固定する。2026-06-21 に
   `<keyboard-host>` でも両方通過。
 - [x] `USBD_HID_REPORT_SOCKET_ENABLED=1` 相当を hidd owner に切り替える drop-in または service profile を用意する。
-  `system/systemd/hidloom-hidd.service` は `/tmp/usbd_hid_reports.sock` を
+  `config/systemd/hidloom-hidd.service` は `/tmp/usbd_hid_reports.sock` を
   `USBD_HID_REPORT_SOCKET` として持ち、`Conflicts=usbd.service` で Python owner と同時 bind しない。
   2026-06-21 の `<keyboard-host>` でも socket listening、`hidg0` / `hidg1` / `hidg2` open、
   `write_errors=0` / `dropped_reports=0` を確認済み。
@@ -930,7 +930,7 @@ systemd restart だけに頼ると、押下中の key が残る可能性があ�
 
 - [x] Python `config_loader.keymap_json_to_layers()` と同じ keymap JSON flattening を Rust に実装する。
 - [x] Rust keymap loader の fixture / replay parity test を追加する。
-- [x] basic HID keycode table の source of truth は `config/default/keycodes.json` にする。
+- [x] basic HID keycode table の source of truth は `config/defaults/keycodes.json` にする。
 - [x] matrix event parser を実装する。
 - [x] report state machine を実装する。
 - [x] unsupported action counter を実装する。

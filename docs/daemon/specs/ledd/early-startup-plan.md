@@ -25,7 +25,7 @@
 | runtime Lighting state, VialRGB mode, layer state, lock state | `logicd-companion` |
 | physical key hot path | `matrixd -> logicd-core-rs -> hidloom-outputd -> hidloom-hidd` |
 
-`ledd` 起動時に必要な正本は `config/default/ledd.json` だけにする。
+`ledd` 起動時に必要な正本は `config/defaults/ledd.json` だけにする。
 起動中エフェクトに必要な情報は LED 数、物理順序、brightness、color order、startup effect 設定だけである。
 keymap 由来の semantic role / layer overlay / lock state / current VialRGB state は、`logicd-companion` 接続後に反映する。
 

@@ -30,7 +30,7 @@ HTTP OLED Editorのpreviewも同じ58×58pxを使います。Ready要素の合�
 
 ## 実装と検証
 
-`daemon/i2cd/qr_v1.py`はOLED用途に限定した、外部runtime依存のないVersion 1-L英数字encoderです。
+`src/daemon/i2cd/qr_v1.py`はOLED用途に限定した、外部runtime依存のないVersion 1-L英数字encoderです。
 既知vector、容量、文字種、quiet zone、pixel scalingを回帰testで固定しています。
 文書用予約アドレス`HTTPS://192.0.2.1`の生成画像は独立したOpenCV QRCodeDetectorで同じ文字列へdecodeできることを確認しています。
 

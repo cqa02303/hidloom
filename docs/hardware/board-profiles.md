@@ -12,7 +12,7 @@ CQA02303v5 の基板配線差分を、実機ごとの git 追跡外 marker と r
 - `ver0.1` は試作基板なので、自動 fallback では選ばない。
 - `ver0.1` は fresh install 時、または `--prototype` 付きの明示コマンドでだけ選ぶ。
 - 基板 version を変える時は fresh install を基本とし、古い `/mnt/p3/keymap.json` を流用しない。
-- repo 内の `config/default/` は選択した board profile から作る。
+- repo 内の `config/defaults/` は選択した board profile から作る。
 
 ## Runtime marker
 
@@ -61,7 +61,7 @@ HTTP System panel では `Board` row として表示します。
 config/boards/
   ver0.1/
     board.json
-    config/default/
+    config/defaults/
       matrixd.json
       keymap.json
       keyboard-layout.json
@@ -70,7 +70,7 @@ config/boards/
       i2cd.json
   ver1.0/
     board.json
-    config/default/
+    config/defaults/
       matrixd.json
       keymap.json
       keyboard-layout.json
@@ -97,19 +97,19 @@ runtime keymap reset 後も、layer2 overlay color と F13-F24 の確認をす�
 現在の marker または fallback を見る:
 
 ```sh
-python3 script/apply_board_profile.py --status
+python3 src/scripts/apply_board_profile.py --status
 ```
 
 profile 一覧を見る:
 
 ```sh
-python3 script/apply_board_profile.py --list
+python3 src/scripts/apply_board_profile.py --list
 ```
 
-標準基板 `ver1.0` を repo の `config/default/` へ反映し、runtime keymap をリセットする:
+標準基板 `ver1.0` を repo の `config/defaults/` へ反映し、runtime keymap をリセットする:
 
 ```sh
-sudo python3 script/apply_board_profile.py ver1.0 \
+sudo python3 src/scripts/apply_board_profile.py ver1.0 \
   --repo-conf \
   --write-marker \
   --device-name "$(hostname)" \
@@ -120,7 +120,7 @@ sudo python3 script/apply_board_profile.py ver1.0 \
 試作基板 `ver0.1` を明示反映する:
 
 ```sh
-sudo python3 script/apply_board_profile.py ver0.1 \
+sudo python3 src/scripts/apply_board_profile.py ver0.1 \
   --prototype \
   --repo-conf \
   --write-marker \
@@ -131,7 +131,7 @@ sudo python3 script/apply_board_profile.py ver0.1 \
 
 `--reset-runtime-keymap` は `/mnt/p3/keymap.json` を
 `/mnt/p3/keymap.json.bak.<timestamp>` へ退避します。
-`logicd` は `/mnt/p3/keymap.json` がある場合に `config/default/keymap.json` より優先するため、
+`logicd` は `/mnt/p3/keymap.json` がある場合に `config/defaults/keymap.json` より優先するため、
 matrix 座標や物理対応が変わる board 切替では必ず reset します。
 
 ## Fresh install
@@ -140,7 +140,7 @@ fresh install の既定は `ver1.0` で、`/mnt/p3/board_profile.json` に marke
 `ver0.1` 試作基板へ install する場合だけ、install 後に次を実行してから reboot します。
 
 ```sh
-sudo python3 script/apply_board_profile.py ver0.1 \
+sudo python3 src/scripts/apply_board_profile.py ver0.1 \
   --prototype \
   --repo-conf \
   --write-marker \
@@ -157,5 +157,5 @@ sudo python3 script/apply_board_profile.py ver0.1 \
 - `ledd.json`: LED order, matrix coordinate map, semantic role overrides
 - `i2cd.json`: OLED / ADS1115 / analog stick wiring
 
-`keycodes.json`、`key_labels.json`、`config.json`、`config/default/script/` は基板配線差分ではないため、
+`keycodes.json`、`key_labels.json`、`config.json`、`config/defaults/script/` は基板配線差分ではないため、
 初期 profile には含めません。

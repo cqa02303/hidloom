@@ -128,10 +128,10 @@ pin します。layer 変更や config reload が途中で入っても、release
 - 保存 payload、HTTP editor、Vial import-export の schema を first slice では変えない。
 - `MORSE_FEEDBACK` は transport-neutral feedback のまま維持する。
 - config reload、output switch、emergency release で active sequence が残らない。
-- 既存テスト `tests/test_interaction_engine_morse.py`、
-  `tests/test_interaction_engine_tap_hold.py`、
-  `tests/test_interaction_physical_runtime.py`、
-  `tests/test_key_override_cross_clear.py` が互換確認の中心になる。
+- 既存テスト `development/tests/test_interaction_engine_morse.py`、
+  `development/tests/test_interaction_engine_tap_hold.py`、
+  `development/tests/test_interaction_physical_runtime.py`、
+  `development/tests/test_key_override_cross_clear.py` が互換確認の中心になる。
 - 実機がなくても first slice は unit / static test で完了でき、実機固有の確認は
   `実機確認待ち` として分離する。
 
@@ -166,7 +166,7 @@ release 時点で layer、modifier、Key Override 条件が変わっていても
 
 - [x] `SequencePressedAction` で `press` 済み action と owner を pin し、release 時点の resolver 状態に依存しない。
 - [x] reset / output switch / emergency release は pinned action の release emission を先に作る規則として固定する。
-- [x] 後続の物理 release が二重 release にならない guard を `tests/test_sequence_engine_primitives.py` で固定する。
+- [x] 後続の物理 release が二重 release にならない guard を `development/tests/test_sequence_engine_primitives.py` で固定する。
 
 ### Suppress / restore accounting
 
@@ -188,7 +188,7 @@ Morse、Tap Dance、Tap-Hold、Combo source delay、Leader は timer を使い�
 
 - [x] `SequenceTimerRef` / `SequenceTimerRegistry` で timer entry に feature id、source key、generation を必ず持たせる。
 - [x] reset / config reload / output switch で timer generation を無効化する規則を固定する。
-- [x] `on_tick()` 相当で generation が一致しない timer は no-op にする境界を `tests/test_sequence_engine_primitives.py` で固定する。
+- [x] `on_tick()` 相当で generation が一致しない timer は no-op にする境界を `development/tests/test_sequence_engine_primitives.py` で固定する。
 
 ### Resolver / transformer boundary
 
@@ -219,9 +219,9 @@ UI / storage schema の統合は、runtime behavior が安定してから別 TOD
 
 検討TODO:
 
-- [x] `MORSE(name)` / `TD(name)` / `LT` / `MT` / `TT` の外部表現を変えない static test を先に置く。`tests/test_sequence_engine_compatibility_guard.py` で固定済み。
-- [x] Web UI / inspector payload は既存 route / schema を維持し、SequenceEngine の内部名を露出しない。`tests/test_sequence_engine_compatibility_guard.py` で固定済み。
-- [x] behavior-change なしの Morse adapter を最初の実装 slice にする。`daemon/logicd/sequence_morse.py` と `tests/test_sequence_morse_profile.py` で固定済み。
+- [x] `MORSE(name)` / `TD(name)` / `LT` / `MT` / `TT` の外部表現を変えない static test を先に置く。`development/tests/test_sequence_engine_compatibility_guard.py` で固定済み。
+- [x] Web UI / inspector payload は既存 route / schema を維持し、SequenceEngine の内部名を露出しない。`development/tests/test_sequence_engine_compatibility_guard.py` で固定済み。
+- [x] behavior-change なしの Morse adapter を最初の実装 slice にする。`src/daemon/logicd/sequence_morse.py` と `development/tests/test_sequence_morse_profile.py` で固定済み。
 
 ## investigation TODO
 
@@ -231,19 +231,19 @@ UI / storage schema の統合は、runtime behavior が安定してから別 TOD
 - [x] blocking issues before implementation の Press / release owner、Suppress / restore accounting、
       Timer generation、Resolver / transformer boundary、Feedback separation、Compatibility の各項目を
       first implementation 前に test TODO へ落とす。
-- [x] Morse adapter を behavior change なしで追加し、既存 Morse tests をそのまま通す。`tests/test_sequence_morse_profile.py` と既存 Morse regression で固定済み。
-- [x] Tap Dance adapter は `hold` / `tap_hold` / count timeout の互換 test を先に増やす。2026-06-14 に stale hold timer guard、tap_hold、double-tap timeout regression を `tests/test_interaction_engine_tap_hold.py` へ追加済み。
+- [x] Morse adapter を behavior change なしで追加し、既存 Morse tests をそのまま通す。`development/tests/test_sequence_morse_profile.py` と既存 Morse regression で固定済み。
+- [x] Tap Dance adapter は `hold` / `tap_hold` / count timeout の互換 test を先に増やす。2026-06-14 に stale hold timer guard、tap_hold、double-tap timeout regression を `development/tests/test_interaction_engine_tap_hold.py` へ追加済み。
 - [x] Tap-Hold adapter は先行 `press`、release pin、zero report、output switch clear の
       regression を先に追加する。2026-06-14 に clear before timeout、active hold release once、
-      stale hold timer guard を `tests/test_interaction_engine_tap_hold.py` へ追加済み。
+      stale hold timer guard を `development/tests/test_interaction_engine_tap_hold.py` へ追加済み。
 - [x] Combo を SequenceEngine に入れるか、source suppression engine として分離するか判断する。
       2026-06-14 時点では source suppression / priority engine として分離し、SequenceProfile には含めない。
 - [x] Key Override は profile ではなく `SequenceEmission` の `suppress` / `restore` ordering を共有する形で統合できるか確認する。
       2026-06-14 時点では `docs/keycode/key-override-runtime-suppression-design.md` と
-      `tests/test_key_override_cross_clear.py` の境界に合わせ、SequenceProfile には含めず
+      `development/tests/test_key_override_cross_clear.py` の境界に合わせ、SequenceProfile には含めず
       suppression / restore ordering の共有候補に留める。
 - [x] Leader は Morse に近い prefix sequence profile として、SequenceProfile 化する候補にする。
-      `daemon/logicd/dynamic_macro_leader.py` の `LeaderRuntime` は pending / match / timeout / cancel
+      `src/daemon/logicd/dynamic_macro_leader.py` の `LeaderRuntime` は pending / match / timeout / cancel
       を HID 非送信で固定済みのため、将来の SequenceProfile 候補として残し、live 接続は別 slice にする。
 - [x] Dynamic Macro record / Repeat Key / Caps Word は SequenceEngine 本体ではなく、最終 emission / final action consumer として扱う境界を固定する。
       Dynamic Macro は最終 resolved action filter、Repeat Key は final action history、Caps Word は final host action transformer として扱う。

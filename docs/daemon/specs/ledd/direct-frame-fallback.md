@@ -6,7 +6,7 @@
 
 ## 背景
 
-`tools/demo/play_led_video.py --backend ledd-direct` は、1 frame = 1 `LDF1` packet で `ledd` へ直接 LED frame を送る。
+`development/tools/demo/play_led_video.py --backend ledd-direct` は、1 frame = 1 `LDF1` packet で `ledd` へ直接 LED frame を送る。
 producer が終了・クラッシュ・切断した後、`ledd` が何を表示し続けるかを明示する必要がある。
 
 ## 方針
@@ -29,7 +29,7 @@ producer が終了・クラッシュ・切断した後、`ledd` が何を表示�
 
 ## 設定
 
-`config/default/ledd.json` の `ipc.direct_frame_fallback` で指定する。
+`config/defaults/ledd.json` の `ipc.direct_frame_fallback` で指定する。
 
 ```json
 {
@@ -43,7 +43,7 @@ producer が終了・クラッシュ・切断した後、`ledd` が何を表示�
 環境変数でも上書きできる。
 
 ```bash
-LEDD_DIRECT_FRAME_FALLBACK=off PYTHONPATH=daemon python3 -m ledd.ledd
+LEDD_DIRECT_FRAME_FALLBACK=off PYTHONPATH=src/daemon:src:. python3 -m ledd.ledd
 ```
 
 ## 実装メモ
@@ -56,7 +56,7 @@ LEDD_DIRECT_FRAME_FALLBACK=off PYTHONPATH=daemon python3 -m ledd.ledd
 ## テスト
 
 ```bash
-python3 tests/test_ledd_direct_frame_fallback.py
+python3 development/tests/test_ledd_direct_frame_fallback.py
 ```
 
 確認内容:
@@ -76,12 +76,12 @@ python3 tests/test_ledd_direct_frame_fallback.py
 | `off` | producer 切断後に `direct_frame_active=false`、`last_applied_frame_id=null` になり消灯 |
 | `restore_default` | producer 切断後に `direct_frame_active=false` になり、default animation `ripple` へ復帰 |
 
-10 秒 / 24fps の `tools/demo/play_led_video.py --backend ledd-direct` 実測では、`played frames=240 fps=23.9`、
+10 秒 / 24fps の `development/tools/demo/play_led_video.py --backend ledd-direct` 実測では、`played frames=240 fps=23.9`、
 `accepted_frames=240`、`applied_frames=240`、`ignored_frames=0`、`rejected_frames=0` を確認した。
 Python/OpenCV 起動と動画初期化込みの wall clock は約 26.18 秒、子プロセス CPU は約 39.5% だった。
 
 ## 関連
 
 - [direct-frame-socket-plan.md](direct-frame-socket-plan.md)
-- [daemon/ledd/README.md](../../../../daemon/ledd/README.md)
-- [tools/demo/README.md](../../../../tools/demo/README.md)
+- [src/daemon/ledd/README.md](../../../../src/daemon/ledd/README.md)
+- [development/tools/demo/README.md](../../../../development/tools/demo/README.md)

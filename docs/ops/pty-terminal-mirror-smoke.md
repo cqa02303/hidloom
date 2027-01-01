@@ -35,20 +35,20 @@ repository root で実行します。
 まとめて回す場合:
 
 ```bash
-python3 tests/test_pty_mirror_remote_suite.py
+python3 development/tests/test_pty_mirror_remote_suite.py
 ```
 
 内訳を個別に見る場合:
 
 ```bash
-python3 tests/test_sessiond_protocol.py
-python3 tests/test_sessiond_pty_mirror.py
-python3 tests/test_sessiond_pty_session.py
-python3 tests/test_sessiond_socket.py
-python3 tests/test_sessiond_ctl.py
-python3 tests/test_logicd_sessiond_client.py
-python3 tests/test_logicd_pty_mirror_runtime.py
-python3 tests/test_logicd_sessiond_pty_mirror_integration.py
+python3 development/tests/test_sessiond_protocol.py
+python3 development/tests/test_sessiond_pty_mirror.py
+python3 development/tests/test_sessiond_pty_session.py
+python3 development/tests/test_sessiond_socket.py
+python3 development/tests/test_sessiond_ctl.py
+python3 development/tests/test_logicd_sessiond_client.py
+python3 development/tests/test_logicd_pty_mirror_runtime.py
+python3 development/tests/test_logicd_sessiond_pty_mirror_integration.py
 ```
 
 この範囲で確認できるもの:
@@ -74,27 +74,27 @@ python3 tests/test_logicd_sessiond_pty_mirror_integration.py
 terminal A:
 
 ```bash
-PYTHONPATH=daemon:. python3 -m sessiond.sessiond --socket /tmp/sessiond.sock
+PYTHONPATH=src/daemon:src:. python3 -m sessiond.sessiond --socket /tmp/sessiond.sock
 ```
 
 terminal B:
 
 ```bash
-python3 tools/sessiond_ctl.py --socket /tmp/sessiond.sock start --shell "bash --noprofile --norc" --columns 120 --rows 35
-python3 tools/sessiond_ctl.py --socket /tmp/sessiond.sock status
-python3 tools/sessiond_ctl.py --socket /tmp/sessiond.sock write pwd --enter
-python3 tools/sessiond_ctl.py --socket /tmp/sessiond.sock write "echo !" --enter
-python3 tools/sessiond_ctl.py --socket /tmp/sessiond.sock write "sleep 2" --enter
-python3 tools/sessiond_ctl.py --socket /tmp/sessiond.sock key KC_C --modifier KC_LCTL
-python3 tools/sessiond_ctl.py --socket /tmp/sessiond.sock write "echo ok" --enter
-python3 tools/sessiond_ctl.py --socket /tmp/sessiond.sock write "echo k"
-python3 tools/sessiond_ctl.py --socket /tmp/sessiond.sock key KC_LEFT
-python3 tools/sessiond_ctl.py --socket /tmp/sessiond.sock write "o" --enter
-python3 tools/sessiond_ctl.py --socket /tmp/sessiond.sock write "echo okk"
-python3 tools/sessiond_ctl.py --socket /tmp/sessiond.sock key KC_LEFT
-python3 tools/sessiond_ctl.py --socket /tmp/sessiond.sock key KC_DEL
-python3 tools/sessiond_ctl.py --socket /tmp/sessiond.sock key KC_ENTER
-python3 tools/sessiond_ctl.py --socket /tmp/sessiond.sock stop --reason manual_smoke
+python3 development/tools/sessiond_ctl.py --socket /tmp/sessiond.sock start --shell "bash --noprofile --norc" --columns 120 --rows 35
+python3 development/tools/sessiond_ctl.py --socket /tmp/sessiond.sock status
+python3 development/tools/sessiond_ctl.py --socket /tmp/sessiond.sock write pwd --enter
+python3 development/tools/sessiond_ctl.py --socket /tmp/sessiond.sock write "echo !" --enter
+python3 development/tools/sessiond_ctl.py --socket /tmp/sessiond.sock write "sleep 2" --enter
+python3 development/tools/sessiond_ctl.py --socket /tmp/sessiond.sock key KC_C --modifier KC_LCTL
+python3 development/tools/sessiond_ctl.py --socket /tmp/sessiond.sock write "echo ok" --enter
+python3 development/tools/sessiond_ctl.py --socket /tmp/sessiond.sock write "echo k"
+python3 development/tools/sessiond_ctl.py --socket /tmp/sessiond.sock key KC_LEFT
+python3 development/tools/sessiond_ctl.py --socket /tmp/sessiond.sock write "o" --enter
+python3 development/tools/sessiond_ctl.py --socket /tmp/sessiond.sock write "echo okk"
+python3 development/tools/sessiond_ctl.py --socket /tmp/sessiond.sock key KC_LEFT
+python3 development/tools/sessiond_ctl.py --socket /tmp/sessiond.sock key KC_DEL
+python3 development/tools/sessiond_ctl.py --socket /tmp/sessiond.sock key KC_ENTER
+python3 development/tools/sessiond_ctl.py --socket /tmp/sessiond.sock stop --reason manual_smoke
 ```
 
 期待:
@@ -121,7 +121,7 @@ Windows 側は Windows Terminal の WSL を使える pane に focus しておき
 cd /usr/lib/hidloom
 systemctl is-active hidloom-logicd-core logicd-companion
 rm -f /tmp/sessiond.sock
-nohup env PYTHONPATH=daemon:. python3 -m sessiond.sessiond --socket /tmp/sessiond.sock >/tmp/sessiond-pty-mirror.log 2>&1 &
+nohup env PYTHONPATH=src/daemon:src:. python3 -m sessiond.sessiond --socket /tmp/sessiond.sock >/tmp/sessiond-pty-mirror.log 2>&1 &
 test -S /tmp/sessiond.sock
 sudo systemctl restart logicd-companion
 test -S /tmp/key_events.sock
@@ -171,7 +171,7 @@ SSH 側で止める場合:
 
 ```bash
 cd /usr/lib/hidloom
-python3 tools/sessiond_ctl.py --socket /tmp/sessiond.sock stop --reason operator_pause || true
+python3 development/tools/sessiond_ctl.py --socket /tmp/sessiond.sock stop --reason operator_pause || true
 sudo systemctl restart logicd-companion
 rm -f /tmp/sessiond.sock
 ```
@@ -198,7 +198,7 @@ HID dispatch も試行されています。
 
 ## Notes
 
-- `KC_SH7.sh` は `tools/sessiond_ctl.py` を使う manual fallback として残しています。
+- `KC_SH7.sh` は `development/tools/sessiond_ctl.py` を使う manual fallback として残しています。
   通常の key path では logicd の `KC_SH7` start handler が優先されます。
 - `sessiond` は当面 user 権限で手動起動します。root system service 化は M0 の実機 smoke 後に判断します。
 - receiver bootstrap command 自体は Windows Terminal の shell prompt 上に一度だけ見える可能性があります。

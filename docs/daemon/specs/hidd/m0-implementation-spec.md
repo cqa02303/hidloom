@@ -6,7 +6,7 @@
 Rust daemon `hidloom-hidd` へ置き換えるための M0 実装仕様である。
 上位構成と移行方針は [../../native-fast-input-core-design.md](../../native-fast-input-core-design.md) を参照する。
 
-2026-06-19 時点で M0 は `tools/hidloom_hidd/` に実装済みで、binary 名は `hidloom-hidd`。
+2026-06-19 時点で M0 は `src/native/hidloom_hidd/` に実装済みで、binary 名は `hidloom-hidd`。
 設計中の呼称として残っている `hidd-rs` は、この実装を指す。
 2026-06-20 以降は `<keyboard-host>` の既定 USB HID owner として昇格済みで、
 legacy Python `usbd.service` は通常 inactive の rollback / A/B 診断用である。
@@ -139,8 +139,8 @@ M0 では `USBD_HID_REPORT_SOCKET_ENABLED` は service selection 側で扱う。
 
 現在の補助 CLI:
 
-- `tools/hidloom_hidd/build.sh`: release build して `bin/hidloom-hidd` へ配置する。
-- `bin/hidloom-hidd --frames N`: datagram を N 件処理して自然終了する。temp endpoint や実機 smoke で使う。
+- `src/native/hidloom_hidd/build.sh`: release build して `development/artifacts/bin/hidloom-hidd` へ配置する。
+- `development/artifacts/bin/hidloom-hidd --frames N`: datagram を N 件処理して自然終了する。temp endpoint や実機 smoke で使う。
 
 ## Runtime Loop
 
@@ -310,7 +310,7 @@ Conflicts=usbd.service
 
 [Service]
 Type=simple
-ExecStart=@HIDLOOM_REPO_ROOT@/bin/hidloom-hidd
+ExecStart=@HIDLOOM_REPO_ROOT@/development/artifacts/bin/hidloom-hidd
 WorkingDirectory=@HIDLOOM_REPO_ROOT@
 User=root
 Group=root
@@ -326,7 +326,7 @@ RuntimeDirectory=hidloom
 WantedBy=multi-user.target
 ```
 
-Tracked template is `system/systemd/hidloom-hidd.service`. Fresh install installs the unit but does not
+Tracked template is `config/systemd/hidloom-hidd.service`. Fresh install installs the unit but does not
 enable it by default.
 
 ## Rollback
@@ -334,8 +334,8 @@ enable it by default.
 Rollback は service owner を戻すだけで完結させる。現行運用では helper を使う。
 
 ```bash
-python3 tools/logicd_core_owner_recovery.py --apply
-python3 tools/logicd_core_native_owner_restore.py --apply
+python3 development/tools/logicd_core_owner_recovery.py --apply
+python3 development/tools/logicd_core_native_owner_restore.py --apply
 ```
 
 手動で境界を確認する場合の最小操作:
@@ -366,11 +366,11 @@ Unit tests:
 
 Python parity fixtures:
 
-- `tests/test_usbd_hid_report_broker.py`
-- `tests/test_usbd_validation.py`
-- `tests/test_logicd_usbd_report_broker_backend.py`
+- `development/tests/test_usbd_hid_report_broker.py`
+- `development/tests/test_usbd_validation.py`
+- `development/tests/test_logicd_usbd_report_broker_backend.py`
 
-Native implementation uses the existing Python frame encoder in `tests/test_hidloom_hidd_tool.py`.
+Native implementation uses the existing Python frame encoder in `development/tests/test_hidloom_hidd_tool.py`.
 The acceptance condition is byte-for-byte report output parity for the M0 supported cases.
 
 Integration tests without hardware:
@@ -392,8 +392,8 @@ Real-device smoke:
 2026-06-19 real-device result on `<keyboard-host>`:
 
 - Rust toolchain installed on the device with apt: `rustc 1.85.0`, `cargo 1.85.0`, `rustfmt 1.8.0`.
-- `tools/hidloom_hidd/build.sh` built ARM64 `bin/hidloom-hidd`.
-- `tests/test_hidloom_hidd_tool.py` passed on the device.
+- `src/native/hidloom_hidd/build.sh` built ARM64 `development/artifacts/bin/hidloom-hidd`.
+- `development/tests/test_hidloom_hidd_tool.py` passed on the device.
 - `hidloom-hidd.service` started with Python `usbd.service` stopped, bound `/tmp/usbd_hid_reports.sock`,
   opened `/dev/hidg0` and `/dev/hidg2`, and processed safe null keyboard / US-sub reports with
   `frames_received>=2`, `write_errors=0`.
@@ -441,7 +441,7 @@ Raw HID split:
 - Risk: `/dev/hidg1` Raw HID bridge が止まると Vial が device reload で通信失敗する。
 - Mitigation: `hidloom-hidd` owns `/dev/hidg1` as well as `/dev/hidg0` / `/dev/hidg2`;
   status explicitly shows `hidg1.open` / `hidg1.connected` and host-side
-  `tests/test_vial_raw_hid_host.py` sends valid Vial protocol packets through the bridge.
+  `development/tests/test_vial_raw_hid_host.py` sends valid Vial protocol packets through the bridge.
 
 Host descriptor drift:
 

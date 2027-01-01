@@ -31,7 +31,7 @@ Windows で JIS main keyboard と US sub keyboard を同時に扱うための段
 
 ## Target phase 1
 
-Status: implemented in `setup_usb_gadget.sh`, `daemon/logicd/config_runtime.py`, and default `config/default/config.json`.
+Status: implemented in `setup_usb_gadget.sh`, `src/daemon/logicd/config_runtime.py`, and default `config/defaults/config.json`.
 
 まず keyboard / mouse / consumer control を `/dev/hidg0` の multi-report HID function へ統合する。
 この段階では US sub keyboard はまだ追加せず、既存機能の互換性だけを確認する。
@@ -132,7 +132,7 @@ Current broker state:
    `kind=mouse` を `0x02 + payload`、`kind=consumer` を `0x03 + payload`、
    `kind=us_sub_keyboard` を `/dev/hidg2` の 8-byte payload に変換する。
 3. `logicd-core-rs -> hidloom-outputd -> hidloom-hidd` が既定 live USB path。`uinput` target では `hidloom-outputd -> hidloom-uidd` へ配送する。legacy Python `usbd` broker は rollback 互換として扱う。
-4. `script/send_standard_keyboard_report.py` は `--transport auto|socket|direct` を持ち、broker socket が
+4. `src/scripts/send_standard_keyboard_report.py` は `--transport auto|socket|direct` を持ち、broker socket が
    ある場合は canonical payload を送る。診断用 direct path は `--transport direct --device /dev/hidg0`
    として残す。
 5. `hidloom-hidd` / `logicd-core-rs` の packet trace は native owner の診断ログで取得する。legacy
@@ -250,7 +250,7 @@ Phase 2:
 
 1. Phase 1.5 USB report broker first slice を入れる。
    - `usbd` に canonical report request encode/decode と current multi-report adapter を追加する。
-   - `script/send_standard_keyboard_report.py` の direct `/dev/hidg0` 書き込みを診断 path へ降格する。
+   - `src/scripts/send_standard_keyboard_report.py` の direct `/dev/hidg0` 書き込みを診断 path へ降格する。
    - `logicd` gadget backend の live 切替は、broker adapter と logging test が揃うまで行わない。
 2. Phase 1 real-device smoke を消化する。
    - Windows / Linux で `/dev/hidg0` の keyboard / mouse / consumer control が認識されることを確認する。
@@ -264,7 +264,7 @@ Phase 2:
 4. sub keyboard の descriptor と static regression を追加する。完了済み。
    - `setup_usb_gadget.sh` が default では `hid.usb2` を作らないことを固定する。
    - opt-in 時だけ `hid.usb2` keyboard を作り、`hid.usb0` / `hid.usb1` を壊さないことを固定する。
-   - `tests/test_usb_gadget_descriptor.py` に sub interface の report descriptor / symlink / config string の検査を追加する。
+   - `development/tests/test_usb_gadget_descriptor.py` に sub interface の report descriptor / symlink / config string の検査を追加する。
 5. Windows per-interface recognition を実機で確認する。完了済み。
    - Device Manager で main keyboard と sub keyboard が別 device instance / `MI_xx` として見えるか確認する。
    - Custom INF で main を JIS、sub を US として bind できることを確認する。

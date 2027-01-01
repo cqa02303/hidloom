@@ -175,39 +175,39 @@ logicd から ledd / i2cd へ JSON line で状態を通知します。
 
 | File | 用途 |
 |---|---|
-| `config/default/config.json` | daemon 共通設定、socket path、HID path、HTTP basic auth 初期値 |
-| `config/default/keymap.json` | 初期 keymap、layout metadata、encoder / joystick 定義 |
-| `config/default/vial.json` | Vial keyboard definition |
-| `config/default/keyboard-layout.json` | HTTP UI の物理レイアウト |
-| `config/default/keycodes.json` | internal keycode table |
-| `config/default/i2cd.json` | OLED / i2cd 設定 |
-| `config/default/oled-layout.json` | OLED Ready画面の項目catalog、既定表示、既定順、区切り線 |
-| `config/default/ledd.json` | LED / ledd 設定 |
+| `config/defaults/config.json` | daemon 共通設定、socket path、HID path、HTTP basic auth 初期値 |
+| `config/defaults/keymap.json` | 初期 keymap、layout metadata、encoder / joystick 定義 |
+| `config/defaults/vial.json` | Vial keyboard definition |
+| `config/defaults/keyboard-layout.json` | HTTP UI の物理レイアウト |
+| `config/defaults/keycodes.json` | internal keycode table |
+| `config/defaults/i2cd.json` | OLED / i2cd 設定 |
+| `config/defaults/oled-layout.json` | OLED Ready画面の項目catalog、既定表示、既定順、区切り線 |
+| `config/defaults/ledd.json` | LED / ledd 設定 |
 
-OLED iconとReady画面layoutはpackage既定値を`daemon/i2cd/connectivity_icon_bitmaps.txt`とコード内catalogから生成し、
+OLED iconとReady画面layoutはpackage既定値を`src/daemon/i2cd/connectivity_icon_bitmaps.txt`とコード内catalogから生成し、
 利用者変更だけを`/mnt/p3/oled_customization.json`へ保存します。HTTP UIはpackage payloadを直接変更しません。
 
-HTTP Basic 認証の変更値は `config/default/config.json` へ直接書き戻さず、専用 override に保存します。
-`config/default/config.json` の初期 password は `__HOSTNAME__` を指定でき、その場合は
+HTTP Basic 認証の変更値は `config/defaults/config.json` へ直接書き戻さず、専用 override に保存します。
+`config/defaults/config.json` の初期 password は `__HOSTNAME__` を指定でき、その場合は
 起動時の node 名 (`hostname` の出力) として扱います。
-実機では `/mnt/p3/http_basic_auth.json`、開発環境では `config/default/http_basic_auth.local.json` を使い、
+実機では `/mnt/p3/http_basic_auth.json`、開発環境では `config/defaults/http_basic_auth.local.json` を使い、
 password は平文ではなく `password_hash` として保存します。
 
 runtime keymap の優先順位:
 
 1. `/mnt/p3/keymap.json`
-2. `config/default/keymap.json`
+2. `config/defaults/keymap.json`
 
 script directory の優先順位:
 
 1. `settings.script_dir`
 2. `/mnt/p3/script`
-3. `config/default/script`
+3. `config/defaults/script`
 
-`setup_fresh_rpi.sh` は `config/default/script` を `/mnt/p3/script` へ初期コピーします。
-KC_SHn script の実行時は、`logicd` が repository 直下の `bin/` を `PATH` の先頭に追加します。
-fresh install では `tools/hidloom_send/build.sh` により `bin/hidloom-keytext` / `bin/hidloom-key` /
-`bin/hidloom-oled` / `bin/hidloom-notify` / `bin/hidloom-ctrl` を生成します。
+`setup_fresh_rpi.sh` は `config/defaults/script` を `/mnt/p3/script` へ初期コピーします。
+KC_SHn script の実行時は、`logicd` が `development/artifacts/bin/`（パッケージでは `bin/`） を `PATH` の先頭に追加します。
+fresh install では `src/native/hidloom_send/build.sh` により `development/artifacts/bin/hidloom-keytext` / `development/artifacts/bin/hidloom-key` /
+`development/artifacts/bin/hidloom-oled` / `development/artifacts/bin/hidloom-notify` / `development/artifacts/bin/hidloom-ctrl` を生成します。
 
 ## 7. Keymap And Actions
 
@@ -255,10 +255,10 @@ HTTP のキーコード変更 UI では、`LT(N,KC_*)` を2段階で設定しま
 `LT(N,KC_X)` のような action として保存します。HTTP API 側は `LT(0-31,KC_*)` を
 受け付けますが、タップキーは当面 `KC_NONE` / `KC_TRNS` を除く通常 `KC_*` に限定します。
 
-KML (`macro/kml.py`) は `/tmp/key_events.sock` へ key event を送る手動実行用プロトタイプです。
+KML (`src/macro/kml.py`) は `/tmp/key_events.sock` へ key event を送る手動実行用プロトタイプです。
 KML / QMK macro keycode integration は実装前設計を固定済みです。
 first slice では `KC_KMLn` / `KC_QMn` を追加せず、
-`KML(name)` / `QMK_MACRO(name)` の runtime action、`/mnt/p3/macros/<kind>/` -> `config/default/macros/<kind>/`
+`KML(name)` / `QMK_MACRO(name)` の runtime action、`/mnt/p3/macros/<kind>/` -> `config/defaults/macros/<kind>/`
 lookup、read-only file picker + validation / dry-run、`logicd` 経由 events、
 Vial custom keycode 非追加で始めます。
 
@@ -283,7 +283,7 @@ VialRGB effect の実装状態は [lighting/vialrgb-protocol.md](../lighting/via
 `httpd` は Basic 認証付きの HTTPS UI を提供します。初期値は user `admin`、password は node 名（`hostname` コマンドの出力）です。
 LAN 内で Basic 認証値を平文送信しないよう、systemd unit では `HTTPD_PORT=443` と
 `/mnt/p3/httpd.crt` / `/mnt/p3/httpd.key` を使い、HTTP 80 は待ち受けません。
-証明書が存在しない場合は `script/ensure_httpd_tls_cert.sh` が自己署名証明書を生成します。
+証明書が存在しない場合は `src/scripts/ensure_httpd_tls_cert.sh` が自己署名証明書を生成します。
 既定では `HTTPD_PRIVATE_ONLY=1` により、loopback、IPv4 private、IPv4 link-local 以外の
 client は 403 で拒否します。IPv6 は通常運用で使わない前提のため既定では許可しません。
 追加の管理 network が必要な場合は `HTTPD_ALLOWED_NETS` に CIDR で明示します。
@@ -301,7 +301,7 @@ client は 403 で拒否します。IPv6 は通常運用で使わない前提の
 - Settings タブでの Basic 認証 password 変更
 
 Settings タブで password を変更すると、現在 password を確認したうえで専用 override
-ファイルへ hash を保存します。既存の `config/default/config.json` は初期値としてのみ扱い、HTTP UI
+ファイルへ hash を保存します。既存の `config/defaults/config.json` は初期値としてのみ扱い、HTTP UI
 からは書き換えません。
 
 ## 10. Installation
@@ -331,8 +331,8 @@ systemctl is-active usbd || true
 ls -l /dev/hidg0 /dev/hidg1 /dev/hidg2
 curl -k -u admin:$(hostname) https://127.0.0.1/api/status
 curl -k -u admin:$(hostname) https://127.0.0.1/api/scripts
-python3 tests/test_validation_suite.py
-python3 tests/test_development_suite.py
+python3 development/tests/test_validation_suite.py
+python3 development/tests/test_development_suite.py
 ```
 
 リリース前のチェック項目は `../docs/ops/RELEASE_CHECKLIST.md` にまとめています。

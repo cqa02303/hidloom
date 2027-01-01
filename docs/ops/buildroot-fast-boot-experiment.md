@@ -33,7 +33,7 @@ Raspberry Pi OS package との選択基準と利用者向け導入入口は
 - 既存の開発互換defaultとM1–M4 templateを保持する。USB descriptor構成、keymap保存schema、Vial UIDは変更しない。
 - host側生成とimage内一致検査だけを追加し、target依存・daemon・network露出は増やさない。
 - image生成/QEMU確認と、microSD書込み・Windows列挙・usable keyboard/boot markerの実機受入を分ける。
-  理由は[ADR-0017](../policy/adr/0017-release-channels.md)、生成方法は[Buildroot入口](../../build/buildroot/README.md)を参照する。
+  理由は[ADR-0017](../policy/adr/0017-release-channels.md)、生成方法は[Buildroot入口](../../development/build/buildroot/README.md)を参照する。
 
 ## 公開方針
 
@@ -164,8 +164,8 @@ systemctl status hidloom-usb-gadget hidloom-hidd hidloom-uidd hidloom-outputd hi
 journalctl -b -u hidloom-usb-gadget -u hidloom-hidd -u hidloom-outputd -u hidloom-logicd-core -u matrixd -u logicd-companion -u usbd -u viald -u httpd -u i2cd -u ledd -u btd --no-pager
 ls -l /dev/hidg0 /dev/hidg1 /dev/hidg2
 curl -k -u "admin:$(hostname)" https://127.0.0.1/api/status
-python3 tools/perf_baseline.py --output /tmp/hidloom-rpi-os-boot-baseline.md
-python3 tools/boot_marker_baseline.py --output /tmp/hidloom-boot-rpi-os-baseline.md
+python3 development/tools/perf_baseline.py --output /tmp/hidloom-rpi-os-boot-baseline.md
+python3 development/tools/boot_marker_baseline.py --output /tmp/hidloom-boot-rpi-os-baseline.md
 ```
 
 2026-06-21 の `<keyboard-host>` native owner baseline は次の通り。
@@ -196,17 +196,17 @@ logicd-core status は `pressed_matrix=0` / `pressed_keys=0` だった。
 
 2026-07-11 に `<keyboard-host>` の split-package keyboard runtime で再起動付き baseline を取得した。
 artifact は
-`build/artifacts/<keyboard-host>-reboot-split-remote-boot-baseline-20260711T052822Z/`。
+`development/artifacts/<keyboard-host>-reboot-split-remote-boot-baseline-20260711T052822Z/`。
 `keyboard_ready=13.995s`、`usb->input=1.835s`、USB gadget active `12.160s`、
 hidd active `12.186s`、logicd-core active `13.542s`、matrix/input ready `13.995s` だった。
-`tools/buildroot_m1_compare.py` へ同 report を入力し、Raspberry Pi OS 側 marker を埋めた比較表
+`development/tools/buildroot_m1_compare.py` へ同 report を入力し、Raspberry Pi OS 側 marker を埋めた比較表
 `<keyboard-host>-rpi-os-side-buildroot-m1-compare.md` も同 artifact directory に生成した。
 M1 側は別 microSD 実験後に boot marker と host USB enumerate report を追加して埋める。
 Linux host では以下で前後の `lsusb` と `udevadm monitor` を Markdown に残す。
 `udevadm monitor` の各行には watcher 開始からの `+seconds` timestamp が付く。
 
 ```bash
-python3 tools/usb_enumeration_watch.py --duration 30 --output /tmp/hidloom-usb-enumeration-rpi-os.md
+python3 development/tools/usb_enumeration_watch.py --duration 30 --output /tmp/hidloom-usb-enumeration-rpi-os.md
 ```
 
 ## Fresh OS baseline device
@@ -241,7 +241,7 @@ fresh OS 上では未ロードだが、kernel 側の gadget 前提は揃って�
 この device では local helper を一時コピーして baseline report を作れる。
 
 ```bash
-scp tools/boot_marker_baseline.py pi@<keyboard-ip>:/tmp/hidloom-boot_marker_baseline.py
+scp development/tools/boot_marker_baseline.py pi@<keyboard-ip>:/tmp/hidloom-boot_marker_baseline.py
 ssh pi@<keyboard-ip> \
   'python3 /tmp/hidloom-boot_marker_baseline.py --output /tmp/hidloom-boot-fresh-os-baseline.md'
 ```
@@ -249,23 +249,23 @@ ssh pi@<keyboard-ip> \
 繰り返し回収する場合は local から次を使う。
 
 ```bash
-python3 tools/remote_boot_baseline_collect.py pi@<keyboard-ip> \
+python3 development/tools/remote_boot_baseline_collect.py pi@<keyboard-ip> \
   --label <keyboard-host>-fresh-os \
   --samples 3 \
   --interval-sec 10
 ```
 
 今回の local copy は git 管理外 artifact として
-`build/artifacts/<keyboard-host>-fresh-os-baseline/` に置いた。
+`development/artifacts/<keyboard-host>-fresh-os-baseline/` に置いた。
 追加で `remote_boot_baseline_collect.py --samples 3` を実行し、
-`build/artifacts/<keyboard-host>-fresh-os-remote-boot-baseline-20260617T144344Z/` に
+`development/artifacts/<keyboard-host>-fresh-os-remote-boot-baseline-20260617T144344Z/` に
 3 サンプル分の report を回収した。同一 boot 内では `systemd-analyze` と top blame は 3 回とも一致し、
 `/dev/hidg*` は無し、gadget module は未ロードのままだった。
 module availability 入りの snapshot は
-`build/artifacts/<keyboard-host>-fresh-os-modules-remote-boot-baseline-20260617T144533Z/` に置いた。
+`development/artifacts/<keyboard-host>-fresh-os-modules-remote-boot-baseline-20260617T144533Z/` に置いた。
 
 sudoers 整備後、`sudo -n reboot` で再起動し、SSH 復帰直後の repeated baseline も回収した。
-`build/artifacts/<keyboard-host>-after-reboot-remote-boot-baseline-20260617T145751Z/` の 3 サンプルでは、
+`development/artifacts/<keyboard-host>-after-reboot-remote-boot-baseline-20260617T145751Z/` の 3 サンプルでは、
 `systemd-analyze` が `5.736s (kernel) + 1min 2.819s (userspace) = 1min 8.556s`、
 top blame が `19.396s NetworkManager.service` で一致した。前回の同一 boot 内 baseline
 `22.776s + 59.967s = 1min 22.743s` と比べ、kernel 時間に大きな揺れがある。
@@ -273,7 +273,7 @@ Buildroot M1 比較では、最低でも reboot 直後 baseline を複数回取�
 追加で reboot cycle 02 / 03 を取り、3 cycle の範囲は kernel `5.736s`-`6.601s`、
 userspace `52.564s`-`62.819s`、total `59.166s`-`68.556s` だった。
 top blame は全 cycle で `NetworkManager.service`。集約は
-`build/artifacts/<keyboard-host>-reboot-cycle-summary.md` に置いた。
+`development/artifacts/<keyboard-host>-reboot-cycle-summary.md` に置いた。
 ただし `<keyboard-host>` は HID gadget と keyboard 基板が無いため、この total boot baseline は
 Buildroot M1/M3 の合否判定には使わない。今後 `-01` と同じ runtime 条件、または M3 相当の構成で測る時は、
 `matrixd ready`、`logicd ready`、`input-to-HID ready`、`usable keyboard` の各 marker を優先する。
@@ -295,11 +295,11 @@ DHCP 環境などで user が明示的に許可した場合は、`ssh-keygen -R 
 
 ## Repository assets
 
-M1 用の tracked assets は [../../build/buildroot/README.md](../../build/buildroot/README.md) に置く。
+M1 用の tracked assets は [../../development/build/buildroot/README.md](../../development/build/buildroot/README.md) に置く。
 
 | path | 役割 |
 | --- | --- |
-| `build/buildroot/hidloom-external` | Buildroot `BR2_EXTERNAL` skeleton |
+| `development/build/buildroot/hidloom-external` | Buildroot `BR2_EXTERNAL` skeleton |
 | `configs/hidloom_m1_defconfig` | Pi Zero 2 W M1 image の Buildroot entrypoint |
 | `board/hidloom/linux-m1-usb-gadget.fragment` | configfs / HID gadget kernel option fragment |
 | `board/hidloom/config_zero2w_m1.txt` | `dwc2` peripheral mode を有効にする firmware config |
@@ -312,15 +312,15 @@ M1 用の tracked assets は [../../build/buildroot/README.md](../../build/build
 enumerate 時刻を記録した後に `hidloom-hid-key-tap-m1 /dev/hidg0 04` を手動実行する。
 
 2026-06-17 に Buildroot upstream shallow checkout commit `67449130` で
-`make BR2_EXTERNAL=... O=build/artifacts/buildroot-m1-output hidloom_m1_defconfig`
+`make BR2_EXTERNAL=... O=development/artifacts/buildroot-m1-output hidloom_m1_defconfig`
 まで通ることを確認した。展開後 `.config` には rootfs overlay、kernel fragment、Pi Zero 2 W DTS、
 firmware config / cmdline、`kmod`、`genimage`、120 MiB ext4 rootfs の設定が入っている。
 確認 summary は git 管理外 artifact の
-`build/artifacts/buildroot-m1-defconfig-smoke/summary.md` に置いた。
+`development/artifacts/buildroot-m1-defconfig-smoke/summary.md` に置いた。
 
 2026-07-11にx86_64 build hostで同commit
 `67449130e9fdd71a38ca26539dddfa8c882b1977` の M1 full cross-build が完了した。
-`build/artifacts/buildroot-m1-output/images/sdcard.img` は 153 MiB の MBR image で、
+`development/artifacts/buildroot-m1-output/images/sdcard.img` は 153 MiB の MBR image で、
 FAT boot partition と 120 MiB rootfs partition を含む。kernel config は
 `CONFIG_USB_DWC2=y`、`CONFIG_USB_F_HID=y`、`CONFIG_USB_CONFIGFS=y`、
 `CONFIG_USB_CONFIGFS_F_HID=y`、`CONFIG_CONFIGFS_FS=y`。rootfs image 内に
@@ -328,7 +328,7 @@ FAT boot partition と 120 MiB rootfs partition を含む。kernel config は
 `m1_start` / `hidg_ready` / `m1_udc_bound` marker が入ることを確認した。
 `sdcard.img` の SHA-256 は
 `499bf6f7dd67227a75332cdb07f6a6cf52f23c3668d68d1a72d0e4cd8bd79b06`。
-build summary は `build/artifacts/buildroot-m1-output/summary.md` に置いた。
+build summary は `development/artifacts/buildroot-m1-output/summary.md` に置いた。
 Raspberry Pi 実機では build を行わず、完成 image を別 microSD へ書いた後の M1 boot / enumerate
 だけを確認する。
 
@@ -351,12 +351,12 @@ x86_64 hostで再buildし、Raspberry Pi Imagerへraw `sdcard.img`を直接渡�
   microSD を識別する。Windows system disk と保存済み Raspberry Pi OS microSD は選ばない。
 - USB host 側では安全な入力欄、または入力を受けても問題ない検証用 buffer を用意する。
 - host 側 USB enumerate watcher と Pi 側 boot marker の開始時刻をできるだけ揃える。
-- 実験 artifact は `build/artifacts/` または `/tmp` へ置き、成功した比較結果だけ docs へ要約する。
+- 実験 artifact は `development/artifacts/` または `/tmp` へ置き、成功した比較結果だけ docs へ要約する。
 
 1. x86_64 build hostでM1 imageをcross-buildする。
 
    ```bash
-   make BR2_EXTERNAL=/path/to/hidloom/build/buildroot/hidloom-external hidloom_m1_defconfig
+   make BR2_EXTERNAL=/path/to/hidloom/development/build/buildroot/hidloom-external hidloom_m1_defconfig
    make
    ```
 
@@ -372,7 +372,7 @@ x86_64 hostで再buildし、Raspberry Pi Imagerへraw `sdcard.img`を直接渡�
 4. USB host 側で watcher を起動する。
 
    ```bash
-   python3 tools/usb_enumeration_watch.py --duration 30 --output /tmp/hidloom-usb-enumeration-m1.md
+   python3 development/tools/usb_enumeration_watch.py --duration 30 --output /tmp/hidloom-usb-enumeration-m1.md
    ```
 
 5. Buildroot M1 microSD の Raspberry Pi Zero 2 W を USB host へ接続する。
@@ -392,7 +392,7 @@ x86_64 hostで再buildし、Raspberry Pi Imagerへraw `sdcard.img`を直接渡�
 10. 現行 Raspberry Pi OS baseline と M1 report を横並びにする。
 
    ```bash
-   python3 tools/buildroot_m1_compare.py \
+   python3 development/tools/buildroot_m1_compare.py \
      --rpi-os /tmp/hidloom-boot-rpi-os-native-owner-baseline.md \
      --m1-boot /tmp/hidloom-boot-buildroot-m1.md \
      --m1-usb-watch /tmp/hidloom-usb-enumeration-m1.md \
@@ -470,8 +470,8 @@ x86_64 hostで再buildし、Raspberry Pi Imagerへraw `sdcard.img`を直接渡�
 
 - `armv7-unknown-linux-musleabihf` targetと`rust-lld` linkerを固定し、x86_64 build hostで
   `hidloom-logicd-core` / `hidloom-outputd` / `hidloom-hidd` の32-bit ARM static cross-buildが通過した。
-- `tools/buildroot_m4_native_build.sh` は3 binaryを
-  `build/artifacts/buildroot-m4-native/bin/`へ再現生成する。
+- `development/tools/buildroot_m4_native_build.sh` は3 binaryを
+  `development/artifacts/buildroot-m4-native/bin/`へ再現生成する。
 - 次のM4 image sliceはM3 fixed-`a` routerを外し、full keymapを読むnative core、outputd、hiddを
   single keyboard endpointへ接続する。Raw HID/Vialとdual keyboard identityはその後に追加する。
 - M4 first-slice imageを生成し、`hidloom-hidd -> hidloom-outputd -> hidloom-logicd-core -> matrixd`の順で
@@ -492,7 +492,7 @@ x86_64 hostで再buildし、Raspberry Pi Imagerへraw `sdcard.img`を直接渡�
 - 実機ではmodifierが復旧した一方、`LT(1,KC_LANG2)` / `LT(2,KC_LANG1)`は無反応だった。
   native coreはtimed actionを`/tmp/logicd_delegate_events.sock`へ委譲するが、M4には
   companion listenerがない。ADS1115 readerである`i2cd`も未搭載のためanalog stickも無反応。
-- 次の切り分けimageでは`tools/buildroot_m4_jp_direct_keymap.py`により2キーだけを
+- 次の切り分けimageでは`development/tools/buildroot_m4_jp_direct_keymap.py`により2キーだけを
   `KC_LANG2` / `KC_LANG1`へ直接化する。これでJP endpointを確認し、layer-tapとanalogは
   companion/i2cd native化後に戻す。
 - `<keyboard-host>`実機でM4.1のJP/US出し分けはpassした。これによりdescriptor、hidd、
@@ -543,7 +543,7 @@ x86_64 hostで再buildし、Raspberry Pi Imagerへraw `sdcard.img`を直接渡�
   virtual input ready `5.575736s`を観測し、ケーブル挿入から約6秒で実キー入力可能だった。
 - 2026-07-12に、M3 output treeへ手作業で追加していたM5/M6差分を
   `hidloom_m6_defconfig`、`rootfs_overlay_m6`、`post-build-m6.sh`へ回収した。
-  `tools/buildroot_m6_build.sh`が4 native binaryのcross-build、defconfig展開、image生成、artifact検証を
+  `development/tools/buildroot_m6_build.sh`が4 native binaryのcross-build、defconfig展開、image生成、artifact検証を
   一括実行する。以後のM6 imageはこのclean output経路を標準とし、既存M3 outputの直接変更は禁止する。
 - clean M6 defconfig展開、4 native ARM static binaryのcross-build、空rootfsへの193ファイルstaging、
   既存corrected M6 imageのSHA検証はpassした。初回`make source`はBootlin toolchain等の取得中に
@@ -554,35 +554,35 @@ x86_64 hostで再buildし、Raspberry Pi Imagerへraw `sdcard.img`を直接渡�
 - x86_64 host clean buildはsource取得とincremental再開を含めて完走した。生成imageはext4 `e2fsck -fn`、
   M6 runtime artifact、image内`pi`/`wheel`/SHA-256 password hash、kernel disable設定をpassした。
 - 実機確認用artifactは
-  `build/artifacts/buildroot-m6-output/images/hidloom-buildroot-m6-fastboot-20260713.img`
+  `development/artifacts/buildroot-m6-output/images/hidloom-buildroot-m6-fastboot-20260713.img`
   （243270144 bytes、SHA-256
   `8931f0258af7afc3b7f6c149e309e708b15b95ffa11365dd9d0bd4766af479e3`）。zstd版は40785369 bytes、
   SHA-256 `d90920a86ff4bfd18f4c96bbaea3e8b0262a5ef76a9ddfbc997771363b7aafc3`。
-- 上記初版fastboot artifactは`daemon/shared/hidloom_paths.py`とluma packages欠落が判明したため使用禁止。
+- 上記初版fastboot artifactは`src/daemon/shared/hidloom_paths.py`とluma packages欠落が判明したため使用禁止。
   修正版は`hidloom-buildroot-m6-fastboot-r2-20260713.img`（243270144 bytes、SHA-256
   `90ced740c83775cbd5ba84d9a1ea135a9c1942f8dd1e48f8d50ed0fb3923609d`）。zstd版は40889911 bytes、
   SHA-256 `528527ee9b971e011ee3e8d1d6cdb3b1395c3c9f4a0d84b9a48b76be0f29b3cc`。
 - 2026-07-13 milestone横断監査では、保存済みM1～M5の必須rootfs fileとext4 fsckはpassした。
-  M1～M4はPython runtimeを搭載せず、M5は旧self-contained `daemon/shared/hidloom_paths.py`を含むため、今回のrename欠落は
+  M1～M4はPython runtimeを搭載せず、M5は旧self-contained `src/daemon/shared/hidloom_paths.py`を含むため、今回のrename欠落は
   clean M6だけに限定された。一方、M5で手動配置していた`luma.core`/`luma.oled`もclean M6から欠落して
   いたためexternal Buildroot package化した。M6 build完了条件へARM target上の8 module import smokeを追加した。
 - r2実機ではUSB enumerateと起動はpassしたが、JIS側key、OLED ready遷移、LED startup解除がfailした。
-  3症状の共通原因は、clean stagingから`daemon/usbd`が欠落し、`logicd-companion`が
+  3症状の共通原因は、clean stagingから`src/daemon/usbd`が欠落し、`logicd-companion`が
   `ModuleNotFoundError: No module named 'usbd'`で起動直後に終了していたことだった。さらにM3 overlay由来の
   不要な`S25hidloom-m3-router`も残っていた。
-- r3では`daemon/usbd`をstageし、旧M3 router initを削除した。companion stderr/stdoutは
+- r3では`src/daemon/usbd`をstageし、旧M3 router initを削除した。companion stderr/stdoutは
   `/var/log/logicd-companion.log`へ保存する。build完了条件には単純importに加え、ARM companionを4秒間実行して
   `runtime initialized`後も生存すること、およびARM native coreで`KC_RO`がJIS main、`KC_A`がUS subへ
   routeされることを追加した。
 - `hidloom-buildroot-m6-fastboot-r2-20260713.img`は上記欠陥のため使用禁止。実機確認用r3は
-  `build/artifacts/buildroot-m6-output/images/hidloom-buildroot-m6-fastboot-r3-20260713.img`
+  `development/artifacts/buildroot-m6-output/images/hidloom-buildroot-m6-fastboot-r3-20260713.img`
   （243270144 bytes、SHA-256 `c862b3a0a598e0d59f202d3ec87181089202b28c896813bf57ff5c43ea4914a8`）。
   zstd版は40895906 bytes、SHA-256 `d8dd3eedcf670c5805d775aae07aa919c08b2ff7cab5fda669ca0194bd38c1ae`。
   rootfs `e2fsck -fn`、image内`usbd/hid_report_broker.py`、旧router不在、companion log設定を確認済み。
 - 2026-07-13に`<keyboard-host>`でr3を実機確認した。JIS/US split、LT tap/hold、OLEDの`booting`解除、
   LEDのstartup effect解除とkey reaction、analog stick、再起動後の状態維持はすべてpassした。
   M6 r3を現行Buildroot実機合格artifactとする。Raspberry Pi OS microSDはrollback用に保持している。
-- HIDloom hard cut後、x86_64 build hostで旧outputを退避して`./tools/buildroot_m6_build.sh`をclean実行した。
+- HIDloom hard cut後、x86_64 build hostで旧outputを退避して`./development/tools/buildroot_m6_build.sh`をclean実行した。
   生成した`hidloom-buildroot-m6-hardcut-20260713.img`は243270144 bytes、SHA-256
   `780840e3f50949504a347ceed321be35702a83cc2cc3c5b7eabab067d7c6723a`。zstd版は約39 MiB、SHA-256
   `94e7071ce957c76eb63b90e12c0b436984971b06c58e97063a6067d6c026a592`。

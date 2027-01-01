@@ -171,7 +171,7 @@ Restore 対象:
 
 | subsystem | restore する runtime state | restore しない state |
 | --- | --- | --- |
-| LED | preset が変更した brightness / effect / off state | 保存済み `config/default/ledd.json`、user preset、direct-frame producer の所有状態 |
+| LED | preset が変更した brightness / effect / off state | 保存済み `config/defaults/ledd.json`、user preset、direct-frame producer の所有状態 |
 | OLED | preset が変更した dim / off / alert state | boot policy、display orientation、永続設定 |
 | Wi-Fi | preset が runtime off を実行した同一 daemon runtime 内の on 復帰 | `settings.wifi.persistent_off`、NetworkManager connection profile |
 | BT | preset が runtime off を実行した同一 daemon runtime 内の on 復帰 | BlueZ bond、paired host metadata、rename / forget metadata |

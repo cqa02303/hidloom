@@ -26,15 +26,15 @@ README 本体はプロジェクトの入口として扱い、詳細な機能説�
 
 | 情報 | 置き場所 | 例 |
 |---|---|---|
-| daemon の役割、起動方法、簡単な設定例、開発者向け入口 | `daemon/<name>/README.md` | `daemon/logicd/README.md` |
+| daemon の役割、起動方法、簡単な設定例、開発者向け入口 | `src/daemon/<name>/README.md` | `src/daemon/logicd/README.md` |
 | daemon の詳細動作、互換条件、異常系、field / protocol contract、移植 checklist | `docs/daemon/specs/<name>/` | `docs/daemon/specs/logicd/behavior-contract.md` |
 | daemon 横断の設計、段階移行計画、責務分割 | `docs/daemon/` | `docs/daemon/native-fast-input-core-design.md` |
 | 実機での操作手順、systemd 操作、検証 runbook、host 観測手順 | `docs/ops/` | `docs/ops/real-device-test-checklist.md` |
 | 設定ファイル形式の厳密な意味、JSON field の許容値、互換 fallback | 該当 daemon / feature の詳細仕様 | `docs/daemon/specs/logicd-core-rs/m0-implementation-spec.md` |
 | UI / 機能の利用者向けふるまい、feature design | `docs/feature/` などの機能カテゴリ | `docs/feature/sequence-engine-design.md` |
 
-`daemon/<name>/README.md` が長くなった場合は、起動・設定・最短確認だけを残し、条件、例外、protocol、test matrix は `docs/daemon/specs/<name>/` へ移す。
-逆に `docs/daemon/specs/<name>/` には「まず何を起動すればよいか」だけの運用手順を重複させず、必要なら `daemon/<name>/README.md` または `docs/ops/` へリンクする。
+`src/daemon/<name>/README.md` が長くなった場合は、起動・設定・最短確認だけを残し、条件、例外、protocol、test matrix は `docs/daemon/specs/<name>/` へ移す。
+逆に `docs/daemon/specs/<name>/` には「まず何を起動すればよいか」だけの運用手順を重複させず、必要なら `src/daemon/<name>/README.md` または `docs/ops/` へリンクする。
 
 ## root に残す文書
 
@@ -134,7 +134,7 @@ ADR化だけを理由とする追加の承認gateは設けない。
 内部情報を本文に持つ新規ADRはpublic export契約でprivate-onlyへ分類する。
 ADRの追加はcommitや公開の承認ではない。
 
-検証は`tests/test_docs_links.py`、`tests/test_docs_reorg.py`を基本とし、
+検証は`development/tests/test_docs_links.py`、`development/tests/test_docs_reorg.py`を基本とし、
 ADR索引と実ファイル・状態の一致、根拠との照合、公開/private境界も確認する。
 
 ## コードコメント方針
@@ -177,7 +177,7 @@ docs/bluetooth/hid.md
 - `文書一覧`: 同じフォルダの `README.md` 以外の `.md` をすべてリンクし、カテゴリ外の文書は混ぜない
 - カテゴリ外の関連文書が必要な場合は `関連文書` / `関連進捗` のような別見出しへ分ける
 - 詳細な説明は各文書へ残し、カテゴリ README は索引以上に肥大化させない
-- `tests/test_docs_reorg.py` で root 直下の許可リスト、カテゴリ README の存在、`まず見る文書` のカテゴリ内リンク、`文書一覧` と実ファイル一覧の完全一致を確認する
+- `development/tests/test_docs_reorg.py` で root 直下の許可リスト、カテゴリ README の存在、`まず見る文書` のカテゴリ内リンク、`文書一覧` と実ファイル一覧の完全一致を確認する
 
 `docs/README.md` はカテゴリ README への案内役とし、個別文書をすべて列挙しない。
 個別文書への導線が必要な test / docs は、該当カテゴリ README を確認対象にする。

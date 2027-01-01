@@ -14,7 +14,7 @@ third-party inventoryを、実際に再配布するcomponentとtarget package ma
 ## Host-observed evidence
 
 ```bash
-python3 tools/collect_license_evidence.py /tmp/hidloom-license-evidence
+python3 development/tools/collect_license_evidence.py /tmp/hidloom-license-evidence
 ```
 
 このcommandは次を収集する。
@@ -31,17 +31,17 @@ package build containerまたはtarget rootfsに対して同じcollectorを実�
 dry-run:
 
 ```bash
-python3 tools/buildroot_legal_info.py \
-  --output build/artifacts/buildroot-m6-output
+python3 development/tools/buildroot_legal_info.py \
+  --output development/artifacts/buildroot-m6-output
 ```
 
 source downloadを含む実行:
 
 ```bash
-python3 tools/buildroot_legal_info.py \
-  --output build/artifacts/buildroot-m6-output \
+python3 development/tools/buildroot_legal_info.py \
+  --output development/artifacts/buildroot-m6-output \
   --prepare-source --execute \
-  --report build/artifacts/buildroot-m6-legal-info-result.json
+  --report development/artifacts/buildroot-m6-legal-info-result.json
 ```
 
 helperは利用可能なら`/usr/bin/gnuinstall`を一時PATHで使い、hostのalternativesを変更しない。
@@ -49,8 +49,8 @@ helperは利用可能なら`/usr/bin/gnuinstall`を一時PATHで使い、hostの
 実行成功時は`legal-info/hidloom-summary.json`も生成される。tracked baselineを更新する場合は次を使う。
 
 ```bash
-python3 tools/summarize_buildroot_legal_info.py \
-  build/artifacts/buildroot-m6-output/legal-info \
+python3 development/tools/summarize_buildroot_legal_info.py \
+  development/artifacts/buildroot-m6-output/legal-info \
   --output docs/ops/buildroot-m6-legal-summary.json
 ```
 
@@ -64,24 +64,24 @@ Bootlin external toolchainはBuildroot package metadata上のlicense file未定�
 - [exact toolchain README](https://toolchains.bootlin.com/downloads/releases/toolchains/armv7-eabihf/readmes/armv7-eabihf--glibc--stable-2025.08-1.txt)
 - [exact license/source summary](https://toolchains.bootlin.com/downloads/releases/toolchains/armv7-eabihf/summaries/armv7-eabihf--glibc--stable-2025.08-1.csv)
 
-URL、evidence file hash、toolchain構成は`config/buildroot-toolchain-evidence.json`へ固定する。
+URL、evidence file hash、toolchain構成は`config/policies/buildroot-toolchain-evidence.json`へ固定する。
 
 公式summaryに現れる27行は25 componentへ統合し、source archive 24件とlicense file 41件を
-`config/buildroot-toolchain-components.json`へsize/SHA-256付きで固定する。lockを更新する場合:
+`config/policies/buildroot-toolchain-components.json`へsize/SHA-256付きで固定する。lockを更新する場合:
 
 ```bash
-python3 tools/buildroot_compliance_bundle.py lock --refresh
+python3 development/tools/buildroot_compliance_bundle.py lock --refresh
 ```
 
 binary imageへ添付する対応source archiveは次で作成・検証する。
 
 ```bash
-python3 tools/buildroot_compliance_bundle.py build --fetch-missing
-python3 tools/buildroot_compliance_bundle.py verify \
-  build/artifacts/hidloom-buildroot-m6-compliance.tar.zst
-python3 tools/public_release_readiness.py . \
+python3 development/tools/buildroot_compliance_bundle.py build --fetch-missing
+python3 development/tools/buildroot_compliance_bundle.py verify \
+  development/artifacts/hidloom-buildroot-m6-compliance.tar.zst
+python3 development/tools/public_release_readiness.py . \
   --channel internal-rc \
-  --compliance-bundle build/artifacts/hidloom-buildroot-m6-compliance.tar.zst
+  --compliance-bundle development/artifacts/hidloom-buildroot-m6-compliance.tar.zst
 ```
 
 archiveはM6 `legal-info`全体、HIDloom用Buildroot commit、Bootlin builder commit、公式README/summary、
@@ -97,7 +97,7 @@ archiveはM6 `legal-info`全体、HIDloom用Buildroot commit、Bootlin builder c
 5. `docs/policy/legal/THIRD_PARTY_NOTICES.md`とCycloneDX SBOMを確定versionへ更新する。
 6. pinned Buildroot sourceとBootlin component source/licenseをrelease compliance bundleへ収録する。
 7. bundle内manifestの`binary_release_ready=true`を確認してからimageを公開する。
-8. 公開CI actionのworkflow参照、`config/github-actions-lock.json`、SBOMが同じversion/SHAであることを確認する。
+8. 公開CI actionのworkflow参照、`config/policies/github-actions-lock.json`、SBOMが同じversion/SHAであることを確認する。
 
 ## Current evidence
 

@@ -77,12 +77,12 @@ M0 must keep this protocol unchanged so existing `matrixd` can connect without r
 M0 reads keymap snapshot from the same priority as Python runtime.
 
 1. runtime keymap: `/mnt/p3/keymap.json`
-2. default keymap: `config/default/keymap.json`
+2. default keymap: `config/defaults/keymap.json`
 
 M0 should also read keycodes from:
 
 1. runtime keycodes: `/mnt/p3/keycodes.json`
-2. default keycodes: `config/default/keycodes.json`
+2. default keycodes: `config/defaults/keycodes.json`
 
 Path should be configurable for tests:
 
@@ -109,8 +109,8 @@ JSON parsing policy:
 
 Rust should use `serde` with typed structs plus `#[serde(default)]` for optional fields.
 This is safer than ad-hoc C string parsing for complex keymap JSON and gives better error reporting.
-2026-06-20 時点の M1/M2 first slice は `tools/hidloom_logicd_core/` にあり、
-`config/default/keycodes.json` を source of truth として読む。
+2026-06-20 時点の M1/M2 first slice は `src/native/hidloom_logicd_core/` にあり、
+`config/defaults/keycodes.json` を source of truth として読む。
 
 ## Layer Scope
 
@@ -203,7 +203,7 @@ Keyboard route:
 - runtime config may enable `usb_split_keyboard`; `route=all` and `route=jis_special_us_default` are supported in preview / broker frame generation.
 - `jis_special_us_default` sends normal keyboard usages to `kind=us_sub_keyboard`, JIS special usages (`0x87`-`0x8f`) to `kind=keyboard`, and maps internal `KC_ZKHK` to usage `0x35` on `kind=keyboard` while leaving `KC_GRV` on the US sub route.
 
-Frame encoding must match `daemon/usbd/hid_report_broker.py`:
+Frame encoding must match `src/daemon/usbd/hid_report_broker.py`:
 
 - magic `CQAU`
 - version `0x01`
@@ -358,7 +358,7 @@ Before=logicd-companion.service
 
 [Service]
 Type=simple
-ExecStart=@HIDLOOM_REPO_ROOT@/bin/hidloom-logicd-core --serve
+ExecStart=@HIDLOOM_REPO_ROOT@/development/artifacts/bin/hidloom-logicd-core --serve
 Restart=always
 RestartSec=0.2
 RuntimeDirectory=hidloom
@@ -411,12 +411,12 @@ If `matrixd` disconnects while keys are physically held, release_all is usually 
 
 Current local regression entrypoint:
 
-- `cargo test` in `tools/hidloom_logicd_core/`
-- `python3 tests/test_logicd_core_rs_tool.py`
+- `cargo test` in `src/native/hidloom_logicd_core/`
+- `python3 development/tests/test_logicd_core_rs_tool.py`
 
 The current shadow unit is opt-in / disabled by default:
 
-- `system/systemd/hidloom-logicd-core.service`
+- `config/systemd/hidloom-logicd-core.service`
 - `LOGICD_CORE_MATRIX_SOCKET=/tmp/matrix_events_shadow.sock`
 - `LOGICD_CORE_OUTPUT_ENABLED=0`
 - `LOGICD_CORE_MATRIX_SOCKET_MODE=0666`
@@ -425,8 +425,8 @@ The current shadow unit is opt-in / disabled by default:
 2026-06-20 real-device shadow result on `<keyboard-host>`:
 
 - ARM64 release build passed.
-- `bin/hidloom-logicd-core --check-config` loaded the real default keymap/keycodes.
-- `python3 tests/test_logicd_core_rs_tool.py` passed on the device.
+- `development/artifacts/bin/hidloom-logicd-core --check-config` loaded the real default keymap/keycodes.
+- `python3 development/tests/test_logicd_core_rs_tool.py` passed on the device.
 - `hidloom-logicd-core.service` started as disabled shadow service and listened on `/tmp/matrix_events_shadow.sock`.
 - Non-root synthetic `P00\nR00\n` injection updated status to `matrix_events=2`, `report_previews=2`, `broker_frames_sent=0`, `pressed_matrix=0`.
 - Service was stopped after the smoke; `logicd`, `matrixd`, and `hidloom-hidd` stayed active.
@@ -434,28 +434,28 @@ The current shadow unit is opt-in / disabled by default:
 2026-06-20 local M2 replay helper update:
 
 - `LOGICD_CORE_PREVIEW_LOG_PATH` writes preview-only `shadow_report` NDJSON while output remains disabled.
-- `tools/logicd_core_shadow_replay.py` can send a recorded 4 byte matrix stream to `/tmp/matrix_events_shadow.sock`
+- `development/tools/logicd_core_shadow_replay.py` can send a recorded 4 byte matrix stream to `/tmp/matrix_events_shadow.sock`
   and optionally wait for `/run/hidloom/logicd-core-status.json` counters.
-- `tools/usbd_hid_report_capture.py` records broker datagrams from a temporary capture socket as NDJSON.
-- `tools/logicd_core_parity_compare.py` compares core preview reports with captured Python broker frames, including broker kind.
-- `tools/logicd_python_matrix_replay.py` replays the same matrix stream through an isolated Python `logicd`
+- `development/tools/usbd_hid_report_capture.py` records broker datagrams from a temporary capture socket as NDJSON.
+- `development/tools/logicd_core_parity_compare.py` compares core preview reports with captured Python broker frames, including broker kind.
+- `development/tools/logicd_python_matrix_replay.py` replays the same matrix stream through an isolated Python `logicd`
   runtime and writes temporary broker socket frames as NDJSON. It forces `usb_split_keyboard.enabled=false`
   by default for canonical keyboard payload comparison; `--keep-split-keyboard` keeps the configured split route.
-- `tools/logicd_core_parity_suite.py` derives M0-supported basic key / modifier chord / `MO(n)`
+- `development/tools/logicd_core_parity_suite.py` derives M0-supported basic key / modifier chord / `MO(n)`
   sequences from the default keymap, compares Rust core reports with isolated Python `logicd` reports,
   and reports unsupported actions separately.
-- `tools/logicd_core_active_owner_preflight.py` checks the native core binary, systemd unit state,
+- `development/tools/logicd_core_active_owner_preflight.py` checks the native core binary, systemd unit state,
   split route config, rollback dry-run, boot marker helper, and runtime status snapshots without
   restarting services or sending HID reports.
 - The parser accepts both matrixd newline terminator and existing Python helper NUL terminator for packet byte 3.
-- `tests/test_logicd_core_rs_tool.py` covers replay helper -> shadow socket -> preview log -> status counter,
+- `development/tests/test_logicd_core_rs_tool.py` covers replay helper -> shadow socket -> preview log -> status counter,
   plus capture / compare helper behavior.
 
 2026-06-20 real-device M2 preflight on `<keyboard-host>` / `<keyboard-host>`:
 
 - `<keyboard-host>` received the logicd-core-rs changes without changing the active Python `logicd` owner.
-- ARM64 release binary built and installed to `bin/hidloom-logicd-core`.
-- `bin/hidloom-logicd-core --check-config` loaded `keycodes=268` and `layers=3`.
+- ARM64 release binary built and installed to `development/artifacts/bin/hidloom-logicd-core`.
+- `development/artifacts/bin/hidloom-logicd-core --check-config` loaded `keycodes=268` and `layers=3`.
 - Disabled shadow unit was installed with `LOGICD_CORE_OUTPUT_ENABLED=0` and
   `LOGICD_CORE_PREVIEW_LOG_PATH=/run/hidloom/logicd-core-preview.ndjson`.
 - Temporary shadow service start plus synthetic `P00\nR00\n` replay updated status to
@@ -463,10 +463,10 @@ The current shadow unit is opt-in / disabled by default:
 - Preview log recorded the default-keymap `0,0` report `0000520000000000` followed by a null report.
 - After stopping the shadow service, `logicd`, `matrixd`, and `hidloom-hidd` stayed active, and
   `hidloom-hidd` status still had `write_errors=0` / `dropped_reports=0`.
-- `<keyboard-host>` passed `python3 tests/test_logicd_core_rs_tool.py`.
+- `<keyboard-host>` passed `python3 development/tests/test_logicd_core_rs_tool.py`.
 - `<keyboard-host>` has no Rust toolchain, but the capture / compare helpers were synced and their
   datagram smoke passed.
-- After adding isolated Python replay, `<keyboard-host>` passed `python3 tests/test_logicd_core_rs_tool.py`
+- After adding isolated Python replay, `<keyboard-host>` passed `python3 development/tests/test_logicd_core_rs_tool.py`
   again, including core preview vs Python broker-frame byte parity for the default keymap `P70\nR70\n`
   sequence. `logicd`, `matrixd`, and `hidloom-hidd` remained active while `logicd-core` was inactive after smoke.
 - After adding the keymap parity suite, `<keyboard-host>` passed `sequences=68`, `matched=68`,
@@ -491,10 +491,10 @@ The current shadow unit is opt-in / disabled by default:
   the preserved status snapshot to `process=false` / `matrix_socket.listening=false` /
   `ctrl_socket.listening=false`. This prevents boot marker reports from treating an inactive shadow
   unit as still listening.
-- `tools/boot_marker_baseline.py` now includes `hidloom-logicd-core.service`, boot-critical socket
+- `development/tools/boot_marker_baseline.py` now includes `hidloom-logicd-core.service`, boot-critical socket
   snapshots, and hidd / logicd-core status snapshots. On `<keyboard-host>`, the stopped shadow service
   is reported as inactive, with shadow sockets absent and status marked stopped.
-- `tools/logicd_core_owner_recovery.py` provides an idempotent rollback command back to Python
+- `development/tools/logicd_core_owner_recovery.py` provides an idempotent rollback command back to Python
   `logicd` matrix ownership. It stops / disables `hidloom-logicd-core.service`, marks the native
   core stopped when the binary is present, starts `hidloom-hidd`, `logicd`, and `matrixd`, then reports
   final service states. `<keyboard-host>` passed `--apply --sudo --json` with `logicd-core` inactive /
@@ -521,21 +521,21 @@ Unit tests:
 
 Python parity references:
 
-- `daemon/logicd/protocol.py`
-- `daemon/logicd/hid_report.py`
-- `daemon/logicd/keymap.py`
-- `tests/test_input_event_tap_output.py`
-- `tests/test_logicd_usbd_report_broker_backend.py`
-- `tests/test_logicd_matrix_event_processing_boundary.py`
+- `src/daemon/logicd/protocol.py`
+- `src/daemon/logicd/hid_report.py`
+- `src/daemon/logicd/keymap.py`
+- `development/tests/test_input_event_tap_output.py`
+- `development/tests/test_logicd_usbd_report_broker_backend.py`
+- `development/tests/test_logicd_matrix_event_processing_boundary.py`
 
 Captured replay tests:
 
 1. Record matrix event stream from Python active mode。
-2. Feed same stream to `logicd-core-rs` shadow mode using `tools/logicd_core_shadow_replay.py`。
+2. Feed same stream to `logicd-core-rs` shadow mode using `development/tools/logicd_core_shadow_replay.py`。
 3. Capture preview-only `shadow_report` NDJSON with `LOGICD_CORE_PREVIEW_LOG_PATH`。
-4. Feed stream to Python `logicd` with broker output captured by `tools/usbd_hid_report_capture.py`
+4. Feed stream to Python `logicd` with broker output captured by `development/tools/usbd_hid_report_capture.py`
    on a temporary broker socket。
-5. Compare supported keyboard broker frames byte-for-byte with `tools/logicd_core_parity_compare.py`。
+5. Compare supported keyboard broker frames byte-for-byte with `development/tools/logicd_core_parity_compare.py`。
 6. Ignore unsupported action frames only when status records them explicitly。
 
 Real-device smoke:
@@ -558,7 +558,7 @@ Before active rollout:
 - replay fixtures cover the board's actual keymap。
 - `/api/status` can show whether active owner is Python or native core。
 - rollback unit or documented command exists。
-- `tools/boot_marker_baseline.py` records:
+- `development/tools/boot_marker_baseline.py` records:
   - gadget configured
   - hidd socket listening
   - logicd-core matrix socket listening

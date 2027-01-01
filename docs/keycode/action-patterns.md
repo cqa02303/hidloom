@@ -1,6 +1,6 @@
 # Action pattern inventory
 
-この文書は、`config/default/keycodes.json` に全件列挙されない action 文字列の構文一覧です。
+この文書は、`config/defaults/keycodes.json` に全件列挙されない action 文字列の構文一覧です。
 固定 keycode 名の完全表は [action-inventory.md](action-inventory.md)、
 分類・出力 route の読み方は [action-routing-matrix.md](action-routing-matrix.md) を参照します。
 
@@ -44,6 +44,6 @@
 ## 更新ルール
 
 - 新しい action 構文を validation へ追加したら、この文書へ pattern を追加する。
-- pattern が fixed keycode 名として `config/default/keycodes.json` に入った場合は、[action-inventory.md](action-inventory.md) 側も確認する。
+- pattern が fixed keycode 名として `config/defaults/keycodes.json` に入った場合は、[action-inventory.md](action-inventory.md) 側も確認する。
 - host-visible output を発生させる pattern は、出力先 `usb` / `uinput` / `bt` / `auto` の扱いを [action-routing-matrix.md](action-routing-matrix.md) に反映する。
 - preview-only から real send へ昇格する時は、blocking reason、host profile gate、cancel condition のテストを同時に更新する。

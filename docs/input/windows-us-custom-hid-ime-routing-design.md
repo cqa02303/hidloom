@@ -82,7 +82,7 @@ Raw Input は、アプリが `RegisterRawInputDevices` で登録して `WM_INPUT
 | `KC_HENKAN` / `KC_MUHENKAN` | `logicd` の keycode table では `0x8A` / `0x8B`。Microsoft の Keyboard Input Overview では International4 / International5 が Windows の recognized scan code set に含まれる | Windows global JIS layout では効いたが、US layout / per-interface JP override / JP thin keyboard route では効かなかった。Windows helperless 通常 UX には採用しない |
 | `Alt + ひらがな` / `Alt + 変換` | Microsoft IME 設定「かな入力/ローマ字入力を Alt + カタカナひらがなローマ字キーで切り替える」を ON にすると、`Alt + KC_KANA` と `Alt + KC_HENKAN` の両方でかな入力 / ローマ字入力の切替として動作した | host profile で当該設定を明示した時だけ fallback 候補にする。状態観測は Kana LED に依存しない |
 | Host LED `Kana` bit | USB / BLE keyboard descriptor は LED Output usage `Kana` まで宣言済み。`logicd.host_led_output` も `kana` bit を扱える | 2026-06-13 の JIS main INF 構成で、Windows host lock state toggle に対する Kana bit `0x10` を `/dev/hidg0` で受信確認済み。2026-06-15 の追加観測では、IME かな入力を ON にした直後ではなく、その後に 1 key 入力すると Kana bit が反応する。Microsoft IME 内部状態との即時同期は未保証なので advisory state として扱う |
-| JIS / Japanese keyboard identity | `config/default/config.json` の `device.hid_country_code` は現在 `0`。過去調査では configfs HID function が `country_code` / `bCountryCode` 属性を公開しない場合がある | Windows のハードウェアキーボードレイアウトを JIS / Japanese 側へ切り替えると、`KC_HENKAN` / `KC_MUHENKAN` が変換 / 無変換として有効になった。Kana LED は次の通常キー入力後に遅れて反映される場合がある |
+| JIS / Japanese keyboard identity | `config/defaults/config.json` の `device.hid_country_code` は現在 `0`。過去調査では configfs HID function が `country_code` / `bCountryCode` 属性を公開しない場合がある | Windows のハードウェアキーボードレイアウトを JIS / Japanese 側へ切り替えると、`KC_HENKAN` / `KC_MUHENKAN` が変換 / 無変換として有効になった。Kana LED は次の通常キー入力後に遅れて反映される場合がある |
 | USB keyboard descriptor | Keyboard/Keypad usage `0x00`-`0xFF` を許可済み | descriptor 上は `0x8A` / `0x8B` を出せる |
 | Dual keyboard interface | main `/dev/hidg0` と sub `/dev/hidg2` を別 keyboard instance として列挙する | Custom INF で main は JIS 106/109、sub は US 101/102 として認識成功。通常キーと `KC_LANG1` / `KC_LANG2` は US sub、`KC_KANA`、JIS 固有キー、変換 / 無変換は JIS main へ route する |
 | BLE Report Map | Keyboard/Keypad usage `0x00`-`0xFF` を許可済み | descriptor 上は `0x8A` / `0x8B` を出せる |
@@ -96,8 +96,8 @@ Raw Input は、アプリが `RegisterRawInputDevices` で登録して `WM_INPUT
 1. Pi 側で標準 USB keyboard report bytes を固定する。
 
    ```bash
-   python3 script/send_standard_keyboard_report.py KC_HENKAN --dry-run
-   python3 script/send_standard_keyboard_report.py KC_MUHENKAN --dry-run
+   python3 src/scripts/send_standard_keyboard_report.py KC_HENKAN --dry-run
+   python3 src/scripts/send_standard_keyboard_report.py KC_MUHENKAN --dry-run
    ```
 
    期待値:
@@ -118,8 +118,8 @@ Raw Input は、アプリが `RegisterRawInputDevices` で登録して `WM_INPUT
 3. USB 接続で標準 keyboard report を送る。
 
    ```bash
-   python3 script/send_standard_keyboard_report.py KC_HENKAN
-   python3 script/send_standard_keyboard_report.py KC_MUHENKAN
+   python3 src/scripts/send_standard_keyboard_report.py KC_HENKAN
+   python3 src/scripts/send_standard_keyboard_report.py KC_MUHENKAN
    ```
 
    broker socket が有効なら `--transport auto` が broker 経由を選ぶ。socket が無い構成では従来通り
@@ -302,7 +302,7 @@ diagnostic only:
 
 ## 2026-06-10 remote first slice progress
 
-実機なしでできる first slice として、`daemon/logicd/windows_ime_custom_hid.py` を追加した。
+実機なしでできる first slice として、`src/daemon/logicd/windows_ime_custom_hid.py` を追加した。
 
 - `KC_INT4` / `KC_INT5` / `KC_LANG1` / `KC_LANG2` / `KC_HENK` / `KC_MHEN` 系 action を custom HID 候補として分類する。
 - explicit `host_profile="windows_us_custom_hid_ime"`、route enabled、receiver available が揃う時だけ `enabled=True` になる dry-run plan を返す。
@@ -310,11 +310,11 @@ diagnostic only:
 - まだ USB gadget descriptor は変更しない。
 - まだ Windows receiver は実装しない。
 - 8 byte の vendor-defined report 候補を encode / decode できる。
-- `tests/test_windows_ime_custom_hid.py` で action 分類、blocked reason、press/release report、checksum error を固定した。
+- `development/tests/test_windows_ime_custom_hid.py` で action 分類、blocked reason、press/release report、checksum error を固定した。
 
 ## 2026-06-10 remote descriptor dry-run progress
 
-USB gadget の実 descriptor はまだ変更せず、`script/describe_windows_ime_custom_hid_descriptor.py` を追加した。
+USB gadget の実 descriptor はまだ変更せず、`src/scripts/describe_windows_ime_custom_hid_descriptor.py` を追加した。
 これは vendor-defined custom HID の診断用メモであり、現在の US sub keyboard interface
 `hid.usb2` / `/dev/hidg2` とは別系統。
 
@@ -322,7 +322,7 @@ USB gadget の実 descriptor はまだ変更せず、`script/describe_windows_im
 - report length は 8 byte。
 - vendor-defined usage page `0xFF70`、usage `0x01`、8 byte input report、8 byte output report の descriptor 候補を出力する。
 - output report は将来の receiver/status handshake 用に予約し、first implementation は Pi -> host input report だけを前提にする。
-- `tests/test_windows_ime_custom_hid_descriptor.py` で function 名、device path、report length、descriptor shell literal、input/output report count を固定した。
+- `development/tests/test_windows_ime_custom_hid_descriptor.py` で function 名、device path、report length、descriptor shell literal、input/output report count を固定した。
 - `setup_usb_gadget.sh` はまだ変更しない。
 
 ## 2026-06-10 USB / BT observation

@@ -3,12 +3,12 @@
 作成日: 2026-06-01
 
 この文書は 4.3 inch `osoyoo-4.3` touch-panel-only profile で、スマートフォン風のフリック入力を追加するための設計 TODO です。
-既存の `https://127.0.0.1/?keyboard=1` kiosk keyboard、`config/default/touch-panel/osoyoo-4.3/` の 800x480 profile、PointerEvent 低遅延入力を壊さずに、小画面向けの日本語入力導線を足すことを目的にします。
+既存の `https://127.0.0.1/?keyboard=1` kiosk keyboard、`config/defaults/touch-panel/osoyoo-4.3/` の 800x480 profile、PointerEvent 低遅延入力を壊さずに、小画面向けの日本語入力導線を足すことを目的にします。
 2026-06-01 first slice として、`GET /api/touch-panel/flick` の read-only metadata、`osoyoo-4.3` profile guard、browser-side flick preview/no-op UI、`pointercancel` / tab switch / shutdown menu cancel hook を追加済みです。
 800x480 kiosk 向けには fixed fullscreen panel、4-row pad grid、6-column IME controls、ellipsis / nowrap の text fit 制約を追加し、button text が viewport からはみ出さない静的条件を固定しています。
 `POST /api/touch-panel/flick/resolve` は pad/control + direction から最終 resolved action と disabled `dispatch_event` だけを返し、preview state を logicd 送信用 payload に混ぜない契約を固定しています。
 browser-side preview の pointerup / IME control click もこの endpoint を通し、`dispatch_event.enabled=false` / `dispatch=preview_noop` の envelope だけを表示します。通信失敗時は local preview fallback に閉じ、実送信は行いません。
-`daemon/logicd/touch_flick_dispatch.py` は logicd-facing guard として、`preview_state` / requested / resolved direction を含む payload を拒否し、現行 `preview_noop` event は blocked preview-only として扱います。`dispatch_touch_flick_event` は明示 `enabled=true` / `dispatch=tap_action` / `output=keycode` の final action を normal input dispatcher の press/release へ変換します。`output=text` は `POST /api/interaction/text-send-safety/plan` の runner / host profile gate を満たした時だけ `text_send.real_send_plan.v1` の keyboard tap sequence へ展開します。
+`src/daemon/logicd/touch_flick_dispatch.py` は logicd-facing guard として、`preview_state` / requested / resolved direction を含む payload を拒否し、現行 `preview_noop` event は blocked preview-only として扱います。`dispatch_touch_flick_event` は明示 `enabled=true` / `dispatch=tap_action` / `output=keycode` の final action を normal input dispatcher の press/release へ変換します。`output=text` は `POST /api/interaction/text-send-safety/plan` の runner / host profile gate を満たした時だけ `text_send.real_send_plan.v1` の keyboard tap sequence へ展開します。
 `POST /api/touch-panel/flick/dispatch` は HTTP dispatch bridge として resolver済み `event` object だけを `TOUCH_FLICK` command / ctrl command へ転送します。これにより、HTTP から logicd へ送る段では gesture preview ではなく final dispatch envelope だけを受け付けます。
 2026-06-03 に first send slice として、`GET /api/touch-panel/flick` の `dispatch_policy` は
 `browser_may_call_dispatch=true` / `browser_default_enabled=false` / `browser_requires_local_enable=true` になりました。
@@ -76,7 +76,7 @@ PC host IME 向け入力では、スマホフリックと違って host 側の c
 
 ## Event boundary
 
-フリック入力は `daemon/http/static/keyboard.js` 側の pointer flow を利用します。
+フリック入力は `src/daemon/http/static/keyboard.js` 側の pointer flow を利用します。
 
 - `pointerdown`: pad center と開始座標を記録する。
 - `pointermove`: threshold を超えたら direction preview を出す。
@@ -261,9 +261,9 @@ macro sequence の validation、delay、cancel、output switch / reload / emerge
 
 対象は `osoyoo-4.3` です。
 
-- `config/default/touch-panel/osoyoo-4.3/keyboard-layout.json` は既存 QWERTY layout の source として残す。
+- `config/defaults/touch-panel/osoyoo-4.3/keyboard-layout.json` は既存 QWERTY layout の source として残す。
 - flick pad は最初から runtime Vial definition に混ぜず、kiosk UI overlay / alternate view として検討する。
-- profile selection は `script/select_touch_panel_profile.py` の `osoyoo-4.3` 判定を使う。
+- profile selection は `src/scripts/select_touch_panel_profile.py` の `osoyoo-4.3` 判定を使う。
 - `waveshare-8.8` は初期対象外。横長画面では既存 QWERTY を優先する。
 
 ## Acceptance Criteria
@@ -304,7 +304,7 @@ macro sequence の validation、delay、cancel、output switch / reload / emerge
 - [x] browser-side preview も `resolveTouchFlickPreviewAction` / `resolveTouchFlickImePreviewAction` で final action only に寄せる。
 - [x] `POST /api/touch-panel/flick/resolve` で final action only の disabled dispatch envelope を固定する。
 - [x] browser-side pointerup / IME control click を `resolveTouchFlickDispatchEnvelope` に接続する。
-- [x] `daemon/logicd/touch_flick_dispatch.py` で final action only の dispatch guard を固定する。
+- [x] `src/daemon/logicd/touch_flick_dispatch.py` で final action only の dispatch guard を固定する。
 - [x] `dispatch_touch_flick_event` で preview/no-op は送らず、explicit keycode tap と preflight 済み text tap sequence だけを dispatch する。
 - [x] logicd ctrl `TOUCH_FLICK` を final dispatch envelope の入口として追加する。
 - [x] `POST /api/touch-panel/flick/dispatch` で final dispatch envelope only の HTTP -> logicd bridge を追加する。
@@ -321,7 +321,7 @@ macro sequence の validation、delay、cancel、output switch / reload / emerge
   `POST /api/interaction/text-send-safety/plan` の `TEXT(kana_a)` は `real_send_allowed=true`、
   `POST /api/touch-panel/flick/dispatch` は `ctrl.events=12` / `ctrl.text_send_taps=6` を返す。
 - [x] 実 DOM の named text preset 表示確認 helper を追加する。
-  `tools/touch_flick_cdp_probe.py --named-preset --key punct --direction left` は label / badge / title /
+  `development/tools/touch_flick_cdp_probe.py --named-preset --key punct --direction left` は label / badge / title /
   text-plan preview / dispatch result をまとめて確認する。
 - [x] `host_ime_profile` と `host-profile-required` UI 表示で、explicit host profile 未選択時の no-op を固定する。
 - [x] 800x480 kiosk 向けに pad / IME controls / preview の text fit CSS を固定する。
@@ -344,7 +344,7 @@ macro sequence の validation、delay、cancel、output switch / reload / emerge
   `KC_ESC` / `output=keycode` / `tap_action` / `enabled=true` が logicd まで届き、`events=2` を返すことを確認する。
 - [x] 2026-06-03 に `<keyboard-host>` の CSRF 付き `POST /api/touch-panel/flick/dispatch` で
   `U+3042` / `output=text` は `text_send_runner_not_connected` / `events=0` として blocked になることを確認する。
-- [x] 2026-06-03 に `<keyboard-host>` の `config/default/config.json` へ `unicode.mode=windows_ime_hex_f5`、
+- [x] 2026-06-03 に `<keyboard-host>` の `config/defaults/config.json` へ `unicode.mode=windows_ime_hex_f5`、
   `unicode.host_profile=win11-ime`、`text_send_runner.connected=true` をバックアップ付きで設定し、
   `POST /api/interaction/text-send-safety/plan` が `U+3042` に対して `real_send_allowed=true` と
   `KC_3` `KC_0` `KC_4` `KC_2` `KC_F5` `KC_ENTER` の sequence を返すことを確認する。
@@ -365,7 +365,7 @@ macro sequence の validation、delay、cancel、output switch / reload / emerge
 - [x] 2026-06-03 に `<keyboard-host>` へ 0.180 秒間隔 runner を同期し、CSRF 付き
   `POST /api/touch-panel/flick/dispatch` で `U+3042` が `events=12` / `text_send_taps=6` /
   `text_send_tap_gap_sec=0.18`、続く `C(KC_ENTER)` が `events=2` を返すことを確認する。
-- [x] 2026-06-03 に `tools/touch_flick_cdp_probe.py` で kiosk Chromium の実 DOM に PointerEvent を送り、
+- [x] 2026-06-03 に `development/tools/touch_flick_cdp_probe.py` で kiosk Chromium の実 DOM に PointerEvent を送り、
   `送信: ON` の browser UI 経由で `a` pad の `left/right/up/down` flick が `U+3044` / `U+3048` /
   `U+3046` / `U+304A` を `tap_action` として送り、preview が `send-ready / ok` になることを確認する。
 - [x] 2026-06-03 に同じ probe で `a` center と `ka` pad の `left/up/right/down` flick を確認し、
@@ -388,7 +388,7 @@ macro sequence の validation、delay、cancel、output switch / reload / emerge
 補足:
 
 - 2026-06-03 時点で `<keyboard-host>` は `operator@<keyboard-ip>` で SSH 操作できる。
-- 2026-06-03 に `<keyboard-host>` へ `text_send_safety_api.py` / `daemon/logicd/text_send_safety.py` も同期し、
+- 2026-06-03 に `<keyboard-host>` へ `text_send_safety_api.py` / `src/daemon/logicd/text_send_safety.py` も同期し、
   flick dispatch の text block 境界と text-send safety test を実機側で確認した。
 
 ## Open Questions
@@ -415,7 +415,7 @@ It resolves the same final action shape as `/api/touch-panel/flick/resolve`, the
 - Katakana, emoji, IME-specific marks, non-ASCII symbols, JIS-kana layout dependent keys, and named text actions now have explicit `blocking_reasons` policy.
 - Remaining blocked text actions are classified as `composition_mode_requires_unicode_action`, `composition_policy_ime_specific_mark`, `composition_policy_jis_kana_dependent`, or `composition_policy_non_ascii_symbol`.
 - `GET /api/touch-panel/flick` exposes the same policy through `composition_mode.initial_scope`, `blocked_outputs`, and `blocking_reason_policy`.
-- `tools/touch_flick_composition_smoke.py` reports `blocked_policy_complete=true` and `unclassified_blocked_reasons=[]` for the default `osoyoo-4.3` flick definition.
+- `development/tools/touch_flick_composition_smoke.py` reports `blocked_policy_complete=true` and `unclassified_blocked_reasons=[]` for the default `osoyoo-4.3` flick definition.
 
 This slice does not dispatch keyboard reports from the browser. It only gives the UI and tests a stable boundary for previewing host-IME composition input without mixing preview state into the `TOUCH_FLICK` dispatch envelope.
 The browser flick preview now calls this route after `/api/touch-panel/flick/resolve` and appends `romaji:<keys>` or `composition:<blocking_reasons>` to the preview line.

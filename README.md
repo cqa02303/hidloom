@@ -9,11 +9,12 @@ HIDloomは、Linux SBCをprogrammable keyboard applianceとして動かすsoftwa
 - 導入方式を選ぶ: [docs/ops/install/INSTALL.md](docs/ops/install/INSTALL.md)
 - Raspberry Pi Zero 2 W keyboardを試す: [Keyboard Package and M6 Image](docs/hardware/raspberry-pi-zero-2-w-keyboard-release.md)
 - Raspberry Pi 4 touch panelを試す: [Touch Panel Package](docs/hardware/raspberry-pi-4-touch-panel-package.md)
-- 詳細ドキュメント目次: [docs/README.md](docs/README.md)
+- [ガイド・仕様・設計・運用](docs/README.md)
+- [リポジトリの構成](#リポジトリの構成)
 - 画像ギャラリー: [docs/gallery/README.md](docs/gallery/README.md)
-- 回路図PDF: [cqa02303v5 schematic](hardware/kicad/cqa02303v5rpi/cqa02303v5rpi-schematic.pdf)
-- PCB fabrication-layer PDF: [cqa02303v5 fabrication layers](hardware/kicad/cqa02303v5rpi/cqa02303v5rpi-pcb-fabrication-layers.pdf)
-- 編集可能なhardware source: [KiCad project](hardware/kicad/cqa02303v5rpi/README.md)
+- 回路図PDF: [cqa02303v5 schematic](hardware/pcb/cqa02303v5rpi/cqa02303v5rpi-schematic.pdf)
+- PCB fabrication-layer PDF: [cqa02303v5 fabrication layers](hardware/pcb/cqa02303v5rpi/cqa02303v5rpi-pcb-fabrication-layers.pdf)
+- 編集可能なhardware source: [KiCad project](hardware/pcb/cqa02303v5rpi/README.md)
 
 - メインターゲット: Raspberry Pi Zero 2 W
 - 開発・貢献手順: [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md)
@@ -100,21 +101,15 @@ HIDloomのOLED Web UI QR機能、表示仕様、権利関係の説明は
 
 | フォルダ | 内容 |
 | --- | --- |
-| [`docs/`](docs/README.md) | 導入、操作、仕様、ライセンス、製品画像 |
-| [`hardware/`](hardware/README.md) | 基板のKiCadデータとケースのCADデータ |
-| [`daemon/`](daemon/README.md) | 入力・出力・表示のサービスと共通Pythonモジュール |
-| `config/` | 既定値、基板プロファイル、配布や検証の設定 |
-| `system/` | Raspberry Pi OS向けの導入とsystemd、Windowsドライバーの導入 |
-| `build/` | Buildroot、設定やハードウェアデータの生成、ビルド出力 |
-| [`tools/`](tools/README.md) | パッケージ、操作・測定、MCP、デモのツール |
-| [`tests/`](tests/README.md) | 回帰テスト、ハードウェア検証、CIから呼ぶテスト一式 |
-| [`script/`](script/README.md) | サービスや導入手順から呼ばれる実機補助スクリプト |
-| [`macro/`](macro/README.md) | マクロの実行と記述例 |
-| [`bin/`](bin/README.md) | ビルド後に生成する実行ファイル |
+| [`docs/`](docs/README.md) | 導入ガイド、機能仕様、設計、運用手順、ライセンス |
+| [`src/`](src/README.md) | キー走査、入力処理、USB・Bluetooth出力、表示、Web UI、マクロ |
+| [`config/`](config/README.md) | 既定値、機種・基板別の設定、systemd、ドライバー、配布や検査の設定 |
+| [`hardware/`](hardware/README.md) | 基板のKiCadデータ、回路図、ケースとプレートのCADデータ |
+| [`development/`](development/README.md) | ビルド、パッケージ作成、導入、テスト、診断、データ生成 |
 
-ルート直下には、このREADME、ライセンス、Makefile、Git設定、導入用の `setup_fresh_rpi.sh` と
-`setup_usb_gadget.sh` を置いています。開発リポジトリには `AGENTS.md` と実機診断用の
-`codex_tasks/` もあります。公開版の監査結果と部品表は `metadata/` にあります。
+ルート直下にはREADME、ライセンス、MakefileとGit設定を置きます。既存の導入手順から
+`setup_fresh_rpi.sh` と `setup_usb_gadget.sh` を呼べるよう、2本の入口も残しています。
+開発用の指示は `AGENTS.md` に、公開版の監査結果と部品表は `metadata/` にあります。
 
 ## 導入
 
@@ -152,8 +147,8 @@ native build は通常運用では使いません。
 ```bash
 make core-deb-package
 make keyboard-ver1-profile-deb
-scp build/packages/hidloom-core_<version>_arm64.deb \
-  build/packages/hidloom-profile-keyboard-ver1_<version>_arm64.deb \
+scp development/build/packages/hidloom-core_<version>_arm64.deb \
+  development/build/packages/hidloom-profile-keyboard-ver1_<version>_arm64.deb \
   <user>@<keyboard-ip>:/tmp/
 ssh <user>@<keyboard-ip> 'sudo apt-get install -y \
   /tmp/hidloom-core_<version>_arm64.deb \
@@ -170,7 +165,7 @@ checkout rsync、`/opt` release、pre-.deb layout は比較・復旧専用です
 project binary は x86_64 build host で ARM64 cross-buildし、Raspberry Pi 実機では build
 しません。通常更新へ混在させず、先に dry-run と rollback path を確認します。
 
-詳細は [tools/package/README.md](tools/package/README.md) と
+詳細は [development/packaging/README.md](development/packaging/README.md) と
 [release-packaging-runbook.md](docs/ops/release-packaging-runbook.md) を参照してください。
 
 ## 動作確認
@@ -207,8 +202,8 @@ USB gadget の割り当て:
 - HTTP UI による keymap 編集・Lighting 操作・Key Tester
 - OLED 表示 / alert 通知
 - analog stick 入力
-- `sendkey.py` による CLI キー入力
-- `tools/keymap/getkeymap.sh` / `tools/keymap/setkeycode.sh` による runtime keymap 操作
+- `src/macro/sendkey.py` による CLI キー入力
+- `development/tools/keymap/getkeymap.sh` / `development/tools/keymap/setkeycode.sh` による runtime keymap 操作
 - OutputRouter による `gadget/uinput/bt/debug` output backend モデル
 - `debug` output による HID report ログ確認
 - HTTP System panel からの Bluetooth Pair on/off
@@ -239,22 +234,22 @@ USB gadget の割り当て:
 ## よく使う補助コマンド
 
 ```bash
-./sendkey.py tap 0x04
-./tools/keymap/getkeymap.sh --pretty
-./tools/keymap/setkeycode.sh 7,0 KC_ESC
-./script/showlog.sh -s all -f
+./src/macro/sendkey.py tap 0x04
+./development/tools/keymap/getkeymap.sh --pretty
+./development/tools/keymap/setkeycode.sh 7,0 KC_ESC
+./src/scripts/showlog.sh -s all -f
 ```
 
 詳細:
 
 - [docs/keycode/GETKEYMAP.md](docs/keycode/GETKEYMAP.md)
 - [docs/keycode/SETKEYCODE.md](docs/keycode/SETKEYCODE.md)
-- [daemon/logicd/README.md](daemon/logicd/README.md)
-- [daemon/http/README.md](daemon/http/README.md)
-- [daemon/i2cd/README.md](daemon/i2cd/README.md)
-- [daemon/viald/README.md](daemon/viald/README.md)
-- [daemon/ledd/README.md](daemon/ledd/README.md)
-- [daemon/usbd/README.md](daemon/usbd/README.md)
+- [src/daemon/logicd/README.md](src/daemon/logicd/README.md)
+- [src/daemon/http/README.md](src/daemon/http/README.md)
+- [src/daemon/i2cd/README.md](src/daemon/i2cd/README.md)
+- [src/daemon/viald/README.md](src/daemon/viald/README.md)
+- [src/daemon/ledd/README.md](src/daemon/ledd/README.md)
+- [src/daemon/usbd/README.md](src/daemon/usbd/README.md)
 
 ## ドキュメント運用
 

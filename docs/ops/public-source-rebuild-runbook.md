@@ -19,8 +19,8 @@ rustup target add aarch64-unknown-linux-musl armv7-unknown-linux-musleabihf
 ```
 
 Buildroot自身が追加host dependencyを検出した場合は、その診断に従って追加します。
-`config/buildroot-source.json`はBuildroot repository URLと検証済みcommitを固定しています。
-`tools/buildroot_source_prepare.py`は空の保存先にはそのrevisionを取得し、既存checkoutでは
+`config/policies/buildroot-source.json`はBuildroot repository URLと検証済みcommitを固定しています。
+`development/tools/buildroot_source_prepare.py`は空の保存先にはそのrevisionを取得し、既存checkoutでは
 origin、HEAD、tracked差分を検証します。異なるrevisionを暗黙にcheckoutし直しません。
 
 ## Public source integrity
@@ -30,7 +30,7 @@ clean exportには`metadata/PUBLIC_EXPORT_REPORT.json`と`metadata/PUBLIC_EXPORT
 artifact build前にreadiness、file hash、modeを確認します。dirty sourceから明示生成したdraftはbuildへ使えません。
 
 ```bash
-python3 tools/public_release_readiness.py . --channel source-public
+python3 development/tools/public_release_readiness.py . --channel source-public
 ```
 
 `source-public`ではpid.codes割当を要求しません。PIDはsource公開ではなく`stable-public` binary
@@ -38,7 +38,7 @@ channelだけのgateです。三段階の昇格条件は[release channel policy]
 
 public repositoryへcommitした後も、package versionはpublic側commitではなく
 `metadata/PUBLIC_EXPORT_REPORT.json.source_provenance.base_commit`へ結び付けます。この値はreadinessがclean HEADと
-検証した場合だけ採用します。`tools/public_export_manifest.py`はmanifest掲載fileのsize/SHA-256/modeと
+検証した場合だけ採用します。`development/tools/public_export_manifest.py`はmanifest掲載fileのsize/SHA-256/modeと
 report/manifest provenanceを検証し、package source treeへそのfileだけを展開します。
 public clone内に残った過去のbuild outputや未掲載fileはpackageへ入りません。
 
@@ -48,18 +48,18 @@ public clone内に残った過去のbuild outputや未掲載fileはpackageへ入
 native cross-buildからchecksum検証まで一括実行します。
 
 ```bash
-tools/public_build_rehearsal.sh --package
+development/tools/public_build_rehearsal.sh --package
 ```
 
 Raspberry Pi 4 + Waveshare 8.8inch touch panel用はprofileを明示します。
 
 ```bash
-tools/public_build_rehearsal.sh \
+development/tools/public_build_rehearsal.sh \
   --package \
   --profile touch-waveshare-8.8
 ```
 
-生成先は`build/public-rebuild`です。`OUT_DIR=/path/to/output`で変更できます。
+生成先は`development/build/public-rebuild`です。`OUT_DIR=/path/to/output`で変更できます。
 
 ```text
 hidloom-<source-sha>-aarch64.tar.zst
@@ -70,15 +70,15 @@ hidloom-profile-<profile>_<version>_arm64.deb
 helperはARM64 Rust daemon、matrixd、USB gadget helper、command helperをx86_64 host上で
 cross-buildし、bundle、core package、指定したprofile packageを作成します。各
 `.sha256`を検証し、`dpkg-deb --info`でpackage metadataを読めることまで確認します。
-同時に`build/public-rebuild/PUBLIC_BUILD_PROVENANCE.json`を生成して再検証します。このreportは
+同時に`development/build/public-rebuild/PUBLIC_BUILD_PROVENANCE.json`を生成して再検証します。このreportは
 export report/manifest、source commit、bundle/core/profileのmetadata、全artifactのsize/SHA-256を
 一つのcontractへ固定します。
 
 ```bash
-python3 tools/public_build_provenance.py verify \
-  build/public-rebuild/PUBLIC_BUILD_PROVENANCE.json \
+python3 development/tools/public_build_provenance.py verify \
+  development/build/public-rebuild/PUBLIC_BUILD_PROVENANCE.json \
   --source . \
-  --package-dir build/public-rebuild \
+  --package-dir development/build/public-rebuild \
   --profile touch-waveshare-8.8
 ```
 
@@ -86,12 +86,12 @@ touch profileのpackage set、対応source、compliance metadata、portable chec
 release notesを一つのdirectoryへまとめます。この操作はtag作成やGitHub uploadを行いません。
 
 ```bash
-tools/package/build_touch_panel_release.sh
-python3 tools/package/build_profile_release_bundle.py verify \
-  build/touch-panel-release
+development/packaging/build_touch_panel_release.sh
+python3 development/packaging/build_profile_release_bundle.py verify \
+  development/build/touch-panel-release
 ```
 
-`build/touch-panel-release/PACKAGE_RELEASE_MANIFEST.json`は既定で`internal-rc`です。public build
+`development/build/touch-panel-release/PACKAGE_RELEASE_MANIFEST.json`は既定で`internal-rc`です。public build
 provenanceとRaspberry Pi 4実機のtouch-ready smokeが揃えばPID割当前でも内部RCへ昇格できます。
 正式Releaseだけ`stable-public`で再生成し、PIDを含む全gateを要求します。
 
@@ -101,34 +101,34 @@ provenanceとRaspberry Pi 4実機のtouch-ready smokeが揃えばPID割当前で
 buildしないため短時間です。
 
 ```bash
-tools/public_build_rehearsal.sh --buildroot-configure
+development/tools/public_build_rehearsal.sh --buildroot-configure
 ```
 
 完全なM6 imageを作成し、artifact、ARM Python import、JIS/US split route、companion runtimeを
 検証します。
 
 ```bash
-tools/public_build_rehearsal.sh --buildroot-image
+development/tools/public_build_rehearsal.sh --buildroot-image
 ```
 
 packageとimageを連続して作る場合:
 
 ```bash
-tools/public_build_rehearsal.sh --all --profile keyboard-ver1
+development/tools/public_build_rehearsal.sh --all --profile keyboard-ver1
 ```
 
-既定のBuildroot sourceは`build/artifacts/buildroot-upstream`、outputは
-`build/artifacts/buildroot-m6-output`です。保存先を分離する場合は次のように指定します。
+既定のBuildroot sourceは`development/artifacts/buildroot-upstream`、outputは
+`development/artifacts/buildroot-m6-output`です。保存先を分離する場合は次のように指定します。
 
 ```bash
 BUILDROOT_DIR=/srv/buildroot/hidloom-pinned \
 BUILDROOT_OUTPUT=/srv/buildroot/hidloom-m6-output \
-tools/public_build_rehearsal.sh --buildroot-image
+development/tools/public_build_rehearsal.sh --buildroot-image
 ```
 
 `BUILDROOT_OUTPUT`をpublic export外へ置くと、native Rustの共有`CARGO_TARGET_DIR`とBuildroot用
 host wrapperも同じ外部work directoryへ配置される。image build後に同じexportでrelease readinessを
-評価する場合はこの分離を必須とし、manifest外の`tools/*/target`や`build/artifacts`を残さない。
+評価する場合はこの分離を必須とし、manifest外の`src/native/*/target`や`development/artifacts`を残さない。
 
 完成imageは`$BUILDROOT_OUTPUT/images/sdcard.img`です。Release用の名前、raw/zstd checksum、SBOM、
 対応sourceは公開前に同じprovenance recordへまとめます。
@@ -139,16 +139,16 @@ image SHA-256、runtime payload digest、artifact/import/runtime verifier結果�
 Buildrootだけを別出力へ記録する例:
 
 ```bash
-OUT_DIR=build/public-m6-rebuild \
-PROVENANCE=build/public-m6-rebuild/PUBLIC_BUILD_PROVENANCE.json \
-BUILDROOT_OUTPUT=build/artifacts/public-m6-output \
-tools/public_build_rehearsal.sh --buildroot-image
+OUT_DIR=development/build/public-m6-rebuild \
+PROVENANCE=development/build/public-m6-rebuild/PUBLIC_BUILD_PROVENANCE.json \
+BUILDROOT_OUTPUT=development/artifacts/public-m6-output \
+development/tools/public_build_rehearsal.sh --buildroot-image
 
-python3 tools/public_build_provenance.py verify \
-  build/public-m6-rebuild/PUBLIC_BUILD_PROVENANCE.json \
+python3 development/tools/public_build_provenance.py verify \
+  development/build/public-m6-rebuild/PUBLIC_BUILD_PROVENANCE.json \
   --source . \
-  --buildroot-source build/artifacts/buildroot-upstream \
-  --buildroot-output build/artifacts/public-m6-output
+  --buildroot-source development/artifacts/buildroot-upstream \
+  --buildroot-output development/artifacts/public-m6-output
 ```
 
 ## Buildroot corresponding source
@@ -157,29 +157,29 @@ imageと同じoutputで`legal-info`を生成し、対応source archiveを作る�
 全component source/licenseのsize/SHA-256を固定し、通常buildではlockを更新しない。
 
 ```bash
-python3 tools/buildroot_legal_info.py \
-  --output build/artifacts/buildroot-m6-output \
+python3 development/tools/buildroot_legal_info.py \
+  --output development/artifacts/buildroot-m6-output \
   --prepare-source --execute
 make buildroot-compliance-bundle
 make buildroot-compliance-verify
 ```
 
-成果物`build/artifacts/hidloom-buildroot-m6-compliance.tar.zst`にはM6 target/host legal-info、固定Buildroot source、
+成果物`development/artifacts/hidloom-buildroot-m6-compliance.tar.zst`にはM6 target/host legal-info、固定Buildroot source、
 Bootlin公式evidence、25 componentの対応source/license、toolchain builder source、全file checksumを含む。
-`config/buildroot-toolchain-components.json`を更新する場合だけ`make buildroot-compliance-lock`を明示実行し、差分を監査する。
+`config/policies/buildroot-toolchain-components.json`を更新する場合だけ`make buildroot-compliance-lock`を明示実行し、差分を監査する。
 
 trackedな`docs/ops/buildroot-m6-legal-summary.json`はbundle収録前のraw `legal-info`を表すため、
 `binary_release_ready=false`と2件の収録待ちblockerを維持する。source公開readinessとbinary配布readinessは別scopeで確認する。
 
 ```bash
 # source公開だけを確認する。binary archive未指定でも成功できる。
-python3 tools/public_release_readiness.py . --channel source-public
+python3 development/tools/public_release_readiness.py . --channel source-public
 
 # image配布前は対応source archiveを指定し、2件が実際に解決されたことまで確認する。
-python3 tools/public_release_readiness.py . \
+python3 development/tools/public_release_readiness.py . \
   --channel internal-rc \
   --require-binary-distribution \
-  --compliance-bundle build/artifacts/hidloom-buildroot-m6-compliance.tar.zst
+  --compliance-bundle development/artifacts/hidloom-buildroot-m6-compliance.tar.zst
 ```
 
 後者はarchive自身の全checksumとsource/license対応を検証し、Buildroot commit、Bootlin toolchain version、
@@ -193,25 +193,25 @@ ARM runtime smokeを再実行します。core/profile package versionがclean ex
 停止します。
 
 ```bash
-python3 tools/public_release_bundle.py \
+python3 development/tools/public_release_bundle.py \
   --source . \
-  --buildroot-output build/artifacts/buildroot-m6-output \
-  --core-package build/public-rebuild/hidloom-core_<version>_arm64.deb \
-  --profile-package build/public-rebuild/hidloom-profile-keyboard-ver1_<version>_arm64.deb \
-  --compliance-bundle build/artifacts/hidloom-buildroot-m6-compliance.tar.zst \
-  --build-provenance build/public-rebuild/PUBLIC_BUILD_PROVENANCE.json \
+  --buildroot-output development/artifacts/buildroot-m6-output \
+  --core-package development/build/public-rebuild/hidloom-core_<version>_arm64.deb \
+  --profile-package development/build/public-rebuild/hidloom-profile-keyboard-ver1_<version>_arm64.deb \
+  --compliance-bundle development/artifacts/hidloom-buildroot-m6-compliance.tar.zst \
+  --build-provenance development/build/public-rebuild/PUBLIC_BUILD_PROVENANCE.json \
   --guide docs/hardware/raspberry-pi-zero-2-w-keyboard-release.md \
-  --output build/public-release-0.1.0-rc.1 \
+  --output development/build/public-release-0.1.0-rc.1 \
   --version 0.1.0-rc.1
 ```
 
 通常はpackage名とversionをprovenanceから解決する専用wrapperを使います。既定出力は
-`build/zero2w-keyboard-release`で、tag作成やGitHub uploadは行いません。
+`development/build/zero2w-keyboard-release`で、tag作成やGitHub uploadは行いません。
 
 ```bash
-tools/package/build_zero2w_keyboard_release.sh
-python3 tools/public_release_bundle.py \
-  --verify build/zero2w-keyboard-release
+development/packaging/build_zero2w_keyboard_release.sh
+python3 development/tools/public_release_bundle.py \
+  --verify development/build/zero2w-keyboard-release
 ```
 
 同じGitHub ReleaseへRaspberry Pi 4 touch profileも並べる場合は、同じsourceから別provenanceで
@@ -219,13 +219,13 @@ touch packageを生成し、Zero 2 W wrapperへ追加します。coreはkeyboard
 採用し、touch profileのversion/source/hashをtouch provenanceで照合します。
 
 ```bash
-OUT_DIR=build/public-touch-rebuild \
-PROVENANCE=build/public-touch-rebuild/PUBLIC_BUILD_PROVENANCE.json \
-tools/public_build_rehearsal.sh --package --profile touch-waveshare-8.8
+OUT_DIR=development/build/public-touch-rebuild \
+PROVENANCE=development/build/public-touch-rebuild/PUBLIC_BUILD_PROVENANCE.json \
+development/tools/public_build_rehearsal.sh --package --profile touch-waveshare-8.8
 
-tools/package/build_zero2w_keyboard_release.sh \
-  --touch-package-dir build/public-touch-rebuild \
-  --touch-provenance build/public-touch-rebuild/PUBLIC_BUILD_PROVENANCE.json \
+development/packaging/build_zero2w_keyboard_release.sh \
+  --touch-package-dir development/build/public-touch-rebuild \
+  --touch-provenance development/build/public-touch-rebuild/PUBLIC_BUILD_PROVENANCE.json \
   --hardware-smoke-status pass \
   --usable-keyboard-seconds <seconds> \
   --touch-hardware-smoke-status pass \
@@ -246,15 +246,15 @@ tools/package/build_zero2w_keyboard_release.sh \
 buildやCargoがclean export内へ生成した未掲載artifactはsource archiveへ入りません。生成後の通常確認:
 
 ```bash
-python3 tools/public_release_bundle.py --verify build/public-release-0.1.0-rc.1
+python3 development/tools/public_release_bundle.py --verify development/build/public-release-0.1.0-rc.1
 ```
 
 既定bundleは`internal-rc`です。正式なpublic USB identityが未割当でも、同一source/package/imageの
 build provenanceとhardware smokeが揃えば内部RCへ昇格できます。
 
 ```bash
-python3 tools/public_release_bundle.py \
-  --verify build/zero2w-keyboard-release \
+python3 development/tools/public_release_bundle.py \
+  --verify development/build/zero2w-keyboard-release \
   --require-channel-ready internal-rc
 ```
 
@@ -268,15 +268,15 @@ touch profileを含む場合は`touch_hardware_smoke.status`も独立して`pass
 両方`pass`として再生成し、次を通します。
 
 ```bash
-python3 tools/public_release_bundle.py \
-  --verify build/public-release-0.1.0-rc.1 \
+python3 development/tools/public_release_bundle.py \
+  --verify development/build/public-release-0.1.0-rc.1 \
   --require-channel-ready internal-rc
 
 pid.codes割当後の正式候補は`--channel stable-public`で再生成し、次を通します。
 
 ```bash
-python3 tools/public_release_bundle.py \
-  --verify build/stable-public/0.1.0 \
+python3 development/tools/public_release_bundle.py \
+  --verify development/build/stable-public/0.1.0 \
   --require-channel-ready stable-public
 ```
 ```

@@ -33,21 +33,21 @@
 ```text
 /mnt/p3/macros/kml/<name>.kml
 /mnt/p3/macros/qmk/<name>.qmk
-config/default/macros/kml/<name>.kml
-config/default/macros/qmk/<name>.qmk
+config/defaults/macros/kml/<name>.kml
+config/defaults/macros/qmk/<name>.qmk
 ```
 
 優先順位:
 
 1. `/mnt/p3/macros/<kind>/<name>.<ext>`
-2. `config/default/macros/<kind>/<name>.<ext>`
+2. `config/defaults/macros/<kind>/<name>.<ext>`
 
 詳細:
 
 - `/mnt/p3/macros/` は user-edited runtime macro。
-- `config/default/macros/` は fallback / sample / factory default。
-- `/mnt/p3/kml/`、`config/default/kml/`、`/mnt/p3/qmk_macro/`、`config/default/qmk_macro/` は初期採用しない。既存 script directory と同じ直下配置に見えるため、macro runner の種類が増えるほど owner が曖昧になる。
-- 初期テンプレートは `config/default/macros/kml/example.kml` と `config/default/macros/qmk/example.qmk` を候補にし、実装時に parser subset と合わせて内容を決める。
+- `config/defaults/macros/` は fallback / sample / factory default。
+- `/mnt/p3/kml/`、`config/defaults/kml/`、`/mnt/p3/qmk_macro/`、`config/defaults/qmk_macro/` は初期採用しない。既存 script directory と同じ直下配置に見えるため、macro runner の種類が増えるほど owner が曖昧になる。
+- 初期テンプレートは `config/defaults/macros/kml/example.kml` と `config/defaults/macros/qmk/example.qmk` を候補にし、実装時に parser subset と合わせて内容を決める。
 - import/export で raw Vial macro buffer を保持する `settings.vial_macro_buffer` とは分ける。
 - KML と QMK macro compatible syntax は directory も runner も分ける。
 - macro file name は `[A-Za-z0-9_.-]{1,64}` に限定する。
@@ -92,7 +92,7 @@ QMK macro compatible runner:
 ## Vial / keymap boundary
 
 - first slice では keycode を Vial custom space に追加しない。
-- `config/default/keycodes.json` / `config/default/vial.json` に `KC_KMLn` / `KC_QMn` 表示名を追加しない。
+- `config/defaults/keycodes.json` / `config/defaults/vial.json` に `KC_KMLn` / `KC_QMn` 表示名を追加しない。
 - HTTP key picker では実装前候補として `KML(name)` / `QMK_MACRO(name)` の validation 表示だけを扱い、通常 keycode 一覧には混ぜない。
 - 将来 Vial custom keycode へ出す場合の表示名は `KML 0`-`KML 7` / `QMK Macro 0`-`QMK Macro 7` とし、slot -> name mapping を同じ実装単位で追加する。
 - `.vil` import/export では unknown custom action になっても壊れない warning を出す。
@@ -114,9 +114,9 @@ QMK macro compatible runner:
 - parser test: KML と QMK macro compatible subset を別 parser として扱い、syntax を混ぜない。
 - runner test: `dry_run=true` が出力しないこと、`exit_code` / `warnings` / `events` が返ること。
 - keycode dispatch test: `KML(name)` / `QMK_MACRO(name)` action validation と、`KC_KMLn` / `KC_QMn` が first slice で無効なこと。
-- lookup order test: `/mnt/p3/macros/<kind>/` が `config/default/macros/<kind>/` より優先され、legacy `/mnt/p3/kml/` / `/mnt/p3/qmk_macro/` を読まないこと。
+- lookup order test: `/mnt/p3/macros/<kind>/` が `config/defaults/macros/<kind>/` より優先され、legacy `/mnt/p3/kml/` / `/mnt/p3/qmk_macro/` を読まないこと。
 - i2cd notification test: summary だけを通知し、macro event 本体を送らないこと。
-- `/mnt/p3` runtime macro と `config/default/` fallback の lookup order。
+- `/mnt/p3` runtime macro と `config/defaults/` fallback の lookup order。
 - KML と QMK macro compatible runner の directory separation。
 - script / system / connectivity action を macro runner から初期除外する validation。
 - Vial custom action 64 枠を超えないこと。
@@ -124,14 +124,14 @@ QMK macro compatible runner:
 
 ## 2026-06-10 lookup / validation groundwork
 
-`daemon/logicd/macro_integration.py` を追加し、`KML(name)` / `QMK_MACRO(name)` の
+`src/daemon/logicd/macro_integration.py` を追加し、`KML(name)` / `QMK_MACRO(name)` の
 read-only groundwork を固定した。helper は runner を実行せず、HID report も送らない。
 
 完了した範囲:
 
 - action name validation と `KML(name)` / `QMK_MACRO(name)` parse。
-- `/mnt/p3/macros/<kind>/<name>.<ext>` を `config/default/macros/<kind>/<name>.<ext>` より優先する lookup order。
-- legacy `/mnt/p3/kml/`、`config/default/kml/`、`/mnt/p3/qmk_macro/`、`config/default/qmk_macro/` を読まない boundary。
+- `/mnt/p3/macros/<kind>/<name>.<ext>` を `config/defaults/macros/<kind>/<name>.<ext>` より優先する lookup order。
+- legacy `/mnt/p3/kml/`、`config/defaults/kml/`、`/mnt/p3/qmk_macro/`、`config/defaults/qmk_macro/` を読まない boundary。
 - KML first subset: `tap KC_*`、`down KC_*`、`up KC_*`、`delay ms`、`text ...`。
 - QMK macro first subset: `SEND_STRING("...")`、`TAP_CODE(KC_*)`、`TAP_CODE16(TO(n))`、`REGISTER_CODE(KC_*)`、`UNREGISTER_CODE(KC_*)`、`WAIT_MS(n)`。
 - script / system / connectivity / power / arbitrary C 相当 token の rejection。

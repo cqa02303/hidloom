@@ -11,10 +11,10 @@
     "default_orientation": "landscape"
   },
   "runtime_files": {
-    "keymap.json": "config/default/touch-panel/osoyoo-4.3/keymap.json",
-    "keyboard-layout.json": "config/default/touch-panel/osoyoo-4.3/keyboard-layout.json",
-    "vial.json": "config/default/touch-panel/osoyoo-4.3/vial.json",
-    "flick.json": "config/default/touch-panel/osoyoo-4.3/flick.json"
+    "keymap.json": "config/defaults/touch-panel/osoyoo-4.3/keymap.json",
+    "keyboard-layout.json": "config/defaults/touch-panel/osoyoo-4.3/keyboard-layout.json",
+    "vial.json": "config/defaults/touch-panel/osoyoo-4.3/vial.json",
+    "flick.json": "config/defaults/touch-panel/osoyoo-4.3/flick.json"
   },
   "config_files": {},
   "services": {

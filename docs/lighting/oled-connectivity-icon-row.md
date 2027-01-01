@@ -21,7 +21,7 @@ Ready 表示の出力モード行を、`USB / BT / Wi-Fi / Pi / auto` の接続�
 
 ### Icon素材
 
-`daemon/i2cd/connectivity_icon_bitmaps.txt` に、肉眼で編集しやすい 0/1 bitmap を置きます。
+`src/daemon/i2cd/connectivity_icon_bitmaps.txt` に、肉眼で編集しやすい 0/1 bitmap を置きます。
 接続状態 icon と daemon status icon は同じ形式・同じ hot reload 経路で扱います。
 各 icon は `# bt: Bluetooth output / Bluetooth status icon` のようなコメントと、`bt:` のような名前付き section を持ちます。
 0/1 の 8行だけを編集すれば、Python code を触らず icon を調整できます。高さは 8px 固定、幅は各行の長さから自動決定します。
@@ -31,7 +31,7 @@ Booting 画面と Ready 画面の両方で同じ daemon icon row を使います
 bitmap file の形式は 8行固定ですが、daemon status row の描画では上下の空行を切り詰めます。
 このため、下2行を `00000` にした縦6px icon は反転背景も含めて詰めて表示できます。
 
-`daemon/i2cd/icons.py` は上記 bitmap file を読み、以下の Python API として公開します。
+`src/daemon/i2cd/icons.py` は上記 bitmap file を読み、以下の Python API として公開します。
 
 - `BT_ICON_8X8`
 - `WIFI_LEVEL_0_8X8`
@@ -45,7 +45,7 @@ bitmap file の形式は 8行固定ですが、daemon status row の描画では
 
 ### Wi-Fi snapshot helper
 
-`daemon/i2cd/connectivity.py` を追加済みです。
+`src/daemon/i2cd/connectivity.py` を追加済みです。
 
 - `rfkill list wifi` と `nmcli device status` を read-only に読む。
 - `powered=False` または blocked の Wi-Fi は非表示にする。
@@ -55,7 +55,7 @@ bitmap file の形式は 8行固定ですが、daemon status row の描画では
 
 ### 出力モード行
 
-`daemon/i2cd/i2cd.py` の `_draw_output_mode()` を icon row 表示に変更済みです。
+`src/daemon/i2cd/i2cd.py` の `_draw_output_mode()` を icon row 表示に変更済みです。
 
 現在 i2cd が持っている `current_mode` と Wi-Fi snapshot から分かる範囲で表示します。
 
@@ -76,18 +76,18 @@ bitmap file の形式は 8行固定ですが、daemon status row の描画では
 
 以下を更新済みです。
 
-- `tests/test_i2cd_oled_icons.py`
-  - `daemon/i2cd/connectivity_icon_bitmaps.txt` に接続 / daemon 各 icon のコメント付き 0/1 bitmap があること、8x8、非空、`icon_bitmap()` / hot reload 対応を確認する。
-- `tests/test_i2cd_connectivity.py`
+- `development/tests/test_i2cd_oled_icons.py`
+  - `src/daemon/i2cd/connectivity_icon_bitmaps.txt` に接続 / daemon 各 icon のコメント付き 0/1 bitmap があること、8x8、非空、`icon_bitmap()` / hot reload 対応を確認する。
+- `development/tests/test_i2cd_connectivity.py`
   - output mode と Wi-Fi snapshot から icon row を決定する helper を確認する。
   - Wi-Fi off / unavailable は非表示、powered 未接続は `wifi0` 通常、connected は `wifi3` 反転を固定する。
-- `tests/test_i2cd_output_mode_label.py`
+- `development/tests/test_i2cd_output_mode_label.py`
   - 出力モード行が文字ではなく icon row を描くことを確認する。
   - active icon は反転描画されることを確認する。
   - daemon status は ready icon が反転描画されることを確認する。
   - daemon status icon の上下空行を詰めて描くことを確認する。
   - unknown mode は文字 fallback になることを確認する。
-- `tests/test_i2cd_direct_frame_fps.py`
+- `development/tests/test_i2cd_direct_frame_fps.py`
   - Booting 画面でも daemon icon row を使い、旧 `matrix …` / `logicd …` text に戻らないことを確認する。
 
 ## 未実装 / 残り

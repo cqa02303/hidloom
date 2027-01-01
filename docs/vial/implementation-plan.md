@@ -28,8 +28,8 @@ native `hidloom-hidd` です。この文書は段階実装時の計画を残し�
 ### 変更対象
 
 - `setup_usb_gadget.sh`
-- `config/default/config.json`
-- `daemon/logicd/config_loader.py`
+- `config/defaults/config.json`
+- `src/daemon/logicd/config_loader.py`
 - `README.md`
 - `docs/ops/install/USB_GADGET_SETUP.md`
 
@@ -43,10 +43,10 @@ native `hidloom-hidd` です。この文書は段階実装時の計画を残し�
 
 ### 変更対象
 
-- `tools/hidloom_hidd/`
-- `system/systemd/hidloom-hidd.service`
-- `daemon/viald/viald.py`
-- `system/systemd/viald.service`
+- `src/native/hidloom_hidd/`
+- `config/systemd/hidloom-hidd.service`
+- `src/daemon/viald/viald.py`
+- `config/systemd/viald.service`
 
 ### 完了条件
 
@@ -58,33 +58,33 @@ native `hidloom-hidd` です。この文書は段階実装時の計画を残し�
 
 ### 変更対象
 
-- `daemon/viald/protocol.py`
-- `daemon/viald/README.md`
+- `src/daemon/viald/protocol.py`
+- `src/daemon/viald/README.md`
 
 ### 完了条件
 
 - Vial GUI がデバイスを検出する。
-- デバイスが `config/default/vial.json` を返す。
+- デバイスが `config/defaults/vial.json` を返す。
 - Vial GUI にレイアウトが表示される。
 
 ## Stage 3: Dynamic keymap GET
 
 ### 変更対象
 
-- `daemon/viald/protocol.py`
-- `daemon/viald/keycode_codec.py`
+- `src/daemon/viald/protocol.py`
+- `src/daemon/viald/keycode_codec.py`
 
 ### 完了条件
 
 - `viald` が `logicd` の `{"t":"G"}` を利用して現在キーマップを取得する。
-- Vial GUI の表示と `tools/keymap/getkeymap.sh` の結果が一致する。
+- Vial GUI の表示と `development/tools/keymap/getkeymap.sh` の結果が一致する。
 
 ## Stage 4: Dynamic keymap SET
 
 ### 変更対象
 
-- `daemon/viald/protocol.py`
-- `daemon/viald/keycode_codec.py`
+- `src/daemon/viald/protocol.py`
+- `src/daemon/viald/keycode_codec.py`
 
 ### 完了条件
 
@@ -96,9 +96,9 @@ native `hidloom-hidd` です。この文書は段階実装時の計画を残し�
 
 ### 変更対象
 
-- `daemon/logicd/logicd.py`
-- 必要なら `daemon/logicd/keymap_store.py`
-- `daemon/logicd/README.md`
+- `src/daemon/logicd/logicd.py`
+- 必要なら `src/daemon/logicd/keymap_store.py`
+- `src/daemon/logicd/README.md`
 
 ### 完了条件
 
@@ -110,11 +110,11 @@ native `hidloom-hidd` です。この文書は段階実装時の計画を残し�
 
 ### 変更対象
 
-- `daemon/viald/protocol.py`
-- `daemon/logicd/logicd.py`
-- `daemon/ledd/ledd.py`
-- `daemon/ledd/animations/*`
-- `daemon/ledd/README.md`
+- `src/daemon/viald/protocol.py`
+- `src/daemon/logicd/logicd.py`
+- `src/daemon/ledd/ledd.py`
+- `src/daemon/ledd/animations/*`
+- `src/daemon/ledd/README.md`
 
 ### 完了条件
 

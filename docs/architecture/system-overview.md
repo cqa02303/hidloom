@@ -20,7 +20,7 @@
 - `ledd` と `i2cd` は companion/core からの状態通知を受けて LED / OLED を描画します。`i2cd` は Wi-Fi / service status と CPU/温度などの軽量 system status を描画経路の外で採取し、OLED 更新時はキャッシュを表示します。
 - `btd` は companion 側の Bluetooth control plane と連携し、BlueZ D-Bus 経由で BLE HID over GATT keyboard report を host へ送ります。
 - `BT_*` action は native core では delegate 対象です。pairing / disconnect / status は companion の Bluetooth control layer へ渡します。
-- 下部の設定・永続化領域は、初期設定 `config/default/*`、runtime profile `config/profiles/*`、runtime 保存 `/mnt/p3/*` の関係を示しています。Interaction 設定は `config/default/config.json` の `settings.interaction` に入り、HTTP UI から保存した後に `logicd` reload で反映されます。
+- 下部の設定・永続化領域は、初期設定 `config/defaults/*`、runtime profile `config/profiles/*`、runtime 保存 `/mnt/p3/*` の関係を示しています。Interaction 設定は `config/defaults/config.json` の `settings.interaction` に入り、HTTP UI から保存した後に `logicd` reload で反映されます。
 
 ## 関連資料
 

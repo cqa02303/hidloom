@@ -83,7 +83,7 @@ Auto role inspector の目的:
 - `script_label`
   - `KC_SHn` と script metadata から判定。
 - `semantic_roles_config`
-  - `config/default/ledd.json` の `semantic_roles` 上書きから判定。
+  - `config/defaults/ledd.json` の `semantic_roles` 上書きから判定。
 - `fallback`
   - 判定できない通常 key。
 

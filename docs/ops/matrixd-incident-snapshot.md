@@ -40,7 +40,7 @@ microSD writeとscan時負荷を避けるため行いません。
 ## 外部hostへの定期回収
 
 症状に気づくまでRAM内の履歴が保たない場合は、明示許可された外部hostで
-`tools/matrixd_trace_archive.py`を1分ごとに実行する。device上の既存traceをSSHで読むだけで、
+`development/tools/matrixd_trace_archive.py`を1分ごとに実行する。device上の既存traceをSSHで読むだけで、
 入力service、trace writer、package、profile、deviceの保存先は変更しない。
 専用のsystem timerから`User=`で指定した通常ユーザーとしてcollectorを実行し、既存の許可済みSSH接続と
 root-only traceの読取権限を使う。ログアウト後の実行をuser sessionへ依存させず、Codexの定期taskも使わない。
@@ -60,8 +60,8 @@ SSH credentialを設定JSONへ書かず、host-localの既存credential管理に
 ```
 
 ```bash
-python3 tools/matrixd_trace_archive.py collect --config /private/host/config.json
-python3 tools/matrixd_trace_archive.py status --config /private/host/config.json
+python3 development/tools/matrixd_trace_archive.py collect --config /private/host/config.json
+python3 development/tools/matrixd_trace_archive.py status --config /private/host/config.json
 ```
 
 まず単発回収と`status`で対象一致、収集成功、private権限、保存容量を確認してから、専用のhost側timerを開始する。

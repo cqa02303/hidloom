@@ -151,7 +151,7 @@ broker へ手動で 1 key 送る:
 
 ```bash
 cd /home/USERNAME/hidloom
-python3 script/send_standard_keyboard_report.py KC_A \
+python3 src/scripts/send_standard_keyboard_report.py KC_A \
   --socket /tmp/usbd_hid_reports.sock \
   --transport socket \
   --broker-kind keyboard \
@@ -178,26 +178,26 @@ sudo systemctl restart logicd-companion
 local /実機で使う主な確認:
 
 ```bash
-python3 tests/test_logicd_pty_terminal_text.py
-python3 tests/test_logicd_pty_mirror_runtime.py
-python3 tests/test_logicd_core_rs_tool.py
-python3 tests/test_sessiond_socket.py
-python3 tests/test_sessiond_ctl.py
-python3 tests/test_usbd_validation.py
-python3 tests/test_pty_mirror_remote_suite.py
+python3 development/tests/test_logicd_pty_terminal_text.py
+python3 development/tests/test_logicd_pty_mirror_runtime.py
+python3 development/tests/test_logicd_core_rs_tool.py
+python3 development/tests/test_sessiond_socket.py
+python3 development/tests/test_sessiond_ctl.py
+python3 development/tests/test_usbd_validation.py
+python3 development/tests/test_pty_mirror_remote_suite.py
 ```
 
 `Ctrl-C` 周辺の要点:
 
-- `tests/test_logicd_pty_mirror_runtime.py` は route 前 cancel を確認します。
-- `tests/test_logicd_core_rs_tool.py` は `set_matrix_delegate_all` 中に通常 matrix P/R が
+- `development/tests/test_logicd_pty_mirror_runtime.py` は route 前 cancel を確認します。
+- `development/tests/test_logicd_core_rs_tool.py` は `set_matrix_delegate_all` 中に通常 matrix P/R が
   companion delegate socket へ流れ、broker へ直接出ないことを確認します。
-- `tests/test_sessiond_ctl.py` は `sleep 2` + `Ctrl-C` の status を確認します。
-- `tests/test_sessiond_socket.py` は prompt tail 抽出 helper を確認します。
+- `development/tests/test_sessiond_ctl.py` は `sleep 2` + `Ctrl-C` の status を確認します。
+- `development/tests/test_sessiond_socket.py` は prompt tail 抽出 helper を確認します。
 
 ## 関連文書
 
 - [../pty-terminal-mirror-smoke.md](../pty-terminal-mirror-smoke.md): M0 smoke の履歴と手順。
 - [../../daemon/specs/sessiond/pty-terminal-mirror-design.md](../../daemon/specs/sessiond/pty-terminal-mirror-design.md): 設計メモ。
 - [../../daemon/specs/sessiond/pty-terminal-mirror-implementation-notes.md](../../daemon/specs/sessiond/pty-terminal-mirror-implementation-notes.md): 実装メモ。
-- [../../../daemon/sessiond/README.md](../../../daemon/sessiond/README.md): `sessiond` daemon の概要。
+- [../../../src/daemon/sessiond/README.md](../../../src/daemon/sessiond/README.md): `sessiond` daemon の概要。

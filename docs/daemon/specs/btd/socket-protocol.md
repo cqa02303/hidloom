@@ -172,13 +172,13 @@ Consumer Control Input Report は `BTD_CONSUMER_CONTROL=1` の時だけ GATT Rep
 Bluetooth だけに限定する場合は `KC_BT` または `LOGICD_OUTPUTS=bt` を使います。
 
 ```bash
-LOGICD_OUTPUTS=bt,debug PYTHONPATH=daemon python3 -m logicd.logicd
+LOGICD_OUTPUTS=bt,debug PYTHONPATH=src/daemon:src:. python3 -m logicd.logicd
 ```
 
 接続先 socket は既定で `/tmp/btd_events.sock`。開発時は `BTD_EVENTS_SOCK` で上書きできます。
 
 ```bash
-BTD_EVENTS_SOCK=/tmp/test_btd.sock LOGICD_OUTPUTS=bt,debug PYTHONPATH=daemon python3 -m logicd.logicd
+BTD_EVENTS_SOCK=/tmp/test_btd.sock LOGICD_OUTPUTS=bt,debug PYTHONPATH=src/daemon:src:. python3 -m logicd.logicd
 ```
 
 `btd` が停止中、または socket が存在しない場合、`BtdReportSender` は report を drop します。
@@ -250,29 +250,29 @@ HTTP / Vial / key action の media key は既存の Consumer Control usage を�
 主な test:
 
 ```bash
-python3 tests/test_btd_suite.py
-python3 tests/test_btd_protocol.py
-python3 tests/test_btd_bluez_backend.py
-python3 tests/test_btd_backend_selection.py
-python3 tests/test_btd_gatt_adapter.py
-python3 tests/test_btd_gatt_app.py
-python3 tests/test_btd_gatt_hid.py
-python3 -m unittest tests.test_btd_sender
-python3 -m unittest tests.test_output_router
+python3 development/tests/test_btd_suite.py
+python3 development/tests/test_btd_protocol.py
+python3 development/tests/test_btd_bluez_backend.py
+python3 development/tests/test_btd_backend_selection.py
+python3 development/tests/test_btd_gatt_adapter.py
+python3 development/tests/test_btd_gatt_app.py
+python3 development/tests/test_btd_gatt_hid.py
+PYTHONPATH=src/daemon:src:. python3 -m unittest development.tests.unit.test_btd_sender
+PYTHONPATH=src/daemon:src:. python3 -m unittest development.tests.unit.test_output_router
 ```
 
 手動送信:
 
 ```bash
-python3 script/send_btd_report.py
-python3 script/send_btd_report.py 0000040000000000
+python3 src/scripts/send_btd_report.py
+python3 src/scripts/send_btd_report.py 0000040000000000
 ```
 
 logicd から btd logging backend への手動確認:
 
 ```bash
-PYTHONPATH=daemon python3 -m btd.btd --backend logging
-LOGICD_OUTPUTS=bt,debug PYTHONPATH=daemon python3 -m logicd.logicd
+PYTHONPATH=src/daemon:src:. python3 -m btd.btd --backend logging
+LOGICD_OUTPUTS=bt,debug PYTHONPATH=src/daemon:src:. python3 -m logicd.logicd
 ```
 
 ## 未決定事項

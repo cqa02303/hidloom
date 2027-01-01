@@ -17,7 +17,7 @@
 
 ## 所有するリソース
 
-- 実装: `daemon/matrixd/`
+- 実装: `src/daemon/matrixd/`
 - 主な関連文書: [stability-docs.md](stability-docs.md)
 - 入力: GPIO / board profile / scan configuration
 - 出力: matrix event stream、scan diagnostic

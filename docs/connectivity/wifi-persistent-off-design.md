@@ -44,7 +44,7 @@
 
 理由:
 
-- `config/default/config.json` は既に runtime / HTTP UI / daemon 設定の集約先として使われている。
+- `config/defaults/config.json` は既に runtime / HTTP UI / daemon 設定の集約先として使われている。
 - `settings` 配下なら既存構造と相性がよい。
 - 将来 `wifi` 配下へ policy や warning acknowledged などを増やしやすい。
 
@@ -78,7 +78,7 @@
 
 採用:
 
-- power control の source of truth は `daemon/logicd/wifi_manager.py` 側に置く。
+- power control の source of truth は `src/daemon/logicd/wifi_manager.py` 側に置く。
 - boot 適用も logicd 経由に寄せる。
 - readiness 条件は `logicd` が matrix input socket と ctrl socket を用意し、USB gadget が configured / connected として見えることを最低条件にする。
 - 固定秒数だけでは判定しない。readiness を満たした後、短い猶予として 10 秒待ってから Wi-Fi off を適用する。
@@ -113,8 +113,8 @@ HTTP UI:
 
 local console:
 
-- `tools/hidloom_send/.build/hidloom-ctrl '{"t":"WIFI","action":"WIFI_POWER_ON"}'` または同等の helper で解除できるようにする。
-- config 直接編集による解除は `config/default/config.json` の `settings.wifi.persistent_off=false` に戻し、`logicd` を restart する手順にする。
+- `src/native/hidloom_send/.build/hidloom-ctrl '{"t":"WIFI","action":"WIFI_POWER_ON"}'` または同等の helper で解除できるようにする。
+- config 直接編集による解除は `config/defaults/config.json` の `settings.wifi.persistent_off=false` に戻し、`logicd` を restart する手順にする。
 - docs に最短復旧手順を載せる。
 
 ## 警告導線

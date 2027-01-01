@@ -1,6 +1,6 @@
 # ADR-0030 リポジトリ直下を用途別に整理する
 
-- 状態 採用済み
+- 状態 置換済み。2027-01-01に[ADR-0032](0032-repository-five-groups.md)へ移行
 - 決定日・記録日 2027-01-01
 - 適用範囲 ソース、ドキュメント、開発・テスト・配布手順
 
@@ -22,5 +22,5 @@ CIと公開用ソースの検査は新しい配置を参照する。GitHubが表
 
 ## 確認
 
-[テストスイート](../../../tests/README.md)、[公開ソースからのビルド手順](../../ops/public-source-rebuild-runbook.md)、
-[公開対象の定義](../../../config/public-export.json)を参照する。
+[テストスイート](../../../development/tests/README.md)、[公開ソースからのビルド手順](../../ops/public-source-rebuild-runbook.md)、
+[公開対象の定義](../../../config/policies/public-export.json)を参照する。

@@ -54,7 +54,7 @@ Derived values:
 - `matrixd` owns `event_id` and `matrix_input_monotonic_ns`.
 - `logicd` owns `logicd_receive_monotonic_ns`, validation, aggregation, and diagnostics payload.
 - output backend wrappers own `hid_send_monotonic_ns` and `output_backend`.
-- `KC_SH8` / `tools/matrixd_diagnostics_snapshot.py` only read summarized diagnostics; they do not parse live socket traffic.
+- `KC_SH8` / `development/tools/matrixd_diagnostics_snapshot.py` only read summarized diagnostics; they do not parse live socket traffic.
 - HTTP UI only shows read-only summary if a later implementation exposes one.
 
 ## Logging Policy

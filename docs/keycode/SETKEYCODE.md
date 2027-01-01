@@ -1,6 +1,6 @@
 # Runtime Keycode の変更
 
-`tools/keymap/setkeycode.sh` は `logicd-companion` の `/tmp/ctrl_events.sock` へ `M` request を送り、
+`development/tools/keymap/setkeycode.sh` は `logicd-companion` の `/tmp/ctrl_events.sock` へ `M` request を送り、
 現在メモリ上の1キーを変更します。変更だけでは永続化されません。実機 keymap を安全に
 変更するため、取得、変更、確認、保存を分けて実行します。
 
@@ -27,15 +27,15 @@ sudo /usr/lib/hidloom/tools/keymap/setkeycode.sh 7,0 KC_ESC
 source checkout では repository root から実行できます。
 
 ```bash
-sudo ./tools/keymap/setkeycode.sh 7,0 KC_ESC
+sudo ./development/tools/keymap/setkeycode.sh 7,0 KC_ESC
 ```
 
 layer を指定する例:
 
 ```bash
-sudo ./tools/keymap/setkeycode.sh --layer 1 7,0 KC_GRAVE
-sudo ./tools/keymap/setkeycode.sh --layer 0 4,0 'MO(1)'
-sudo ./tools/keymap/setkeycode.sh --layer 0 4,1 'LT(1,KC_A)'
+sudo ./development/tools/keymap/setkeycode.sh --layer 1 7,0 KC_GRAVE
+sudo ./development/tools/keymap/setkeycode.sh --layer 0 4,0 'MO(1)'
+sudo ./development/tools/keymap/setkeycode.sh --layer 0 4,1 'LT(1,KC_A)'
 ```
 
 引数:
@@ -108,7 +108,7 @@ sudo hidloom-profile keyboard-ver1 --apply --backup --restart
 ```
 
 profile 再適用は keymap 以外の layout、Vial、matrix、LED、I2C 定義と service policy も
-対象にします。1キーだけを戻す用途では、元 action を `tools/keymap/setkeycode.sh` で設定して `save` する
+対象にします。1キーだけを戻す用途では、元 action を `development/tools/keymap/setkeycode.sh` で設定して `save` する
 方が影響範囲を限定できます。
 
 ## Troubleshooting
@@ -128,4 +128,4 @@ sudo hidloom-ctrl keymap
 
 action syntax は [docs/keycode/action-patterns.md](action-patterns.md)、routing は
 [docs/keycode/action-routing-matrix.md](action-routing-matrix.md)、protocol 実装は
-[`daemon/logicd/ctrl_keymap.py`](../../daemon/logicd/ctrl_keymap.py) を参照してください。
+[`src/daemon/logicd/ctrl_keymap.py`](../../src/daemon/logicd/ctrl_keymap.py) を参照してください。

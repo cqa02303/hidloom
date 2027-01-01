@@ -33,7 +33,7 @@
 
 - 初期は docs / metadata のみ。
 - key picker へ追加する場合も、保存 payload は変えない。
-- `daemon/logicd/windows_ime_custom_hid.py` の dry-run plan を使い、blocked reason を UI に出す。
+- `src/daemon/logicd/windows_ime_custom_hid.py` の dry-run plan を使い、blocked reason を UI に出す。
 - `receiver_required` / `receiver_available` を UI から手で true にしない。将来 receiver status path で更新する。
 
 ## 残タスク

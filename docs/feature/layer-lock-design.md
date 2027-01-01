@@ -85,7 +85,7 @@ Layer Lock state は永続化しません。
 
 後続確認:
 
-- [x] 2026-06-05 に output switch の明示 clear path を `tests/test_layer_lock_output_switch_clear.py`
+- [x] 2026-06-05 に output switch の明示 clear path を `development/tests/test_layer_lock_output_switch_clear.py`
   で固定する。`KC_USB` press 前に runtime `_locked` を clear し、LED / OLED status refresh を呼び、
   output switch key 以外の pressed matrix state を落としてから switch action を dispatch する。
 
@@ -127,7 +127,7 @@ LED:
 - locked layer で再度 lock key を押すと unlock する。
 - `TO(N)`、`DF(N)`、`LayerManager.load()`、layer clear / remove で `_locked` が clear される。
 - `active_snapshot()` に `locked` が出る。
-- Vial custom keycode 枠にはまだ追加しないことを `tests/test_shared_action_defs.py` で固定する。
+- Vial custom keycode 枠にはまだ追加しないことを `development/tests/test_shared_action_defs.py` で固定する。
 
 後続候補:
 

@@ -1,16 +1,20 @@
-# docs
+# HIDloom ドキュメント
 
-HIDloom の詳細ドキュメント置き場です。
-トップ README は概要と導入、`docs/` は現在地、仕様、設計、実機確認、調査メモを扱います。
+| 目的 | 参照先 |
+|---|---|
+| 使い始める（Guides） | [導入方法を選ぶ](ops/install/INSTALL.md) ・ [Raspberry Pi OSを準備する](ops/install/FRESH_INSTALL.md) ・ [キー割り当てを確認する](keycode/GETKEYMAP.md) |
+| 動作を確認する（Specifications） | [全体仕様](architecture/specification.md) ・ [サービス別の仕様](daemon/specs/README.md) ・ [キーコードの互換性](keycode/README.md) ・ [配線と基板](hardware/README.md) |
+| 実装をたどる（Architecture） | [構成図と入力経路](architecture/system-overview.md) ・ [モジュールの分担](architecture/module-structure.md) ・ [設計判断の記録](policy/adr/README.md) |
+| 更新・復旧する（Operations） | [パッケージ作成と配布](ops/release-packaging-runbook.md) ・ [早期起動の更新](ops/rpi-os-early-initramfs-experiment.md#早期起動パッケージの更新) ・ [障害の調査と復旧](ops/failure-patterns.md) |
 
-導入方式の選択は [../docs/ops/install/INSTALL.md](ops/install/INSTALL.md) を参照してください。
+分野ごとの資料は[分類別入口](#分類別入口)から、コードや設定ファイルは[リポジトリの構成](../README.md#リポジトリの構成)からたどれます。
 
 ## まず見る入口
 
 | 目的 | ファイル |
 |---|---|
 | プロジェクト概要と導入 | [../README.md](../README.md) |
-| Raspberry Pi OS package / Buildroot image の選択 | [../docs/ops/install/INSTALL.md](ops/install/INSTALL.md) |
+| Raspberry Pi OS package / Buildroot image の選択 | [ops/install/INSTALL.md](ops/install/INSTALL.md) |
 | Raspberry Pi Zero 2 W keyboard package / M6 image の導入 | [hardware/raspberry-pi-zero-2-w-keyboard-release.md](hardware/raspberry-pi-zero-2-w-keyboard-release.md) |
 | Raspberry Pi 4 touch panel package の導入 | [hardware/raspberry-pi-4-touch-panel-package.md](hardware/raspberry-pi-4-touch-panel-package.md) |
 | 現在の決定、理由、他案・関連制約 | [policy/adr/README.md](policy/adr/README.md) |
@@ -28,7 +32,7 @@ HIDloom の詳細ドキュメント置き場です。
 
 ## root の役割
 
-private workspaceのroot直下に置く`.md`は、次に読む人の入口として常に見える必要がある5文書に限定します。
+開発用の `docs/` 直下に置くMarkdownは、次の5文書に限定します。
 public exportでは内部進捗4文書を除外し、`README.md`だけを同期します。
 
 | ファイル | 内容 |
@@ -71,13 +75,13 @@ daemon 固有の利用説明は各 daemon directory の README に残します�
 
 | daemon | README |
 |---|---|
-| matrixd | [../daemon/matrixd/README.md](../daemon/matrixd/README.md) |
-| logicd | [../daemon/logicd/README.md](../daemon/logicd/README.md) |
-| usbd | [../daemon/usbd/README.md](../daemon/usbd/README.md) |
-| viald | [../daemon/viald/README.md](../daemon/viald/README.md) |
-| httpd | [../daemon/http/README.md](../daemon/http/README.md) |
-| i2cd | [../daemon/i2cd/README.md](../daemon/i2cd/README.md) |
-| ledd | [../daemon/ledd/README.md](../daemon/ledd/README.md) |
-| btd | [../daemon/btd/README.md](../daemon/btd/README.md) |
-| spid | [../daemon/spid/README.md](../daemon/spid/README.md) |
-| sessiond | [../daemon/sessiond/README.md](../daemon/sessiond/README.md) |
+| matrixd | [../src/daemon/matrixd/README.md](../src/daemon/matrixd/README.md) |
+| logicd | [../src/daemon/logicd/README.md](../src/daemon/logicd/README.md) |
+| usbd | [../src/daemon/usbd/README.md](../src/daemon/usbd/README.md) |
+| viald | [../src/daemon/viald/README.md](../src/daemon/viald/README.md) |
+| httpd | [../src/daemon/http/README.md](../src/daemon/http/README.md) |
+| i2cd | [../src/daemon/i2cd/README.md](../src/daemon/i2cd/README.md) |
+| ledd | [../src/daemon/ledd/README.md](../src/daemon/ledd/README.md) |
+| btd | [../src/daemon/btd/README.md](../src/daemon/btd/README.md) |
+| spid | [../src/daemon/spid/README.md](../src/daemon/spid/README.md) |
+| sessiond | [../src/daemon/sessiond/README.md](../src/daemon/sessiond/README.md) |

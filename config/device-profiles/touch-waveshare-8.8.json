@@ -11,9 +11,9 @@
     "default_orientation": "portrait"
   },
   "runtime_files": {
-    "keymap.json": "config/default/touch-panel/keymap.json",
-    "keyboard-layout.json": "config/default/touch-panel/keyboard-layout.json",
-    "vial.json": "config/default/touch-panel/vial.json"
+    "keymap.json": "config/defaults/touch-panel/keymap.json",
+    "keyboard-layout.json": "config/defaults/touch-panel/keyboard-layout.json",
+    "vial.json": "config/defaults/touch-panel/vial.json"
   },
   "config_files": {},
   "services": {

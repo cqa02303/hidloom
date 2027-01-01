@@ -34,4 +34,4 @@ collectorは外部host用であり、Buildroot applianceへ常駐追加しない
 
 - [RAM traceの決定](0020-bounded-ram-input-trace.md)
 - [採取・切り分け手順](../../ops/matrixd-incident-snapshot.md)
-- [外部host collector](../../../tools/matrixd_trace_archive.py)・[read-only reader](../../../tools/matrixd_trace_archive_reader.py)
+- [外部host collector](../../../development/tools/matrixd_trace_archive.py)・[read-only reader](../../../development/tools/matrixd_trace_archive_reader.py)

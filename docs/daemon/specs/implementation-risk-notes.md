@@ -8,7 +8,7 @@
 
 出典: private workspace reference *(omitted from public export)*
 
-- `/mnt/p3/keymap.json` が存在すると `conf/keymap.json` より優先される。
+- `/mnt/p3/keymap.json` が存在すると `config/defaults/keymap.json` より優先される。
 - board profile や default keymap を変更しただけでは、実機 runtime keymap が残っている環境の表示や挙動は変わらない。
 - default 配列の確認では、runtime keymap の有無、marker source、HTTP `/api/status` の board_version を同時に見る。
 - runtime keymap を退避する場合は backup を作り、daemon restart 後の layout / keymap / Vial 表示を確認する。
@@ -149,7 +149,7 @@
 
 ## 11. Boot helper service は hot path を待たせない
 
-出典: private workspace reference *(omitted from public export)*, `tests/test_power_shed_boot.py`
+出典: private workspace reference *(omitted from public export)*, `development/tests/test_power_shed_boot.py`
 
 - USB gadget / hidd / outputd / logicd-core-rs / matrixd を早期 hot path とし、network / Bluetooth / HTTP / Vial は late service 側へ逃がす。
 - `logicd-companion` は matrix socket owner ではなく delegation / control plane として扱う。
@@ -192,7 +192,7 @@
 出典: private workspace reference *(omitted from public export)*, [real device experiment workflow](../../ops/real-device-experiment-workflow.md)
 
 - 実機上の一時修正は観測手段であり、そのまま repository へ丸ごと移植しない。
-- `daemon/matrixd/matrixd` は ARM aarch64 実機 binary を保持する。x86_64 local build artifact で上書きしない。
+- `src/daemon/matrixd/matrixd` は ARM aarch64 実機 binary を保持する。x86_64 local build artifact で上書きしない。
 - 実機 checkout は clean state に戻し、正式変更は repository で実装、test、commit、push する。
 
 反映先:

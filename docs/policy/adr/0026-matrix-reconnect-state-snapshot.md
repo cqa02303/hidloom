@@ -35,7 +35,7 @@ matrixdは押下状態が変わるまでpeer EOFを検知せず、logicd-core-rs
 
 | 評価対象 | M6での判断と根拠 |
 | --- | --- |
-| 搭載経路・保守性 | `hidloom_m6_defconfig`は`HIDLOOM_MATRIXD`を有効にし、local sourceの`daemon/matrixd`をbuildする。native build helperは同じ`hidloom_logicd_core` crateをARMv7へbuildし、`post-build-m6.sh`が配置する。M6専用forkやschema移行は追加しない |
+| 搭載経路・保守性 | `hidloom_m6_defconfig`は`HIDLOOM_MATRIXD`を有効にし、local sourceの`src/daemon/matrixd`をbuildする。native build helperは同じ`hidloom_logicd_core` crateをARMv7へbuildし、`post-build-m6.sh`が配置する。M6専用forkやschema移行は追加しない |
 | 依存 | 既存libc/POSIX APIとRust crate内の処理であり、Buildroot package、Cargo依存、Python moduleの追加はない。defconfigとstagingの追加変更は不要 |
 | network露出 | 既存のlocal Unix socket上で同期する。listener、port、HTTP、Wi-Fi、Bluetoothの追加はなく、M6のoffline境界を維持する |
 | RAM | `MAX_ROWS=16`、`MAX_COLS=16`で、`press_order`は2048 bytesの固定配列。保留eventは4096個、一時snapshotは256個の固定上限で、配置量はそれぞれ`4096 * sizeof(MatrixdDeferredEvent)`と`256 * sizeof(MatrixdSnapshotKey)`である。coreの1 snapshotも256座標を上限とする。対象ABIのpadding、総stack使用量、allocator込みRSSは未測定 |
@@ -44,7 +44,7 @@ matrixdは押下状態が変わるまでpeer EOFを検知せず、logicd-core-rs
 
 M6搭載の採用と、新sourceのimage生成・検証完了は分ける。hostでのmatrixd reconnect mockとcore socket fixtureは共有sourceの契約を確認するが、M6のARMv7 binary、rootfsへの収録、実機GPIO/HID deliveryを証明しない。Debian packageのbuild・検証をM6 imageの合格証跡として流用しない。新sourceのM6候補は未検証のまま残す。
 
-次にM6 imageを生成する際は、[M6 build入口](../../../build/buildroot/README.md#m6-reproducible-build)から同じsourceのC/Rust binaryを再buildし、artifact verifier、ARM import/runtime smokeを通す。既存runtime smokeはsnapshot再接続を直接試験しないため、ARMv7での再接続・押下状態照合も別に確認する。実機では初回入力と再接続後のheld/release、key/modifier非固着、`hidg ready`、USB enumerate、`matrixd ready`、`logicd ready`、`input-to-HID ready`、`usable keyboard`を記録する。
+次にM6 imageを生成する際は、[M6 build入口](../../../development/build/buildroot/README.md#m6-reproducible-build)から同じsourceのC/Rust binaryを再buildし、artifact verifier、ARM import/runtime smokeを通す。既存runtime smokeはsnapshot再接続を直接試験しないため、ARMv7での再接続・押下状態照合も別に確認する。実機では初回入力と再接続後のheld/release、key/modifier非固着、`hidg ready`、USB enumerate、`matrixd ready`、`logicd ready`、`input-to-HID ready`、`usable keyboard`を記録する。
 
 ## 現状と再検討条件
 
@@ -54,8 +54,8 @@ Rust unit test、logicd-core socket fixture、instrumented matrixdと仮Unix soc
 
 ## 根拠・関連仕様
 
-- [matrixd実装](../../../daemon/matrixd/matrixd.c)・[matrixd reconnect mock](../../../tests/test_matrixd_reconnect.py)
-- [logicd-core実装](../../../tools/hidloom_logicd_core/src/main.rs)・[delegate transaction](../../../tools/hidloom_logicd_core/src/delegate.rs)・[core socket fixture](../../../tests/test_logicd_core_rs_tool.py)
+- [matrixd実装](../../../src/daemon/matrixd/matrixd.c)・[matrixd reconnect mock](../../../development/tests/test_matrixd_reconnect.py)
+- [logicd-core実装](../../../src/native/hidloom_logicd_core/src/main.rs)・[delegate transaction](../../../src/native/hidloom_logicd_core/src/delegate.rs)・[core socket fixture](../../../development/tests/test_logicd_core_rs_tool.py)
 - [matrixd運用条件](../../daemon/specs/matrixd/runtime-priority-ideal.md)・[logicd-core仕様](../../daemon/specs/logicd-core-rs/README.md)
-- [M6 defconfig](../../../build/buildroot/hidloom-external/configs/hidloom_m6_defconfig)・[matrixd Buildroot package](../../../build/buildroot/hidloom-external/package/hidloom-matrixd/hidloom-matrixd.mk)
-- [M6 native build](../../../tools/buildroot_m4_native_build.sh)・[M6 staging](../../../build/buildroot/hidloom-external/board/hidloom/post-build-m6.sh)・[M6 runtime smoke](../../../tools/buildroot_m6_runtime_smoke.py)
+- [M6 defconfig](../../../development/build/buildroot/hidloom-external/configs/hidloom_m6_defconfig)・[matrixd Buildroot package](../../../development/build/buildroot/hidloom-external/package/hidloom-matrixd/hidloom-matrixd.mk)
+- [M6 native build](../../../development/tools/buildroot_m4_native_build.sh)・[M6 staging](../../../development/build/buildroot/hidloom-external/board/hidloom/post-build-m6.sh)・[M6 runtime smoke](../../../development/tools/buildroot_m6_runtime_smoke.py)

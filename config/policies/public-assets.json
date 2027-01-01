@@ -1,0 +1,206 @@
+{
+  "schema": "hidloom.public-assets.v1",
+  "policy": {
+    "default_license": "GPL-3.0-or-later",
+    "license_file": "LICENSE",
+    "unregistered_assets": "block",
+    "notes": "Every public binary, media, CAD, and KiCad design asset must appear in exactly one record."
+  },
+  "records": [
+    {
+      "id": "keyboard-layout-images",
+      "category": "hardware-documentation",
+      "provenance": "project-authored",
+      "license": "GPL-3.0-or-later",
+      "license_file": "LICENSE",
+      "review": "complete",
+      "paths": [
+        "docs/gallery/keyboard/CQA02303v5.png",
+        "docs/gallery/keyboard/CQA02303v5_switchLayouts9x10.png"
+      ],
+      "evidence": {
+        "type": "git-first-add",
+        "commit": "47785eff4db93ba371c6733b0efc63f0168cb094"
+      }
+    },
+    {
+      "id": "keyboard-case-cad",
+      "category": "mechanical-design",
+      "provenance": "project-authored",
+      "license": "GPL-3.0-or-later",
+      "license_file": "LICENSE",
+      "review": "complete",
+      "paths": [
+        "hardware/enclosure/CQA02303v5_BottomCase.f3d",
+        "hardware/enclosure/CQA02303v5_Plate.f3d"
+      ],
+      "evidence": {
+        "type": "git-first-add",
+        "commit": "53becd30b5ae975e687469bea48fab190e10c102"
+      }
+    },
+    {
+      "id": "hidloom-web-icons",
+      "category": "web-branding",
+      "provenance": "deterministically-generated",
+      "license": "GPL-3.0-or-later",
+      "license_file": "LICENSE",
+      "review": "complete",
+      "paths": [
+        "src/daemon/http/static/android-chrome-192x192.png",
+        "src/daemon/http/static/android-chrome-512x512.png",
+        "src/daemon/http/static/apple-touch-icon.png",
+        "src/daemon/http/static/favicon-32x32.png",
+        "src/daemon/http/static/favicon.ico",
+        "src/daemon/http/static/hidloom-mark.svg"
+      ],
+      "evidence": {
+        "type": "reproducible-generator",
+        "generator": "development/tools/generate_hidloom_icons.py",
+        "test": "development/tests/test_hidloom_icon_assets.py"
+      }
+    },
+    {
+      "id": "hidloom-webui-gallery",
+      "category": "software-documentation",
+      "provenance": "project-authored",
+      "license": "GPL-3.0-or-later",
+      "license_file": "LICENSE",
+      "review": "complete",
+      "paths": [
+        "docs/gallery/WebUI/01-keyboard-detailed-status.png",
+        "docs/gallery/WebUI/02-keyboard-compact-status.png",
+        "docs/gallery/WebUI/03-keymap-editor.png",
+        "docs/gallery/WebUI/04-keycode-picker.png",
+        "docs/gallery/WebUI/05-led-host-lock-settings.png",
+        "docs/gallery/WebUI/06-led-layer-overlay-colors.png",
+        "docs/gallery/WebUI/07-led-effect-settings.png",
+        "docs/gallery/WebUI/08-oled-editor.png",
+        "docs/gallery/WebUI/09-script-editor-placeholder.png",
+        "docs/gallery/WebUI/10-script-editor-ip-display.png",
+        "docs/gallery/WebUI/11-interaction-morse-editor.png",
+        "docs/gallery/WebUI/12-interaction-combo-tap-dance-editor.png",
+        "docs/gallery/WebUI/13-settings-auth-and-text-send.png",
+        "docs/gallery/WebUI/14-settings-analog-stick-calibration.png"
+      ],
+      "evidence": {
+        "type": "git-first-add",
+        "commit": "bb8c9c71d370701df1901b78a1497394adc101cd"
+      }
+    },
+    {
+      "id": "keyboard-hardware-photo-gallery",
+      "category": "hardware-documentation",
+      "provenance": "project-authored",
+      "license": "GPL-3.0-or-later",
+      "license_file": "LICENSE",
+      "review": "complete",
+      "paths": [
+        "docs/gallery/cqa02303v5/exhibition-keyboard-lineup.jpeg",
+        "docs/gallery/cqa02303v5/finished-keyboard-front-view.jpeg",
+        "docs/gallery/cqa02303v5/keyboard-oled-status-display-closeup.jpeg",
+        "docs/gallery/cqa02303v5/keyboard-pcb-switch-matrix.jpeg",
+        "docs/gallery/cqa02303v5/keyboard-pcb-with-rotary-encoder.jpeg",
+        "docs/gallery/cqa02303v5/keyboard-pcb-with-switches-and-raspberry-pi-zero.jpeg",
+        "docs/gallery/cqa02303v5/open-frame-keyboard-red-backlight.jpeg",
+        "docs/gallery/cqa02303v5/prototype-keyboard-and-layout-display.jpeg"
+      ],
+      "evidence": {
+        "type": "git-first-add",
+        "commit": "bb8c9c71d370701df1901b78a1497394adc101cd"
+      }
+    },
+    {
+      "id": "touch-panel-photo-gallery",
+      "category": "hardware-documentation",
+      "provenance": "project-authored",
+      "license": "GPL-3.0-or-later",
+      "license_file": "LICENSE",
+      "review": "complete",
+      "paths": [
+        "docs/gallery/touchpanel/osoyoo43dsi.jpeg",
+        "docs/gallery/touchpanel/waveshare88touch.jpeg"
+      ],
+      "evidence": {
+        "type": "git-first-add",
+        "commit": "bb8c9c71d370701df1901b78a1497394adc101cd"
+      }
+    },
+    {
+      "id": "system-overview-diagram",
+      "category": "architecture-documentation",
+      "provenance": "project-authored",
+      "license": "GPL-3.0-or-later",
+      "license_file": "LICENSE",
+      "review": "complete",
+      "paths": [
+        "docs/architecture/system-overview.svg"
+      ],
+      "evidence": {
+        "type": "git-first-add",
+        "commit": "129ac3cd211f61d62ee8373103124e8a855a6f23"
+      }
+    },
+    {
+      "id": "keyboard-kicad-designs",
+      "category": "electrical-design",
+      "provenance": "project-authored",
+      "license": "GPL-3.0-or-later",
+      "license_file": "LICENSE",
+      "review": "complete",
+      "paths": [
+        "hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pcb",
+        "hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_pro",
+        "hardware/pcb/cqa02303v5rpi-01/cqa02303v5rpi-01.kicad_sch",
+        "hardware/pcb/cqa02303v5rpi-01/keymap.kicad_sch",
+        "hardware/pcb/cqa02303v5rpi-01/led.kicad_sch",
+        "hardware/pcb/cqa02303v5rpi-01/mouse_sch.kicad_sch",
+        "hardware/pcb/cqa02303v5rpi-01/other.kicad_sch",
+        "hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pcb",
+        "hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_pro",
+        "hardware/pcb/cqa02303v5rpi/cqa02303v5rpi.kicad_sch",
+        "hardware/pcb/cqa02303v5rpi/keymap.kicad_sch",
+        "hardware/pcb/cqa02303v5rpi/led.kicad_sch",
+        "hardware/pcb/cqa02303v5rpi/mouse_sch.kicad_sch",
+        "hardware/pcb/cqa02303v5rpi/other.kicad_sch"
+      ],
+      "evidence": {
+        "type": "git-first-add",
+        "commit": "47785eff4db93ba371c6733b0efc63f0168cb094"
+      },
+      "upstream_material": {
+        "description": "KiCad library symbols and footprints referenced while authoring the designs; the KiCad exception covers design outputs and generated files.",
+        "license": "CC-BY-SA-4.0 with KiCad Libraries License Exception",
+        "references": [
+          "https://www.kicad.org/libraries/license/",
+          "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/LICENSE.md",
+          "https://gitlab.com/kicad/libraries/kicad-symbols/-/raw/master/LICENSE.md"
+        ]
+      }
+    },
+    {
+      "id": "keyboard-hardware-pdf-exports",
+      "category": "electrical-design-reference",
+      "provenance": "project-generated",
+      "license": "GPL-3.0-or-later",
+      "license_file": "LICENSE",
+      "review": "complete",
+      "paths": [
+        "hardware/pcb/cqa02303v5rpi/cqa02303v5rpi-pcb-fabrication-layers.pdf",
+        "hardware/pcb/cqa02303v5rpi/cqa02303v5rpi-schematic.pdf"
+      ],
+      "evidence": {
+        "type": "reproducible-generator",
+        "generator": "development/tools/export_hardware_pdfs.py",
+        "test": "development/tests/test_hardware_pdf_exports.py"
+      },
+      "upstream_material": {
+        "description": "KiCad generated review output from the project-authored editable hardware design.",
+        "license": "CC-BY-SA-4.0 with KiCad Libraries License Exception",
+        "references": [
+          "https://www.kicad.org/libraries/license/"
+        ]
+      }
+    }
+  ]
+}

@@ -15,8 +15,8 @@
 
 ## 所有するリソース
 
-- 実装: `daemon/usbd/`
-- config: `daemon/usbd/usbd-hid-report-broker.conf`
+- 実装: `src/daemon/usbd/`
+- config: `src/daemon/usbd/usbd-hid-report-broker.conf`
 - 入力: report broker channel
 - 出力: USB HID path
 

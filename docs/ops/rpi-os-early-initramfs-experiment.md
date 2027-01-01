@@ -56,12 +56,12 @@ JIS main / US sub keyboard endpointの早期入力で判断する。
 
 再利用するもの:
 
-- `tools/package/build_release_bundle.sh`: ARM64 static `hidloom-hidd`、`hidloom-outputd`、
+- `development/packaging/build_release_bundle.sh`: ARM64 static `hidloom-hidd`、`hidloom-outputd`、
   `hidloom-logicd-core`、`hidloom-uidd`、`hidloom-usb-gadget-fast`、`matrixd`のcross-build。
-- `tools/hidloom_usb_gadget_fast/hidloom_usb_gadget_fast.c`: production USB descriptorとidentity環境変数。
-- `tools/buildroot_m6_runtime_smoke.py`: endpoint別startup releaseとARM runtime smoke。
-- `tools/boot_marker_baseline.py` / `tools/remote_boot_baseline_collect.py`: Pi側boot markerとhealth evidence。
-- `tools/usb_enumeration_watch.py`: host側enumerate時刻。
+- `src/native/hidloom_usb_gadget_fast/hidloom_usb_gadget_fast.c`: production USB descriptorとidentity環境変数。
+- `development/tools/buildroot_m6_runtime_smoke.py`: endpoint別startup releaseとARM runtime smoke。
+- `development/tools/boot_marker_baseline.py` / `development/tools/remote_boot_baseline_collect.py`: Pi側boot markerとhealth evidence。
+- `development/tools/usb_enumeration_watch.py`: host側enumerate時刻。
 - Buildroot M6のdaemon起動順と必要runtime file inventory。
 
 そのまま再利用しないもの:
@@ -137,7 +137,7 @@ cross-build hostで次を実装する。
 - second buildが同じcontent manifestになるreproducibility test。
 
 E1ではkey report daemonを起動せず、gadget bind後にendpoint別zero reportだけを送る。
-imageは`build/artifacts/`以下へ生成し、repositoryへbinaryをcommitしない。
+imageは`development/artifacts/`以下へ生成し、repositoryへbinaryをcommitしない。
 
 E1合格条件:
 
@@ -184,15 +184,15 @@ E2合格条件:
 1. host gateを通したsourceをcommitし、そのcommitだけからcore/profileをcross-buildする。
 
    ```bash
-   python3 tests/test_rpi_os_early_initramfs_tool.py
-   python3 tests/test_rpi_os_early_tryboot_tool.py
-   python3 tests/test_rpi_os_early_tryboot_place_tool.py
-   python3 tests/test_rpi_os_early_gadget_adopt_tool.py
-   python3 tests/test_rpi_os_early_gadget_handoff_wrapper.py
-   python3 tests/test_validation_suite.py
+   python3 development/tests/test_rpi_os_early_initramfs_tool.py
+   python3 development/tests/test_rpi_os_early_tryboot_tool.py
+   python3 development/tests/test_rpi_os_early_tryboot_place_tool.py
+   python3 development/tests/test_rpi_os_early_gadget_adopt_tool.py
+   python3 development/tests/test_rpi_os_early_gadget_handoff_wrapper.py
+   python3 development/tests/test_validation_suite.py
    make core-deb-package
    make DEVICE_PROFILE=keyboard-ver1 profile-deb-package
-   tools/package/release_candidate_check.sh --split-profile keyboard-ver1 --skip-validation
+   development/packaging/release_candidate_check.sh --split-profile keyboard-ver1 --skip-validation
    ```
 
 2. `<keyboard-host>`のpackage、profile、health、通常boot 4 fileをsnapshotし、旧core/profile `.deb`を
@@ -213,7 +213,7 @@ E2合格条件:
    cross-build hostのrepositoryからread-only gateをstdinで実機へ渡し、stdoutのJSONを実行証跡へ保存する。
 
    ```bash
-   ssh <device> 'python3 -' < tools/package/low_memory_install_preflight.py
+   ssh <device> 'python3 -' < development/packaging/low_memory_install_preflight.py
    ```
 
    `ready=true`かつ終了code 0の場合だけ次へ進む。toolはpackage install、service停止、lock取得、swap変更を行わない。
@@ -268,12 +268,12 @@ E2合格条件:
    final E1 imageから`<stage>`を作る。stageはboot領域外で生成し、独立verifyする。
 
    ```bash
-   python3 tools/rpi_os_early_tryboot.py stage \
+   python3 development/tools/rpi_os_early_tryboot.py stage \
      --config <normal-config> --cmdline <normal-cmdline> \
      --e1-image <final-e1-image> --e1-manifest <accepted-manifest> \
      --kernel-image <exact-kernel8.img> \
      --kernel-image-name kernel8-hidloom-e1.img --output-dir <stage>
-   python3 tools/rpi_os_early_tryboot.py verify --directory <stage> \
+   python3 development/tools/rpi_os_early_tryboot.py verify --directory <stage> \
      > <artifact>/e2-stage-verify.json
    ```
 
@@ -325,8 +325,8 @@ E2合格条件:
 
    ```powershell
    $RunId = Get-Date -Format 'yyyyMMddTHHmmss'
-   $WatchRoot = ".\build\artifacts\rpi-os-early-e2-windows-watch\$RunId"
-   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\windows_usb_enumeration_watch.ps1 `
+   $WatchRoot = ".\development\artifacts\rpi-os-early-e2-windows-watch\$RunId"
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\development\tools\windows_usb_enumeration_watch.ps1 `
      -VendorId 1D6B -ProductId 0105 -DurationSec 5 -PollIntervalMs 200 `
      -OutputDirectory $WatchRoot -OutputPrefix "e2-watcher-runtime-gate-$RunId"
    ```
@@ -334,7 +334,7 @@ E2合格条件:
    runtime gate合格後、新しいbundle名で120秒watchを開始する。literal `WATCHER_READY`が出るまでrebootしない。
 
    ```powershell
-   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\windows_usb_enumeration_watch.ps1 `
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\development\tools\windows_usb_enumeration_watch.ps1 `
      -VendorId 1D6B -ProductId 0105 -DurationSec 120 -PollIntervalMs 200 `
      -OutputDirectory $WatchRoot -OutputPrefix "e2-one-shot-$RunId"
    ```
@@ -352,7 +352,7 @@ E2合格条件:
    個別に確認する。通常rebootはephemeral evidenceのcopy完了後かつWindows watcher終了後まで行わない。
 
    ```bash
-   python3 tools/remote_boot_baseline_collect.py <device> \
+   python3 development/tools/remote_boot_baseline_collect.py <device> \
      --label <one-shot-label> --samples 1 --sudo \
      --output-dir <artifact>/one-shot-device \
      --remote-dir /tmp/<unique-one-shot-collector-dir>
@@ -365,7 +365,7 @@ E2合格条件:
    ```bash
    ssh -o BatchMode=yes -o ConnectTimeout=10 <device> 'sudo -n systemctl reboot'
    # wait for SSH to become reachable before collecting; do not request another reboot
-   python3 tools/remote_boot_baseline_collect.py <device> \
+   python3 development/tools/remote_boot_baseline_collect.py <device> \
      --label <normal-fallback-label> --samples 1 --sudo \
      --output-dir <artifact>/normal-fallback-device \
      --remote-dir /tmp/<unique-normal-fallback-collector-dir>
@@ -395,7 +395,7 @@ initramfs-toolsは`/dev`をreal rootへ先にmoveし、`/run`をその後にmove
 `/run/hidloom-early/`へ置く。PID記録は`pid starttime exe_dev exe_ino`を0600で固定する。
 runtime keymap/configはmanifestでhashを固定し、通常rootfsのmutable fileをearly boot中に暗黙参照しない。
 
-`tools/rpi_os_early_initramfs.py build`のE3拡張は、hidd/outputd/logicd-core/matrixd、keymap/keycodes、
+`development/tools/rpi_os_early_initramfs.py build`のE3拡張は、hidd/outputd/logicd-core/matrixd、keymap/keycodes、
 logicd/matrixd config、exact `raspberrypi-gpiomem.ko`の9入力をall-or-noneで受ける。4 daemonは
 ARM64 static ELF、matrixd configはGPIO有効かつ`/dev/hidloom-early/matrix-events.sock`、moduleは
 exact kernel ABIでなければbuildを拒否する。起動順はhidd -> outputd -> logicd-core -> matrixdで、
@@ -406,7 +406,7 @@ native build/verifyはhook/launcherが使う16個の絶対commandをbase newc内
 timeout cleanupではleaderとgroupの双方を監視し、残存時はverified UDC unbind後に両方を停止する。
 全producer消滅を証明する前のdirect endpoint zeroは終端reportとして扱わない。
 
-host gateは`tools/rpi_os_early_native_smoke.py`で実ARM64 static binaryをQEMU起動し、startup release、
+host gateは`development/tools/rpi_os_early_native_smoke.py`で実ARM64 static binaryをQEMU起動し、startup release、
 LSFT+A+F overlap、JIS main `KC_RO`、US sub `KC_A`、最終pressed/injected/modifier 0とsplit route clearを確認する。
 
 E3合格条件:
@@ -500,13 +500,13 @@ E6の標準buildは、review済みE3 disabled placementから回収した`receip
 source tree外またはignored artifact directoryへ置き、x86_64 Linux/WSL cross-hostで行う。
 
 ```bash
-tools/package/build_early_boot_deb.sh \
-  --payload-root build/artifacts/<candidate>/payload \
+development/packaging/build_early_boot_deb.sh \
+  --payload-root development/artifacts/<candidate>/payload \
   --version 0.0.<rev>+git<sha> \
-  --out-dir build/artifacts/<candidate>/package \
+  --out-dir development/artifacts/<candidate>/package \
   --work-root /tmp/hidloom-early-boot-deb-work
-dpkg-deb --info build/artifacts/<candidate>/package/hidloom-early-boot_*_arm64.deb
-dpkg-deb --contents build/artifacts/<candidate>/package/hidloom-early-boot_*_arm64.deb
+dpkg-deb --info development/artifacts/<candidate>/package/hidloom-early-boot_*_arm64.deb
+dpkg-deb --contents development/artifacts/<candidate>/package/hidloom-early-boot_*_arm64.deb
 ```
 
 既存の E6 は[早期起動パッケージの更新](#早期起動パッケージの更新)に従う。以下は初回導入と個別コマンドの試験用である。
@@ -534,12 +534,12 @@ kernel package postinstはimageをbuildせず、pinned releaseと異なる時に
 ### 早期起動パッケージの更新
 
 既存の `hidloom-early-boot` を更新する場合は、[ADR-0031](../policy/adr/0031-early-boot-update.md) に従い、
-Linux のビルドホストで [update_early_boot.sh](../../tools/package/update_early_boot.sh) を使う。
+Linux のビルドホストで [update_early_boot.sh](../../development/packaging/update_early_boot.sh) を使う。
 SSH 接続先、更新先の完全な Git SHA、旧版の復旧用パッケージ、通常・早期の起動ファイル、
 制御状態と利用者設定のバックアップを確認する。更新前の端末に新しいツールをインストールする必要はない。
 
 ```bash
-update=tools/package/update_early_boot.sh
+update=development/packaging/update_early_boot.sh
 # device は確認済みの SSH 接続先、target は更新先の40桁の Git SHA
 "$update" prepare --host "$device" --confirm-source "$target"
 ```
@@ -577,7 +577,7 @@ update=tools/package/update_early_boot.sh
 ## Evidence layout
 
 ```text
-build/artifacts/rpi-os-early-initramfs-<source>-<timestamp>/
+development/artifacts/rpi-os-early-initramfs-<source>-<timestamp>/
   e0-preflight/
   e0-baseline-01/
   e0-baseline-02/
@@ -636,8 +636,8 @@ E3はdevice `preflight` / `install-disabled` / `verify-installed`をpassし、�
 `tryboot_published_last=true`を確認した。boot ID `749a1fad-577a-4bd5-8c7e-d1be8ecfbd04`と通常boot 4 hashは不変で、
 このpre-activation時点ではtryboot / rebootを実行していない。Windows非接続時のUDC `not attached`は期待状態であり、
 E3 native実入力、E4実handoff、Windows無再列挙、通常fallbackは未判定だった。evidenceは
-`build/artifacts/<keyboard-host>-rpi-os-early-e3-3e7ab2b10-20260807T021625Z/`と
-`build/artifacts/<keyboard-host>-e3-e4-deploy-3e7ab2b10-20260807T020718Z/`。
+`development/artifacts/<keyboard-host>-rpi-os-early-e3-3e7ab2b10-20260807T021625Z/`と
+`development/artifacts/<keyboard-host>-e3-e4-deploy-3e7ab2b10-20260807T020718Z/`。
 
 ### 2026-08-07/08 E3-E4 one-shot / fallback handoff evidence
 
@@ -654,7 +654,7 @@ main zero counterは1から2、US-sub zero counterは1から3へ増加し、erro
 normal hidd/outputd/logicd-core/matrixdは各single owner、configfs mutationは0、UDCは`configured`だった。
 Windows one-shot watcherはexit 0 / `reason=pass`で、全checkとMI_00&COL01 / MI_01 / MI_02のbaseline / final selectorが
 ready、first re-add後のtarget disconnectは0だった。device / ephemeral evidenceは
-`build/artifacts/<keyboard-host>-rpi-os-early-e3-one-shot-3e7ab2b10-20260807T124500Z/`に保存した。
+`development/artifacts/<keyboard-host>-rpi-os-early-e3-one-shot-3e7ab2b10-20260807T124500Z/`に保存した。
 
 その後のcontrolled normal fallbackはboot ID `0d059889-6b87-447b-870c-2497bf89cab5`でdevice側をpassした。
 early token/treeはなく通常boot 4 hashは正しく、`keyboard_ready` 14.666秒、`usb->input` 0.686秒、
@@ -668,7 +668,7 @@ E0の3 sampleは`keyboard_ready` 13.690 / 14.681 / 15.076秒、`usb->input`
 1.599 / 1.776 / 2.077秒で、`keyboard_ready`中央値は14.681秒だった。kernelは
 `6.18.34+rpt-rpi-v8`、core/profileは`0.0.2032+gitf7ce84c4e`、全sampleでfailed unit 0、
 pressed state 0、HID error 0を確認した。証跡は
-`build/artifacts/rpi-os-early-initramfs-4c4c830f53f0-20260805T113854Z/`に保存した。
+`development/artifacts/rpi-os-early-initramfs-4c4c830f53f0-20260805T113854Z/`に保存した。
 
 現行normal gadget helperは起動時に既存gadgetを無条件unbind / 削除して作り直すため、そのままE2へ進むと
 USB再enumerateが発生する。E2 host gateではservice専用wrapperと3値adopterを追加した。early markerと
@@ -721,7 +721,7 @@ preflight / one-shot / fallbackの`MemAvailable`は約176,792 / 179,452 / 179,34
 valid-value検査付きvolatile entryとするconfigfs snapshot v2を実装し、`0x00 -> 0x40`のnormalizationと
 欠落/不正値/別static field変更のhost回帰をpassした。旧v1はfail closedで拒否する。この初回候補の時点では
 修正版source/package、accepted manifest、E1/stageを再生成して同じone-shot/fallbackを再試験することを次actionとした。
-evidenceは`build/artifacts/<keyboard-host>-rpi-os-early-e2-cdadc2bcd-20260805T143145Z/night-one-shot-20260806T110131Z/`。
+evidenceは`development/artifacts/<keyboard-host>-rpi-os-early-e2-cdadc2bcd-20260805T143145Z/night-one-shot-20260806T110131Z/`。
 
 上記初回failureを履歴として保持したうえで、source `0ebc76ddb`、core/profile
 `0.0.2043+git0ebc76ddb`のcorrected candidateを再生成した。E1 imageは23,724,907 bytes / SHA-256
@@ -765,4 +765,4 @@ SHA-256は`d20b3a303d65bb2ffdc6208a4eb899d9d1caae129e51ae12ca9d6dced9c0c797` /
 zram usedは4.3 MiB / 30 MiB / 276 KiB / 0 / 1.4 MiBで、one-shot/fallbackにOOMはない。最終packageは
 `0.0.2043+git0ebc76ddb`、hidd write/drop/invalid 0、outputd forward/invalid 0、pressed state 0、output `auto`。
 E2 corrected candidateはPASSとし、次phaseはE3 native early inputとする。証跡は
-`build/artifacts/<keyboard-host>-rpi-os-early-e2-v2-0ebc76ddb-20260806T131123Z/`。
+`development/artifacts/<keyboard-host>-rpi-os-early-e2-v2-0ebc76ddb-20260806T131123Z/`。

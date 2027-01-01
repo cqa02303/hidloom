@@ -210,7 +210,7 @@ null report:
 - iOS から Keyboard Output Report へ `WriteValue value=0100` が来ることを確認。
 - `WriteValue` を `logicd` の `HOST_LED` ctrl message へ渡す実装前設計は
   [host-led-output-report-design.md](host-led-output-report-design.md) に分離した。
-- `script/send_btd_report.py` で Windows/Command key tap と `Cmd-H` を送り、
+- `src/scripts/send_btd_report.py` で Windows/Command key tap と `Cmd-H` を送り、
   iOS 側で HOME 相当の反応を確認。
 - `LOGICD_OUTPUTS=bt` / fan-out 設定で、物理キー入力から
   `logicd -> btd -> BLE HID -> iPhone` の通常経路に keyboard Input Report が
@@ -230,7 +230,7 @@ null report:
 - iOS 実機では `DisplayYesNo` agent で数字入力なしの再接続が成立した。
 - ペアリング窓を閉じた後も `Discoverable=no` / `Pairable=no` のまま
   `Paired=yes` / `Bonded=yes` / `Trusted=yes` / `Connected=yes` を維持できることを確認。
-- `tools/bt_reconnect_watch.py` を追加し、常用 btd service を起動し直さずに
+- `development/tools/bt_reconnect_watch.py` を追加し、常用 btd service を起動し直さずに
   `bluetoothctl info`、HTTP `/api/status`、btd reset marker を並べて観測できるようにした。
 - `BtPasskeyInput` は数字 / Enter / Backspace / Esc だけを消費する。
   数字入力が不要な iOS 再接続では、ペアリング窓中でも通常キー入力を通す。

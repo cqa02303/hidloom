@@ -1,10 +1,10 @@
 # Keyboard MCP Server
 
-`tools/mcp/keyboard/server.py` は、Codex や MCP client からキーボード実機・checkout・設定を
+`development/tools/mcp/keyboard/server.py` は、Codex や MCP client からキーボード実機・checkout・設定を
 read-only で調べるための診断サーバです。キー入力送信、keymap 書き換え、service restart、
 pull / commit / push などの状態変更は行いません。
 
-実装ディレクトリの quick reference は [../../tools/mcp/keyboard/README.md](../../tools/mcp/keyboard/README.md)、
+実装ディレクトリの quick reference は [../../development/tools/mcp/keyboard/README.md](../../development/tools/mcp/keyboard/README.md)、
 2026-06-13 時点の Codex CLI / MCP 環境確認、完了状況、次の予定は
 private workspace reference *(omitted from public export)* を参照します。
 実機で一時修正を試した後の標準的な戻し方は
@@ -39,14 +39,14 @@ private workspace reference *(omitted from public export)* を参照します。
 MCP client から stdio server として起動する場合:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --stdio
+python3 development/tools/mcp/keyboard/server.py --stdio
 ```
 
 Codex CLI / Codex app から使うローカル設定は、global `~/.codex/config.toml` に stdio server として登録します。
 この環境では次の形で `keyboard` server を登録済みです。
 
 ```bash
-codex mcp add keyboard -- python3 /srv/hidloom/tools/mcp/keyboard/server.py --stdio
+codex mcp add keyboard -- python3 /srv/hidloom/development/tools/mcp/keyboard/server.py --stdio
 codex mcp get keyboard
 ```
 
@@ -57,16 +57,16 @@ MCP レベルの bearer token / OAuth は使わず、起動できる OS user、C
 CLI で 1 tool だけ実行する場合:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --tool get_development_snapshot --repo-root /srv/hidloom
-python3 tools/mcp/keyboard/server.py --tool explain_route_for_keycode --keycode KC_HENKAN
-python3 tools/mcp/keyboard/server.py --tool inspect_key_position --matrix 7,0
+python3 development/tools/mcp/keyboard/server.py --tool get_development_snapshot --repo-root /srv/hidloom
+python3 development/tools/mcp/keyboard/server.py --tool explain_route_for_keycode --keycode KC_HENKAN
+python3 development/tools/mcp/keyboard/server.py --tool inspect_key_position --matrix 7,0
 ```
 
 回帰確認:
 
 ```bash
-python3 tests/test_mcp_keyboard_server.py
-python3 -m py_compile tools/mcp/keyboard/server.py tests/test_mcp_keyboard_server.py
+python3 development/tests/test_mcp_keyboard_server.py
+python3 -m py_compile development/tools/mcp/keyboard/server.py development/tests/test_mcp_keyboard_server.py
 ```
 
 ## 認証と公開境界
@@ -87,7 +87,7 @@ write-capable tool を追加する場合は、read-only `keyboard` server とは
 できるまで MCP tool に入れません。
 2026-06-13 時点の設計は [../policy/mcp-write-capable-tool-design.md](../policy/mcp-write-capable-tool-design.md) に固定済みです。
 最初の実キー送信候補は MCP 本体ではなく、dry-run default の
-[`script/text_send_smoke_sequence.py`](../../script/text_send_smoke_sequence.py) として実装し、
+[`src/scripts/text_send_smoke_sequence.py`](../../src/scripts/text_send_smoke_sequence.py) として実装し、
 `--send --confirm SEND_TEXT_SMOKE_TO_FOCUSED_HOST` の時だけ focused host へ bounded sequence を送ります。
 
 Remote 実機を Codex から使う場合は、HTTP ではなく SSH command の stdio 起動を第一候補にします。
@@ -97,7 +97,7 @@ Remote 実機を Codex から使う場合は、HTTP ではなく SSH command の
 を参照します。
 
 ```bash
-ssh keyboard.example 'cd /srv/hidloom && python3 tools/mcp/keyboard/server.py --stdio'
+ssh keyboard.example 'cd /srv/hidloom && python3 development/tools/mcp/keyboard/server.py --stdio'
 ```
 
 この場合も認証は SSH key と remote user 権限で扱い、MCP server 自体には secret を持たせません。
@@ -154,7 +154,7 @@ MCP server version、repository root、主要ファイルの存在、default key
 
 関連:
 
-- 実装: [../../tools/mcp/keyboard/server.py](../../tools/mcp/keyboard/server.py)
+- 実装: [../../development/tools/mcp/keyboard/server.py](../../development/tools/mcp/keyboard/server.py)
 - 全体構成: [../architecture/system-overview.md](../architecture/system-overview.md)
 
 ### `get_usb_split_status`
@@ -183,8 +183,8 @@ USB gadget の keyboard / mouse / consumer / US sub split 設定を要約しま�
 例:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --tool explain_route_for_keycode --keycode KC_HENKAN
-python3 tools/mcp/keyboard/server.py --tool explain_route_for_keycode --keycode KC_A
+python3 development/tools/mcp/keyboard/server.py --tool explain_route_for_keycode --keycode KC_HENKAN
+python3 development/tools/mcp/keyboard/server.py --tool explain_route_for_keycode --keycode KC_A
 ```
 
 `KC_ZKHK`、`KC_RO`、`KC_KANA`、`KC_JYEN`、`KC_HENKAN`、`KC_MUHENKAN`、`KC_INT6`-`KC_INT9` は
@@ -266,7 +266,7 @@ default で見る path:
 ### `get_script_summary`
 
 `KC_SH*` script の label、runtime / fallback / missing、readability、行数、安全 metadata を返します。
-script body は返しません。危険判定は HTTP script editor と同じ `daemon/shared/script_metadata.py` の parser に寄せています。
+script body は返しません。危険判定は HTTP script editor と同じ `src/daemon/shared/script_metadata.py` の parser に寄せています。
 
 関連:
 
@@ -297,8 +297,8 @@ per-action report preview を省略できます。
 例:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --tool inspect_key_position --matrix 7,0
-python3 tools/mcp/keyboard/server.py --tool inspect_key_position --row 7 --col 0 --no-reports
+python3 development/tools/mcp/keyboard/server.py --tool inspect_key_position --matrix 7,0
+python3 development/tools/mcp/keyboard/server.py --tool inspect_key_position --row 7 --col 0 --no-reports
 ```
 
 関連:
@@ -327,12 +327,12 @@ python3 tools/mcp/keyboard/server.py --tool inspect_key_position --row 7 --col 0
 
 主な分類:
 
-- `mcp`: `tools/mcp/keyboard`、`tests/test_mcp_keyboard_server.py`、`codex_tasks`
+- `mcp`: `development/tools/mcp/keyboard`、`development/tests/test_mcp_keyboard_server.py`、`codex_tasks`
 - `docs`: `docs/`、top-level `README.md`
-- `config`: `config/default/`
+- `config`: `config/defaults/`
 - `logicd` / `hidd` / `usbd` / `http`
 - `usb_gadget`: `setup_usb_gadget.sh`
-- `native_artifact`: `daemon/matrixd/matrixd`、`bin/hidloom-*`
+- `native_artifact`: `src/daemon/matrixd/matrixd`、`development/artifacts/bin/hidloom-*`
 
 `config`、`logicd`、`hidd`、`usbd`、`usb_gadget`、systemd unit 系は `runtime_behavior` として attention に載せます。
 native binary は target build を壊しやすいため `native_binary` として別に目立たせます。
@@ -341,7 +341,7 @@ native binary は target build を壊しやすいため `native_binary` とし�
 例:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --tool get_repo_dirty_summary --repo-root /srv/hidloom --max-files 80
+python3 development/tools/mcp/keyboard/server.py --tool get_repo_dirty_summary --repo-root /srv/hidloom --max-files 80
 ```
 
 関連:
@@ -365,7 +365,7 @@ hygiene bucket と推奨 action に変換します。実行はせず、git clean
 例:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --tool get_checkout_hygiene_summary --repo-root /srv/hidloom --max-files 80
+python3 development/tools/mcp/keyboard/server.py --tool get_checkout_hygiene_summary --repo-root /srv/hidloom --max-files 80
 ```
 
 関連:
@@ -390,7 +390,7 @@ runtime-affecting tracked dirty を分けて見たいときに使います。
 例:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --tool get_checkout_drift_summary --repo-root /srv/hidloom --max-files 80
+python3 development/tools/mcp/keyboard/server.py --tool get_checkout_drift_summary --repo-root /srv/hidloom --max-files 80
 ```
 
 関連:
@@ -414,7 +414,7 @@ python3 tools/mcp/keyboard/server.py --tool get_checkout_drift_summary --repo-ro
 例:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --tool get_pull_readiness_summary --repo-root /srv/hidloom --max-files 80
+python3 development/tools/mcp/keyboard/server.py --tool get_pull_readiness_summary --repo-root /srv/hidloom --max-files 80
 ```
 
 関連:
@@ -438,7 +438,7 @@ python3 tools/mcp/keyboard/server.py --tool get_pull_readiness_summary --repo-ro
 例:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --tool get_checkout_cleanup_candidates --repo-root /srv/hidloom --max-files 80
+python3 development/tools/mcp/keyboard/server.py --tool get_checkout_cleanup_candidates --repo-root /srv/hidloom --max-files 80
 ```
 
 関連:
@@ -463,7 +463,7 @@ untracked file は path kind と size だけを返し、diff hunk / file body / 
 例:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --tool get_checkout_preserve_diff_summary --repo-root /srv/hidloom --max-files 80
+python3 development/tools/mcp/keyboard/server.py --tool get_checkout_preserve_diff_summary --repo-root /srv/hidloom --max-files 80
 ```
 
 関連:
@@ -488,7 +488,7 @@ python3 tools/mcp/keyboard/server.py --tool get_checkout_preserve_diff_summary -
 例:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --tool get_checkout_backup_plan_summary --repo-root /srv/hidloom --max-files 80
+python3 development/tools/mcp/keyboard/server.py --tool get_checkout_backup_plan_summary --repo-root /srv/hidloom --max-files 80
 ```
 
 関連:
@@ -516,8 +516,8 @@ archive 内容の検証は行いません。
 例:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --tool get_manual_cleanup_verification_plan --repo-root /srv/hidloom --max-files 80
-python3 tools/mcp/keyboard/server.py --tool get_manual_cleanup_verification_plan --repo-root /srv/hidloom --max-files 80 --backup-confirmed
+python3 development/tools/mcp/keyboard/server.py --tool get_manual_cleanup_verification_plan --repo-root /srv/hidloom --max-files 80
+python3 development/tools/mcp/keyboard/server.py --tool get_manual_cleanup_verification_plan --repo-root /srv/hidloom --max-files 80 --backup-confirmed
 ```
 
 状態変更しないこと:
@@ -553,7 +553,7 @@ python3 tools/mcp/keyboard/server.py --tool get_manual_cleanup_verification_plan
 例:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --tool get_cleanup_review_order_summary --repo-root /srv/hidloom --max-files 80
+python3 development/tools/mcp/keyboard/server.py --tool get_cleanup_review_order_summary --repo-root /srv/hidloom --max-files 80
 ```
 
 状態変更しないこと:
@@ -586,7 +586,7 @@ cleanup candidate を local git reference と照合します。default は check
 例:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --tool get_reflection_cleanup_alignment_summary --repo-root /srv/hidloom --max-files 80 --reference origin/main
+python3 development/tools/mcp/keyboard/server.py --tool get_reflection_cleanup_alignment_summary --repo-root /srv/hidloom --max-files 80 --reference origin/main
 ```
 
 状態変更しないこと:
@@ -620,8 +620,8 @@ stash 一覧、選択 stash の summary、手動 inspection / restore command �
 例:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --tool get_temporary_change_restore_plan_summary --repo-root /srv/hidloom --max-stashes 8
-python3 tools/mcp/keyboard/server.py --tool get_temporary_change_restore_plan_summary --repo-root /srv/hidloom --stash-ref 'stash@{0}'
+python3 development/tools/mcp/keyboard/server.py --tool get_temporary_change_restore_plan_summary --repo-root /srv/hidloom --max-stashes 8
+python3 development/tools/mcp/keyboard/server.py --tool get_temporary_change_restore_plan_summary --repo-root /srv/hidloom --stash-ref 'stash@{0}'
 ```
 
 状態変更しないこと:
@@ -658,7 +658,7 @@ clean pull へ進めるかを返します。
 例:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --tool get_real_device_experiment_workflow_summary --repo-root /srv/hidloom --max-files 80
+python3 development/tools/mcp/keyboard/server.py --tool get_real_device_experiment_workflow_summary --repo-root /srv/hidloom --max-files 80
 ```
 
 状態変更しないこと:
@@ -690,7 +690,7 @@ name resolution、timeout などを分類し、次に見るべき環境差を re
 例:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --tool get_real_device_access_summary --access-target keyboard.example
+python3 development/tools/mcp/keyboard/server.py --tool get_real_device_access_summary --access-target keyboard.example
 ```
 
 状態変更しないこと:
@@ -769,7 +769,7 @@ local Codex CLI からこの MCP server を使える状態かを、secret を返
 - `~/.codex/config.toml` または指定 `config_path` が読めるか
 - 対象 `repo_root` が Codex trusted project か
 - `mcp_servers.<server_name>` が設定済みか
-- `keyboard` server の command / args がこの checkout の `tools/mcp/keyboard/server.py --stdio` を指すか
+- `keyboard` server の command / args がこの checkout の `development/tools/mcp/keyboard/server.py --stdio` を指すか
 
 返さないもの:
 
@@ -780,8 +780,8 @@ local Codex CLI からこの MCP server を使える状態かを、secret を返
 例:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --tool get_codex_mcp_status
-python3 tools/mcp/keyboard/server.py --tool get_codex_mcp_status --server-name keyboard
+python3 development/tools/mcp/keyboard/server.py --tool get_codex_mcp_status
+python3 development/tools/mcp/keyboard/server.py --tool get_codex_mcp_status --server-name keyboard
 ```
 
 関連:
@@ -798,7 +798,7 @@ checkout全体のrsync例はlegacy/recovery用としてだけ返し、Raspberry 
 
 主に返すもの:
 
-- `daemon/matrixd/matrixd` と `bin/hidloom-*` の `file` 結果
+- `src/daemon/matrixd/matrixd` と `development/artifacts/bin/hidloom-*` の `file` 結果
 - x86-64 artifact の architecture warning
 - `rsync --exclude` 一覧
 - x86 cross-build hostで実行するpackage command
@@ -807,7 +807,7 @@ checkout全体のrsync例はlegacy/recovery用としてだけ返し、Raspberry 
 例:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --tool get_sync_safety_plan --target keyboard.example
+python3 development/tools/mcp/keyboard/server.py --tool get_sync_safety_plan --target keyboard.example
 ```
 
 関連:
@@ -839,7 +839,7 @@ read-only plan を返します。既定カテゴリは `mcp` と `docs` で、MC
 例:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --tool get_selective_sync_plan --category mcp --category docs
+python3 development/tools/mcp/keyboard/server.py --tool get_selective_sync_plan --category mcp --category docs
 ```
 
 関連:
@@ -877,7 +877,7 @@ selected path に directory が含まれる場合は、広すぎる `rsync` に�
 例:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --tool get_reflection_apply_plan --category mcp --category docs --include-http-status
+python3 development/tools/mcp/keyboard/server.py --tool get_reflection_apply_plan --category mcp --category docs --include-http-status
 ```
 
 関連:
@@ -914,15 +914,15 @@ socket environmentが欠けている場合、broker readinessがfalseの理由�
 例:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --tool get_systemd_unit_summary --unit-service hidloom-logicd-core
-python3 tools/mcp/keyboard/server.py --tool get_systemd_unit_summary
+python3 development/tools/mcp/keyboard/server.py --tool get_systemd_unit_summary --unit-service hidloom-logicd-core
+python3 development/tools/mcp/keyboard/server.py --tool get_systemd_unit_summary
 ```
 
 関連:
 
 - service preflight: [`run_preflight`](#run_preflight)
 - HTTP health: [`get_http_status_summary`](#get_http_status_summary)
-- unit files: [../../system/systemd/hidloom-hidd.service](../../system/systemd/hidloom-hidd.service), [../../system/systemd/hidloom-outputd.service](../../system/systemd/hidloom-outputd.service), [../../system/systemd/hidloom-logicd-core.service](../../system/systemd/hidloom-logicd-core.service), [../../system/systemd/logicd-companion.service](../../system/systemd/logicd-companion.service)
+- unit files: [../../config/systemd/hidloom-hidd.service](../../config/systemd/hidloom-hidd.service), [../../config/systemd/hidloom-outputd.service](../../config/systemd/hidloom-outputd.service), [../../config/systemd/hidloom-logicd-core.service](../../config/systemd/hidloom-logicd-core.service), [../../config/systemd/logicd-companion.service](../../config/systemd/logicd-companion.service)
 
 ### `get_codex_task_mailbox_summary`
 
@@ -932,7 +932,7 @@ MCP client から確認できます。
 
 主に返すもの:
 
-- `codex_tasks/inbox` / `running` / `done` / `failed` の file count
+- `development/diagnostics/codex_tasks/inbox` / `running` / `done` / `failed` の file count
 - `.sample` を除外した active count
 - 最新ファイルの path / size / mtime
 - task/result JSON の `id` / `status` / `mode` / `summary` / check count
@@ -947,7 +947,7 @@ MCP client から確認できます。
 例:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --tool get_codex_task_mailbox_summary --max-items 3
+python3 development/tools/mcp/keyboard/server.py --tool get_codex_task_mailbox_summary --max-items 3
 ```
 
 関連:
@@ -973,13 +973,13 @@ python3 tools/mcp/keyboard/server.py --tool get_codex_task_mailbox_summary --max
 例:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --tool get_http_status_summary
-python3 tools/mcp/keyboard/server.py --tool get_development_snapshot --include-http-status
+python3 development/tools/mcp/keyboard/server.py --tool get_http_status_summary
+python3 development/tools/mcp/keyboard/server.py --tool get_development_snapshot --include-http-status
 ```
 
 関連:
 
-- HTTP UI: [../../daemon/http/README.md](../../daemon/http/README.md)
+- HTTP UI: [../../src/daemon/http/README.md](../../src/daemon/http/README.md)
 
 ### `get_output_readiness_summary`
 
@@ -996,7 +996,7 @@ python3 tools/mcp/keyboard/server.py --tool get_development_snapshot --include-h
 例:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --tool get_output_readiness_summary --include-http-status
+python3 development/tools/mcp/keyboard/server.py --tool get_output_readiness_summary --include-http-status
 ```
 
 関連:
@@ -1028,7 +1028,7 @@ python3 tools/mcp/keyboard/server.py --tool get_output_readiness_summary --inclu
 例:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --tool get_runtime_issue_summary --include-http-status
+python3 development/tools/mcp/keyboard/server.py --tool get_runtime_issue_summary --include-http-status
 ```
 
 関連:
@@ -1062,7 +1062,7 @@ full runtime JSON は返しません。
 例:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --tool get_interface_snapshot --include-http-status
+python3 development/tools/mcp/keyboard/server.py --tool get_interface_snapshot --include-http-status
 ```
 
 関連:
@@ -1104,7 +1104,7 @@ python3 tools/mcp/keyboard/server.py --tool get_interface_snapshot --include-htt
 例:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --tool get_update_readiness_summary --include-http-status
+python3 development/tools/mcp/keyboard/server.py --tool get_update_readiness_summary --include-http-status
 ```
 
 関連:
@@ -1135,7 +1135,7 @@ Bluetooth host metadata、board profile です。
 例:
 
 ```bash
-python3 tools/mcp/keyboard/server.py --tool get_runtime_state_summary --include-keymap-diff
+python3 development/tools/mcp/keyboard/server.py --tool get_runtime_state_summary --include-keymap-diff
 ```
 
 関連:

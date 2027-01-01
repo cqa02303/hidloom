@@ -10,7 +10,7 @@ keyboard outputを`gadget` / `uinput` / `bt` / `debug`のどれか1つとして�
 例:
 
 ```bash
-LOGICD_OUTPUTS=gadget,uinput,debug PYTHONPATH=daemon python3 -m logicd.logicd
+LOGICD_OUTPUTS=gadget,uinput,debug PYTHONPATH=src/daemon:src:. python3 -m logicd.logicd
 ```
 
 ## 設計意図
@@ -77,10 +77,10 @@ LoggingBackend / BlueZBackend (BLE HID over GATT)
 例:
 
 ```bash
-LOGICD_OUTPUTS=debug PYTHONPATH=daemon python3 -m logicd.logicd
-LOGICD_OUTPUTS=gadget,uinput,debug PYTHONPATH=daemon python3 -m logicd.logicd
-LOGICD_OUTPUTS=gadget,uinput,bt,debug PYTHONPATH=daemon python3 -m logicd.logicd
-LOGICD_OUTPUTS=auto LOGICD_AUTO_BT_FALLBACK=1 PYTHONPATH=daemon python3 -m logicd.logicd
+LOGICD_OUTPUTS=debug PYTHONPATH=src/daemon:src:. python3 -m logicd.logicd
+LOGICD_OUTPUTS=gadget,uinput,debug PYTHONPATH=src/daemon:src:. python3 -m logicd.logicd
+LOGICD_OUTPUTS=gadget,uinput,bt,debug PYTHONPATH=src/daemon:src:. python3 -m logicd.logicd
+LOGICD_OUTPUTS=auto LOGICD_AUTO_BT_FALLBACK=1 PYTHONPATH=src/daemon:src:. python3 -m logicd.logicd
 ```
 
 出力選択キー:
@@ -99,7 +99,7 @@ KC_BT       -> bt のみ
 btd socket path は既定で `/tmp/btd_events.sock`。開発時は環境変数で変更できる。
 
 ```bash
-BTD_EVENTS_SOCK=/tmp/test_btd.sock LOGICD_OUTPUTS=bt PYTHONPATH=daemon python3 -m logicd.logicd
+BTD_EVENTS_SOCK=/tmp/test_btd.sock LOGICD_OUTPUTS=bt PYTHONPATH=src/daemon:src:. python3 -m logicd.logicd
 ```
 
 config 例:
@@ -116,6 +116,6 @@ config 例:
 ## テスト
 
 ```bash
-python3 -m unittest tests.test_output_router
-python3 -m unittest tests.test_btd_sender
+PYTHONPATH=src/daemon:src:. python3 -m unittest development.tests.unit.test_output_router
+PYTHONPATH=src/daemon:src:. python3 -m unittest development.tests.unit.test_btd_sender
 ```

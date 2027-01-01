@@ -15,7 +15,7 @@
 
 ## 所有するリソース
 
-- 実装: `daemon/i2cd/`
+- 実装: `src/daemon/i2cd/`
 - 入力: connectivity state、display update request
 - 出力: I2C device update、diagnostic log
 

@@ -116,7 +116,7 @@ Vial が番号管理なら番号を、名前管理なら名前を採用する。
 | `first` | `int` | この chunk の先頭 LED index |
 | `pixels` | `int[n][3]` | LED チェーン順の HSV 配列 |
 
-`pixels` の順序は `config/default/ledd.json` の `leds` 記述順と一致させる。
+`pixels` の順序は `config/defaults/ledd.json` の `leds` 記述順と一致させる。
 VialRGB upstream の `direct_fastset` と同じく、1 packet で最大 9 LED 分の
 HSV を送る。
 
@@ -213,7 +213,7 @@ def render_frame(self, pixels: list[list[int]]) -> None:
 
 | command | 内容 |
 |---|---|
-| `GET_NUMBER_LEDS (0x43)` | `config/default/ledd.json` の `leds` 件数を返す |
+| `GET_NUMBER_LEDS (0x43)` | `config/defaults/ledd.json` の `leds` 件数を返す |
 | `GET_LED_INFO (0x44)` | LED の正規化座標、`LED_FLAG_KEYLIGHT`、matrix row/col を返す |
 | `DIRECT_FASTSET (0x07 0x42)` | `first_index`, `num_leds`, `HSV * num_leds` を ledd へ転送する |
 
@@ -368,7 +368,7 @@ Vial アプリはキーボード側の supported 応答だけで任意 ID を表
 ## Lighting 制御キーコード
 
 Vial/QMK には、キーマップ上のキーコードとして Lighting を変更する操作がある。
-本プロジェクトでは QMK の Lighting keycode 値を `daemon/viald/keycode_codec.py` で
+本プロジェクトでは QMK の Lighting keycode 値を `src/daemon/viald/keycode_codec.py` で
 internal action へ変換し、打鍵時に `logicd` が `_led_state` を更新する。
 
 対応済み:
@@ -388,7 +388,7 @@ internal action へ変換し、打鍵時に `logicd` が `_led_state` を更新�
 
 実装:
 
-- `daemon/viald/keycode_codec.py` が QMK/Vial keycode と internal action を相互変換する。
+- `src/daemon/viald/keycode_codec.py` が QMK/Vial keycode と internal action を相互変換する。
 - `logicd` が press 時だけ Lighting action を処理する。
 - `logicd -> ledd {"t":"vialrgb",...}` と同じ経路で反映する。
 - effect 送り / 戻しは `VIALRGB_GET_SUPPORTED` で公開している実装済み effect を巡回する。
@@ -397,9 +397,9 @@ internal action へ変換し、打鍵時に `logicd` が `_led_state` を更新�
 
 確認:
 
-- `tests/test_vial_keycode_codec.py`
-- `tests/test_logicd_lighting_keys.py`
-- `tests/test_lighting_key_runtime.py`
+- `development/tests/test_vial_keycode_codec.py`
+- `development/tests/test_logicd_lighting_keys.py`
+- `development/tests/test_lighting_key_runtime.py`
 
 ## 状態同期
 
@@ -457,7 +457,7 @@ Script editor や Interaction editor のようなテキスト / フォーム編�
 - `CMD_VIA_LIGHTING_SAVE` でも明示保存する。
 - `logicd` 起動時に保存済み Lighting 状態を読み込み、`ledd` 接続時に再送する。
 - `viald` は `VIALRGB_GET_MODE` 時に `logicd` へ現在状態を問い合わせる。
-- `tests/test_vialrgb_persistence.py` で Raw HID 経由の保存・復元確認を行う。
+- `development/tests/test_vialrgb_persistence.py` で Raw HID 経由の保存・復元確認を行う。
 
 ## 実装ステージ
 

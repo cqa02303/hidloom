@@ -15,7 +15,7 @@
 
 ## 所有するリソース
 
-- 実装: `daemon/sessiond/`
+- 実装: `src/daemon/sessiond/`
 - 詳細設計: [pty-terminal-mirror-design.md](pty-terminal-mirror-design.md)
 - 実装メモ: [pty-terminal-mirror-implementation-notes.md](pty-terminal-mirror-implementation-notes.md)
 - 入力: session control、PTY output
@@ -37,7 +37,7 @@
 - session create / close。
 - process exit。
 - high-volume output。
-- 大量出力直後のprocess終了、UTF-8境界をまたぐ末尾、自然終了後のclient queue drain (`tests/test_sessiond_output_drain.py`)。
+- 大量出力直後のprocess終了、UTF-8境界をまたぐ末尾、自然終了後のclient queue drain (`development/tests/test_sessiond_output_drain.py`)。
 - logicd client reconnect。
 - HID text transport focus / receiver unavailable。
 

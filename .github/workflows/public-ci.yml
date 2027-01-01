@@ -31,14 +31,14 @@ jobs:
           path: |
             ~/.cargo/registry
             ~/.cargo/git
-          key: cargo-metadata-${{ hashFiles('tools/**/Cargo.lock') }}
+          key: cargo-metadata-${{ hashFiles('src/native/**/Cargo.lock') }}
       - name: Fetch locked Rust dependency metadata
         run: |
-          for manifest in tools/*/Cargo.toml; do
+          for manifest in src/native/*/Cargo.toml; do
             cargo fetch --locked --manifest-path "$manifest"
           done
       - name: Required public pull request gate
-        run: python3 tests/public_pr_gate.py
+        run: python3 development/tests/public_pr_gate.py
       - name: Diff hygiene
         run: git diff --check
 
@@ -83,28 +83,28 @@ jobs:
           path: |
             ~/.cargo/registry
             ~/.cargo/git
-          key: cargo-metadata-${{ hashFiles('tools/**/Cargo.lock') }}
+          key: cargo-metadata-${{ hashFiles('src/native/**/Cargo.lock') }}
       - name: Cache pinned Buildroot source
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: build/artifacts/buildroot-upstream
-          key: buildroot-source-${{ hashFiles('config/buildroot-source.json') }}
+          path: development/artifacts/buildroot-upstream
+          key: buildroot-source-${{ hashFiles('config/policies/buildroot-source.json') }}
       - name: Fetch locked Rust dependencies
         run: |
-          for manifest in tools/*/Cargo.toml; do
+          for manifest in src/native/*/Cargo.toml; do
             cargo fetch --locked --manifest-path "$manifest"
           done
       - name: Public bootstrap archive regression
-        run: python3 tests/test_remote_fresh_install_tool.py
+        run: python3 development/tests/test_remote_fresh_install_tool.py
       - name: Tracked source syntax
-        run: python3 tests/test_source_syntax_hygiene.py
+        run: python3 development/tests/test_source_syntax_hygiene.py
       - name: Tracked development residue
-        run: python3 tests/test_development_residue_hygiene.py
+        run: python3 development/tests/test_development_residue_hygiene.py
       - name: Full regression suite
-        run: python3 tests/test_validation_suite.py
+        run: python3 development/tests/test_validation_suite.py
       - name: Locked Rust checks
         run: |
-          for manifest in tools/*/Cargo.toml; do
+          for manifest in src/native/*/Cargo.toml; do
             cargo test --locked --manifest-path "$manifest"
           done
       - name: Diff hygiene

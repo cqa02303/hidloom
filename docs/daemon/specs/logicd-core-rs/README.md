@@ -17,7 +17,7 @@
 
 ## 所有するリソース
 
-- service: `system/systemd/hidloom-logicd-core.service`
+- service: `config/systemd/hidloom-logicd-core.service`
 - 関連仕様: [m0-implementation-spec.md](m0-implementation-spec.md)
 - 入力: matrix event、最小 keymap snapshot、runtime control subset
 - 出力: `/tmp/hidloom_output_reports.sock` への broker frame、status / diagnostic

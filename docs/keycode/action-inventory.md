@@ -1,12 +1,12 @@
 # Keycode action inventory
 
-この文書は `config/default/keycodes.json` から生成した action 完全一覧です。
+この文書は `config/defaults/keycodes.json` から生成した action 完全一覧です。
 分類と出力先ごとの読み方は [action-routing-matrix.md](action-routing-matrix.md) を参照してください。
 
 更新する時は次を実行します。
 
 ```bash
-python3 tools/keycode_action_inventory.py --document --output docs/keycode/action-inventory.md
+python3 development/tools/keycode_action_inventory.py --document --output docs/keycode/action-inventory.md
 ```
 
 | action | canonical | category | hid_page | hid_usage | linux_code | logicd | logicd_core_rs | usb | uinput | bt | special_notes |

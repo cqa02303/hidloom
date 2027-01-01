@@ -13,22 +13,22 @@ text contentと実行modeもGit clone前後で変質しないcanonical形式へ�
 
 - 判定対象はGit indexのtracked fileとする。
 - git metadataを持たないclean public exportでは`metadata/PUBLIC_EXPORT_MANIFEST.json`をinventoryとして使う。
-- `build/artifacts/`にあるlocal Buildroot outputやrelease candidateは追跡せず、必要な配布物はGitHub Releaseへ置く。
+- `development/artifacts/`にあるlocal Buildroot outputやrelease candidateは追跡せず、必要な配布物はGitHub Releaseへ置く。
 - 空directory維持用の`.gitkeep`は追跡せず、必要なdirectoryはconsumerが実行時に作成する。
 - `docs/archive/`は整理済みのprivate履歴資料として保持するが、public exportからは除外する。
-- `hardware/case/*.f3d`と`hardware/kicad/**/*.kicad_pcb`は大容量でも編集可能なhardware sourceとして明示許可する。
+- `hardware/enclosure/*.f3d`と`hardware/pcb/**/*.kicad_pcb`は大容量でも編集可能なhardware sourceとして明示許可する。
 - `.f3d`、`.ico`、`.png`だけをbinary形式として明示し、それ以外はUTF-8 textとして検査する。
-- 空fileはPython package markerの`daemon/i2cd/__init__.py`と`daemon/logicd/__init__.py`だけを許可する。
+- 空fileはPython package markerの`src/daemon/i2cd/__init__.py`と`src/daemon/logicd/__init__.py`だけを許可する。
 
 ## 自動ゲート
 
-`config/repository-hygiene.json`をsingle source of truthとし、
-`tools/repository_hygiene.py`が次を拒否する。
+`config/policies/repository-hygiene.json`をsingle source of truthとし、
+`development/tools/repository_hygiene.py`が次を拒否する。
 
 - cache、build、package、temporary directory配下のtracked file
 - `.gitkeep` placeholder
 - backup、log、compiled object、package、disk image、release archive
-- `codex_tasks/{inbox,running,done,failed}/`の`.sample`以外の実行状態
+- `development/diagnostics/codex_tasks/{inbox,running,done,failed}/`の`.sample`以外の実行状態
 - 1 MiBを超える未承認file
 - 1 byte以上で内容が完全一致し、用途とpath集合を明示許可していない重複file
 - 64 MiBを超えるtracked tree
@@ -59,7 +59,7 @@ private `Repository hygiene` workflowは全push / pull requestで軽量gateを�
 
 ## Source syntax gate
 
-content形式がcanonicalでも構文が壊れたsourceを公開しないため、`tools/source_syntax_hygiene.py`は
+content形式がcanonicalでも構文が壊れたsourceを公開しないため、`development/tools/source_syntax_hygiene.py`は
 Git indexまたはpublic manifestの全pathを棚卸しし、Python、JSON、TOML、YAML、shell、
 JavaScript、SVGを各parserで検査する。PyYAML、Node、`sh` / `bash`が欠ける環境は検査省略ではなく
 failureとする。PowerShellとplaceholderを含むsystemd templateはこのgateの対象外とし、専用testで扱う。
@@ -74,7 +74,7 @@ make source-syntax-hygiene
 ## Development residue gate
 
 構文上は正しくても開発途中の状態や機械置換の残骸を公開しないため、
-`tools/development_residue_hygiene.py`はGit indexまたはpublic manifestの全textを走査する。
+`development/tools/development_residue_hygiene.py`はGit indexまたはpublic manifestの全textを走査する。
 
 - unresolved merge conflict marker
 - Pythonの同一`or` operand、literal dict key、環境名collection、production codeの隣接同一文
@@ -94,7 +94,7 @@ canonical suite、private export/sync workflow、standalone public CIへ同じga
 ## Ignored workspace debris gate
 
 Git indexがcleanでも、過去の直接実行がsource directoryへ`__pycache__`やtool cacheを残すことがある。
-`tools/workspace_debris_hygiene.py`はrepository全体を無制限に削除せず、source領域の次の状態だけを
+`development/tools/workspace_debris_hygiene.py`はrepository全体を無制限に削除せず、source領域の次の状態だけを
 disposableとして検査する。
 
 - Python bytecodeと`__pycache__`
@@ -103,7 +103,7 @@ disposableとして検査する。
 
 `--clean`はdisposableな通常file/directoryだけを削除する。Git tracked content、symlink、backup、log、
 nested environment fileはreview findingとして残し、内容を読まない。root `.env`、credential local file、
-`build/`、`bin/`、Rust `target/`、native `.build/`、virtual environment、`demo/assets/`、Windows package、
+`development/build/`、`development/artifacts/bin/`、Rust `target/`、native `.build/`、virtual environment、`development/artifacts/demo/assets/`、Windows package、
 Codex mailboxはoperator/build stateとして走査から除外する。ignored inventoryを集計するときは、Gitの
 quotePath表示を実pathと誤認しないようNUL区切りを使う。
 
@@ -117,22 +117,22 @@ fixtureはtracked debris、symlink、backup、nested environment fileを自動�
 
 ## 2026-07-14 baseline cleanup
 
-- exact duplicateを含む`hardware/kicad/OLD/` 15 filesを削除した。
-- `codex_tasks/done/`の実機preflight結果2 filesを削除し、sample schemaだけを残した。
-- 参照されない`config/default/config.json.bak2`を削除した。
-- `hardware/kicad/OLD/**`はsource treeから消えたため、public exportの個別除外も削除した。
-- `build/artifacts/`、`demo/assets/`、`codex_tasks/{inbox,running,done,failed}/`の6個の`.gitkeep`を削除した。
+- exact duplicateを含む`hardware/pcb/OLD/` 15 filesを削除した。
+- `development/diagnostics/codex_tasks/done/`の実機preflight結果2 filesを削除し、sample schemaだけを残した。
+- 参照されない`config/defaults/config.json.bak2`を削除した。
+- `hardware/pcb/OLD/**`はsource treeから消えたため、public exportの個別除外も削除した。
+- `development/artifacts/`、`demo/assets/`、`development/diagnostics/codex_tasks/{inbox,running,done,failed}/`の6個の`.gitkeep`を削除した。
   build/tools/demo/mailbox helperが必要なdirectoryを作り、Gitはruntime output全体をignoreする。
 - tracked text 23 filesの末尾空白またはfinal LF欠落を正規化し、KiCad generatorも同じcanonical出力へ修正した。
 - source領域に残っていたPython/pytest cache 10 directoryを限定cleanupし、Buildroot/Rust outputとvenvを保持した。
 - project名のKiCad CSV BOM / Fabrication Toolkit JSON 4件と、親READMEで代替できるproject内README 2件を削除した。
-  2個のnative helper用`.gitignore`はrootの`tools/*/.build/`へ統合し、局所copyを削除した。
+  2個のnative helper用`.gitignore`はrootの`src/native/*/.build/`へ統合し、局所copyを削除した。
 - non-empty exact duplicate検査を1 MiB以上から1 byte以上へ拡張し、独立consumerが必要とする10組だけを
   exact path-setで許可した。
 
 ## 失敗時の扱い
 
-- build/image/packageは`build/artifacts/`へ移し、source commitへ追加しない。
+- build/image/packageは`development/artifacts/`へ移し、source commitへ追加しない。
 - 実機のtask/resultはlocal mailboxまたは運用証跡へ保存し、sample化・sanitizeしない限り追跡しない。
 - legitimate sourceがsize gateへ達した場合は、用途と再配布条件を監査してからallowlistを変更する。
 - 重複資料はcanonical sourceを一つ決め、別名copyを追加しない。独立consumerが同一payloadを必要とする場合だけ、

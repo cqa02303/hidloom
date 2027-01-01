@@ -40,8 +40,8 @@ metadata がない script でも、次のコマンド候補は危険扱いにし
 
 ## 実装状況
 
-- `daemon/shared/script_metadata.py` に side-effect free な parser / detector を追加済み。
-- `tests/test_script_metadata.py` で metadata、自動検出、`@pin` / `@hidden` を検証済み。
+- `src/daemon/shared/script_metadata.py` に side-effect free な parser / detector を追加済み。
+- `development/tests/test_script_metadata.py` で metadata、自動検出、`@pin` / `@hidden` を検証済み。
 - HTTP frontend では `extra_key_groups.js` の後段 patch で、script editor の内容を解析し、危険候補を警告表示する。
 - `checkRunScriptContent()` は既存の確認に加え、危険候補を検出した時に追加確認を出す。
 

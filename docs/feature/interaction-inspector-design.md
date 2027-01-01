@@ -44,7 +44,7 @@ GET /api/interaction/inspector
 ```
 
 この route は read-only です。
-`config/default/config.json`、runtime keymap snapshot、matrix metadata を読むだけにし、`logicd` runtime state を変更しません。
+`config/defaults/config.json`、runtime keymap snapshot、matrix metadata を読むだけにし、`logicd` runtime state を変更しません。
 
 最小 response:
 
@@ -96,7 +96,7 @@ section item の共通 field:
 
 ## Validation summary
 
-`daemon/http/interaction_inspector_summary.py` は inspector payload から UI 向けの compact summary を作ります。
+`src/daemon/http/interaction_inspector_summary.py` は inspector payload から UI 向けの compact summary を作ります。
 
 方針:
 

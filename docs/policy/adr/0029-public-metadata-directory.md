@@ -7,15 +7,15 @@
 
 ## 決定と理由
 
-[公開対象の定義](../../../config/public-export.json)にある生成物12件を `metadata/` に置く。
+[公開対象の定義](../../../config/policies/public-export.json)にある生成物12件を `metadata/` に置く。
 監査報告、ファイル一覧、部品表は同期のたびに再生成される。ルートの42ファイルからこの12件を分けると、
 利用者が手順書や設定例を探すときに確認するファイルは30件になる。
 
 ## 影響と再検討条件
 
-[公開用の生成処理](../../../tools/public_export.py)と検証処理で同じ相対パスを使う。
+[公開用の生成処理](../../../development/tools/public_export.py)と検証処理で同じ相対パスを使う。
 旧パスの複製は残さない。ファイル一覧の各項目は引き続きソースのルートを起点とする。
 [旧版の再ビルド](../../ops/public-source-rebuild-runbook.md)にはその版のツールを使う。
 
-[配布物の生成処理](../../../tools/public_release_bundle.py)は添付ファイル名とチェックサムの形式を維持する。
+[配布物の生成処理](../../../development/tools/public_release_bundle.py)は添付ファイル名とチェックサムの形式を維持する。
 ソース以外の配布先で階層を保持する必要が生じたときに再検討する。

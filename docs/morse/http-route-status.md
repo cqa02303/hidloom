@@ -2,9 +2,9 @@
 
 更新日: 2026-07-15
 
-`/api/interaction/morse-inspector`は`daemon/http/morse_inspector.py`から登録される
+`/api/interaction/morse-inspector`は`src/daemon/http/morse_inspector.py`から登録される
 read-only endpointです。`/api/interaction/morse-feedback`は
-`daemon/http/morse_feedback_api.py`から登録され、logicd ctrl socketの
+`src/daemon/http/morse_feedback_api.py`から登録され、logicd ctrl socketの
 `MORSE_FEEDBACK`をHTTPからdrainします。
 
 Web UIはJSON editorの内容からbrowser側でもMorse Treeを生成します。
@@ -12,7 +12,7 @@ HTTP routeは外部確認、回帰test、inspector API用に維持します。
 
 ## 登録内容
 
-`daemon/http/httpd.py`のimport:
+`src/daemon/http/httpd.py`のimport:
 
 ```python
 from morse_inspector import register_morse_inspector_route
@@ -42,10 +42,10 @@ register_morse_feedback_route(app, _send_ctrl_command)
 
 関連する回帰testとhelper:
 
-- `tests/test_morse_inspector.py`
-- `tests/test_morse_feedback_api.py`
-- `tests/test_morse_browser_smoke_tool.py`
-- `tools/morse_browser_smoke.py`
+- `development/tests/test_morse_inspector.py`
+- `development/tests/test_morse_feedback_api.py`
+- `development/tests/test_morse_browser_smoke_tool.py`
+- `development/tools/morse_browser_smoke.py`
 
 ## 運用境界
 
@@ -57,6 +57,6 @@ feedback routeはdrain endpointなので、呼び出すたびにbuffered feedbac
 ## 関連
 
 - [behavior-current.md](behavior-current.md)
-- `daemon/http/morse_inspector.py`
-- `daemon/http/morse_feedback_api.py`
-- `daemon/http/httpd.py`
+- `src/daemon/http/morse_inspector.py`
+- `src/daemon/http/morse_feedback_api.py`
+- `src/daemon/http/httpd.py`

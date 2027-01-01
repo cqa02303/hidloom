@@ -17,7 +17,7 @@
 ## 既にあるもの
 
 - Lighting tab の read-only LED role summary
-- `daemon/http/led_role_preview.py` の side-effect-free frame builder
+- `src/daemon/http/led_role_preview.py` の side-effect-free frame builder
 - `POST /api/lighting/role-preview`
 - `Preview roles` / `Restore effect` UI helper
 - `httpd.py` route wiring

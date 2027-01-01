@@ -1,14 +1,14 @@
 # KiCad generated/personal files (should not be tracked)
-hardware/kicad/*-backups/*
-hardware/kicad/**/*-backups/
-hardware/kicad/**/backups/
-hardware/kicad/*.history/
-hardware/kicad/**/.history
-hardware/kicad/**/.history/
-hardware/kicad/*production/*fp-info-cache
-hardware/kicad/*/*rpi*.csv
-hardware/kicad/*/*rpi*.json
-!hardware/kicad/cqa02303v5rpi/cqa02303v5rpi-hardware-pdf-exports.json
+hardware/pcb/*-backups/*
+hardware/pcb/**/*-backups/
+hardware/pcb/**/backups/
+hardware/pcb/*.history/
+hardware/pcb/**/.history
+hardware/pcb/**/.history/
+hardware/pcb/*production/*fp-info-cache
+hardware/pcb/*/*rpi*.csv
+hardware/pcb/*/*rpi*.json
+!hardware/pcb/cqa02303v5rpi/cqa02303v5rpi-hardware-pdf-exports.json
 *.kicad_prl
 _autosave-*
 ~*.lck
@@ -66,7 +66,7 @@ pip-wheel-metadata/
 .Trashes
 ehthumbs.db
 Thumbs.db
-hardware/kicad/.history_trim
+hardware/pcb/.history_trim
 
 # temporary data
 .env
@@ -74,37 +74,61 @@ hardware/kicad/.history_trim
 *.temp
 *.tmp
 conf/http_basic_auth.local.json
-config/default/http_basic_auth.local.json
-build/artifacts/
-build/packages/
-build/public-rebuild/
-build/public-*/
-build/touch-panel-release/
-build/zero2w-keyboard-release/
-build/*-release-publish-plan.json
-build/*-release-verification.json
-build/package-work/
-build/deb-work/
-build/rpi-matrixd/
-build/rpi-rust/
-build/rpi-hidloom-send/
-build/rpi-usb-gadget-fast/
+config/defaults/http_basic_auth.local.json
+/development/artifacts/
+development/build/packages/
+development/build/public-rebuild/
+development/build/public-*/
+development/build/touch-panel-release/
+development/build/zero2w-keyboard-release/
+development/build/*-release-publish-plan.json
+development/build/*-release-verification.json
+development/build/package-work/
+development/build/deb-work/
+development/build/rpi-matrixd/
+development/build/rpi-rust/
+development/build/rpi-hidloom-send/
+development/build/rpi-usb-gadget-fast/
 /demo/assets/
-codex_tasks/inbox/*
-!codex_tasks/inbox/*.sample
-codex_tasks/running/*
-!codex_tasks/running/*.sample
-codex_tasks/done/*
-!codex_tasks/done/*.sample
-codex_tasks/failed/*
-!codex_tasks/failed/*.sample
+development/diagnostics/codex_tasks/inbox/*
+!development/diagnostics/codex_tasks/inbox/*.sample
+development/diagnostics/codex_tasks/running/*
+!development/diagnostics/codex_tasks/running/*.sample
+development/diagnostics/codex_tasks/done/*
+!development/diagnostics/codex_tasks/done/*.sample
+development/diagnostics/codex_tasks/failed/*
+!development/diagnostics/codex_tasks/failed/*.sample
 tmp/*
 .tmp-*/
 .tmp-*.zip
 windows-jis-main-us-sub*.reg
-system/windows/package/
-system/windows/*.log
-system/windows/*.cer
+config/drivers/windows/package/
+config/drivers/windows/*.log
+config/drivers/windows/*.cer
+
+# Keep existing private data ignored when switching from an older checkout.
+/config/default/http_basic_auth.local.json
+/build/artifacts/
+/build/packages/
+/build/public-*/
+/build/internal-rc-*/
+/build/deb-work/
+/build/package-work/
+/build/rpi-*/
+/bin/
+/tools/*/.build/
+/daemon/matrixd/matrixd
+/system/windows/package/
+/system/windows/*.cer
+/codex_tasks/
+/development/build/internal-rc-*/
+/development/build/logs/
+/hardware/kicad/*-backups/
+/hardware/kicad/**/*.history/
+/hardware/kicad/**/backups/
+/hardware/kicad/*/*rpi*.csv
+/hardware/kicad/*/*rpi*.json
+/hardware/kicad/.history_trim
 
 # Local outputs from checkouts created before the directory moves
 /windows-driver/package/
@@ -135,10 +159,10 @@ system/windows/*.cer
 *.zst
 
 # native build artifacts
-daemon/matrixd/matrixd
+src/daemon/matrixd/matrixd
 target/
-tools/*/target/
-tools/*/.build/
+src/native/*/target/
+src/native/*/.build/
 
 # media assets
 *.mp4

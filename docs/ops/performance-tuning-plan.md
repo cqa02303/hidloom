@@ -41,8 +41,8 @@ logicd-core と outputd の単体・結合時間、待機中の書き込み回�
 最初の作業は、変更前の状態を保存することにする。
 
 ```bash
-python3 tests/test_validation_suite.py
-python3 tools/perf_baseline.py --output /tmp/hidloom-perf-before.md --run-validation
+python3 development/tests/test_validation_suite.py
+python3 development/tools/perf_baseline.py --output /tmp/hidloom-perf-before.md --run-validation
 systemctl --failed
 systemctl status hidloom-hidd hidloom-uidd hidloom-outputd hidloom-logicd-core logicd-companion ledd httpd viald i2cd btd matrixd --no-pager
 journalctl -u hidloom-hidd -u hidloom-outputd -u hidloom-logicd-core -u logicd-companion -u ledd -u httpd -u btd -u spid -n 200 --no-pager
@@ -51,7 +51,7 @@ ps -o pid,comm,rss,pcpu,args -C python3 -C hidloom-hidd -C hidloom-uidd -C hidlo
 
 `pidstat` や `perf` が使える環境では補助的に使ってよいが、新しい package を前提にしない。
 実機での長時間確認が必要な場合は、`top` / `ps` / `journalctl` で取れる指標を優先する。
-`tools/perf_baseline.py` は command の失敗も report に残して続行するため、実機以外で
+`development/tools/perf_baseline.py` は command の失敗も report に残して続行するため、実機以外で
 事前確認してもよい。
 
 ## 優先順
@@ -89,7 +89,7 @@ Linux HID gadget の `/dev/hidgX` は、USB host の IN polling token を usersp
 - 高頻度 SPID motion で stale cursor movement が増えない。
 - 現行 timer flush と比較して report 数、cursor latency、drop counter を記録できる。
 - keyboard / consumer report と Vial Raw HID bridge に副作用がない。
-- `tests/test_logicd_spid_motion.py` に accumulator / flush policy の回帰テストを追加する。
+- `development/tests/test_logicd_spid_motion.py` に accumulator / flush policy の回帰テストを追加する。
 
 ## Guardrails
 
@@ -102,13 +102,13 @@ Linux HID gadget の `/dev/hidgX` は、USB host の IN polling token を usersp
 ## 受け入れ条件
 
 - 変更前後の CPU / RSS / log / test 結果が残っている。
-- `python3 tests/test_validation_suite.py` が通る。
+- `python3 development/tests/test_validation_suite.py` が通る。
 - 対象 daemon の局所 test、またはそれに相当する smoke test が通る。
 - `docs/CURRENT_STATUS.md` と `docs/TODO_PRIORITY.md` に、次に見る対象と結果を反映する。
 
 ## 次の一手
 
-1. 実機で `tools/perf_baseline.py` を使って baseline を取る。
+1. 実機で `development/tools/perf_baseline.py` を使って baseline を取る。
 2. 常時起動かつ高頻度の `ledd` / `logicd` から最初の対象を選ぶ。
 3. 小さい差分で 1 件だけ改善し、before/after と回帰テストを残す。
 
@@ -124,10 +124,10 @@ keyboard input path が先に使えるなら fast boot profile として成功�
 
 詳細な phase、測定 marker、成功 / 中止基準は
 [buildroot-fast-boot-experiment.md](buildroot-fast-boot-experiment.md) に置く。
-現行 OS 側の marker 採取には `tools/boot_marker_baseline.py` を使い、
+現行 OS 側の marker 採取には `development/tools/boot_marker_baseline.py` を使い、
 `/tmp/hidloom-boot-rpi-os-baseline.md` のような Markdown report を残す。
-Buildroot M1 側は `build/buildroot/hidloom-external/configs/hidloom_m1_defconfig` から
-USB HID gadget only image を作り、host 側 enumerate は `tools/usb_enumeration_watch.py` の
+Buildroot M1 側は `development/build/buildroot/hidloom-external/configs/hidloom_m1_defconfig` から
+USB HID gadget only image を作り、host 側 enumerate は `development/tools/usb_enumeration_watch.py` の
 `+seconds` timestamp 付き report と突き合わせる。
 
 ## 2026-05-24 baseline / first tuning
@@ -142,7 +142,7 @@ before では `logicd.output_switch` の `USB接続チェック` DEBUG log が 1
 同じ DEBUG log を繰り返さないようにした。
 
 after では再起動後 PID の `USB接続チェック` は起動直後の 1 件だけになり、
-`2026-05-24 11:43:00` 以降の追加出力は 0 件だった。`python3 tests/test_validation_suite.py` は
+`2026-05-24 11:43:00` 以降の追加出力は 0 件だった。`python3 development/tests/test_validation_suite.py` は
 実機でも通過した。
 
 次に見る候補:
@@ -165,17 +165,17 @@ active 中の `interval_us=1000` は維持し、raw matrix 変化または press
 実機では build / restart 後に、`matrixd` CPU、連打、roll、combo、tap-hold の体感を確認する。
 
 実機 `<keyboard-ip>` に反映し、`matrixd` を再ビルド・再起動した。
-`systemctl cat matrixd` で service が repo の `config/default/matrixd.json` を直接読んでいることを確認済み。
+`systemctl cat matrixd` で service が repo の `config/defaults/matrixd.json` を直接読んでいることを確認済み。
 無操作状態の `ps -C matrixd -o pid,comm,rss,pcpu,args` では、5 秒間隔の 3 samples が
 6.1% / 6.1% / 6.0% だった。以前の `/tmp/hidloom-perf-after-matrixd-scan.md` での約 11.6% から、
 idle CPU はおおむね半分近くまで下がった。
 
-local と実機の両方で `python3 tests/test_validation_suite.py` は通過した。
+local と実機の両方で `python3 development/tests/test_validation_suite.py` は通過した。
 
 ## 2026-06-02 matrixd time debounce auto smoke
 
 `<keyboard-host>` (`pi@<keyboard-ip>`) に `main` (`9002a3a`) を反映し、
-`daemon/matrixd/matrixd` を Pi 上で ARM aarch64 binary として rebuild した。
+`src/daemon/matrixd/matrixd` を Pi 上で ARM aarch64 binary として rebuild した。
 
 設定:
 
@@ -221,7 +221,7 @@ report は実機の `/tmp/hidloom-smoke/matrixd-long-idle-2026-06-02.txt`。
 `/tmp/hidloom-smoke/key-events-idle-multisplash-2026-06-02.txt` と
 `/tmp/hidloom-smoke/ledd-events-idle-multisplash-2026-06-02.txt`。
 
-同じ観測を再実行できるように `tools/matrixd_stability_smoke.py` を追加した。LED effect を
+同じ観測を再実行できるように `development/tools/matrixd_stability_smoke.py` を追加した。LED effect を
 一時適用しながら `key_events.sock` / `ledd_events.sock` / service active state / `matrixd` priority /
 process snapshot / daemon journal を Markdown report にまとめ、key event、`t=key` message、warning/error 系 log、
 inactive service は既定で失敗扱いにする。
@@ -240,7 +240,7 @@ helper 実走では、Multisplash 低輝度 (`v=64`) 20 秒、通常輝度 (`v=1
 (`speed=32`, `h=183`, `s=163`, `v=180`) 60 秒、`v=64` 60 秒、`v=128` 60 秒、
 `v=160` 60 秒、`v=170` 60 秒はいずれも `key_event_count=0`。RT priority 単独よりも、
 `mode=40`, `speed=128`, `h=80`, `s=255`, `v=180` 付近の brightness / current 負荷が疑わしい。
-`tools/matrixd_stability_smoke.py` の既定 brightness は最終的に `v=160` に下げた。`v=170` 既定値の 60 秒 smoke は
+`development/tools/matrixd_stability_smoke.py` の既定 brightness は最終的に `v=160` に下げた。`v=170` 既定値の 60 秒 smoke は
 `key_event_count=0`, `key_message_count=0`, `interesting_log_count=0` で pass。report は実機の
 `/tmp/hidloom-smoke/matrixd-stability-default-v170-tool-60s-2026-06-02.md`。`v=170` guard 反映後に
 `--value 180` を再確認したところ、effective `v=170` でも 60 秒で `key_event_count=36` を検出した。
@@ -281,7 +281,7 @@ report:
 - `httpd` CPU は `/tmp/hidloom-perf-after-matrixd-scan.md` の約 11.0% から、
   `/tmp/hidloom-perf-after-httpd-process-scan.md` では約 8.8% 前後へ下がった。
 - RSS は再起動直後や UI 状態で揺れるため、この時点では CPU 側の改善として扱う。
-- `python3 tests/test_validation_suite.py` は実機でも通過した。
+- `python3 development/tests/test_validation_suite.py` は実機でも通過した。
 
 次に見る候補:
 
@@ -306,7 +306,7 @@ report:
 - `ledd` CPU は `/tmp/hidloom-perf-after-httpd-process-scan.md` の 8.0% から、
   `/tmp/hidloom-perf-after-ledd-idle-splash.md` では 3.4-3.5% へ下がった。
 - RSS は約 15 MiB のままで大きな変化なし。
-- `python3 tests/test_validation_suite.py` は local と実機の report 内 validation で通過した。
+- `python3 development/tests/test_validation_suite.py` は local と実機の report 内 validation で通過した。
 
 次に見る候補:
 
@@ -331,7 +331,7 @@ report:
   thread grouping 後は 17.1-17.4% へ下がった。
 - `poll_interval=0.02` 後は 11.8-12.0% へ下がった。
 - RSS は再起動後の状態差が大きいため、この時点では CPU 側の改善として扱う。
-- `python3 tests/test_validation_suite.py` は local と実機の report 内 validation で通過した。
+- `python3 development/tests/test_validation_suite.py` は local と実機の report 内 validation で通過した。
 
 次に見る候補:
 
@@ -360,7 +360,7 @@ report:
 - `client connected` / `client disconnected` の INFO 連発は、再起動後の新 PID では出なくなった。
 - CPU は再起動直後の条件差が大きく、`/tmp/hidloom-perf-after-i2cd-adc-interval.md` の 1.9% より
   after report の方が高く出たため、CPU 改善としては数えない。
-- `python3 tests/test_btd_suite.py` と `python3 tests/test_validation_suite.py` は local と実機で通過した。
+- `python3 development/tests/test_btd_suite.py` と `python3 development/tests/test_validation_suite.py` は local と実機で通過した。
 
 次に見る候補:
 
@@ -402,7 +402,7 @@ report:
 結果:
 
 - `bluetoothctl` 群と `btd` socket query の短時間重複を local test で抑制確認した。
-- 実機では `/api/status` smoke と `python3 tests/test_http_system_status.py` が通過した。
+- 実機では `/api/status` smoke と `python3 development/tests/test_http_system_status.py` が通過した。
 - `httpd` CPU は再起動直後の累積平均で大きく揺れた。warm report では 7.5-7.8% 程度で、
   env cache only の 8.9-9.2% より低いが、古い別条件 report の 5.7% とは直接比較しない。
   この変更は CPU 改善値ではなく、status polling の外部 query 削減として採用する。
@@ -416,7 +416,7 @@ report:
 
 `httpd` の RSS は再起動直後や UI 状態で揺れていたため、短い after report だけでは
 増加傾向か起動条件差かを判断しにくかった。実機で `/api/status` を 30 秒ほど polling
-しながら、`tools/perf_baseline.py` の 19 samples / 10 sec interval で約 3 分観測した。
+しながら、`development/tools/perf_baseline.py` の 19 samples / 10 sec interval で約 3 分観測した。
 
 report:
 
@@ -441,7 +441,7 @@ report:
 ブラウザを開いた状態で常時動く HTTP polling のうち、Keyboard タブは
 `/api/keymap/active` を 250ms 間隔で、内部キーテスター ON 時は `/api/matrix` を
 80ms 間隔で取得する。実機でそれぞれ curl による同等頻度 polling を流しながら、
-`tools/perf_baseline.py` で観測した。
+`development/tools/perf_baseline.py` で観測した。
 
 report:
 
@@ -480,7 +480,7 @@ report:
 - Ctrl socket の通常接続/切断ログは `_TRACE_LEVEL=5` へ落とし、DEBUG 運用でも出ないようにした。
 - 実機で `httpd` / `logicd` を再起動後、`/api/keymap/active` と `/api/matrix` を連続取得しても
   `api/keymap/active` / `api/matrix` / `Ctrl client` の journal 行が出ないことを確認した。
-- ローカルと実機の `python3 tests/test_validation_suite.py` は通過した。
+- ローカルと実機の `python3 development/tests/test_validation_suite.py` は通過した。
 
 この変更は CPU の大幅改善を狙うものではなく、通常表示中の journal 書き込みと調査時ノイズを減らす
 低リスク tuning として採用する。4xx/5xx の access log と ctrl command の warning は引き続き残す。
@@ -512,21 +512,21 @@ report:
 ## 2026-05-24 logicd event benchmark scenario
 
 `logicd` の次の tuning は、体感に近い key event path を測ってから判断する。
-物理キーの手打ちでは再現性が低いため、`tools/logicd_event_benchmark.py` を追加した。
+物理キーの手打ちでは再現性が低いため、`development/tools/logicd_event_benchmark.py` を追加した。
 この helper は runtime keymap の 1 キーを一時的に指定 action へ差し替え、
 `matrix_events.sock` へ press / release を指定レートで連続注入し、最後に元の action へ戻す。
 
 測定シナリオ:
 
 ```bash
-sudo python3 tools/logicd_event_benchmark.py KC_A --count 300 --rate-hz 30
-sudo python3 tools/logicd_event_benchmark.py KC_CONNAUTO --count 120 --rate-hz 10
-sudo python3 tools/logicd_event_benchmark.py KC_SH3 --count 10 --rate-hz 1
+sudo python3 development/tools/logicd_event_benchmark.py KC_A --count 300 --rate-hz 30
+sudo python3 development/tools/logicd_event_benchmark.py KC_CONNAUTO --count 120 --rate-hz 10
+sudo python3 development/tools/logicd_event_benchmark.py KC_SH3 --count 10 --rate-hz 1
 ```
 
 使い方:
 
-- 別 terminal で `python3 tools/perf_baseline.py --output /tmp/hidloom-perf-logicd-...md`
+- 別 terminal で `python3 development/tools/perf_baseline.py --output /tmp/hidloom-perf-logicd-...md`
   を走らせ、同時に上記 benchmark を流す。
 - `KC_A` は通常 key event / output fan-out の基準にする。
 - `KC_CONNAUTO` は output routing action の軽い制御 path を見る。
@@ -535,7 +535,7 @@ sudo python3 tools/logicd_event_benchmark.py KC_SH3 --count 10 --rate-hz 1
 
 実機 smoke:
 
-- `sudo python3 tools/logicd_event_benchmark.py KC_A --count 5 --rate-hz 5 --hold-sec 0.01`
+- `sudo python3 development/tools/logicd_event_benchmark.py KC_A --count 5 --rate-hz 5 --hold-sec 0.01`
   は `result=ok`、`restore_result=ok` で完了した。
 - socket 権限の都合で、実機では通常 `sudo` 付きで実行する。
 
@@ -581,7 +581,7 @@ report:
 
 - `matrixd` CPU は `/tmp/hidloom-perf-after-output-switch-log.md` の約 13.1% から、
   `/tmp/hidloom-perf-after-matrixd-scan.md` では約 11.6% へ下がった。
-- `python3 tests/test_validation_suite.py` は実機でも通過した。
+- `python3 development/tests/test_validation_suite.py` は実機でも通過した。
 
 次に見る候補:
 
@@ -608,5 +608,5 @@ report:
 
 検証:
 
-- `python3 tests/test_interaction_engine_tap_hold.py`
-- `python3 tests/test_vialrgb_ledd.py`
+- `python3 development/tests/test_interaction_engine_tap_hold.py`
+- `python3 development/tests/test_vialrgb_ledd.py`

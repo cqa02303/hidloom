@@ -26,4 +26,4 @@ hostのrepeat対応やBLE送信特性が変わった時に、二重repeat、停�
 ## 根拠・関連仕様
 
 - [docs/policy/decisions-spec.md](../decisions-spec.md)
-- [daemon/btd/README.md](../../../daemon/btd/README.md)
+- [src/daemon/btd/README.md](../../../src/daemon/btd/README.md)

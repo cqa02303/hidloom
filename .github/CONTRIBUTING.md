@@ -16,10 +16,10 @@ appliance. Changes should preserve the shared device profile and keymap data unl
 Run focused tests for the files changed, then the same bounded gate required for a public pull request:
 
 ```bash
-for manifest in tools/*/Cargo.toml; do
+for manifest in src/native/*/Cargo.toml; do
   cargo fetch --locked --manifest-path "$manifest"
 done
-python3 tests/public_pr_gate.py
+python3 development/tests/public_pr_gate.py
 git diff --check
 ```
 
@@ -29,8 +29,8 @@ locked Rust tests after a change reaches `main`, on manual dispatch, and when a 
 preparing a release, run the extended checks locally as well:
 
 ```bash
-python3 tests/test_validation_suite.py
-for manifest in tools/*/Cargo.toml; do
+python3 development/tests/test_validation_suite.py
+for manifest in src/native/*/Cargo.toml; do
   cargo test --locked --manifest-path "$manifest"
 done
 ```
@@ -38,23 +38,23 @@ done
 The individual public preparation entrypoints remain available for focused diagnosis:
 
 ```bash
-python3 tests/test_docs_links.py --public-export-manifest config/public-export.json
-python3 tests/test_hidloom_identity.py
-python3 tests/test_hidloom_runtime_environment.py
-python3 tests/test_local_environment_hygiene.py
-python3 tests/test_public_export.py
-python3 tests/test_public_community_health.py
-python3 tests/test_public_export_bundle.py
-python3 tests/test_source_syntax_hygiene.py
-python3 tests/test_development_residue_hygiene.py
-python3 tests/test_generated_binary_hygiene.py
-python3 tests/test_workspace_debris_hygiene.py
-python3 tests/test_third_party_inventory.py
+python3 development/tests/test_docs_links.py --public-export-manifest config/policies/public-export.json
+python3 development/tests/test_hidloom_identity.py
+python3 development/tests/test_hidloom_runtime_environment.py
+python3 development/tests/test_local_environment_hygiene.py
+python3 development/tests/test_public_export.py
+python3 development/tests/test_public_community_health.py
+python3 development/tests/test_public_export_bundle.py
+python3 development/tests/test_source_syntax_hygiene.py
+python3 development/tests/test_development_residue_hygiene.py
+python3 development/tests/test_generated_binary_hygiene.py
+python3 development/tests/test_workspace_debris_hygiene.py
+python3 development/tests/test_third_party_inventory.py
 git diff --check
 ```
 
 Copy `config/.env.example` to an ignored `.env` only when local device access is needed. Keep the file mode at `0600`, never
-commit its values, and run `python3 tools/local_environment_hygiene.py` before release preparation.
+commit its values, and run `python3 development/tools/local_environment_hygiene.py` before release preparation.
 If the audit reports retired keys, run `make local-environment-migration-plan` first. Applying the key-only rewrite
 requires `LOCAL_ENV_MIGRATION_CONFIRM=REWRITE-LOCAL-ENV-KEYS`; it uses atomic replace and intentionally creates no
 secret-bearing backup.
@@ -64,7 +64,7 @@ cache, bytecode, and OS/editor temporary files; it preserves build outputs, virt
 Rust and native daemon changes should also run their adjacent tests and cross-build on a development host. Do not run
 slow compilation on a Raspberry Pi when the documented cross-build path is available.
 
-Every executable Rust crate below `tools/*/` must commit its sibling `Cargo.lock`. Production, package, and cross-build
+Every executable Rust crate below `src/native/*/` must commit its sibling `Cargo.lock`. Production, package, and cross-build
 paths must use Cargo's `--locked` mode so a fresh public checkout cannot resolve a dependency graph that differs from the
 reviewed source.
 
