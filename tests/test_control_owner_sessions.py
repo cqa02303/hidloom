@@ -195,10 +195,13 @@ async def main():
     # Real InteractionEngine LT is driven by native time and acknowledged ops.
     ctx, _, _ = fixture()
     delegate = DelegateSession(lambda: ctx)
+    led_events = []
+    ctx.push_ledd_key_event = lambda *event: led_events.append(event)
     sequence = 0
     async def delegated(kind="delegate_event", **fields):
         nonlocal sequence
-        sequence += 1
+        if "event_id" not in fields:
+            sequence += 1
         return await delegate.process({"t":kind,"protocol":2,"event_id":sequence,
             "owner_epoch":"fixture", "keymap_revision":1,"layer_revision":1,
             "source":0,"row":0,"col":1,"is_press":True,"action":"LT(1,KC_B)",
@@ -206,15 +209,21 @@ async def main():
             "now_ms":0, **fields})
     ack = await delegated()
     assert ack["context_active"] and ack["key_events"] == []
+    # Light the physical press immediately, before the tap/hold decision.
+    assert led_events == [(0, 1, True)], led_events
+    assert await delegated(event_id=sequence) == ack
+    assert led_events == [(0, 1, True)], led_events
     ack = await delegated("delegate_tick", now_ms=250)
     assert any(op["op"] == "mo" and op["source"] == 0 and op["col"] == 1 for op in ack["layer_ops"])
     assert ctx.core_key_event_owned_fn is None
     await delegated("delegate_source_end", now_ms=260)
     assert not ctx.interactions.pressed
+    assert led_events == [(0, 1, True)], led_events  # no timer or source-end trigger
     # Short LT produces a scheduled 60ms tap, no wall-time sleep in ACK creation.
     await delegated(now_ms=1000)
     ack = await delegated(is_press=False, now_ms=1010)
     assert [(e["action"], e["is_press"], e["delay_before_ms"]) for e in ack["key_events"]] == [("KC_B",True,0),("KC_B",False,60)]
+    assert led_events == [(0, 1, True), (0, 1, True)], led_events
     async def failed_macro(action, pressed):
         if pressed:
             raise RuntimeError("fixture rejected macro output")

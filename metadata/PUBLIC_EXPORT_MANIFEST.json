@@ -4,11 +4,11 @@
     "schema": "hidloom.source-provenance.v1",
     "mode": "clean-head",
     "publishable": true,
-    "base_commit": "733a40aa85884bd40e48ad57aaba80c047ce866c",
-    "base_tree": "fc89c6a5dfebcadbe93b585711b6dbc3472e5ec0",
-    "base_revision_count": 2157,
+    "base_commit": "f17e88ab829d2748669438402e0b803ae6dc4386",
+    "base_tree": "55de5cbb2a7ce2d7c18b5e141de86c97c64d0fb8",
+    "base_revision_count": 2161,
     "selected_path_count": 1351,
-    "selected_snapshot_sha256": "20c1d45aced4bfb4dca8663ee444a95de6a1960d9aa64d9364a131f03fa11a2b"
+    "selected_snapshot_sha256": "5c374b398430ad9396e487c1103c6e7bf8fa193ad7de9ec095535f3f8c9a08ef"
   },
   "files": [
     {
@@ -1954,8 +1954,8 @@
       "path": "daemon/ledd/ledd.py",
       "kind": "file",
       "mode": 420,
-      "size": 59749,
-      "sha256": "dade86831772a2af1becb8dd89a0e8336bbcbcb868886fc8f4b1dab4117cb485"
+      "size": 60566,
+      "sha256": "c4ed17ac3a360197f73317ff0e5fe48760308e7ea33bc6e64a08c93bcd270523"
     },
     {
       "path": "daemon/ledd/life_game.py",
@@ -2031,15 +2031,15 @@
       "path": "daemon/ledd/vialrgb_runtime.py",
       "kind": "file",
       "mode": 420,
-      "size": 11355,
-      "sha256": "f9ed4b9ffea9be769973edc14f90f92da9d1ca27c56b30ca2b4a4de082908781"
+      "size": 11408,
+      "sha256": "f6e848957b3416e00549224509be09ff66a8109e5b92447043b75dc6579d17a0"
     },
     {
       "path": "daemon/ledd/vialrgb_splash_renderers.py",
       "kind": "file",
       "mode": 420,
-      "size": 3803,
-      "sha256": "46c19164f25f3e3dc7ca28e649157297ce043a8551d1da8891de80eff9f41444"
+      "size": 4751,
+      "sha256": "c23f14c5ce41d3235e22478124083adaa6003901cdda80ef9dbdd56f421f5177"
     },
     {
       "path": "daemon/logicd/README.md",
@@ -2185,8 +2185,8 @@
       "path": "daemon/logicd/delegate_protocol.py",
       "kind": "file",
       "mode": 420,
-      "size": 10824,
-      "sha256": "0889c581a8c9d4fc9065f81539dcf6dfc64c5c9766e975533717eb080a18124b"
+      "size": 11110,
+      "sha256": "530ba70504113bd33fad2e5c2dcf4c03f32da19c994c454e3ef244ab3a30ddb3"
     },
     {
       "path": "daemon/logicd/dynamic_macro_leader.py",
@@ -3235,8 +3235,8 @@
       "path": "docs/daemon/specs/logicd-core-rs/README.md",
       "kind": "file",
       "mode": 420,
-      "size": 5749,
-      "sha256": "2a5abcdb53517792f108a163282380f38a96486dcf6d6fa91ffab11781747a19"
+      "size": 6152,
+      "sha256": "5bcd34caf08b622ef33aa8d2a3fd51d360f6c69a9b1e196902b26a017c015c87"
     },
     {
       "path": "docs/daemon/specs/logicd-core-rs/m0-implementation-spec.md",
@@ -4103,8 +4103,8 @@
       "path": "docs/lighting/led-semantic-roles.md",
       "kind": "file",
       "mode": 420,
-      "size": 12281,
-      "sha256": "a60edd86eed7fa9f47054f06d33983ec31d8f26c29acf95048adf2cab2ca6444"
+      "size": 13165,
+      "sha256": "4ff38213fa4c09f9a7f09848b038a048867de15585df98a516c7335b6fb80cf4"
     },
     {
       "path": "docs/lighting/lighting-key-alias-compatibility-design.md",
@@ -4782,8 +4782,8 @@
       "path": "docs/policy/adr/0024-native-owner-transactions.md",
       "kind": "file",
       "mode": 420,
-      "size": 5052,
-      "sha256": "6969acf9496e5618d1c5d0d609bbbafdc0454f92893df275982a7cb104481a34"
+      "size": 5899,
+      "sha256": "4f07484941c09e18c2734eb4b3a5d733f82bdfda677abedea59ea0e738bb44e8"
     },
     {
       "path": "docs/policy/adr/0025-host-bounded-structural-trace-archive.md",
@@ -5203,28 +5203,28 @@
       "kind": "file",
       "mode": 420,
       "size": 20202,
-      "sha256": "c1a656f21ce38251b3872c6ebf582189e92b70c80b9af3c1bf07ab5f95816084"
+      "sha256": "3829066bc69ca223ec07c087fd88b85487a1fa594055730279b9f03b4fca0f22"
     },
     {
       "path": "metadata/PUBLIC_DOCUMENTATION_AUDIT.md",
       "kind": "file",
       "mode": 420,
       "size": 13803,
-      "sha256": "faf923123ccef402cef79156a060a70b36aa76f4f804029ef255fadbd08b09f2"
+      "sha256": "c93701c8b877e4b05cee46d1fda3535dc2693207335e1fd33e520b1760b21360"
     },
     {
       "path": "metadata/PUBLIC_EXPORT_REPORT.json",
       "kind": "file",
       "mode": 420,
       "size": 432000,
-      "sha256": "b9f6e1cd567ea458746b0e5d4154879809bbdb77fab26cb6be1d066bf313c193"
+      "sha256": "c4862c351315ce73f29d0ae163ed9f2acec633ae0ba29fc8ccd1f5ffd4b7966c"
     },
     {
       "path": "metadata/PUBLIC_EXPORT_REPORT.md",
       "kind": "file",
       "mode": 420,
       "size": 182387,
-      "sha256": "2adc7b85b0b9204b26be83f12d250f431c5da089a2d76b58fcb1b44dc7b02466"
+      "sha256": "f9cb407749ffd1ae4c238ef3c0ce5a77431b109ff811b740a0d54ac2f9609244"
     },
     {
       "path": "metadata/PUBLIC_PRIVACY_AUDIT.json",
@@ -5259,7 +5259,7 @@
       "kind": "file",
       "mode": 420,
       "size": 53626,
-      "sha256": "b6f4b45c3aa762616cdd7e4b05141346acfe3a21ed2b45ad6b7b2776b972161d"
+      "sha256": "dce368d08d67e4a30f3ec93dc8fd28c55630e96858373e5a6bbd8d8a95209e87"
     },
     {
       "path": "script/README.md",
@@ -5965,8 +5965,8 @@
       "path": "tests/test_control_owner_sessions.py",
       "kind": "file",
       "mode": 420,
-      "size": 13600,
-      "sha256": "67cfa271ccfe3bf5c9bb2805368b2682895e0b9879c3dac55b1703bd4491011b"
+      "size": 14114,
+      "sha256": "2a105349bb74173ba2e43ab56579a7efc8812872a0d6de1032f0da912d1088e6"
     },
     {
       "path": "tests/test_cross_build_host_check_tool.py",
@@ -7428,8 +7428,8 @@
       "path": "tests/test_native_owner_protocol.py",
       "kind": "file",
       "mode": 420,
-      "size": 17547,
-      "sha256": "a61f648fcb3b175af030740a9ed398efb97e4972c3a276d349fb6f4bbdfce4b5"
+      "size": 18374,
+      "sha256": "e4170893aae1edae3df6dd928bac8d0758d9df409670f497c269dec1751d96ab"
     },
     {
       "path": "tests/test_oled_alert_ascii.py",
@@ -8198,8 +8198,8 @@
       "path": "tests/test_vialrgb_ledd.py",
       "kind": "file",
       "mode": 420,
-      "size": 15007,
-      "sha256": "990495bce53f070959521d9bdbd941741b61b8b3beec179e6e6d5d936e4415ea"
+      "size": 18067,
+      "sha256": "bbaf62ebe35a96522a09285c3581a336a811cfe494bbd083268407d48e794ade"
     },
     {
       "path": "tests/test_vialrgb_persistence.py",

@@ -5,6 +5,7 @@ from __future__ import annotations
 import sys
 import time
 from pathlib import Path
+from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "daemon"))
@@ -30,7 +31,81 @@ class FakeStrip:
         self.show_count += 1
 
 
+def test_multisplash_modifier_fade() -> None:
+    # Exercise the renderer one frame at a time without a real strip or sleep.
+    codes = ["KC_LCTL", "KC_A", "LT(1,KC_LANG2)", "LT(2,KC_LANG1)", "KC_RSFT", "KC_LANG1", "KC_LANG2"]
+    strip = FakeStrip(len(codes))
+    positions = {f"0,{i}": {"x": i * 20, "y": 0} for i in range(len(codes))}
+    roles = {"LT(1,KC_LANG2)": "normal", "LT(2,KC_LANG1)": "normal"}
+    manager = AnimationManager(strip, len(codes), {
+        "keycodes_by_position": {f"0,{i}": code for i, code in enumerate(codes)},
+        "semantic_roles": {
+            "roles": roles,
+            "reactive": {"modifier_triggers_effects": True},
+        },
+    }, positions)
+
+    def frame(now: float) -> list[int]:
+        stop = Mock()
+        stop.is_set.side_effect = [False, True]
+        with patch("time.monotonic", return_value=now), patch.object(manager._vialrgb_wake, "wait"):
+            manager._run_vialrgb_multisplash(stop)
+        return list(strip.leds)
+
+    def press(now: float, col: int) -> None:
+        with patch("time.monotonic", return_value=now):
+            manager.on_key_event(0, col, True)
+            manager.on_key_event(0, col, False)
+
+    off = [0] * len(codes)
+    with patch.object(manager, "_start_vialrgb_thread"):
+        manager.apply_vialrgb(40, 115, 0, 0, 100)
+        for col in (2, 3, 0, 4, 5, 6):
+            press(0, col)
+            expected = off.copy()
+            expected[col] = 0x646464
+            assert frame(0) == expected, codes[col]
+            assert [i for i, color in enumerate(frame(0.06)) if color] == [col]
+            expected[col] = 0x323232
+            assert frame(1.25) == expected, codes[col]
+            assert frame(2.5) == off
+            assert not manager._vialrgb_wake.is_set()
+
+        # Refreshing the language key must leave the other fade alone.
+        press(3, 2)
+        press(3, 4)
+        press(3.25, 2)
+        assert frame(3.25)[2:5] == [0x646464, 0, 0x5A5A5A]
+        remaining = frame(5.5)
+        assert remaining[2] != 0 and remaining[4] == 0
+        assert frame(5.75) == off
+
+        # A regular key still sends a wave while both kinds of fade run.
+        press(6, 3)
+        press(6, 4)
+        press(6, 1)
+        wave = frame(6.06)
+        assert wave[0] != 0 and wave[2] != 0
+        assert frame(7.25) == [0, 0, 0, 0x323232, 0x323232, 0, 0]
+        manager.apply_vialrgb(40, 115, 0, 0, 100)
+        assert frame(8) == off
+        manager.apply_vialrgb(39, 115, 0, 0, 100)
+        press(9, 0)
+        press(9, 3)
+        other_mode = frame(9.06)
+        assert other_mode[1] != 0 and other_mode[4] != 0
+        manager.apply_vialrgb(40, 115, 0, 0, 100)
+        manager.apply_semantic_roles({"roles": roles, "reactive": {"modifier_triggers_effects": False}})
+        for col in (0, 2, 3):
+            press(10, col)
+        assert frame(10) == off
+        assert manager.semantic_role_for_position("0,2") == "normal"
+        press(11, 1)
+        assert frame(11.06)[0] != 0
+
+
 def main() -> None:
+    test_multisplash_modifier_fade()
     assert startup_effect_config({})["mode"] == 6
     assert startup_effect_config({"startup_effect": None}) == {"enabled": False}
     invalid_effect = startup_effect_config({"startup_effect": {"speed": "bad", "v": "9"}})

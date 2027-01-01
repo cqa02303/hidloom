@@ -101,13 +101,13 @@ class Fixture:
         assert result['result']=='ok',result
         return connection
 
-    async def event(self,press,col=0,source=None):
+    async def event(self,press,col=0,source=None,*,row=0):
         if source:
-            result=await self.request({'t':'source_event','row':0,'col':col,'is_press':press},source)
+            result=await self.request({'t':'source_event','row':row,'col':col,'is_press':press},source)
             assert result['result']=='ok',result
         else:
             _,writer=await asyncio.open_unix_connection(str(self.matrix))
-            writer.write(f'{"P" if press else "R"}0{col:x}\n'.encode());await writer.drain();writer.close();await writer.wait_closed()
+            writer.write(f'{"P" if press else "R"}{row:x}{col:x}\n'.encode());await writer.drain();writer.close();await writer.wait_closed()
 
     async def report(self,timeout=2):
         packet=await asyncio.wait_for(asyncio.get_running_loop().sock_recv(self.broker,128),timeout)
@@ -216,6 +216,22 @@ async def real_interaction_transactions():
         await f.event(False,4);assert await f.report()==bytes(8)
 
 
+async def delegated_jis_lighting():
+    # The two language keys on keyboard-ver1 use layer-tap delegation. Their
+    # physical presses must reach ledd even though the native tap socket is off.
+    layers = [{"5,3": "LT(1,KC_LANG2)", "5,6": "LT(2,KC_LANG1)"}, {}, {}]
+    async with Fixture(layers) as f:
+        led_events = []
+        f.ctx.push_ledd_key_event = lambda *event: led_events.append(event)
+        for col, usage in ((3, 0x91), (6, 0x90)):
+            await f.event(True, col, row=5)
+            await f.event(False, col, row=5)
+            assert (await f.report())[2] == usage
+            assert await f.report() == bytes(8)
+            await f.until(lambda state: state["idle"])
+        assert led_events == [(5, 3, True), (5, 6, True)], led_events
+
+
 async def stalled_delegate_preserves_native_release():
     async with Fixture([{'0,0':'KC_A','0,1':'LT(1,KC_B)'},{}]) as f:
         await f.event(True);assert (await f.report())[2]==4
@@ -309,7 +325,8 @@ async def sink_backpressure_preserves_control_and_source_cleanup():
 
 
 async def main():
-    for check in (sessions_and_guard,source_revision_and_lease,real_interaction_transactions,stalled_delegate_preserves_native_release,
+    for check in (sessions_and_guard,source_revision_and_lease,real_interaction_transactions,delegated_jis_lighting,
+                  stalled_delegate_preserves_native_release,
                   delegated_disconnect_and_delayed_press_cleanup,stale_ack_and_scoped_failure,
                   ack_source_authorization_and_duplicate,sink_backpressure_preserves_control_and_source_cleanup,
                   held_delegated_layer_deleted_by_keymap_apply):

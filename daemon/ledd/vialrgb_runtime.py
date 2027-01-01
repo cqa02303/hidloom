@@ -171,6 +171,7 @@ class VialRgbRuntimeMixin(VialRgbRenderersMixin):
         if mode in VIALRGB_RENDER_GROUPS["splash"]:
             with self._vialrgb_lock:
                 self._vialrgb_splashes = []
+                self._vialrgb_modifier_fades.clear()
             self._start_vialrgb_thread(mode, self._run_vialrgb_multisplash)
             logger.info("VialRGB mode=%d splash speed=%d hsv=(%d,%d,%d)", mode, speed, h, s, v)
             return

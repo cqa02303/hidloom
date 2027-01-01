@@ -61,6 +61,8 @@ _KEYMAP_PATHS = (
     default_config_file("keymap.json", _BASE_DIR),
 )
 _LAYER_ACTION_RE = re.compile(r"^(?:MO|TG|TO|DF|OSL|TT)\((\d+)\)$|^LT\((\d+),")
+_JIS_LANGUAGE_KEY = r"(?:KC_LANG|KC_LANGUAGE_|LANG)[12]"
+_JIS_SWITCH_RE = re.compile(rf"{_JIS_LANGUAGE_KEY}|LT\(\d+,\s*{_JIS_LANGUAGE_KEY}\)")
 _DEFAULT_LAYER_OVERLAY_COLORS = (
     [0, 80, 0],
     [0, 48, 120],
@@ -521,6 +523,7 @@ class AnimationManager(VialRgbRuntimeMixin):
         self._vialrgb_overlay_dirty = False
         self._vialrgb_reactive_hits: list[dict[str, Any]] = []
         self._vialrgb_splashes: list[dict[str, Any]] = []
+        self._vialrgb_modifier_fades: dict[int, float] = {}
         self._vialrgb_pixel_rain: list[dict[str, Any]] = []
         self._vialrgb_key_banner_columns: list[int] = []
         self._vialrgb_direct_pattern: dict[str, Any] = {
@@ -1049,9 +1052,14 @@ class AnimationManager(VialRgbRuntimeMixin):
             return
         key = f"{row},{col}"
         keycode = self.keycode_for_position(key)
-        role = self._semantic_roles.role_for_keycode(keycode)
+        roles = self._semantic_roles
+        role = roles.role_for_keycode(keycode)
+        # Only Multisplash treats the JIS switches as modifiers. Keep their
+        # configured roles for layer indicators and other effects.
+        if self._vialrgb_mode == 40 and _JIS_SWITCH_RE.fullmatch(keycode):
+            role = "modifier"
         key_banner_event = self._vialrgb_mode in VIALRGB_RENDER_GROUPS["key_banner"]
-        if not self._semantic_roles.reactive_enabled_for_keycode(keycode) and not key_banner_event:
+        if role in roles.reactive_exclude_roles and not key_banner_event:
             logger.debug(
                 "reactive LED trigger skipped for role=%s keycode=%s key=%s",
                 role,
@@ -1074,6 +1082,12 @@ class AnimationManager(VialRgbRuntimeMixin):
                         "y": float(pos.get("y", 0.0)),
                         "h": (self._vialrgb_hsv[0] + len(self._vialrgb_reactive_hits) * 29) % 256,
                     })
+                    self._vialrgb_wake.set()
+            elif self._vialrgb_mode == 40 and role == "modifier":
+                # Multisplash: refresh just this LED, leaving wave hues unchanged.
+                idx = self._led_index_by_key.get(key)
+                if idx is not None and idx < self._led_count:
+                    self._vialrgb_modifier_fades[idx] = now
                     self._vialrgb_wake.set()
             elif self._vialrgb_mode in VIALRGB_SPLASH_MODES or self._vialrgb_mode in VIALRGB_DIRECT_SPLASH_MODES:
                 pos = self._led_positions.get(key)
